@@ -1,3 +1,4 @@
 /Assets/Assets/the-krusty-krab/source/The[[:space:]]Krusty[[:space:]]Krab.fbx filter=lfs diff=lfs merge=lfs -text
 /Assets/Assets/the-krusty-krab/source/The[[:space:]]Krusty[[:space:]]Krab.zip filter=lfs diff=lfs merge=lfs -text
 /Assets/gallery/models/textures/column_Normal.png filter=lfs diff=lfs merge=lfs -text
+/Assets/Assets/gallery/models/textures/column_Normal.png filter=lfs diff=lfs merge=lfs -text

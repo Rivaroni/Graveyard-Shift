@@ -62,6 +62,24 @@ namespace EvolveGames
         float installGravity;
         bool WallDistance;
         [HideInInspector] public float WalkingValue;
+
+        [SerializeField] AudioClip[] footstepSounds;
+        [SerializeField] AudioSource audioSource; 
+        [SerializeField] float footstepInterval = 0.5f;
+        [SerializeField] float sprintFootstepInterval = 0.3f;
+
+        bool lastFootstepToggle = false;
+        float accumulatedDistance = 0;
+        [SerializeField] float minFootPitch = 0.95f;
+        [SerializeField] float maxFootPitch = 1.05f;
+        [SerializeField] float sprintMinFootPitch = 1.05f;
+        [SerializeField] float sprintMaxFootPitch = 1.35f;
+        Vector3 lastPosition;
+
+        [SerializeField] AudioClip jumpSound;
+        [SerializeField] float minJumpPitch = 0.9f;
+        [SerializeField] float maxJumpPitch = 1.1f;
+
         void Start()
         {
             characterController = GetComponent<CharacterController>();
@@ -75,6 +93,7 @@ namespace EvolveGames
             RunningValue = RuningSpeed;
             installGravity = gravity;
             WalkingValue = walkingSpeed;
+            lastPosition = transform.position;
         }
 
         void Update()
@@ -99,6 +118,7 @@ namespace EvolveGames
             if (Input.GetButton("Jump") && canMove && characterController.isGrounded && !isClimbing)
             {
                 moveDirection.y = jumpSpeed;
+                PlayJumpSound();
             }
             else
             {
@@ -145,6 +165,55 @@ namespace EvolveGames
                 WallDistance = Physics.Raycast(GetComponentInChildren<Camera>().transform.position, transform.TransformDirection(Vector3.forward), out ObjectCheck, HideDistance, LayerMaskInt);
                 Items.ani.SetBool("Hide", WallDistance);
                 Items.DefiniteHide = WallDistance;
+            }
+
+            HandleFootsteps();
+        }
+
+        void HandleFootsteps()
+        {
+            if (Moving && characterController.isGrounded)
+            {
+                accumulatedDistance += (transform.position - lastPosition).magnitude;
+
+                float currentInterval = isRunning ? sprintFootstepInterval : footstepInterval;
+
+                if (accumulatedDistance >= currentInterval)
+                {
+                    PlayFootstepSound();
+                    accumulatedDistance = 0;
+                }
+            }
+            lastPosition = transform.position;
+        }
+
+
+        void PlayFootstepSound()
+        {
+            if (footstepSounds.Length == 2 && audioSource != null)
+            {
+                int clipIndex = lastFootstepToggle ? 1 : 0;
+                lastFootstepToggle = !lastFootstepToggle;
+
+                if (isRunning)
+                {
+                    audioSource.pitch = Random.Range(sprintMinFootPitch, sprintMaxFootPitch);
+                }
+                else
+                {
+                    audioSource.pitch = Random.Range(minFootPitch, maxFootPitch);
+                }
+
+                audioSource.PlayOneShot(footstepSounds[clipIndex]);
+            }
+        }
+
+        void PlayJumpSound()
+        {
+            if (audioSource != null && jumpSound != null)
+            {
+                audioSource.pitch = Random.Range(minJumpPitch, maxJumpPitch);
+                audioSource.PlayOneShot(jumpSound);
             }
         }
 
