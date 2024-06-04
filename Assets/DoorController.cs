@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class DoorController : MonoBehaviour
@@ -7,9 +5,11 @@ public class DoorController : MonoBehaviour
     public GameObject door;
     public float openRot, closeRot, speed;
     public bool opening;
+    public Camera playerCamera;
 
     private Collider playerCollider;
     private float currentOpenRot;
+    private bool playerIsInRange = false;
 
     private void Start()
     {
@@ -19,7 +19,7 @@ public class DoorController : MonoBehaviour
 
     private void Update()
     {
-        if (IsPlayerInRange() && Input.GetKeyDown(KeyCode.E))
+        if (playerIsInRange && Input.GetKeyDown(KeyCode.E))
         {
             ToggleDoorDirection();
             opening = !opening;
@@ -31,12 +31,27 @@ public class DoorController : MonoBehaviour
             RotateTowards(closeRot);
     }
 
-    private void RotateTowards(float targetAngle)
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other == playerCollider)
+        {
+            playerIsInRange = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other == playerCollider)
+        {
+            playerIsInRange = false;
+        }
+    }
+
+    void RotateTowards(float targetAngle)
     {
         Vector3 currentRot = door.transform.localEulerAngles;
         float currentAngleY = NormalizeAngle(currentRot.y);
         float normalizedTargetAngle = NormalizeAngle(targetAngle);
-
         float delta = Mathf.DeltaAngle(currentAngleY, normalizedTargetAngle);
         if (Mathf.Abs(delta) > 0.01)
         {
@@ -45,28 +60,18 @@ public class DoorController : MonoBehaviour
         }
     }
 
-    private bool IsPlayerInRange()
+    void ToggleDoorDirection()
     {
-        return playerCollider.bounds.Intersects(GetComponent<Collider>().bounds);
-    }
-
-    private void ToggleDoorDirection()
-    {
-        Vector3 playerPosition = playerCollider.transform.position;
+        Vector3 playerPosition = playerCamera.transform.position;
         Vector3 doorPosition = door.transform.position;
         Vector3 toPlayer = (playerPosition - doorPosition).normalized;
         Vector3 crossProduct = Vector3.Cross(door.transform.forward, toPlayer);
-
-        // Determine the direction to open based on the cross product
         float directionModifier = (crossProduct.y > 0) ? 1 : -1;
-
-        // Update currentOpenRot based on the player's position relative to the door
-        currentOpenRot = openRot * directionModifier; // Dynamically assign the open rotation
+        currentOpenRot = openRot * directionModifier;
     }
 
     private float NormalizeAngle(float angle)
     {
-
         angle = angle % 360;
         if (angle < 0)
             angle += 360;
