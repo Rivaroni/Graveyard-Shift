@@ -16,7 +16,7 @@ public class QuestManager : MonoBehaviour
         Quest quest = quests.Find(q => q.Description == description);
         if (quest != null)
         {
-            quest.CompleteQuest();
+            quest.CheckCompletionStatus();
             UpdateQuestList();
         }
     }
@@ -27,6 +27,16 @@ public class QuestManager : MonoBehaviour
         if (quest != null)
         {
             quest.IncrementCount();
+            UpdateQuestList();
+        }
+    }
+
+    public void DecrementQuestCount(string description)
+    {
+        Quest quest = quests.Find(q => q.Description == description);
+        if (quest != null)
+        {
+            quest.DecrementCount();
             UpdateQuestList();
         }
     }

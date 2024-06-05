@@ -14,20 +14,33 @@ public class Quest
         TargetCount = targetCount;
     }
 
-    public void CompleteQuest()
+    public void CheckCompletionStatus()
     {
-        IsCompleted = true;
+        if (CurrentCount >= TargetCount)
+        {
+            IsCompleted = true;
+        }
+        else
+        {
+            IsCompleted = false;
+        }
     }
 
     public void IncrementCount()
     {
-        if (!IsCompleted)
+        if (CurrentCount < TargetCount)
         {
             CurrentCount++;
-            if (CurrentCount >= TargetCount)
-            {
-                CompleteQuest();
-            }
+            CheckCompletionStatus();
+        }
+    }
+
+    public void DecrementCount()
+    {
+        if (CurrentCount > 0)
+        {
+            CurrentCount--;
+            CheckCompletionStatus();
         }
     }
 }
