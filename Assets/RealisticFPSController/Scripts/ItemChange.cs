@@ -9,7 +9,7 @@ namespace EvolveGames
     {
         [Header("Item Change")]
         [SerializeField] public Animator ani;
-        [SerializeField] bool LoopItems = true;
+//        [SerializeField] bool LoopItems = true;
         [SerializeField, Tooltip("You can add your new item here.")] GameObject[] Items;
         [SerializeField] int ItemIdInt;
         int MaxItems;
