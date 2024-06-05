@@ -7950,6 +7950,7 @@ MonoBehaviour:
   jumpSound: {fileID: 8300000, guid: c56d5d347b7b64be883a6a622c08c30c, type: 3}
   minJumpPitch: 0.9
   maxJumpPitch: 1.1
+  pushForce: 7
 --- !u!143 &1049530117
 CharacterController:
   m_ObjectHideFlags: 0
@@ -7972,7 +7973,7 @@ CharacterController:
   m_Height: 2.2
   m_Radius: 0.36
   m_SlopeLimit: 45
-  m_StepOffset: 0.2
+  m_StepOffset: 0.05
   m_SkinWidth: 0.0001
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}

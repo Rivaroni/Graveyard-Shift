@@ -80,6 +80,9 @@ namespace EvolveGames
         [SerializeField] float minJumpPitch = 0.9f;
         [SerializeField] float maxJumpPitch = 1.1f;
 
+        [Header("Pushing")]
+        [SerializeField] float pushForce = 5.0f;
+
         void Start()
         {
             characterController = GetComponent<CharacterController>();
@@ -243,6 +246,21 @@ namespace EvolveGames
                 WalkingValue *= 2;
                 Items.ani.SetBool("Hide", false);
                 Items.Hide(false);
+            }
+        }
+
+        private void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            Rigidbody body = hit.collider.attachedRigidbody;
+
+            // Check if the object has a Rigidbody and is not kinematic
+            if (body != null && !body.isKinematic)
+            {
+                // Calculate push direction from the player to the hit object
+                Vector3 pushDirection = new Vector3(hit.moveDirection.x, 0, hit.moveDirection.z);
+
+                // Apply the push force
+                body.AddForce(pushDirection * pushForce, ForceMode.Impulse);
             }
         }
 
