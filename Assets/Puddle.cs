@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class Puddle : MonoBehaviour
 {
@@ -11,13 +12,21 @@ public class Puddle : MonoBehaviour
 
     public Slider radialProgressBar;
     private Transform playerCamera;
+    private CanvasGroup canvasGroup;
+    private Vector3 originalScale;
+    private Vector3 expandedScale;
 
     void Start()
     {
         if (radialProgressBar != null)
         {
             radialProgressBar.value = 0;
-            radialProgressBar.gameObject.SetActive(false); // Hide initially
+            canvasGroup = radialProgressBar.GetComponentInParent<CanvasGroup>();
+            canvasGroup.alpha = 0; // Hide initially
+            canvasGroup.blocksRaycasts = false; // Ensure it doesn't interact when invisible
+            originalScale = radialProgressBar.transform.localScale;
+            expandedScale = originalScale * 1.2f; // Slightly larger scale for the pop effect
+            radialProgressBar.transform.localScale = Vector3.zero; // Start from zero scale
         }
     }
 
@@ -26,9 +35,12 @@ public class Puddle : MonoBehaviour
         if (isCleaning)
         {
             // Make the progress bar face the camera without tilting down
-            Vector3 direction = playerCamera.position - radialProgressBar.transform.position;
-            direction.y = 0; // Keep only the horizontal direction
-            radialProgressBar.transform.rotation = Quaternion.LookRotation(-direction);
+            if (playerCamera != null)
+            {
+                Vector3 direction = playerCamera.position - radialProgressBar.transform.position;
+                direction.y = 0; // Keep only the horizontal direction
+                radialProgressBar.transform.rotation = Quaternion.LookRotation(-direction);
+            }
 
             if (Input.GetKeyDown(KeyCode.E))
             {
@@ -57,9 +69,14 @@ public class Puddle : MonoBehaviour
         {
             playerCamera = other.GetComponentInChildren<Camera>().transform;
             isCleaning = true;
-            if (radialProgressBar != null)
+            if (canvasGroup != null)
             {
-                radialProgressBar.gameObject.SetActive(true); // Show the progress bar
+                canvasGroup.blocksRaycasts = true; // Enable interaction
+                canvasGroup.alpha = 1; // Ensure it's visible before scaling
+                radialProgressBar.transform.DOScale(expandedScale, 0.3f).SetEase(Ease.OutBack).OnComplete(() =>
+                {
+                    radialProgressBar.transform.DOScale(originalScale, 0.3f).SetEase(Ease.OutBack); // Scale back to original size
+                });
             }
         }
     }
@@ -69,9 +86,16 @@ public class Puddle : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isCleaning = false;
-            if (radialProgressBar != null)
+            if (canvasGroup != null)
             {
-                radialProgressBar.gameObject.SetActive(false); // Hide the progress bar
+                radialProgressBar.transform.DOScale(expandedScale, 0.3f).SetEase(Ease.InBack).OnComplete(() =>
+                {
+                    radialProgressBar.transform.DOScale(Vector3.zero, 0.3f).SetEase(Ease.InBack).OnComplete(() =>
+                    {
+                        canvasGroup.alpha = 0; // Hide the progress bar
+                        canvasGroup.blocksRaycasts = false; // Disable interaction
+                    });
+                });
             }
         }
     }
@@ -80,14 +104,33 @@ public class Puddle : MonoBehaviour
     {
         if (radialProgressBar != null)
         {
-            radialProgressBar.value = (float)currentClicks / clicksToClean;
+            radialProgressBar.DOValue((float)currentClicks / clicksToClean, 0.5f).SetEase(Ease.OutCubic);
         }
     }
 
     void CleanPuddle()
     {
-        // Play mopping sound
-        // Instantiate mopping effect
-        Destroy(gameObject);
+        // Prevent further interaction
+        isCleaning = false;
+        canvasGroup.blocksRaycasts = false; // Disable interaction
+
+        // Animate the slider fill to stay full
+        radialProgressBar.DOValue(1f, 0.3f).SetEase(Ease.OutCubic);
+
+        // Animate the slider to disappear
+        radialProgressBar.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).OnComplete(() =>
+        {
+            radialProgressBar.gameObject.SetActive(false); // Disable the radial progress bar to prevent further access
+
+            // Animate the GameObject to shrink and disappear
+            transform.DOScale(Vector3.zero, 1.0f).SetEase(Ease.InBack).OnComplete(() =>
+            {
+                // Kill all running tweens to avoid accessing destroyed objects
+                DOTween.Kill(transform);
+                DOTween.Kill(radialProgressBar.transform);
+
+                Destroy(gameObject); // Destroy the GameObject
+            });
+        });
     }
 }

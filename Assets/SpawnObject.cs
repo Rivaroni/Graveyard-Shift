@@ -1,0 +1,114 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpawnObject : MonoBehaviour
+{
+    public List<GameObject> objPrefabs; // List of prefabs to choose from
+    public Vector3 center;
+    public Vector3 size;
+    public LayerMask groundLayer; // Layer mask to identify ground
+    public LayerMask obstacleLayer; // Layer mask to identify obstacles
+    public float spawnRadius = 0.5f; // Radius to check for overlapping objects
+    public float raycastHeightOffset = 10f; // Height offset to start the raycast from above
+    public int maxAttempts = 10; // Maximum number of attempts to find a valid spawn position
+    public float minDistanceBetweenSpawns = 2.0f; // Minimum distance between spawn positions
+    public float spawnYOffset = 0.5f; // Offset to ensure the object spawns above the ground
+    public Vector3 spawnRotation = Vector3.zero; // Default rotation for spawned objects
+
+    private List<Vector3> spawnedPositions = new List<Vector3>(); // Store positions of spawned objects
+    private List<Vector3> attemptedPositions = new List<Vector3>(); // Store positions to visualize overlap checks
+
+    public GameObject SpawnObjectInArea()
+    {
+        attemptedPositions.Clear(); // Clear the list for each spawn attempt
+
+        for (int attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            Vector3 pos = center + new Vector3(Random.Range(-size.x / 2, size.x / 2), 0, Random.Range(-size.z / 2, size.z / 2));
+            Vector3 raycastStartPos = pos + Vector3.up * raycastHeightOffset; // Start the raycast from above
+
+            Debug.DrawRay(raycastStartPos, Vector3.down * (raycastHeightOffset + size.y), Color.blue, 2f); // Visualize the raycast
+
+            if (Physics.Raycast(raycastStartPos, Vector3.down, out RaycastHit hit, raycastHeightOffset + size.y, groundLayer))
+            {
+                Vector3 spawnPos = hit.point + Vector3.up * spawnYOffset; // Add offset to spawn position
+                Debug.Log($"Attempt {attempt + 1}: Hit ground at {spawnPos}");
+                attemptedPositions.Add(spawnPos); // Add the attempted position for visualization
+
+                if (!IsOverlap(spawnPos) && IsFarEnoughFromOtherSpawns(spawnPos))
+                {
+                    Debug.Log($"Spawning object at {spawnPos}");
+                    spawnedPositions.Add(spawnPos);
+
+                    // Use the configured rotation
+                    Quaternion rotation = Quaternion.Euler(spawnRotation.x, Random.Range(0, 360), spawnRotation.z);
+                    return Instantiate(GetRandomPrefab(), spawnPos, rotation);
+                }
+                else
+                {
+                    Debug.Log($"Attempt {attempt + 1}: Spawn position blocked, overlapping, or too close to another spawn at {spawnPos}");
+                }
+            }
+            else
+            {
+                Debug.Log($"Attempt {attempt + 1}: No ground found below the spawn position starting from {raycastStartPos}");
+            }
+        }
+
+        Debug.LogWarning($"Failed to find a valid spawn position after {maxAttempts} attempts.");
+        return null;
+    }
+
+    private GameObject GetRandomPrefab()
+    {
+        if (objPrefabs.Count == 0) return null;
+        int index = Random.Range(0, objPrefabs.Count);
+        return objPrefabs[index];
+    }
+
+    private bool IsOverlap(Vector3 position)
+    {
+        // Slightly increase the radius to ensure better overlap detection
+        float adjustedSpawnRadius = spawnRadius * 1.1f;
+        bool isOverlapping = Physics.CheckSphere(position, adjustedSpawnRadius, obstacleLayer);
+
+        if (isOverlapping)
+        {
+            Debug.Log($"Overlap detected at position {position}");
+        }
+
+        return isOverlapping;
+    }
+
+    private bool IsFarEnoughFromOtherSpawns(Vector3 position)
+    {
+        foreach (var spawnedPos in spawnedPositions)
+        {
+            if (Vector3.Distance(position, spawnedPos) < minDistanceBetweenSpawns)
+            {
+                Debug.Log($"Position {position} is too close to existing spawn at {spawnedPos}");
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = new Color(1, 0, 0, 0.5f);
+        Gizmos.DrawCube(center, size);
+
+        Gizmos.color = Color.red;
+        foreach (var pos in attemptedPositions)
+        {
+            Gizmos.DrawSphere(pos, spawnRadius);
+        }
+
+        Gizmos.color = Color.green;
+        foreach (var pos in spawnedPositions)
+        {
+            Gizmos.DrawSphere(pos, spawnRadius);
+        }
+    }
+}
