@@ -4,8 +4,13 @@ using DG.Tweening;
 
 public class Puddle : MonoBehaviour
 {
-    public int clicksToClean = 10;
-    public float timeToDecrease = 0.5f;
+    public int minClicksToClean = 5;
+    public int maxClicksToClean = 15;
+    public float minTimeToDecrease = 0.3f;
+    public float maxTimeToDecrease = 1.0f;
+
+    private int clicksToClean;
+    private float timeToDecrease;
     private int currentClicks = 0;
     private bool isCleaning = false;
     private float currentTime = 0f;
@@ -16,8 +21,18 @@ public class Puddle : MonoBehaviour
     private Vector3 originalScale;
     private Vector3 expandedScale;
 
+    private QuestManager questManager; // Reference to the QuestManager
+    public string questDescription = "Mop Quest"; // Description of the quest
+
     void Start()
     {
+        // Find QuestManager in the scene
+        questManager = FindObjectOfType<QuestManager>();
+
+        // Randomize clicks and time
+        clicksToClean = Random.Range(minClicksToClean, maxClicksToClean);
+        timeToDecrease = Random.Range(minTimeToDecrease, maxTimeToDecrease);
+
         if (radialProgressBar != null)
         {
             radialProgressBar.value = 0;
@@ -125,6 +140,12 @@ public class Puddle : MonoBehaviour
             // Animate the GameObject to shrink and disappear
             transform.DOScale(Vector3.zero, 1.0f).SetEase(Ease.InBack).OnComplete(() =>
             {
+                // Increment the quest count and update the UI
+                if (questManager != null)
+                {
+                    questManager.IncrementQuestCount(questDescription);
+                }
+
                 // Kill all running tweens to avoid accessing destroyed objects
                 DOTween.Kill(transform);
                 DOTween.Kill(radialProgressBar.transform);

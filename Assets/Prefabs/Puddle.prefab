@@ -120,9 +120,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05261c34d34b4418587e2d3da58b5c10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicksToClean: 15
-  timeToDecrease: 0.3
+  minClicksToClean: 10
+  maxClicksToClean: 20
+  minTimeToDecrease: 0.2
+  maxTimeToDecrease: 0.5
   radialProgressBar: {fileID: 7015037652209144819}
+  questDescription: Mop
 --- !u!65 &6622864768433246312
 BoxCollider:
   m_ObjectHideFlags: 0
