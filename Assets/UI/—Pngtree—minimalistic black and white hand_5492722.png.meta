@@ -147,18 +147,1316 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: sketchCheckmark
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 1055
+        width: 91
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9150ca1e66a74f42a707a30bbecd37e
+      internalID: 2084112985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_1"
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 1052
+        width: 103
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c0982a9db19941089d0f0b72e8bf46d
+      internalID: -1075602582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_2"
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1053
+        width: 114
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 605eec69e970d44e3bb847d9115d8989
+      internalID: 1918985046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_3"
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 1055
+        width: 106
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d242c08b2175e4f629707722475aa279
+      internalID: 1389539165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_4"
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 1066
+        width: 101
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75a06c832fec8413db523f4caba96c78
+      internalID: -1546416734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_5"
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 1056
+        width: 121
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b9d1f3b5869c45098d6c59a2d8dd8c1
+      internalID: 1652403500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_6"
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 1067
+        width: 111
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de3055395d3904129b2bedb19c81d630
+      internalID: 609345880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_7"
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 925
+        width: 63
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d752229d8a1b7417a9a07c0d92d16bb5
+      internalID: 1629594578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_8"
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 925
+        width: 67
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ffcc469941874682b7d66ec55638d78
+      internalID: -899758709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_9"
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 926
+        width: 79
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1995e4919731a4ecf949a90679b4c83f
+      internalID: -42514088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_10"
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 925
+        width: 86
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d73342d23c2864a6aac896ab28a9192d
+      internalID: -70802406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_11"
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 928
+        width: 73
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7fe8b562c6294762a8b77c9dc3dde79
+      internalID: -527805111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_12"
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 921
+        width: 114
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa16cbff8a2794bd0a4fa1ea2fdeb5b7
+      internalID: -1789194799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_13"
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 920
+        width: 85
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1db1eb48573fa46f3b6f2fa12ef79b9c
+      internalID: 33513437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_14"
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 789
+        width: 94
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11a6d39e1582d4a74a277f19b0d7f0a3
+      internalID: -659138605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_15"
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 793
+        width: 94
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 201b59e0fa2194f8298503344d0175c4
+      internalID: -812361581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_16"
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 877
+        width: 75
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6cdf6b581b93427595ef28332893eef
+      internalID: 1156239320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_17"
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 793
+        width: 92
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5850b60171364683947a306586a2c4f
+      internalID: 1141427984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_18"
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 790
+        width: 106
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c3244ffc5db945829c66800f831e88e
+      internalID: -1934538531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_19"
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 773
+        width: 116
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b59c9f6ecdd984b85a3831bf5a80b5b8
+      internalID: 1600573055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SketchBox
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 780
+        width: 97
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d240f23c6de564d4d886d777217b5956
+      internalID: 540863252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_21"
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 787
+        width: 79
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5af6849d5dd19405ba206f16017b3899
+      internalID: -967175341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_22"
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 652
+        width: 84
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dd32710fb8ad4dc3af67fc0d5811873
+      internalID: 540872497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_23"
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 655
+        width: 96
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1fe4984c4b6a4229abf35ba8dc33d48
+      internalID: 424723771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_24"
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 645
+        width: 105
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2f5a276547494311a1109dbf3ee2f4e
+      internalID: -1914845480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_25"
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 648
+        width: 111
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8001adf5d63fe4a8b87c2679536c6b0e
+      internalID: 1440415223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_26"
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 693
+        width: 60
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10a2424b33cb84c13a88d5deeef03211
+      internalID: -1535767761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_27"
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 656
+        width: 101
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e09359ecfbfdc4eadbdd216bea3a16e8
+      internalID: 578299142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_28"
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 656
+        width: 88
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5137759d1ca4f45e984f688124bbd955
+      internalID: 1404920071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_29"
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 651
+        width: 100
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a10f5d1de70fb46859d8f233a0f98733
+      internalID: -745649121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_30"
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 567
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84c68f9bdc61845ccab5c803d65e1a76
+      internalID: 318836548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_31"
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 475
+        width: 110
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a429a2ffd4e954b318ec05d0037a5d52
+      internalID: 524495978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_32"
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 477
+        width: 104
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3587da244188f40ff9b340181736e4e5
+      internalID: -93130743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_33"
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 509
+        width: 103
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8acb4dc19da34e529644e8074c9c42f
+      internalID: 1094048486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_34"
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 577
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a865cfb743d444eabff384353b86ab2
+      internalID: 1389679068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_35"
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 471
+        width: 126
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a61cafc4efeed449d8baf99625bc00f8
+      internalID: -560647617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_36"
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 473
+        width: 122
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef7fb151ed30941dc809b3fb2f4e2733
+      internalID: 1967340470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_37"
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 477
+        width: 154
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50e4f24ab6607477581785530b89d92d
+      internalID: 1416241099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_38"
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 480
+        width: 126
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77e8b2261edc84c8690c174b0066dd26
+      internalID: -476229788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_39"
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 479
+        width: 92
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e43abf4b78f9441b990e27983cb0090e
+      internalID: -271324521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_40"
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 509
+        width: 95
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b6faad4fe1f943b08cb1fcbdba79e48
+      internalID: 810793970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_41"
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 512
+        width: 94
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a19213bfc0704c79b297b6dfc2db3a8
+      internalID: -487355594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_42"
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 469
+        width: 21
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 812898575c3e241beb779d04cd5c6a4f
+      internalID: 1670154471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_43"
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 474
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 263f76e1521b64e1082a9899b48a90fb
+      internalID: -24043780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_44"
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 296
+        width: 121
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1098517aed7d4fd28fc5653a435b33d
+      internalID: -1620619333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_45"
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 307
+        width: 112
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfd8225142c344a4aa80e3ae323a3f7d
+      internalID: -667863214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_46"
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 394
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82b19edcf6acb448ba5cf44c6dc4d79c
+      internalID: 1546082054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_47"
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 293
+        width: 125
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8f9e0848a6d0434f8c92564f7c77ba9
+      internalID: -2049519690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_48"
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 289
+        width: 139
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2229841911c494a8b808e27b1a8aca70
+      internalID: -1545880075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_49"
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 286
+        width: 125
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07800f3e1407242468b5466a1f0caa8d
+      internalID: 1086456974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_50"
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 287
+        width: 125
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e76b797cbf8043f89ea45d45a5635ef
+      internalID: -651313605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_51"
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 286
+        width: 125
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82108d05df07d448cb62896b9f1d3d19
+      internalID: -676203888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_52"
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 295
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41876f845505c4515852b273797719e5
+      internalID: -2063504977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_53"
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 297
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ec21dbca3698428e8d362c9b68e38da
+      internalID: -1239635809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_54"
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 54
+        width: 264
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de476d493a4044c3f945febd6b6cb6e4
+      internalID: -639632465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_55"
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 52
+        width: 47
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b878d694ea14f47a14b48ac3814091
+      internalID: -355150050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_56"
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 55
+        width: 311
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fd513449400d4dec8bad9fd85254285
+      internalID: -1036136600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_57"
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 67
+        width: 178
+        height: 147
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e3c2a532fbbb4901a43d65659846b5f
+      internalID: 1396939098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u2014Pngtree\u2014minimalistic black and white hand_5492722_58"
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 48
+        width: 29
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4766a602fc28f433bbba66b0fad38b29
+      internalID: 359802027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a80fc2f82b5204a8189ca2fc48375ea0
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SketchBox: 540863252
+      sketchCheckmark: 2084112985
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_1": -1075602582
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_10": -70802406
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_11": -527805111
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_12": -1789194799
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_13": 33513437
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_14": -659138605
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_15": -812361581
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_16": 1156239320
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_17": 1141427984
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_18": -1934538531
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_19": 1600573055
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_2": 1918985046
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_21": -967175341
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_22": 540872497
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_23": 424723771
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_24": -1914845480
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_25": 1440415223
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_26": -1535767761
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_27": 578299142
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_28": 1404920071
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_29": -745649121
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_3": 1389539165
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_30": 318836548
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_31": 524495978
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_32": -93130743
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_33": 1094048486
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_34": 1389679068
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_35": -560647617
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_36": 1967340470
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_37": 1416241099
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_38": -476229788
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_39": -271324521
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_4": -1546416734
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_40": 810793970
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_41": -487355594
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_42": 1670154471
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_43": -24043780
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_44": -1620619333
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_45": -667863214
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_46": 1546082054
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_47": -2049519690
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_48": -1545880075
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_49": 1086456974
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_5": 1652403500
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_50": -651313605
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_51": -676203888
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_52": -2063504977
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_53": -1239635809
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_54": -639632465
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_55": -355150050
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_56": -1036136600
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_57": 1396939098
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_58": 359802027
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_6": 609345880
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_7": 1629594578
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_8": -899758709
+      "\u2014Pngtree\u2014minimalistic black and white hand_5492722_9": -42514088
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
