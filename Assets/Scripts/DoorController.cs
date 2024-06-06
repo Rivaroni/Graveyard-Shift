@@ -3,32 +3,39 @@ using UnityEngine;
 public class DoorController : MonoBehaviour
 {
     public GameObject door;
-    public float openRot, closeRot, speed;
+    public float openRot, closeRot, normalSpeed = 5f, sprintSpeed = 8f;
     public bool opening;
     public Camera playerCamera;
+    public float maxInteractAngle = 45f; // Maximum angle to allow interaction
 
     private Collider playerCollider;
     private float currentOpenRot;
     private bool playerIsInRange = false;
+    private EvolveGames.PlayerController playerController; // Reference to the player controller to check sprinting state
 
     private void Start()
     {
         playerCollider = GameObject.FindWithTag("Player").GetComponent<Collider>();
+        playerController = playerCollider.GetComponent<EvolveGames.PlayerController>(); // Assuming the PlayerController script is attached to the player
         currentOpenRot = openRot;
+        normalSpeed = 5f;
+        sprintSpeed = 10f;
     }
 
     private void Update()
     {
-        if (playerIsInRange && Input.GetKeyDown(KeyCode.E))
+        if (playerIsInRange && Input.GetKeyDown(KeyCode.E) && IsDoorInGeneralView())
         {
             ToggleDoorDirection();
             opening = !opening;
         }
 
+        float currentSpeed = playerController.isRunning ? sprintSpeed : normalSpeed; // Use sprint speed if player is sprinting
+
         if (opening)
-            RotateTowards(currentOpenRot);
+            RotateTowards(currentOpenRot, currentSpeed);
         else
-            RotateTowards(closeRot);
+            RotateTowards(closeRot, currentSpeed);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -47,13 +54,13 @@ public class DoorController : MonoBehaviour
         }
     }
 
-    void RotateTowards(float targetAngle)
+    void RotateTowards(float targetAngle, float speed)
     {
         Vector3 currentRot = door.transform.localEulerAngles;
         float currentAngleY = NormalizeAngle(currentRot.y);
         float normalizedTargetAngle = NormalizeAngle(targetAngle);
         float delta = Mathf.DeltaAngle(currentAngleY, normalizedTargetAngle);
-        if (Mathf.Abs(delta) > 0.01)
+        if (Mathf.Abs(delta) > 0.01f)
         {
             float newAngleY = currentAngleY + delta * speed * Time.deltaTime;
             door.transform.localEulerAngles = new Vector3(currentRot.x, newAngleY, currentRot.z);
@@ -72,9 +79,16 @@ public class DoorController : MonoBehaviour
 
     private float NormalizeAngle(float angle)
     {
-        angle = angle % 360;
+        angle = angle % 360f;
         if (angle < 0)
-            angle += 360;
+            angle += 360f;
         return angle;
+    }
+
+    private bool IsDoorInGeneralView()
+    {
+        Vector3 toDoor = (door.transform.position - playerCamera.transform.position).normalized;
+        float angleToDoor = Vector3.Angle(playerCamera.transform.forward, toDoor);
+        return angleToDoor <= maxInteractAngle;
     }
 }
