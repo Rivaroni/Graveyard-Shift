@@ -5,12 +5,13 @@ using UnityEngine;
 public class TrashQuestTrigger : MonoBehaviour
 {
     public QuestManager questManager;
-    public string questDescription = "Trash";
+    public string questDescription = null;
+    public string questTag = null;
     private HashSet<Collider> trashInTrigger = new HashSet<Collider>();
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Trash") && !trashInTrigger.Contains(other))
+        if (other.CompareTag(questTag) && !trashInTrigger.Contains(other))
         {
             trashInTrigger.Add(other);
             questManager.IncrementQuestCount(questDescription);
@@ -19,7 +20,7 @@ public class TrashQuestTrigger : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Trash") && trashInTrigger.Contains(other))
+        if (other.CompareTag(questTag) && trashInTrigger.Contains(other))
         {
             trashInTrigger.Remove(other);
             questManager.DecrementQuestCount(questDescription);
