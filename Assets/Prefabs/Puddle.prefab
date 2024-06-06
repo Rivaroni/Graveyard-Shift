@@ -125,6 +125,7 @@ MonoBehaviour:
   minTimeToDecrease: 0.2
   maxTimeToDecrease: 0.5
   radialProgressBar: {fileID: 7015037652209144819}
+  eImage: {fileID: 7536524300892007972}
   questDescription: Mop
 --- !u!65 &6622864768433246312
 BoxCollider:

@@ -16,6 +16,7 @@ public class Puddle : MonoBehaviour
     private float currentTime = 0f;
 
     public Slider radialProgressBar;
+    public Image eImage; // Reference to the E image
     private Transform playerCamera;
     private CanvasGroup canvasGroup;
     private Vector3 originalScale;
@@ -42,6 +43,12 @@ public class Puddle : MonoBehaviour
             originalScale = radialProgressBar.transform.localScale;
             expandedScale = originalScale * 1.2f; // Slightly larger scale for the pop effect
             radialProgressBar.transform.localScale = Vector3.zero; // Start from zero scale
+        }
+
+        // Start the pulsing animation for the E image
+        if (eImage != null)
+        {
+            StartPulsingEImage();
         }
     }
 
@@ -150,8 +157,19 @@ public class Puddle : MonoBehaviour
                 DOTween.Kill(transform);
                 DOTween.Kill(radialProgressBar.transform);
 
+                // Stop pulsing animation for the E image
+                if (eImage != null)
+                {
+                    DOTween.Kill(eImage.transform);
+                }
+
                 Destroy(gameObject); // Destroy the GameObject
             });
         });
+    }
+
+    void StartPulsingEImage()
+    {
+        eImage.transform.DOScale(0.98f, 0.3f).SetEase(Ease.InOutQuad).SetLoops(-1, LoopType.Yoyo);
     }
 }
