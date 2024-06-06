@@ -1,0 +1,74 @@
+# Material file for reefblower.obj
+
+newmtl front
+	Ns 25
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 0.045 0.045 0.045
+	Ka 0.1 0.1 0.1
+	map_Kd front.png
+
+newmtl side
+	Ns 25
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 0.045 0.045 0.045
+	Ka 0.1 0.1 0.1
+	map_Kd side.png
+
+newmtl back
+	Ns 25
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 0.045 0.045 0.045
+	Ka 0.1 0.1 0.1
+	map_Kd back.png
+
+newmtl bottle01
+	Ns 25
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 0.045 0.045 0.045
+	Ka 0.1 0.1 0.1
+	map_Kd bottle01.png
+
+newmtl bottle02
+	Ns 25
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 0.045 0.045 0.045
+	Ka 0.1 0.1 0.1
+	map_Kd bottle02.png
+
+newmtl bottle03
+	Ns 25
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 0.045 0.045 0.045
+	Ka 0.1 0.1 0.1
+	map_Kd bottle03.png
+
+newmtl black
+	Ns 25
+	d 1
+	illum 2
+	Kd 0.0 0.0 0.0
+	Ks 0.0 0.0 0.0
+	Ka 0.1 0.1 0.1
+	map_Kd outline.png
+
+newmtl hose
+	Ns 25
+	d 1
+	illum 2
+	Kd 1.0 1.0 1.0
+	Ks 0.045 0.045 0.045
+	Ka 0.1 0.1 0.1
+	map_Kd hose.png
+

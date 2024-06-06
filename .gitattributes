@@ -4,3 +4,4 @@
 /Assets/Assets/gallery/models/textures/column_Normal.png filter=lfs diff=lfs merge=lfs -text
 /Assets/Assets/editedKrustyKrab.fbx filter=lfs diff=lfs merge=lfs -text
 /Assets/Assets/garbage-bags-and-tires-low-poly/source/model.zip filter=lfs diff=lfs merge=lfs -text
+/Assets/Assets/References/bff-ring-spongebob-squarepants/source/Ring_BFF_Spongebob.blend filter=lfs diff=lfs merge=lfs -text
