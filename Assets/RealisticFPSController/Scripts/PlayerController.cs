@@ -85,6 +85,8 @@ namespace EvolveGames
 
         public Animator spongeBodyAnimator;
 
+        public Vector3 PlayerVelocity { get; private set; }
+
         void Start()
         {
             characterController = GetComponent<CharacterController>();
@@ -131,6 +133,10 @@ namespace EvolveGames
             }
             characterController.Move(moveDirection * Time.deltaTime);
             Moving = horizontal < 0 || vertical < 0 || horizontal > 0 || vertical > 0 ? true : false;
+
+            // Calculate player velocity
+            PlayerVelocity = (transform.position - lastPosition) / Time.deltaTime;
+            lastPosition = transform.position;
 
             if (Cursor.lockState == CursorLockMode.Locked && canMove)
             {
