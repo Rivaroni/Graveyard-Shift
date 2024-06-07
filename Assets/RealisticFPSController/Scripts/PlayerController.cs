@@ -83,6 +83,8 @@ namespace EvolveGames
         [Header("Pushing")]
         [SerializeField] float pushForce = 5.0f;
 
+        public Animator spongeBodyAnimator;
+
         void Start()
         {
             characterController = GetComponent<CharacterController>();
@@ -171,6 +173,9 @@ namespace EvolveGames
             }
 
             HandleFootsteps();
+
+            float speed = new Vector3(characterController.velocity.x, 0, characterController.velocity.z).magnitude;
+            spongeBodyAnimator.SetFloat("Speed", speed);
         }
 
         void HandleFootsteps()
