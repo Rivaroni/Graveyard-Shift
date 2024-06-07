@@ -33,12 +33,12 @@ public class SpawnObject : MonoBehaviour
             if (Physics.Raycast(raycastStartPos, Vector3.down, out RaycastHit hit, raycastHeightOffset + size.y, groundLayer))
             {
                 Vector3 spawnPos = hit.point + Vector3.up * spawnYOffset; // Add offset to spawn position
-                Debug.Log($"Attempt {attempt + 1}: Hit ground at {spawnPos}");
+                //Debug.Log($"Attempt {attempt + 1}: Hit ground at {spawnPos}");
                 attemptedPositions.Add(spawnPos); // Add the attempted position for visualization
 
                 if (!IsOverlap(spawnPos) && IsFarEnoughFromOtherSpawns(spawnPos))
                 {
-                    Debug.Log($"Spawning object at {spawnPos}");
+                    //Debug.Log($"Spawning object at {spawnPos}");
                     spawnedPositions.Add(spawnPos);
 
                     // Use the configured rotation
@@ -47,12 +47,12 @@ public class SpawnObject : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log($"Attempt {attempt + 1}: Spawn position blocked, overlapping, or too close to another spawn at {spawnPos}");
+                    //Debug.Log($"Attempt {attempt + 1}: Spawn position blocked, overlapping, or too close to another spawn at {spawnPos}");
                 }
             }
             else
             {
-                Debug.Log($"Attempt {attempt + 1}: No ground found below the spawn position starting from {raycastStartPos}");
+                //Debug.Log($"Attempt {attempt + 1}: No ground found below the spawn position starting from {raycastStartPos}");
             }
         }
 
@@ -75,7 +75,7 @@ public class SpawnObject : MonoBehaviour
 
         if (isOverlapping)
         {
-            Debug.Log($"Overlap detected at position {position}");
+            //Debug.Log($"Overlap detected at position {position}");
         }
 
         return isOverlapping;
@@ -87,7 +87,7 @@ public class SpawnObject : MonoBehaviour
         {
             if (Vector3.Distance(position, spawnedPos) < minDistanceBetweenSpawns)
             {
-                Debug.Log($"Position {position} is too close to existing spawn at {spawnedPos}");
+                //Debug.Log($"Position {position} is too close to existing spawn at {spawnedPos}");
                 return false;
             }
         }

@@ -13,26 +13,44 @@ public class ObjectGrabbable : MonoBehaviour
     private Vector3 currentVelocity;
     private GameObject player; // Reference to the player object
 
-    [SerializeField] private float forwardForceMultiplier = 10f; // Multiplier for the forward force
-    [SerializeField] private float rotationalForceMultiplier = 10f; // Multiplier for the rotational force
-    [SerializeField] private float movementThreshold = 0.1f; // Threshold to consider as movement
-    [SerializeField] private float playerSpeedThreshold = 3.0f; // Speed threshold for applying forward force
-    [SerializeField] private float maxForwardForce = 20f; // Maximum forward force applied to the object
+    private float forwardForceMultiplier = 0.5f; // Multiplier for the forward force
+    private float rotationalForceMultiplier = 0.5f; // Multiplier for the rotational force
+    private float movementThreshold = 0.1f; // Threshold to consider as movement
+    private float playerSpeedThreshold = 3.0f; // Speed threshold for applying forward force
+    private float maxForwardForce = 10f; // Maximum forward force applied to the object
+    private float lerpSpeed = 10f; // Speed for lerping the position
+    private float grabDrag = 5.0f; // Drag value when object is grabbed
+    private float dropDrag = 1.5f; // Drag value when object is dropped
 
     private void Awake()
     {
         objectRigidbody = GetComponent<Rigidbody>();
+        objectRigidbody.interpolation = RigidbodyInterpolation.Interpolate; // Enable interpolation
         player = GameObject.FindWithTag("Player");
-        playerCollider = player.GetComponent<Collider>(); // Find player collider by tag
-        playerController = player.GetComponent<EvolveGames.PlayerController>(); // Get the PlayerController component
+
+        if (player != null)
+        {
+            playerCollider = player.GetComponent<Collider>(); // Find player collider by tag
+            playerController = player.GetComponent<EvolveGames.PlayerController>(); // Get the PlayerController component
+        }
+        else
+        {
+            Debug.LogError("Player not found. Ensure the player has the 'Player' tag.");
+        }
     }
 
     public void Grab(Transform objectGrabPointTransform)
     {
+        if (objectRigidbody == null || playerCollider == null) return;
+
         this.objectGrabPointTransform = objectGrabPointTransform;
 
         objectRigidbody.useGravity = false;
         Physics.IgnoreCollision(GetComponent<Collider>(), playerCollider, true);
+
+        // Set drag values to minimize jittering when grabbed
+        objectRigidbody.drag = grabDrag;
+        objectRigidbody.angularDrag = grabDrag;
 
         // Initialize the previous positions
         previousObjectPosition = transform.position;
@@ -41,9 +59,15 @@ public class ObjectGrabbable : MonoBehaviour
 
     public void Drop()
     {
+        if (objectRigidbody == null || playerCollider == null || playerController == null) return;
+
         this.objectGrabPointTransform = null;
         objectRigidbody.useGravity = true;
         Physics.IgnoreCollision(GetComponent<Collider>(), playerCollider, false);
+
+        // Set drag values for natural fall
+        objectRigidbody.drag = dropDrag;
+        objectRigidbody.angularDrag = dropDrag;
 
         // Set the object's velocity to the calculated velocity
         objectRigidbody.velocity = currentVelocity;
@@ -64,18 +88,24 @@ public class ObjectGrabbable : MonoBehaviour
             Vector3 rotationalForce = new Vector3(mouseMovement.y, -mouseMovement.x, 0) * rotationalForceMultiplier;
             objectRigidbody.AddTorque(rotationalForce, ForceMode.VelocityChange);
         }
-
-        // Debugging: Log forces for troubleshooting
-        Debug.Log("Object Velocity: " + currentVelocity);
-        Debug.Log("Player Speed: " + playerSpeed);
-        Debug.Log("Mouse Movement Force: " + mouseMovement);
     }
 
     private void FixedUpdate()
     {
         if (objectGrabPointTransform != null)
         {
-            float lerpSpeed = 10f;
+            // Calculate the current velocity based on position changes
+            currentVelocity = (transform.position - previousObjectPosition) / Time.fixedDeltaTime;
+
+            // Update previous position
+            previousObjectPosition = transform.position;
+        }
+    }
+
+    private void Update()
+    {
+        if (objectGrabPointTransform != null)
+        {
             Vector3 targetPos = objectGrabPointTransform.position;
 
             // Ensure the object is not placed below the player's feet
@@ -84,14 +114,8 @@ public class ObjectGrabbable : MonoBehaviour
                 targetPos.y = playerCollider.bounds.min.y;
             }
 
-            // Calculate the current velocity based on position changes
-            currentVelocity = (transform.position - previousObjectPosition) / Time.fixedDeltaTime;
-
-            // Move the object to the target position
-            objectRigidbody.MovePosition(Vector3.Lerp(transform.position, targetPos, Time.fixedDeltaTime * lerpSpeed));
-
-            // Update previous position
-            previousObjectPosition = transform.position;
+            // Move the object to the target position smoothly
+            objectRigidbody.MovePosition(Vector3.Lerp(transform.position, targetPos, Time.deltaTime * lerpSpeed));
         }
 
         // Update the previous mouse position

@@ -4040,6 +4040,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!1 &431288531
 GameObject:
   m_ObjectHideFlags: 0
@@ -7139,6 +7141,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &756637241
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16027,6 +16031,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!136 &1466511804
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -18147,6 +18153,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!1 &1581714312
 GameObject:
   m_ObjectHideFlags: 0
@@ -19438,6 +19446,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!1 &1721117927
 GameObject:
   m_ObjectHideFlags: 0
@@ -19993,6 +20003,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &1794584618
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21055,6 +21067,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!1001 &1917037705
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23514,8 +23528,8 @@ MonoBehaviour:
     m_Bits: 512
   spawnRadius: 0.9
   raycastHeightOffset: 5
-  maxAttempts: 30
-  minDistanceBetweenSpawns: 5
+  maxAttempts: 50
+  minDistanceBetweenSpawns: 4
   spawnYOffset: 0.1
   spawnRotation: {x: 0, y: 0, z: 0}
 --- !u!23 &2126746999
@@ -23603,6 +23617,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &2137275426
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -33967,6 +33983,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &2777248177669448581
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -49022,6 +49040,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &7249909262858641293
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -50138,6 +50158,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &7545034361193431070
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -53699,6 +53721,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &8436024265930306932
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -55223,6 +55247,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &8700725328751380273
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -55308,6 +55334,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &8701377909996744062
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -56644,6 +56672,8 @@ MonoBehaviour:
   rotationalForceMultiplier: 5
   movementThreshold: 0.1
   playerSpeedThreshold: 1
+  maxForwardForce: 10
+  lerpSpeed: 10
 --- !u!54 &9035655752007314972
 Rigidbody:
   m_ObjectHideFlags: 0
