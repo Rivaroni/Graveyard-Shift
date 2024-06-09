@@ -120,7 +120,15 @@ namespace EvolveGames
             if (isRunning) RunningValue = Mathf.Lerp(RunningValue, RuningSpeed, timeToRunning * Time.deltaTime);
             else RunningValue = WalkingValue;
             float movementDirectionY = moveDirection.y;
-            moveDirection = (forward * vertical) + (right * horizontal);
+
+            // Normalize the movement direction
+            Vector3 moveDir = (forward * vertical) + (right * horizontal);
+            if (moveDir.magnitude > 1)
+            {
+                moveDir.Normalize();
+                moveDir *= (isRunning ? RunningValue : WalkingValue);
+            }
+            moveDirection = moveDir;
 
             if (Input.GetButton("Jump") && canMove && characterController.isGrounded && !isClimbing)
             {
@@ -136,7 +144,7 @@ namespace EvolveGames
 
             // Calculate player velocity
             PlayerVelocity = (transform.position - lastPosition) / Time.deltaTime;
-            lastPosition = transform.position;
+           // lastPosition = transform.position;
 
             if (Cursor.lockState == CursorLockMode.Locked && canMove)
             {
