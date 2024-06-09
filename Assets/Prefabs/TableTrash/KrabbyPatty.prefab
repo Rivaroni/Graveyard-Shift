@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3779305111689256237}
   - component: {fileID: 6304521973040581718}
   - component: {fileID: 5450953796669171445}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Bottom Bun Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 9124979932761482319}
   - component: {fileID: 2935311955208912966}
   - component: {fileID: 3920161976159850131}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lettuce Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -177,7 +177,7 @@ GameObject:
   - component: {fileID: 4764034951033787378}
   - component: {fileID: 8325155513876113507}
   - component: {fileID: 8703571043444699816}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Bottom Bun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -261,7 +261,7 @@ GameObject:
   - component: {fileID: 8957822608803232386}
   - component: {fileID: 5701201288807460101}
   - component: {fileID: 6113572383270849603}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Cheese
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -345,7 +345,7 @@ GameObject:
   - component: {fileID: 8757404210152896200}
   - component: {fileID: 8778317593332990350}
   - component: {fileID: 5295246819712387900}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Tomato Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -428,7 +428,7 @@ GameObject:
   - component: {fileID: 80280118288793059}
   - component: {fileID: 6134454656361123851}
   - component: {fileID: 8314333989820729116}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Top Bun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -512,7 +512,7 @@ GameObject:
   - component: {fileID: 7849882292671678655}
   - component: {fileID: 7918038765971873686}
   - component: {fileID: 3786335479965299920}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Top Bun Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -595,7 +595,7 @@ GameObject:
   - component: {fileID: 631185320622175163}
   - component: {fileID: 526621498470329677}
   - component: {fileID: 7524449961252453378}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Cheese Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -679,7 +679,7 @@ GameObject:
   - component: {fileID: 909786544650175860}
   - component: {fileID: 1422501152759497476}
   - component: {fileID: 8344372630090037210}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: KrabbyPatty
   m_TagString: TableTrash
   m_Icon: {fileID: 0}
@@ -726,10 +726,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 1.5713109
-  m_Height: 3.397128
+  m_Radius: 1.2838213
+  m_Height: 3.3971276
   m_Direction: 2
-  m_Center: {x: 0, y: 1.3258169, z: 0}
+  m_Center: {x: 0, y: 1.6132908, z: 0}
 --- !u!54 &1422501152759497476
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -739,8 +739,8 @@ Rigidbody:
   m_GameObject: {fileID: 4631431795328885822}
   serializedVersion: 4
   m_Mass: 5
-  m_Drag: 5
-  m_AngularDrag: 0.05
+  m_Drag: 10
+  m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -780,7 +780,7 @@ GameObject:
   - component: {fileID: 2556369949047822499}
   - component: {fileID: 1214590438511103797}
   - component: {fileID: 6981754611697197035}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Patty Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -863,7 +863,7 @@ GameObject:
   - component: {fileID: 6626597409259715822}
   - component: {fileID: 7799587515063119962}
   - component: {fileID: 3877585381369445511}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Tomato
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -947,7 +947,7 @@ GameObject:
   - component: {fileID: 5130626437969485612}
   - component: {fileID: 1458413436549045629}
   - component: {fileID: 9181814391403033652}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Patty
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1031,7 +1031,7 @@ GameObject:
   - component: {fileID: 6309293634607725758}
   - component: {fileID: 891170603940937558}
   - component: {fileID: 9034790570898312697}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lettuce
   m_TagString: Untagged
   m_Icon: {fileID: 0}
