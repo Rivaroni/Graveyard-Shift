@@ -20,7 +20,7 @@ public class ObjectGrabbable : MonoBehaviour
     private float maxForwardForce = 10f; // Maximum forward force applied to the object
     private float lerpSpeed = 10f; // Speed for lerping the position
     private float grabDrag = 5.0f; // Drag value when object is grabbed
-    private float dropDrag = 1.5f; // Drag value when object is dropped
+    private float dropDrag = 0.5f; // Drag value when object is dropped
 
     private void Awake()
     {
