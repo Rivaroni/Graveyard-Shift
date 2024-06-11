@@ -1,0 +1,87 @@
+using UnityEngine;
+using DG.Tweening;
+using TMPro;
+
+public class PlayerInteractUI : MonoBehaviour
+{
+    [SerializeField] private GameObject containerGameObject;
+    [SerializeField] private PlayerInteract playerInteract;
+    [SerializeField] private TextMeshProUGUI interactText;
+    private CanvasGroup canvasGroup;
+    private Vector3 originalScale;
+    private Vector3 expandedScale;
+
+    private void Start()
+    {
+        canvasGroup = containerGameObject.GetComponent<CanvasGroup>();
+        if (canvasGroup == null)
+        {
+            canvasGroup = containerGameObject.AddComponent<CanvasGroup>();
+        }
+
+        originalScale = containerGameObject.transform.localScale;
+        expandedScale = originalScale * 1.1f; // Slightly larger scale for the pop effect
+        containerGameObject.transform.localScale = Vector3.zero; // Start from zero scale
+        containerGameObject.SetActive(false);
+    }
+
+    private void Update()
+    {
+        var interactableObject = playerInteract.GetInteractableObject();
+        if (interactableObject != null)
+        {
+            Show(interactableObject);
+        }
+        else
+        {
+            Hide();
+        }
+    }
+
+    private void Show(DoorController doorInteractable)
+    {
+        if (!containerGameObject.activeSelf)
+        {
+            containerGameObject.SetActive(true);
+            containerGameObject.transform.localScale = Vector3.zero; // Ensure starting scale is zero
+            canvasGroup.blocksRaycasts = true;
+
+            // Kill existing tweens on these objects to avoid conflicts
+            containerGameObject.transform.DOKill();
+            canvasGroup.DOKill();
+
+            Sequence showSequence = DOTween.Sequence();
+            showSequence.Append(containerGameObject.transform.DOScale(expandedScale, 0.2f).SetEase(Ease.OutBack))
+                        .Append(containerGameObject.transform.DOScale(originalScale, 0.2f).SetEase(Ease.OutBack))
+                        .Join(canvasGroup.DOFade(1, 0.2f)); // Fade in
+
+            interactText.text = doorInteractable.GetInteractText();
+        }
+        else
+        {
+            // Update the interact text if the container is already visible
+            interactText.text = doorInteractable.GetInteractText();
+        }
+    }
+
+    private void Hide()
+    {
+        if (containerGameObject.activeSelf)
+        {
+            canvasGroup.blocksRaycasts = false;
+
+            // Kill existing tweens on these objects to avoid conflicts
+            containerGameObject.transform.DOKill();
+            canvasGroup.DOKill();
+
+            Sequence hideSequence = DOTween.Sequence();
+            hideSequence.Append(containerGameObject.transform.DOScale(expandedScale, 0.2f).SetEase(Ease.InBack))
+                        .Append(containerGameObject.transform.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InBack))
+                        .Join(canvasGroup.DOFade(0, 0.2f))
+                        .OnComplete(() =>
+                        {
+                            containerGameObject.SetActive(false);
+                        });
+        }
+    }
+}

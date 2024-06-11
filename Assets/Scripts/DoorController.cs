@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class DoorController : MonoBehaviour
 {
+
+    [SerializeField] private string openText = "Open Door";
+    [SerializeField] private string closeText = "Close Door";
+
     public GameObject door;
     public float openRot, closeRot, normalSpeed = 5f, sprintSpeed = 8f;
     public bool opening;
@@ -10,7 +14,6 @@ public class DoorController : MonoBehaviour
 
     private Collider playerCollider;
     private float currentOpenRot;
-    private bool playerIsInRange = false;
     private EvolveGames.PlayerController playerController; // Reference to the player controller to check sprinting state
 
     private void Start()
@@ -24,12 +27,6 @@ public class DoorController : MonoBehaviour
 
     private void Update()
     {
-        if (playerIsInRange && Input.GetKeyDown(KeyCode.E) && IsDoorInGeneralView())
-        {
-            ToggleDoorDirection();
-            opening = !opening;
-        }
-
         float currentSpeed = playerController.isRunning ? sprintSpeed : normalSpeed; // Use sprint speed if player is sprinting
 
         if (opening)
@@ -38,20 +35,10 @@ public class DoorController : MonoBehaviour
             RotateTowards(closeRot, currentSpeed);
     }
 
-    private void OnTriggerEnter(Collider other)
+    public void Interact()
     {
-        if (other == playerCollider)
-        {
-            playerIsInRange = true;
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other == playerCollider)
-        {
-            playerIsInRange = false;
-        }
+        ToggleDoorDirection();
+        opening = !opening;
     }
 
     void RotateTowards(float targetAngle, float speed)
@@ -85,10 +72,11 @@ public class DoorController : MonoBehaviour
         return angle;
     }
 
-    private bool IsDoorInGeneralView()
+    public string GetInteractText()
     {
-        Vector3 toDoor = (door.transform.position - playerCamera.transform.position).normalized;
-        float angleToDoor = Vector3.Angle(playerCamera.transform.forward, toDoor);
-        return angleToDoor <= maxInteractAngle;
+        if (!opening)
+            return openText;
+        else
+            return closeText;
     }
 }
