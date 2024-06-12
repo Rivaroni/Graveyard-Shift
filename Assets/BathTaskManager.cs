@@ -6,14 +6,16 @@ public class BathTaskManager : MonoBehaviour
     public List<GameObject> bathroomObjects; // List of all bathroom objects
     public int numberOfTasks = 4; // Number of tasks to assign
 
+    private List<GameObject> selectedObjects = new List<GameObject>(); // List to store selected objects
+
     void Start()
     {
         AssignRandomTasks();
+        DeactivateUnselectedObjects();
     }
 
     void AssignRandomTasks()
     {
-        List<GameObject> selectedObjects = new List<GameObject>();
         List<GameObject> tempBathroomObjects = new List<GameObject>(bathroomObjects); // Create a temporary list
 
         for (int i = 0; i < numberOfTasks; i++)
@@ -45,5 +47,27 @@ public class BathTaskManager : MonoBehaviour
         });
 
         taskInteraction.InitializeTask();
+    }
+
+    void DeactivateUnselectedObjects()
+    {
+        foreach (GameObject obj in bathroomObjects)
+        {
+            if (!selectedObjects.Contains(obj))
+            {
+                TaskInteraction taskInteraction = obj.GetComponent<TaskInteraction>();
+                if (taskInteraction != null)
+                {
+                    taskInteraction.enabled = false;
+                }
+
+                // Deactivate all Canvas components in children
+                Canvas[] canvases = obj.GetComponentsInChildren<Canvas>(true);
+                foreach (Canvas canvas in canvases)
+                {
+                    canvas.gameObject.SetActive(false);
+                }
+            }
+        }
     }
 }

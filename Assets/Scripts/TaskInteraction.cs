@@ -5,8 +5,9 @@ using System;
 
 public class TaskInteraction : MonoBehaviour
 {
-    public float minHoldDuration = 2f; // Minimum hold duration
-    public float maxHoldDuration = 5f; // Maximum hold duration
+    public float holdDuration = 3f;
+    public float minHoldDuration = 2f;
+    public float maxHoldDuration = 5f;
     public int minClicksToComplete = 5;
     public int maxClicksToComplete = 15;
     public float minTimeToDecrease = 0.2f;
@@ -19,7 +20,6 @@ public class TaskInteraction : MonoBehaviour
     public Image interactionImage;
 
     private float currentHoldTime = 0f;
-    private float holdDuration; // Actual hold duration, randomized
     private int clicksToComplete;
     private float timeToDecrease;
     private int currentClicks = 0;
@@ -31,10 +31,15 @@ public class TaskInteraction : MonoBehaviour
     private Vector3 expandedScale;
     private Action onComplete;
 
-    private QuestManager questManager; // Reference to the QuestManager
-    public string questDescription = "Task Description"; // Task description for the quest
+    private QuestManager questManager;
+    public string questDescription = "Task Description";
+    public Animator animator;
 
-    public Animator animator; // Reference to the Animator component
+    public bool IsInteracting
+    {
+        get { return isInteracting; }
+        private set { isInteracting = value; }
+    }
 
     public void InitializeTask()
     {
@@ -135,7 +140,7 @@ public class TaskInteraction : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerCamera = other.GetComponentInChildren<Camera>().transform;
-            isInteracting = true;
+            IsInteracting = true;
             Debug.Log("Player entered interaction range.");
             if (canvasGroup != null)
             {
@@ -159,7 +164,7 @@ public class TaskInteraction : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            isInteracting = false;
+            IsInteracting = false;
             Debug.Log("Player exited interaction range.");
             if (canvasGroup != null)
             {
@@ -187,7 +192,7 @@ public class TaskInteraction : MonoBehaviour
 
     void CompleteTask()
     {
-        isInteracting = false;
+        IsInteracting = false;
         canvasGroup.blocksRaycasts = false;
 
         progressBar.DOValue(1f, 0.3f).SetEase(Ease.OutCubic);
