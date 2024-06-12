@@ -91,10 +91,16 @@ public class Puddle : MonoBehaviour
         {
             playerCamera = other.GetComponentInChildren<Camera>().transform;
             isCleaning = true;
+
             if (canvasGroup != null)
             {
                 canvasGroup.blocksRaycasts = true; // Enable interaction
                 canvasGroup.alpha = 1; // Ensure it's visible before scaling
+
+                // Kill existing tweens and reset the progress bar
+                radialProgressBar.transform.DOKill();
+                radialProgressBar.transform.localScale = Vector3.zero; // Reset to zero scale
+
                 radialProgressBar.transform.DOScale(expandedScale, 0.3f).SetEase(Ease.OutBack).OnComplete(() =>
                 {
                     radialProgressBar.transform.DOScale(originalScale, 0.3f).SetEase(Ease.OutBack); // Scale back to original size
@@ -110,6 +116,7 @@ public class Puddle : MonoBehaviour
             isCleaning = false;
             if (canvasGroup != null)
             {
+                radialProgressBar.transform.DOKill();
                 radialProgressBar.transform.DOScale(expandedScale, 0.3f).SetEase(Ease.InBack).OnComplete(() =>
                 {
                     radialProgressBar.transform.DOScale(Vector3.zero, 0.3f).SetEase(Ease.InBack).OnComplete(() =>

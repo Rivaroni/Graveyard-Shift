@@ -11,6 +11,12 @@ public class PlayerInteractUI : MonoBehaviour
     private Vector3 originalScale;
     private Vector3 expandedScale;
 
+    private void Awake()
+    {
+        // Set the capacity for DOTween
+        DOTween.SetTweensCapacity(500, 50);
+    }
+
     private void Start()
     {
         canvasGroup = containerGameObject.GetComponent<CanvasGroup>();
@@ -75,8 +81,8 @@ public class PlayerInteractUI : MonoBehaviour
             canvasGroup.DOKill();
 
             Sequence hideSequence = DOTween.Sequence();
-            hideSequence.Append(containerGameObject.transform.DOScale(expandedScale, 0.2f).SetEase(Ease.InBack))
-                        .Append(containerGameObject.transform.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InBack))
+            hideSequence.Append(containerGameObject.transform.DOScale(expandedScale, 0.2f).SetEase(Ease.OutBack))
+                        .Append(containerGameObject.transform.DOScale(Vector3.zero, 0.2f).SetEase(Ease.OutBack))
                         .Join(canvasGroup.DOFade(0, 0.2f))
                         .OnComplete(() =>
                         {
