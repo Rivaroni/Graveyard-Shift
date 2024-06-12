@@ -39,9 +39,6 @@ public class BathTaskManager : MonoBehaviour
 
     void AssignTaskToObject(TaskInteraction taskInteraction)
     {
-        taskInteraction.holdDuration = Random.Range(2f, 5f);
-        taskInteraction.useRapidClickMode = Random.value > 0.5f;
-
         taskInteraction.SetOnCompleteAction(() =>
         {
             Debug.Log($"{taskInteraction.gameObject.name} task completed!");

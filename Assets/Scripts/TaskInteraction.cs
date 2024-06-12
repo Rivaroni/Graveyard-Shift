@@ -5,10 +5,11 @@ using System;
 
 public class TaskInteraction : MonoBehaviour
 {
-    public float holdDuration = 3f;
+    public float minHoldDuration = 2f; // Minimum hold duration
+    public float maxHoldDuration = 5f; // Maximum hold duration
     public int minClicksToComplete = 5;
     public int maxClicksToComplete = 15;
-    public float minTimeToDecrease = 0.3f;
+    public float minTimeToDecrease = 0.2f;
     public float maxTimeToDecrease = 1.0f;
     public bool useRapidClickMode = false;
 
@@ -18,6 +19,7 @@ public class TaskInteraction : MonoBehaviour
     public Image interactionImage;
 
     private float currentHoldTime = 0f;
+    private float holdDuration; // Actual hold duration, randomized
     private int clicksToComplete;
     private float timeToDecrease;
     private int currentClicks = 0;
@@ -49,6 +51,7 @@ public class TaskInteraction : MonoBehaviour
             progressBar.transform.localScale = Vector3.zero;
         }
 
+        holdDuration = UnityEngine.Random.Range(minHoldDuration, maxHoldDuration);
         clicksToComplete = UnityEngine.Random.Range(minClicksToComplete, maxClicksToComplete);
         timeToDecrease = UnityEngine.Random.Range(minTimeToDecrease, maxTimeToDecrease);
 
