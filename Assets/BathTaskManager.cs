@@ -1,0 +1,52 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class BathTaskManager : MonoBehaviour
+{
+    public List<GameObject> bathroomObjects; // List of all bathroom objects
+    public int numberOfTasks = 4; // Number of tasks to assign
+
+    void Start()
+    {
+        AssignRandomTasks();
+    }
+
+    void AssignRandomTasks()
+    {
+        List<GameObject> selectedObjects = new List<GameObject>();
+        List<GameObject> tempBathroomObjects = new List<GameObject>(bathroomObjects); // Create a temporary list
+
+        for (int i = 0; i < numberOfTasks; i++)
+        {
+            if (tempBathroomObjects.Count == 0) break; // If no more objects left to select
+
+            int randomIndex = Random.Range(0, tempBathroomObjects.Count);
+            selectedObjects.Add(tempBathroomObjects[randomIndex]);
+            tempBathroomObjects.RemoveAt(randomIndex); // Modify the temporary list
+        }
+
+        foreach (GameObject obj in selectedObjects)
+        {
+            TaskInteraction taskInteraction = obj.GetComponent<TaskInteraction>();
+
+            if (taskInteraction != null)
+            {
+                Debug.Log("Assigning task to " + obj.name);
+                AssignTaskToObject(taskInteraction);
+            }
+        }
+    }
+
+    void AssignTaskToObject(TaskInteraction taskInteraction)
+    {
+        taskInteraction.holdDuration = Random.Range(2f, 5f);
+        taskInteraction.useRapidClickMode = Random.value > 0.5f;
+
+        taskInteraction.SetOnCompleteAction(() =>
+        {
+            Debug.Log($"{taskInteraction.gameObject.name} task completed!");
+        });
+
+        taskInteraction.InitializeTask();
+    }
+}

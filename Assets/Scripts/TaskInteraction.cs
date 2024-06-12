@@ -5,15 +5,17 @@ using System;
 
 public class TaskInteraction : MonoBehaviour
 {
-    public float holdDuration = 3f; // Duration required to hold the button to complete the task
-    public int minClicksToComplete = 5; // Minimum clicks required for rapid click mode
-    public int maxClicksToComplete = 15; // Maximum clicks required for rapid click mode
-    public float minTimeToDecrease = 0.3f; // Minimum time interval to decrease clicks
-    public float maxTimeToDecrease = 1.0f; // Maximum time interval to decrease clicks
-    public bool useRapidClickMode = false; // Toggle between hold mode and rapid click mode
+    public float holdDuration = 3f;
+    public int minClicksToComplete = 5;
+    public int maxClicksToComplete = 15;
+    public float minTimeToDecrease = 0.3f;
+    public float maxTimeToDecrease = 1.0f;
+    public bool useRapidClickMode = false;
+
+    public KeyCode interactKey = KeyCode.E;
 
     public Slider progressBar;
-    public Image interactionImage; // Reference to the E image for visual feedback
+    public Image interactionImage;
 
     private float currentHoldTime = 0f;
     private int clicksToComplete;
@@ -25,30 +27,41 @@ public class TaskInteraction : MonoBehaviour
     private CanvasGroup canvasGroup;
     private Vector3 originalScale;
     private Vector3 expandedScale;
-    private Action onComplete; // Action to be invoked on task completion
+    private Action onComplete;
 
-    void Start()
+    private QuestManager questManager; // Reference to the QuestManager
+    public string questDescription = "Task Description"; // Task description for the quest
+
+    public Animator animator; // Reference to the Animator component
+
+    public void InitializeTask()
     {
+        questManager = FindObjectOfType<QuestManager>();
+
         if (progressBar != null)
         {
             progressBar.value = 0;
             canvasGroup = progressBar.GetComponentInParent<CanvasGroup>();
-            canvasGroup.alpha = 0; // Hide initially
-            canvasGroup.blocksRaycasts = false; // Ensure it doesn't interact when invisible
+            canvasGroup.alpha = 0;
+            canvasGroup.blocksRaycasts = false;
             originalScale = progressBar.transform.localScale;
-            expandedScale = originalScale * 1.2f; // Slightly larger scale for the pop effect
-            progressBar.transform.localScale = Vector3.zero; // Start from zero scale
+            expandedScale = originalScale * 1.2f;
+            progressBar.transform.localScale = Vector3.zero;
         }
 
-        // Randomize clicks and time for rapid click mode
         clicksToComplete = UnityEngine.Random.Range(minClicksToComplete, maxClicksToComplete);
         timeToDecrease = UnityEngine.Random.Range(minTimeToDecrease, maxTimeToDecrease);
 
-        // Start the pulsing animation for the interaction image
-        if (interactionImage != null)
+        if (useRapidClickMode && interactionImage != null)
         {
             StartPulsingInteractionImage();
         }
+        else if (interactionImage != null)
+        {
+            DOTween.Kill(interactionImage.transform);
+        }
+
+        Debug.Log("Task Initialized with Hold Duration: " + holdDuration + ", Clicks to Complete: " + clicksToComplete);
     }
 
     void Update()
@@ -58,7 +71,7 @@ public class TaskInteraction : MonoBehaviour
             if (playerCamera != null)
             {
                 Vector3 direction = playerCamera.position - progressBar.transform.position;
-                direction.y = 0; // Keep only the horizontal direction
+                direction.y = 0;
                 progressBar.transform.rotation = Quaternion.LookRotation(-direction);
             }
 
@@ -75,7 +88,7 @@ public class TaskInteraction : MonoBehaviour
 
     void HandleHoldMode()
     {
-        if (Input.GetKey(KeyCode.E))
+        if (Input.GetKey(interactKey))
         {
             currentHoldTime += Time.deltaTime;
             UpdateProgressBar(currentHoldTime / holdDuration);
@@ -94,7 +107,7 @@ public class TaskInteraction : MonoBehaviour
 
     void HandleRapidClickMode()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(interactKey))
         {
             currentClicks++;
             UpdateProgressBar((float)currentClicks / clicksToComplete);
@@ -120,14 +133,21 @@ public class TaskInteraction : MonoBehaviour
         {
             playerCamera = other.GetComponentInChildren<Camera>().transform;
             isInteracting = true;
+            Debug.Log("Player entered interaction range.");
             if (canvasGroup != null)
             {
-                canvasGroup.blocksRaycasts = true; // Enable interaction
-                canvasGroup.alpha = 1; // Ensure it's visible before scaling
+                // Reset scale and kill existing tweens
+                progressBar.transform.DOKill();
+                progressBar.transform.localScale = Vector3.zero; // Reset to zero scale
+
+                canvasGroup.blocksRaycasts = true;
+                canvasGroup.alpha = 1;
                 progressBar.transform.DOScale(expandedScale, 0.3f).SetEase(Ease.OutBack).OnComplete(() =>
                 {
-                    progressBar.transform.DOScale(originalScale, 0.3f).SetEase(Ease.OutBack); // Scale back to original size
+                    progressBar.transform.DOScale(originalScale, 0.3f).SetEase(Ease.OutBack);
+                    Debug.Log("Radial canvas animation completed.");
                 });
+                Debug.Log("Starting radial canvas animation.");
             }
         }
     }
@@ -137,14 +157,17 @@ public class TaskInteraction : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isInteracting = false;
+            Debug.Log("Player exited interaction range.");
             if (canvasGroup != null)
             {
+                progressBar.transform.DOKill();
                 progressBar.transform.DOScale(expandedScale, 0.3f).SetEase(Ease.InBack).OnComplete(() =>
                 {
                     progressBar.transform.DOScale(Vector3.zero, 0.3f).SetEase(Ease.InBack).OnComplete(() =>
                     {
-                        canvasGroup.alpha = 0; // Hide the progress bar
-                        canvasGroup.blocksRaycasts = false; // Disable interaction
+                        canvasGroup.alpha = 0;
+                        canvasGroup.blocksRaycasts = false;
+                        Debug.Log("Radial canvas hidden.");
                     });
                 });
             }
@@ -162,20 +185,30 @@ public class TaskInteraction : MonoBehaviour
     void CompleteTask()
     {
         isInteracting = false;
-        canvasGroup.blocksRaycasts = false; // Disable interaction
+        canvasGroup.blocksRaycasts = false;
 
         progressBar.DOValue(1f, 0.3f).SetEase(Ease.OutCubic);
         progressBar.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).OnComplete(() =>
         {
-            progressBar.gameObject.SetActive(false); // Disable the radial progress bar to prevent further access
+            progressBar.gameObject.SetActive(false);
+            onComplete?.Invoke();
 
-            onComplete?.Invoke(); // Invoke the completion action
-
-            // Stop pulsing animation for the interaction image
             if (interactionImage != null)
             {
                 DOTween.Kill(interactionImage.transform);
             }
+
+            if (questManager != null)
+            {
+                questManager.IncrementQuestCount(questDescription);
+            }
+
+            if (animator != null)
+            {
+                animator.SetTrigger("Complete");
+            }
+
+            Debug.Log("Task completed.");
         });
     }
 
