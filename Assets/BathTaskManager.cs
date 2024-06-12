@@ -33,7 +33,6 @@ public class BathTaskManager : MonoBehaviour
 
             if (taskInteraction != null)
             {
-                Debug.Log("Assigning task to " + obj.name);
                 AssignTaskToObject(taskInteraction);
             }
         }

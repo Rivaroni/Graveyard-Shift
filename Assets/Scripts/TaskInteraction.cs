@@ -5,7 +5,6 @@ using System;
 
 public class TaskInteraction : MonoBehaviour
 {
-    public float holdDuration = 3f;
     public float minHoldDuration = 2f;
     public float maxHoldDuration = 5f;
     public int minClicksToComplete = 5;
@@ -19,6 +18,7 @@ public class TaskInteraction : MonoBehaviour
     public Slider progressBar;
     public Image interactionImage;
 
+    private float holdDuration;
     private float currentHoldTime = 0f;
     private int clicksToComplete;
     private float timeToDecrease;
@@ -68,8 +68,6 @@ public class TaskInteraction : MonoBehaviour
         {
             DOTween.Kill(interactionImage.transform);
         }
-
-        Debug.Log("Task Initialized with Hold Duration: " + holdDuration + ", Clicks to Complete: " + clicksToComplete);
     }
 
     void Update()
@@ -141,21 +139,19 @@ public class TaskInteraction : MonoBehaviour
         {
             playerCamera = other.GetComponentInChildren<Camera>().transform;
             IsInteracting = true;
-            Debug.Log("Player entered interaction range.");
+
             if (canvasGroup != null)
             {
-                // Reset scale and kill existing tweens
-                progressBar.transform.DOKill();
-                progressBar.transform.localScale = Vector3.zero; // Reset to zero scale
-
                 canvasGroup.blocksRaycasts = true;
                 canvasGroup.alpha = 1;
+
+                progressBar.transform.DOKill();
+                progressBar.transform.localScale = Vector3.zero;
+
                 progressBar.transform.DOScale(expandedScale, 0.3f).SetEase(Ease.OutBack).OnComplete(() =>
                 {
                     progressBar.transform.DOScale(originalScale, 0.3f).SetEase(Ease.OutBack);
-                    Debug.Log("Radial canvas animation completed.");
                 });
-                Debug.Log("Starting radial canvas animation.");
             }
         }
     }
@@ -165,7 +161,10 @@ public class TaskInteraction : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             IsInteracting = false;
-            Debug.Log("Player exited interaction range.");
+            currentHoldTime = 0f; // Reset hold time
+            currentClicks = 0; // Reset clicks for rapid click mode
+            UpdateProgressBar(0f);
+
             if (canvasGroup != null)
             {
                 progressBar.transform.DOKill();
@@ -175,7 +174,6 @@ public class TaskInteraction : MonoBehaviour
                     {
                         canvasGroup.alpha = 0;
                         canvasGroup.blocksRaycasts = false;
-                        Debug.Log("Radial canvas hidden.");
                     });
                 });
             }
@@ -186,7 +184,7 @@ public class TaskInteraction : MonoBehaviour
     {
         if (progressBar != null)
         {
-            progressBar.DOValue(progress, 0.1f).SetEase(Ease.OutCubic);
+            progressBar.DOValue(progress, 0.5f).SetEase(Ease.OutCubic);
         }
     }
 
