@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class DoorController : MonoBehaviour
 {
-
     [SerializeField] private string openText = "Open Door";
     [SerializeField] private string closeText = "Close Door";
 
@@ -11,6 +10,9 @@ public class DoorController : MonoBehaviour
     public bool opening;
     public Camera playerCamera;
     public float maxInteractAngle = 45f; // Maximum angle to allow interaction
+
+    [SerializeField] private bool ignorePlayerDirection = false; // New field to ignore player's direction
+    [SerializeField] private bool useZDirection = false; // New field to use Z direction for calculating door direction
 
     private Collider playerCollider;
     private float currentOpenRot;
@@ -56,11 +58,53 @@ public class DoorController : MonoBehaviour
 
     void ToggleDoorDirection()
     {
+        if (!ignorePlayerDirection)
+        {
+            if (useZDirection)
+            {
+                UseZDirectionToToggle();
+            }
+            else
+            {
+                UseRegularToggle();
+            }
+        }
+        else
+        {
+            currentOpenRot = openRot;
+        }
+    }
+
+    void UseRegularToggle()
+    {
         Vector3 playerPosition = playerCamera.transform.position;
         Vector3 doorPosition = door.transform.position;
         Vector3 toPlayer = (playerPosition - doorPosition).normalized;
         Vector3 crossProduct = Vector3.Cross(door.transform.forward, toPlayer);
         float directionModifier = (crossProduct.y > 0) ? 1 : -1;
+        currentOpenRot = openRot * directionModifier;
+    }
+
+    void UseZDirectionToToggle()
+    {
+        Vector3 playerPosition = playerCamera.transform.position;
+        Vector3 doorPosition = door.transform.position;
+        Vector3 toPlayer = (playerPosition - doorPosition).normalized;
+
+        float dotProductX = Vector3.Dot(door.transform.right, toPlayer);
+        float dotProductZ = Vector3.Dot(door.transform.forward, toPlayer);
+
+        float directionModifier;
+
+        if (Mathf.Abs(dotProductX) > Mathf.Abs(dotProductZ))
+        {
+            directionModifier = (dotProductX > 0) ? 1 : -1;
+        }
+        else
+        {
+            directionModifier = (dotProductZ > 0) ? 1 : -1;
+        }
+
         currentOpenRot = openRot * directionModifier;
     }
 
@@ -74,9 +118,6 @@ public class DoorController : MonoBehaviour
 
     public string GetInteractText()
     {
-        if (!opening)
-            return openText;
-        else
-            return closeText;
+        return opening ? closeText : openText;
     }
 }
