@@ -15,12 +15,21 @@ public class SpawnObject : MonoBehaviour
     public float minDistanceBetweenSpawns = 2.0f; // Minimum distance between spawn positions
     public float spawnYOffset = 0.5f; // Offset to ensure the object spawns above the ground
     public Vector3 spawnRotation = Vector3.zero; // Default rotation for spawned objects
+    public bool randomizeYRotation = false; // Boolean to toggle random Y rotation
+    public bool uniqueSpawns = false; // Boolean to toggle unique spawns
 
     private List<Vector3> spawnedPositions = new List<Vector3>(); // Store positions of spawned objects
     private List<Vector3> attemptedPositions = new List<Vector3>(); // Store positions to visualize overlap checks
+    private HashSet<int> usedPrefabIndices = new HashSet<int>(); // Store used prefab indices for unique spawns
 
     public GameObject SpawnObjectInArea()
     {
+        if (objPrefabs == null || objPrefabs.Count == 0)
+        {
+            Debug.LogError("No prefabs set in objPrefabs list.");
+            return null;
+        }
+
         attemptedPositions.Clear(); // Clear the list for each spawn attempt
 
         for (int attempt = 0; attempt < maxAttempts; attempt++)
@@ -33,26 +42,29 @@ public class SpawnObject : MonoBehaviour
             if (Physics.Raycast(raycastStartPos, Vector3.down, out RaycastHit hit, raycastHeightOffset + size.y, groundLayer))
             {
                 Vector3 spawnPos = hit.point + Vector3.up * spawnYOffset; // Add offset to spawn position
-                //Debug.Log($"Attempt {attempt + 1}: Hit ground at {spawnPos}");
                 attemptedPositions.Add(spawnPos); // Add the attempted position for visualization
 
                 if (!IsOverlap(spawnPos) && IsFarEnoughFromOtherSpawns(spawnPos))
                 {
-                    //Debug.Log($"Spawning object at {spawnPos}");
                     spawnedPositions.Add(spawnPos);
 
-                    // Use the configured rotation
-                    Quaternion rotation = Quaternion.Euler(spawnRotation.x, Random.Range(0, 360), spawnRotation.z);
-                    return Instantiate(GetRandomPrefab(), spawnPos, rotation);
+                    // Use the configured rotation, randomize Y rotation if required
+                    Quaternion rotation;
+                    if (randomizeYRotation)
+                    {
+                        rotation = Quaternion.Euler(spawnRotation.x, Random.Range(0, 360), spawnRotation.z);
+                    }
+                    else
+                    {
+                        rotation = Quaternion.Euler(spawnRotation);
+                    }
+
+                    GameObject prefab = GetRandomPrefab();
+                    if (prefab != null)
+                    {
+                        return Instantiate(prefab, spawnPos, rotation);
+                    }
                 }
-                else
-                {
-                    //Debug.Log($"Attempt {attempt + 1}: Spawn position blocked, overlapping, or too close to another spawn at {spawnPos}");
-                }
-            }
-            else
-            {
-                //Debug.Log($"Attempt {attempt + 1}: No ground found below the spawn position starting from {raycastStartPos}");
             }
         }
 
@@ -62,8 +74,33 @@ public class SpawnObject : MonoBehaviour
 
     private GameObject GetRandomPrefab()
     {
-        if (objPrefabs.Count == 0) return null;
-        int index = Random.Range(0, objPrefabs.Count);
+        if (objPrefabs == null || objPrefabs.Count == 0)
+        {
+            Debug.LogError("No prefabs set in objPrefabs list.");
+            return null;
+        }
+
+        int index;
+        if (uniqueSpawns)
+        {
+            if (usedPrefabIndices.Count >= objPrefabs.Count)
+            {
+                Debug.LogWarning("All unique prefabs have been used.");
+                return null;
+            }
+
+            do
+            {
+                index = Random.Range(0, objPrefabs.Count);
+            } while (usedPrefabIndices.Contains(index));
+
+            usedPrefabIndices.Add(index);
+        }
+        else
+        {
+            index = Random.Range(0, objPrefabs.Count);
+        }
+
         return objPrefabs[index];
     }
 
@@ -72,11 +109,6 @@ public class SpawnObject : MonoBehaviour
         // Slightly increase the radius to ensure better overlap detection
         float adjustedSpawnRadius = spawnRadius * 1.1f;
         bool isOverlapping = Physics.CheckSphere(position, adjustedSpawnRadius, obstacleLayer);
-
-        if (isOverlapping)
-        {
-            //Debug.Log($"Overlap detected at position {position}");
-        }
 
         return isOverlapping;
     }
@@ -87,7 +119,6 @@ public class SpawnObject : MonoBehaviour
         {
             if (Vector3.Distance(position, spawnedPos) < minDistanceBetweenSpawns)
             {
-                //Debug.Log($"Position {position} is too close to existing spawn at {spawnedPos}");
                 return false;
             }
         }
