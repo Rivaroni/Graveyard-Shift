@@ -32,7 +32,7 @@ public class TaskInteraction : MonoBehaviour
     private Action onComplete;
 
     private QuestManager questManager;
-    public string questDescription = "Task Description";
+    public string questDescription; // No default value needed
     public Animator animator;
 
     public bool IsInteracting
@@ -204,7 +204,7 @@ public class TaskInteraction : MonoBehaviour
                 DOTween.Kill(interactionImage.transform);
             }
 
-            if (questManager != null)
+            if (!string.IsNullOrEmpty(questDescription) && questManager != null)
             {
                 questManager.IncrementQuestCount(questDescription);
             }
