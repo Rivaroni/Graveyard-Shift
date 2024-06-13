@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 8055894773307887225}
   - component: {fileID: 4584877376712890052}
   - component: {fileID: 4341296105086087862}
-  - component: {fileID: 5288739611722517305}
   - component: {fileID: 3257288552893580668}
   - component: {fileID: 3794624936136997161}
+  - component: {fileID: 359733493130423882}
   m_Layer: 9
   m_Name: GreenPan
   m_TagString: Green
@@ -86,28 +86,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5288739611722517305
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8165341851402669058}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 5868373892435337905, guid: 7119cb037694d4089a0cd8387b04b896, type: 3}
 --- !u!114 &3257288552893580668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,3 +125,24 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!65 &359733493130423882
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8165341851402669058}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.28803742, y: 0.5205505, z: 0.031611603}
+  m_Center: {x: 0.000000029802322, y: -0.09153932, z: -0.0028003845}
