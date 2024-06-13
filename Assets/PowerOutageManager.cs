@@ -29,6 +29,10 @@ public class PowerOutageEventManager : MonoBehaviour
         generatorCanvas = generator.GetComponentInChildren<Canvas>();
         lightswitchCanvas = lightswitch.GetComponentInChildren<Canvas>();
 
+        // Deactivate colliders initially
+        generatorCollider.enabled = false;
+        lightswitchCollider.enabled = false;
+
         // Deactivate canvases initially
         if (generatorCanvas != null) generatorCanvas.gameObject.SetActive(false);
         if (lightswitchCanvas != null) lightswitchCanvas.gameObject.SetActive(false);
@@ -59,12 +63,14 @@ public class PowerOutageEventManager : MonoBehaviour
 
         isPowerOutageActive = true;
         TurnOffLightsAndEmissiveObjects();
-        generatorCollider.enabled = true;
-        lightswitchCollider.enabled = false;
 
         // Activate generator canvas before initializing task
         if (generatorCanvas != null) generatorCanvas.gameObject.SetActive(true);
         generatorTask.InitializeTask();
+
+        // Enable generator collider for interaction
+        generatorCollider.enabled = true;
+        lightswitchCollider.enabled = false;
 
         // Change auto exposure level if post processing is enabled
         if (autoExposure != null)
@@ -107,7 +113,10 @@ public class PowerOutageEventManager : MonoBehaviour
 
     private void OnGeneratorTaskComplete()
     {
+        // Disable generator collider after interaction
         generatorCollider.enabled = false;
+
+        // Activate lightswitch collider for interaction
         lightswitchCollider.enabled = true;
 
         // Deactivate generator canvas
@@ -119,6 +128,7 @@ public class PowerOutageEventManager : MonoBehaviour
 
     private void OnLightSwitchTaskComplete()
     {
+        // Disable lightswitch collider after interaction
         lightswitchCollider.enabled = false;
 
         // Deactivate lightswitch canvas
