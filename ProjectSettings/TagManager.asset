@@ -8,6 +8,10 @@ TagManager:
   - Trash
   - TableTrash
   - Safe
+  - Kitchen
+  - Ketchup
+  - Mustard
+  - Mayo
   layers:
   - Default
   - TransparentFX
@@ -19,7 +23,7 @@ TagManager:
   - Post Processing
   - Ground
   - Obstacle
-  - 
+  - Spawnable
   - 
   - 
   - 
