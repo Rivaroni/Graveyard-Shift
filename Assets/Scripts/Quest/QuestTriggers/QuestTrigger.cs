@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TrashQuestTrigger : MonoBehaviour
+public class QuestTrigger : MonoBehaviour
 {
     public QuestManager questManager;
     public string questDescription = null;

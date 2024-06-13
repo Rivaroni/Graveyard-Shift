@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: aa0d8411c5c0741c3a2eb104e0ff095f
+guid: 252ab2a91113e4af185a7312d77be912
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,8 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material
-    second: {fileID: 2100000, guid: 46331b93599e14057b896cff9f406707, type: 2}
+      name: Money
+    second: {fileID: 2100000, guid: 1f0e041b5d8ec4bd2941d3d23fd8e5e2, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
