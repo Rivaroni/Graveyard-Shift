@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SafeManager : MonoBehaviour
+public class SpawnObjectManager : MonoBehaviour
 {
     public SpawnObject spawnObject;
     public int numOfObjects = 2;
@@ -24,19 +24,5 @@ public class SafeManager : MonoBehaviour
                 objects.Add(obj);
             }
         }
-    }
-
-    // Optional: Method to respawn puddles if necessary
-    public void RespawnPuddles()
-    {
-        foreach (GameObject puddle in objects)
-        {
-            if (puddle != null)
-            {
-                Destroy(puddle);
-            }
-        }
-        objects.Clear();
-        SpawnObj();
     }
 }

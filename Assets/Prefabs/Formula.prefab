@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2561277342477081044}
   - component: {fileID: 6255350938445131731}
   - component: {fileID: 4575605608060845004}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Nastro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -95,7 +95,7 @@ GameObject:
   - component: {fileID: 6805241169070639718}
   - component: {fileID: 334329704220307744}
   - component: {fileID: 8059204241933856489}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Formula
   m_TagString: Safe
   m_Icon: {fileID: 0}
@@ -194,7 +194,7 @@ GameObject:
   - component: {fileID: 3184770231255202216}
   - component: {fileID: 1327256282922940709}
   - component: {fileID: 2094703314248544931}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Collo Bottiglia
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -278,7 +278,7 @@ GameObject:
   - component: {fileID: 4429094011738411624}
   - component: {fileID: 3169678568847717645}
   - component: {fileID: 6614134236637020168}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Bottiglia
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -361,7 +361,7 @@ GameObject:
   - component: {fileID: 1362670809954396779}
   - component: {fileID: 1070221806883057463}
   - component: {fileID: 9077436296855455377}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Pergamena
   m_TagString: Untagged
   m_Icon: {fileID: 0}

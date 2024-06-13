@@ -13,6 +13,8 @@ TagManager:
   - Mustard
   - Mayo
   - Red
+  - Blue
+  - Green
   layers:
   - Default
   - TransparentFX
