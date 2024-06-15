@@ -11,6 +11,7 @@ public class HideController : MonoBehaviour
 
     public GameObject door;
     public Transform hidePosition; // Add this field to specify the hide position
+    public Transform exitSpot; // Add this field to specify the exit position
     public float openRot = 90f, closeRot = 0f;
     public bool opening;
     public Camera playerCamera;
@@ -18,7 +19,6 @@ public class HideController : MonoBehaviour
 
     private Collider playerCollider;
     private EvolveGames.PlayerController playerController; // Reference to the player controller to check sprinting state
-    private Vector3 originalPosition; // Add this field to store the original position
     private float originalRotationX;
     private float originalRotationY;
 
@@ -42,7 +42,7 @@ public class HideController : MonoBehaviour
                 // Unhide logic
                 Sequence unhideSequence = DOTween.Sequence();
                 unhideSequence.Append(door.transform.DOLocalRotate(new Vector3(originalRotationX, originalRotationY, openRot), rotationDuration))
-                              .AppendCallback(() => playerHide.Hide(originalPosition))
+                              .AppendCallback(() => playerHide.Hide(exitSpot.position)) // Move to exitSpot on unhide
                               .AppendInterval(movementDuration) // Using movementDuration for player movement
                               .Append(door.transform.DOLocalRotate(new Vector3(originalRotationX, originalRotationY, closeRot), rotationDuration))
                               .OnComplete(() => opening = false);
@@ -50,10 +50,9 @@ public class HideController : MonoBehaviour
             else
             {
                 // Hide logic
-                originalPosition = playerCollider.transform.position; // Store the original position
                 Sequence hideSequence = DOTween.Sequence();
                 hideSequence.Append(door.transform.DOLocalRotate(new Vector3(originalRotationX, originalRotationY, openRot), rotationDuration))
-                            .AppendCallback(() => playerHide.Hide(hidePosition.position))
+                            .AppendCallback(() => playerHide.Hide(hidePosition.position)) // Move to hidePosition on hide
                             .AppendInterval(secondsToClose)
                             .Append(door.transform.DOLocalRotate(new Vector3(originalRotationX, originalRotationY, closeRot), rotationDuration))
                             .OnComplete(() => opening = true);
