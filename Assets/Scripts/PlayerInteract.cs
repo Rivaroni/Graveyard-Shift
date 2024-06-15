@@ -4,56 +4,79 @@ using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
 {
-
     public float interactRange = 4f;
+    public float interactionCooldown = 1f; // Cooldown duration in seconds for H key
+    private bool canInteract = true; // Flag to control H key interaction
 
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.H) && canInteract)
         {
             Collider[] colliderArray = Physics.OverlapSphere(transform.position, interactRange);
-            foreach(Collider collider in colliderArray)
+            foreach (Collider collider in colliderArray)
+            {
+                if (collider.TryGetComponent(out HideController hideController))
+                {
+                    Debug.Log("Found hiding spot");
+                    hideController.Interact();
+                    StartCoroutine(InteractionCooldown());
+                }
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            Collider[] colliderArray = Physics.OverlapSphere(transform.position, interactRange);
+            foreach (Collider collider in colliderArray)
             {
                 if (collider.TryGetComponent(out DoorController doorController))
                 {
                     doorController.Interact();
                 }
-
             }
         }
     }
 
-    public DoorController GetInteractableObject()
+    private IEnumerator InteractionCooldown()
     {
-        List<DoorController> doorInteractableList = new List<DoorController>();
+        canInteract = false;
+        yield return new WaitForSeconds(interactionCooldown);
+        canInteract = true;
+    }
+
+    public MonoBehaviour GetInteractableObject()
+    {
+        List<MonoBehaviour> interactableList = new List<MonoBehaviour>();
         Collider[] colliderArray = Physics.OverlapSphere(transform.position, interactRange);
         foreach (Collider collider in colliderArray)
         {
             if (collider.TryGetComponent(out DoorController doorController))
             {
-                doorInteractableList.Add(doorController);
-                return doorController;
+                interactableList.Add(doorController);
             }
-
+            if (collider.TryGetComponent(out HideController hideController))
+            {
+                interactableList.Add(hideController);
+            }
         }
 
-        DoorController closestDoorInteractable = null;
-        foreach (DoorController doorInteractable in doorInteractableList)
+        MonoBehaviour closestInteractable = null;
+        foreach (MonoBehaviour interactable in interactableList)
         {
-            if(closestDoorInteractable == null)
+            if (closestInteractable == null)
             {
-                closestDoorInteractable = doorInteractable;
+                closestInteractable = interactable;
             }
             else
             {
-                if(Vector3.Distance(transform.position,doorInteractable.transform.position)
-                    < Vector3.Distance(transform.position,closestDoorInteractable.transform.position))
+                if (Vector3.Distance(transform.position, interactable.transform.position)
+                    < Vector3.Distance(transform.position, closestInteractable.transform.position))
                 {
-                    closestDoorInteractable = doorInteractable;
+                    closestInteractable = interactable;
                 }
             }
         }
 
-        return null;
+        return closestInteractable;
     }
 }

@@ -26,6 +26,7 @@ namespace EvolveGames
         [SerializeField] float timeToRunning = 2.0f;
         [HideInInspector] public bool canMove = true;
         [HideInInspector] public bool CanRunning = true;
+        [HideInInspector] public bool canWalk = true; // New boolean to control walking
 
         [Space(20)]
         [Header("Climbing")]
@@ -42,7 +43,6 @@ namespace EvolveGames
         [Space(20)]
         [Header("Input")]
         [SerializeField] KeyCode CroughKey = KeyCode.LeftControl;
-
 
         [HideInInspector] public CharacterController characterController;
         [HideInInspector] public Vector3 moveDirection = Vector3.zero;
@@ -64,7 +64,7 @@ namespace EvolveGames
         [HideInInspector] public float WalkingValue;
 
         [SerializeField] AudioClip[] footstepSounds;
-        [SerializeField] AudioSource audioSource; 
+        [SerializeField] AudioSource audioSource;
         [SerializeField] float footstepInterval = 0.5f;
         [SerializeField] float sprintFootstepInterval = 0.3f;
 
@@ -115,8 +115,8 @@ namespace EvolveGames
             Vector3 forward = transform.TransformDirection(Vector3.forward);
             Vector3 right = transform.TransformDirection(Vector3.right);
             isRunning = !isCrough ? CanRunning ? Input.GetKey(KeyCode.LeftShift) : false : false;
-            vertical = canMove ? (isRunning ? RunningValue : WalkingValue) * Input.GetAxis("Vertical") : 0;
-            horizontal = canMove ? (isRunning ? RunningValue : WalkingValue) * Input.GetAxis("Horizontal") : 0;
+            vertical = canMove && canWalk ? (isRunning ? RunningValue : WalkingValue) * Input.GetAxis("Vertical") : 0;
+            horizontal = canMove && canWalk ? (isRunning ? RunningValue : WalkingValue) * Input.GetAxis("Horizontal") : 0;
             if (isRunning) RunningValue = Mathf.Lerp(RunningValue, RuningSpeed, timeToRunning * Time.deltaTime);
             else RunningValue = WalkingValue;
             float movementDirectionY = moveDirection.y;
@@ -130,7 +130,7 @@ namespace EvolveGames
             }
             moveDirection = moveDir;
 
-            if (Input.GetButton("Jump") && canMove && characterController.isGrounded && !isClimbing)
+            if (Input.GetButton("Jump") && canMove && canWalk && characterController.isGrounded && !isClimbing)
             {
                 moveDirection.y = jumpSpeed;
                 PlayJumpSound();
@@ -139,12 +139,14 @@ namespace EvolveGames
             {
                 moveDirection.y = movementDirectionY;
             }
-            characterController.Move(moveDirection * Time.deltaTime);
-            Moving = horizontal < 0 || vertical < 0 || horizontal > 0 || vertical > 0 ? true : false;
-
+            if (characterController.enabled)
+            {
+                characterController.Move(moveDirection * Time.deltaTime);
+                Moving = horizontal < 0 || vertical < 0 || horizontal > 0 || vertical > 0 ? true : false;
+            }
             // Calculate player velocity
             PlayerVelocity = (transform.position - lastPosition) / Time.deltaTime;
-           // lastPosition = transform.position;
+            // lastPosition = transform.position;
 
             if (Cursor.lockState == CursorLockMode.Locked && canMove)
             {
@@ -179,7 +181,7 @@ namespace EvolveGames
                 }
             }
 
-            if(WallDistance != Physics.Raycast(GetComponentInChildren<Camera>().transform.position, transform.TransformDirection(Vector3.forward), out ObjectCheck, HideDistance, LayerMaskInt) && CanHideDistanceWall)
+            if (WallDistance != Physics.Raycast(GetComponentInChildren<Camera>().transform.position, transform.TransformDirection(Vector3.forward), out ObjectCheck, HideDistance, LayerMaskInt) && CanHideDistanceWall)
             {
                 WallDistance = Physics.Raycast(GetComponentInChildren<Camera>().transform.position, transform.TransformDirection(Vector3.forward), out ObjectCheck, HideDistance, LayerMaskInt);
                 Items.ani.SetBool("Hide", WallDistance);
@@ -242,7 +244,7 @@ namespace EvolveGames
         private void OnTriggerEnter(Collider other)
         {
             if (other.tag == "Ladder" && CanClimbing)
-            { 
+            {
                 CanRunning = false;
                 isClimbing = true;
                 WalkingValue /= 2;
@@ -282,6 +284,5 @@ namespace EvolveGames
                 body.AddForce(pushDirection * pushForce, ForceMode.Impulse);
             }
         }
-
     }
 }

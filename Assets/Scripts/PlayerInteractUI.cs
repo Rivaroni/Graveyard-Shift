@@ -44,7 +44,7 @@ public class PlayerInteractUI : MonoBehaviour
         }
     }
 
-    private void Show(DoorController doorInteractable)
+    private void Show(MonoBehaviour interactableObject)
     {
         if (!containerGameObject.activeSelf)
         {
@@ -61,12 +61,26 @@ public class PlayerInteractUI : MonoBehaviour
                         .Append(containerGameObject.transform.DOScale(originalScale, 0.2f).SetEase(Ease.OutBack))
                         .Join(canvasGroup.DOFade(1, 0.2f)); // Fade in
 
-            interactText.text = doorInteractable.GetInteractText();
+            if (interactableObject is DoorController doorController)
+            {
+                interactText.text = doorController.GetInteractText();
+            }
+            else if (interactableObject is HideController hideController)
+            {
+                interactText.text = hideController.GetInteractText();
+            }
         }
         else
         {
             // Update the interact text if the container is already visible
-            interactText.text = doorInteractable.GetInteractText();
+            if (interactableObject is DoorController doorController)
+            {
+                interactText.text = doorController.GetInteractText();
+            }
+            else if (interactableObject is HideController hideController)
+            {
+                interactText.text = hideController.GetInteractText();
+            }
         }
     }
 
