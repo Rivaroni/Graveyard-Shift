@@ -17,9 +17,15 @@ public class PlayerInteract : MonoBehaviour
             {
                 if (collider.TryGetComponent(out HideController hideController))
                 {
-                    Debug.Log("Found hiding spot");
                     hideController.Interact();
                     StartCoroutine(InteractionCooldown());
+                    break;
+                }
+                if (collider.TryGetComponent(out HidingSpot hidingSpot))
+                {
+                    hidingSpot.Interact();
+                    StartCoroutine(InteractionCooldown());
+                    break;
                 }
             }
         }
@@ -57,6 +63,10 @@ public class PlayerInteract : MonoBehaviour
             if (collider.TryGetComponent(out HideController hideController))
             {
                 interactableList.Add(hideController);
+            }
+            if (collider.TryGetComponent(out HidingSpot hidingSpot))
+            {
+                interactableList.Add(hidingSpot);
             }
         }
 

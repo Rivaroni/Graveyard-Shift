@@ -1,16 +1,16 @@
 using UnityEngine;
 using DG.Tweening;
 using TMPro;
-using UnityEngine.UI; // Required for Image component
+using UnityEngine.UI;
 
 public class PlayerInteractUI : MonoBehaviour
 {
     [SerializeField] private GameObject containerGameObject;
     [SerializeField] private PlayerInteract playerInteract;
     [SerializeField] private TextMeshProUGUI interactText;
-    [SerializeField] private Image interactImage; // Reference to the Image component
-    [SerializeField] private Sprite eSprite; // Sprite for "E"
-    [SerializeField] private Sprite hSprite; // Sprite for "H"
+    [SerializeField] private Image interactImage; // Image component to change the sprite
+    [SerializeField] private Sprite eSprite; // Sprite for E interactions
+    [SerializeField] private Sprite hSprite; // Sprite for H interactions
     private CanvasGroup canvasGroup;
     private Vector3 originalScale;
     private Vector3 expandedScale;
@@ -68,12 +68,17 @@ public class PlayerInteractUI : MonoBehaviour
             if (interactableObject is DoorController doorController)
             {
                 interactText.text = doorController.GetInteractText();
-                interactImage.sprite = eSprite; // Set sprite to "E"
+                interactImage.sprite = eSprite; // Set to E sprite
             }
             else if (interactableObject is HideController hideController)
             {
                 interactText.text = hideController.GetInteractText();
-                interactImage.sprite = hSprite; // Set sprite to "H"
+                interactImage.sprite = hSprite; // Set to H sprite
+            }
+            else if (interactableObject is HidingSpot hidingSpot)
+            {
+                interactText.text = hidingSpot.GetInteractText();
+                interactImage.sprite = hSprite; // Set to H sprite
             }
         }
         else
@@ -82,12 +87,17 @@ public class PlayerInteractUI : MonoBehaviour
             if (interactableObject is DoorController doorController)
             {
                 interactText.text = doorController.GetInteractText();
-                interactImage.sprite = eSprite; // Set sprite to "E"
+                interactImage.sprite = eSprite; // Set to E sprite
             }
             else if (interactableObject is HideController hideController)
             {
                 interactText.text = hideController.GetInteractText();
-                interactImage.sprite = hSprite; // Set sprite to "H"
+                interactImage.sprite = hSprite; // Set to H sprite
+            }
+            else if (interactableObject is HidingSpot hidingSpot)
+            {
+                interactText.text = hidingSpot.GetInteractText();
+                interactImage.sprite = hSprite; // Set to H sprite
             }
         }
     }

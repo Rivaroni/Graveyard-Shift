@@ -4,7 +4,8 @@ using DG.Tweening;
 public class PlayerHide : MonoBehaviour
 {
     private CharacterController characterController;
-    private bool isHidden = false;
+    public bool IsHidden { get; private set; } = false;
+    private Vector3 originalPosition;
 
     [SerializeField] private float movementDuration = 1.0f; // Duration for player movement
 
@@ -13,26 +14,32 @@ public class PlayerHide : MonoBehaviour
         characterController = GetComponent<CharacterController>();
     }
 
-    public void Hide(Vector3 hidePosition)
+    private void Update()
     {
-        if (isHidden)
+        Debug.Log(IsHidden);
+    }
+
+    public void Hide(Vector3 targetPosition)
+    {
+        if (IsHidden)
         {
             // Unhide with smooth movement
-            transform.DOMove(hidePosition, movementDuration).OnStart(() =>
+            transform.DOMove(originalPosition, movementDuration).OnStart(() =>
             {
                 characterController.enabled = false; // Disable during the movement
             }).OnComplete(() =>
             {
                 characterController.enabled = true;
-                isHidden = false;
+                IsHidden = false;
             });
         }
         else
         {
             // Hide with smooth movement
-            transform.DOMove(hidePosition, movementDuration).OnComplete(() =>
+            originalPosition = transform.position; // Store the original position
+            transform.DOMove(targetPosition, movementDuration).OnComplete(() =>
             {
-                isHidden = true;
+                IsHidden = true;
                 characterController.enabled = false; // Disable after reaching the hiding spot
             });
         }
