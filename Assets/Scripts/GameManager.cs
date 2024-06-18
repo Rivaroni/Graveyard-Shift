@@ -1,10 +1,11 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
     public PowerOutageEventManager powerOutageEventManager;
     public GameTimer gameTimer;
+    public SlasherManager slasherManager;
 
     public float minTimeBetweenEvents = 120f; // 2 minutes in seconds
     public float maxTimeBetweenEvents = 360f; // 6 minutes in seconds
@@ -19,6 +20,12 @@ public class GameManager : MonoBehaviour
     {
         targetEventCount = Random.Range(minEventCount, maxEventCount + 1);
         StartCoroutine(ManageEvents());
+    }
+
+    private void Update()
+    {
+        float timeRemaining = gameTimer.GetTimeRemaining();
+        slasherManager.UpdateDifficulty(timeRemaining);
     }
 
     private IEnumerator ManageEvents()

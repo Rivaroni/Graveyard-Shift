@@ -48,4 +48,9 @@ public class GameTimer : MonoBehaviour
         Debug.Log("Time's up!");
         // Add your game over or jump scare logic here
     }
+
+    public float GetTimeRemaining()
+    {
+        return timeRemaining;
+    }
 }

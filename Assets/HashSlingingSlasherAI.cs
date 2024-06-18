@@ -1,18 +1,9 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
-using System.Collections.Generic;
-
-[System.Serializable]
-public class WanderArea
-{
-    public Transform searchPoint; // The search point associated with this wander area
-    public Collider wanderCollider; // The collider that defines the wander area
-}
 
 public class HashSlingingSlasherAI : MonoBehaviour
 {
-    public WanderArea[] wanderAreas;
     public float minSearchDuration = 2.0f; // Minimum time spent at each search point
     public float maxSearchDuration = 5.0f; // Maximum time spent at each search point
     public float chaseRange = 10f;
@@ -30,12 +21,14 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private bool isSearching = false;
     private WanderArea currentWanderArea;
     private DoorInteractionAI doorInteraction; // Reference to the DoorInteraction component
+    private WanderAreaManager wanderAreaManager; // Reference to the WanderAreaManager
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         player = GameObject.FindGameObjectWithTag("Player").transform;
         doorInteraction = GetComponent<DoorInteractionAI>(); // Get the DoorInteraction component
+        wanderAreaManager = GameObject.FindObjectOfType<WanderAreaManager>(); // Get the WanderAreaManager in the scene
         StartCoroutine(SearchRoutine());
     }
 
@@ -60,15 +53,19 @@ public class HashSlingingSlasherAI : MonoBehaviour
             if (!isChasing)
             {
                 isSearching = true;
-                currentWanderArea = GetRandomWanderArea();
+                currentWanderArea = wanderAreaManager.GetRandomWanderArea();
                 agent.speed = patrolSpeed;
-                agent.destination = currentWanderArea.searchPoint.position;
 
-                while (agent.pathPending || agent.remainingDistance > 0.5f)
+                if (agent.isOnNavMesh)
                 {
-                    CheckForPlayer();
-                    if (isChasing) yield break;
-                    yield return null;
+                    agent.destination = currentWanderArea.searchPoint.position;
+
+                    while (agent.pathPending || agent.remainingDistance > 0.5f)
+                    {
+                        CheckForPlayer();
+                        if (isChasing) yield break;
+                        yield return null;
+                    }
                 }
 
                 float searchDuration = Random.Range(minSearchDuration, maxSearchDuration);
@@ -80,13 +77,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
-    private WanderArea GetRandomWanderArea()
-    {
-        if (wanderAreas.Length == 0) return null;
-        int index = Random.Range(0, wanderAreas.Length);
-        return wanderAreas[index];
-    }
-
     private IEnumerator WanderAroundPoint(WanderArea wanderArea, float searchDuration)
     {
         float wanderEndTime = Time.time + searchDuration;
@@ -96,12 +86,16 @@ public class HashSlingingSlasherAI : MonoBehaviour
         {
             Vector3 wanderTarget = GetRandomPointInWanderArea(wanderArea, lastWanderPoint);
             lastWanderPoint = wanderTarget;
-            agent.destination = wanderTarget;
+
+            if (agent.isOnNavMesh)
+            {
+                agent.destination = wanderTarget;
+            }
 
             float wanderDuration = Random.Range(minWanderDuration, maxWanderDuration);
             float waitTimeBetweenPoints = Random.Range(minTimeBetweenWanderPoints, maxTimeBetweenWanderPoints);
 
-            while (agent.pathPending || agent.remainingDistance > 0.5f)
+            while (agent.isOnNavMesh && (agent.pathPending || agent.remainingDistance > 0.5f))
             {
                 CheckForPlayer();
                 if (isChasing) yield break;
@@ -137,22 +131,28 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private void CheckForPlayer()
     {
-        float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-        if (distanceToPlayer <= chaseRange)
+        if (agent.isOnNavMesh)
         {
-            isChasing = true;
-            agent.speed = chaseSpeed;
+            float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+            if (distanceToPlayer <= chaseRange)
+            {
+                isChasing = true;
+                agent.speed = chaseSpeed;
+            }
         }
     }
 
     private void ChasePlayer()
     {
-        agent.destination = player.position;
-        float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-        if (distanceToPlayer > loseSightRange)
+        if (agent.isOnNavMesh)
         {
-            isChasing = false;
-            StartCoroutine(SearchRoutine());
+            agent.destination = player.position;
+            float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+            if (distanceToPlayer > loseSightRange)
+            {
+                isChasing = false;
+                StartCoroutine(SearchRoutine());
+            }
         }
     }
 
