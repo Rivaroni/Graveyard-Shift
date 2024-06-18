@@ -43,6 +43,12 @@ public class DoorController : MonoBehaviour
         opening = !opening;
     }
 
+    public void AIInteract(Vector3 aiPosition, Vector3 aiForward)
+    {
+        ToggleAIDoorDirection(aiPosition, aiForward);
+        opening = !opening;
+    }
+
     void RotateTowards(float targetAngle, float speed)
     {
         Vector3 currentRot = door.transform.localEulerAngles;
@@ -75,12 +81,40 @@ public class DoorController : MonoBehaviour
         }
     }
 
+    void ToggleAIDoorDirection(Vector3 aiPosition, Vector3 aiForward)
+    {
+        if (!ignorePlayerDirection)
+        {
+            if (useZDirection)
+            {
+                UseZDirectionToToggle(aiPosition, aiForward);
+            }
+            else
+            {
+                UseRegularToggle(aiPosition, aiForward);
+            }
+        }
+        else
+        {
+            currentOpenRot = openRot;
+        }
+    }
+
     void UseRegularToggle()
     {
         Vector3 playerPosition = playerCamera.transform.position;
         Vector3 doorPosition = door.transform.position;
         Vector3 toPlayer = (playerPosition - doorPosition).normalized;
         Vector3 crossProduct = Vector3.Cross(door.transform.forward, toPlayer);
+        float directionModifier = (crossProduct.y > 0) ? 1 : -1;
+        currentOpenRot = openRot * directionModifier;
+    }
+
+    void UseRegularToggle(Vector3 aiPosition, Vector3 aiForward)
+    {
+        Vector3 doorPosition = door.transform.position;
+        Vector3 toAI = (aiPosition - doorPosition).normalized;
+        Vector3 crossProduct = Vector3.Cross(door.transform.forward, toAI);
         float directionModifier = (crossProduct.y > 0) ? 1 : -1;
         currentOpenRot = openRot * directionModifier;
     }
@@ -93,6 +127,28 @@ public class DoorController : MonoBehaviour
 
         float dotProductX = Vector3.Dot(door.transform.right, toPlayer);
         float dotProductZ = Vector3.Dot(door.transform.forward, toPlayer);
+
+        float directionModifier;
+
+        if (Mathf.Abs(dotProductX) > Mathf.Abs(dotProductZ))
+        {
+            directionModifier = (dotProductX > 0) ? 1 : -1;
+        }
+        else
+        {
+            directionModifier = (dotProductZ > 0) ? 1 : -1;
+        }
+
+        currentOpenRot = openRot * directionModifier;
+    }
+
+    void UseZDirectionToToggle(Vector3 aiPosition, Vector3 aiForward)
+    {
+        Vector3 doorPosition = door.transform.position;
+        Vector3 toAI = (aiPosition - doorPosition).normalized;
+
+        float dotProductX = Vector3.Dot(door.transform.right, toAI);
+        float dotProductZ = Vector3.Dot(door.transform.forward, toAI);
 
         float directionModifier;
 
