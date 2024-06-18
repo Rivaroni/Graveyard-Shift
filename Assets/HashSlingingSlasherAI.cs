@@ -18,12 +18,15 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public float patrolSpeed = 3.5f;
     public float chaseSpeed = 5.5f;
     public float wanderDuration = 2.0f; // Time spent wandering at each point
+    public float doorCheckRange = 2f; // Range for checking doors
+    public float doorInteractionCooldown = 2f; // Cooldown duration for door interactions
 
     private NavMeshAgent agent;
     private Transform player;
     private bool isChasing = false;
     private bool isSearching = false;
     private WanderArea currentWanderArea;
+    private bool canInteractWithDoor = true; // Flag to control door interaction
 
     void Start()
     {
@@ -42,6 +45,8 @@ public class HashSlingingSlasherAI : MonoBehaviour
         {
             CheckForPlayer();
         }
+
+        CheckForDoors();
     }
 
     private IEnumerator SearchRoutine()
@@ -135,5 +140,64 @@ public class HashSlingingSlasherAI : MonoBehaviour
             isChasing = false;
             StartCoroutine(SearchRoutine());
         }
+    }
+
+    private void CheckForDoors()
+    {
+        if (canInteractWithDoor)
+        {
+            Ray ray = new Ray(transform.position + Vector3.up * 0.5f, transform.forward);
+            RaycastHit hit;
+            if (Physics.Raycast(ray, out hit, doorCheckRange))
+            {
+                Debug.Log("Raycast hit: " + hit.collider.name);
+                if (hit.collider.TryGetComponent(out DoorController doorController))
+                {
+                    Debug.Log("Detected door: " + doorController.name);
+                    // Check if the door is in the path to the destination
+                    if (IsDoorInPath(doorController))
+                    {
+                        Debug.Log("Door is in path: " + doorController.name);
+                        StartCoroutine(InteractWithDoor(doorController));
+                    }
+                }
+            }
+        }
+    }
+
+    private bool IsDoorInPath(DoorController doorController)
+    {
+        NavMeshPath path = new NavMeshPath();
+        agent.CalculatePath(agent.destination, path);
+
+        foreach (Vector3 corner in path.corners)
+        {
+            if (Vector3.Distance(corner, doorController.transform.position) < agent.radius)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private IEnumerator InteractWithDoor(DoorController doorController)
+    {
+        canInteractWithDoor = false;
+        Debug.Log("Interacting with door: " + doorController.name);
+        doorController.Interact();
+        yield return new WaitForSeconds(doorInteractionCooldown);
+        canInteractWithDoor = true;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        // Draw chase range
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, chaseRange);
+
+        // Draw lose sight range
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, loseSightRange);
     }
 }
