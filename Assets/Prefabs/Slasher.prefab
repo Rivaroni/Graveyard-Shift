@@ -223,6 +223,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8153313529290581416}
   - {fileID: 1326774954534848773}
   m_Father: {fileID: 8255781432689963644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -598,7 +599,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7644253979509866337}
-  - {fileID: 8153313529290581416}
   m_Father: {fileID: 2562013800195487047}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3975388492268186009
@@ -788,7 +788,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minSearchDuration: 10
   maxSearchDuration: 15
-  chaseRange: 4
+  chaseRange: 3.5
   loseSightRange: 20
   patrolSpeed: 2
   chaseSpeed: 5
@@ -1014,13 +1014,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6820409468520478816}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.45280117, y: 0.38620344, z: -0.068878055, w: 0.80067086}
-  m_LocalPosition: {x: -0.059, y: 0.195, z: -0.1}
-  m_LocalScale: {x: 27.09604, y: 15.652891, z: 12.261508}
+  m_LocalRotation: {x: -0.7434403, y: 0.48001808, z: 0.24255227, w: 0.39755198}
+  m_LocalPosition: {x: 0.026196519, y: -0.5145014, z: 0.26875207}
+  m_LocalScale: {x: 27.096039, y: 15.652895, z: 12.261507}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 751557427388079848}
-  m_Father: {fileID: 6822994480842872072}
+  m_Father: {fileID: 6472717589512928462}
   m_LocalEulerAnglesHint: {x: -42.213, y: 66.812, z: -38.399}
 --- !u!33 &449703350055014095
 MeshFilter:

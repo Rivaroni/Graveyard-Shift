@@ -90,7 +90,7 @@ public class SlasherManager : MonoBehaviour
             if (Vector3.Distance(player.position, spawnPoint.position) > spawnRadius)
             {
                 currentSlasher = Instantiate(slasherPrefab, spawnPoint.position, spawnPoint.rotation);
-                Debug.Log($"Slasher spawned at {spawnPoint.position}");
+                Debug.Log($"Slasher spawned at {spawnPoint}");
                 StartCoroutine(DespawnSlasherAfterDelay());
                 return;
             }
