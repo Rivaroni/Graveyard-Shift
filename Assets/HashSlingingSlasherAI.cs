@@ -38,7 +38,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
         else
         {
-            Debug.LogError("NavMeshAgent is not on a NavMesh.");
+            Debug.LogError("NavMeshAgent is not on a NavMesh at Start.");
         }
     }
 
@@ -59,7 +59,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
         else
         {
-            Debug.LogError("NavMeshAgent is not on a NavMesh.");
+            Debug.LogError("NavMeshAgent is not on a NavMesh in Update.");
         }
     }
 
@@ -80,12 +80,16 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     agent.SetDestination(currentWanderArea.searchPoint.position);
                     Debug.Log("Setting destination to search point: " + currentWanderArea.searchPoint.position);
 
-                    while (agent.pathPending || agent.remainingDistance > 0.5f)
+                    while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f))
                     {
                         CheckForPlayer();
                         if (isChasing) yield break;
                         yield return null;
                     }
+                }
+                else
+                {
+                    Debug.LogError("NavMeshAgent is not on a NavMesh while setting destination.");
                 }
 
                 float searchDuration = Random.Range(minSearchDuration, maxSearchDuration);
@@ -113,11 +117,15 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 agent.SetDestination(wanderTarget);
                 Debug.Log("Wandering to new point: " + wanderTarget);
             }
+            else
+            {
+                Debug.LogError("NavMeshAgent is not on a NavMesh while setting wander target.");
+            }
 
             float wanderDuration = Random.Range(minWanderDuration, maxWanderDuration);
             float waitTimeBetweenPoints = Random.Range(minTimeBetweenWanderPoints, maxTimeBetweenWanderPoints);
 
-            while (agent.isOnNavMesh && (agent.pathPending || agent.remainingDistance > 0.5f))
+            while (agent.isOnNavMesh && (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f)))
             {
                 CheckForPlayer();
                 if (isChasing) yield break;
@@ -171,6 +179,10 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 Debug.Log("Player detected, starting chase.");
             }
         }
+        else
+        {
+            Debug.LogError("NavMeshAgent is not on a NavMesh while checking for player.");
+        }
     }
 
     private void ChasePlayer()
@@ -186,6 +198,10 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 Debug.Log("Lost sight of player, resuming search routine.");
                 StartCoroutine(SearchRoutine());
             }
+        }
+        else
+        {
+            Debug.LogError("NavMeshAgent is not on a NavMesh while chasing player.");
         }
     }
 
