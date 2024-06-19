@@ -217,14 +217,24 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         if (agent.isOnNavMesh)
         {
-            agent.SetDestination(player.position);
-            float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-            if (distanceToPlayer > loseSightRange)
+            NavMeshPath path = new NavMeshPath();
+            if (agent.CalculatePath(player.position, path) && path.status == NavMeshPathStatus.PathComplete)
             {
-                isChasing = false;
-                animator.SetBool("isRunning", false);
-                Debug.Log("Lost sight of player, resuming search routine.");
-                StartCoroutine(SearchRoutine());
+                // Use NavMesh to chase the player
+                agent.SetDestination(player.position);
+                float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+                if (distanceToPlayer > loseSightRange)
+                {
+                    isChasing = false;
+                    animator.SetBool("isRunning", false);
+                    Debug.Log("Lost sight of player, resuming search routine.");
+                    StartCoroutine(SearchRoutine());
+                }
+            }
+            else
+            {
+                // Direct movement towards the player if the NavMesh path is invalid
+                DirectChasePlayer();
             }
         }
         else
@@ -232,6 +242,35 @@ public class HashSlingingSlasherAI : MonoBehaviour
             Debug.LogError("NavMeshAgent is not on a NavMesh while chasing player.");
         }
     }
+
+    private void DirectChasePlayer()
+    {
+        // Stop the NavMeshAgent to take manual control
+        agent.isStopped = true;
+
+        // Calculate the direction to the player and move towards them
+        Vector3 directionToPlayer = (player.position - transform.position).normalized;
+        float step = chaseSpeed * Time.deltaTime; // Calculate the distance to move per frame
+
+        // Rotate the slasher to face the player
+        Quaternion lookRotation = Quaternion.LookRotation(directionToPlayer);
+        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * chaseSpeed);
+
+        // Move the slasher towards the player
+        transform.position = Vector3.MoveTowards(transform.position, player.position, step);
+
+        // Check the distance to the player
+        float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+        if (distanceToPlayer <= chaseRange)
+        {
+            // Re-enable the NavMeshAgent when back on the NavMesh
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = false;
+            }
+        }
+    }
+
 
     public void OpenDoor()
     {

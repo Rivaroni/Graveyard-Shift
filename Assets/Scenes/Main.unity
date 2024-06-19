@@ -4257,8 +4257,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objPrefabs:
   - {fileID: 6442947259271030978, guid: 2d29cfb714db44e99a9e919eb50b01d2, type: 3}
-  center: {x: 12.3, y: 5.52, z: 1.21}
-  size: {x: 0.56, y: 0.77, z: 3.89}
+  center: {x: 12.3, y: 5.52, z: 0.71}
+  size: {x: 0.56, y: 0.77, z: 2.75}
   groundLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -19877,7 +19877,7 @@ MonoBehaviour:
   CanHideDistanceWall: 0
   HideDistance: 1.5
   LayerMaskInt: 1
-  CroughKey: 306
+  CroughKey: 99
   characterController: {fileID: 0}
   moveDirection: {x: 0, y: 0, z: 0}
   isRunning: 0
@@ -65213,33 +65213,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1498674612}
     m_Modifications:
-    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
-      propertyPath: coneAngle
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
-      propertyPath: coneRange
-      value: 8.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
-      propertyPath: conePosition.y
-      value: 2.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
-      propertyPath: coneRotation.y
-      value: 80
-      objectReference: {fileID: 0}
-    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
-      propertyPath: loseSightRange
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 4681148006017958697, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_Name
       value: Slasher
       objectReference: {fileID: 0}
     - target: {fileID: 4681148006017958697, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6411764044322542698, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_LocalPosition.x

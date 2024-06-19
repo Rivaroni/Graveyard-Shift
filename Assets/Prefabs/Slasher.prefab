@@ -788,14 +788,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minSearchDuration: 10
   maxSearchDuration: 15
-  chaseRange: 3.5
-  loseSightRange: 15
+  chaseRange: 4
+  loseSightRange: 20
   patrolSpeed: 2
   chaseSpeed: 5
   minWanderDuration: 3
   maxWanderDuration: 4
   minTimeBetweenWanderPoints: 1
   maxTimeBetweenWanderPoints: 2
+  coneAngle: 60
+  coneRange: 8.5
+  conePosition: {x: 0, y: 2.01, z: 0}
+  coneRotation: {x: 0, y: 80, z: 0}
 --- !u!114 &2641841033590454703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -841,7 +845,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4681148006017958697}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 817f4904656b14464b59f11a5c5dd8b6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
