@@ -22,6 +22,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private WanderArea currentWanderArea;
     private DoorInteractionAI doorInteraction; // Reference to the DoorInteraction component
     private WanderAreaManager wanderAreaManager; // Reference to the WanderAreaManager
+    private Animator animator; // Reference to the Animator component
 
     void Start()
     {
@@ -29,7 +30,16 @@ public class HashSlingingSlasherAI : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").transform;
         doorInteraction = GetComponent<DoorInteractionAI>(); // Get the DoorInteraction component
         wanderAreaManager = GameObject.FindObjectOfType<WanderAreaManager>(); // Get the WanderAreaManager in the scene
-        StartCoroutine(SearchRoutine());
+        animator = GetComponent<Animator>(); // Get the Animator component
+
+        if (agent.isOnNavMesh)
+        {
+            StartCoroutine(SearchRoutine());
+        }
+        else
+        {
+            Debug.LogError("NavMeshAgent is not on a NavMesh.");
+        }
     }
 
     void Update()
@@ -44,6 +54,26 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
 
         doorInteraction.CheckForDoors(); // Check for doors in Update
+
+        // Update animation based on the agent's speed and status
+        if (isChasing)
+        {
+            animator.SetBool("isRunning", true);
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isLookingAround", false);
+        }
+        else if (isSearching || agent.velocity.magnitude > 0.1f)
+        {
+            animator.SetBool("isRunning", false);
+            animator.SetBool("isWalking", true);
+            animator.SetBool("isLookingAround", false);
+        }
+        else
+        {
+            animator.SetBool("isRunning", false);
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isLookingAround", true);
+        }
     }
 
     private IEnumerator SearchRoutine()
@@ -58,7 +88,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
                 if (agent.isOnNavMesh)
                 {
-                    agent.destination = currentWanderArea.searchPoint.position;
+                    agent.SetDestination(currentWanderArea.searchPoint.position);
 
                     while (agent.pathPending || agent.remainingDistance > 0.5f)
                     {
@@ -89,7 +119,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
             if (agent.isOnNavMesh)
             {
-                agent.destination = wanderTarget;
+                agent.SetDestination(wanderTarget);
             }
 
             float wanderDuration = Random.Range(minWanderDuration, maxWanderDuration);
@@ -106,7 +136,9 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
             // Randomly stop and look around
             agent.isStopped = true;
+            animator.SetBool("isLookingAround", true);
             yield return new WaitForSeconds(waitTimeBetweenPoints);
+            animator.SetBool("isLookingAround", false);
             agent.isStopped = false;
         }
     }
@@ -146,7 +178,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         if (agent.isOnNavMesh)
         {
-            agent.destination = player.position;
+            agent.SetDestination(player.position);
             float distanceToPlayer = Vector3.Distance(player.position, transform.position);
             if (distanceToPlayer > loseSightRange)
             {
@@ -154,6 +186,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 StartCoroutine(SearchRoutine());
             }
         }
+    }
+
+    public void OpenDoor()
+    {
+        // Trigger the door-opening animation
+        animator.SetTrigger("openDoor");
     }
 
     private void OnDrawGizmosSelected()

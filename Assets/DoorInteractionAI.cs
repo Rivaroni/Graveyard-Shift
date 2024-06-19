@@ -12,10 +12,12 @@ public class DoorInteractionAI : MonoBehaviour
 
     private NavMeshAgent agent;
     private Dictionary<DoorController, float> doorInteractionTimes; // Track interaction times for each door
+    private Animator animator;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        animator = GetComponent<Animator>();
         doorInteractionTimes = new Dictionary<DoorController, float>();
     }
 
@@ -61,6 +63,10 @@ public class DoorInteractionAI : MonoBehaviour
     {
         agent.isStopped = true; // Stop the agent
         yield return new WaitForSeconds(doorOpenWait);
+
+        // Trigger the door opening animation
+        animator.SetTrigger("openDoor");
+
         doorController.AIInteract(transform.position, transform.forward); // Use AIInteract method
         agent.isStopped = false; // Resume the agent
         StartCoroutine(AutoCloseDoor(doorController)); // Start the auto-close coroutine
