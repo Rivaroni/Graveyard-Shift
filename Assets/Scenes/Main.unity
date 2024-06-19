@@ -64924,6 +64924,10 @@ MonoBehaviour:
   maxWanderDuration: 2
   minTimeBetweenWanderPoints: 0.1
   maxTimeBetweenWanderPoints: 0.3
+  coneAngle: 45
+  coneRange: 10
+  conePosition: {x: 0, y: 0, z: 0}
+  coneRotation: {x: 0, y: 0, z: 0}
 --- !u!33 &6881262975104939773
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -65209,13 +65213,33 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1498674612}
     m_Modifications:
+    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
+      propertyPath: coneAngle
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
+      propertyPath: coneRange
+      value: 8.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
+      propertyPath: conePosition.y
+      value: 2.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
+      propertyPath: coneRotation.y
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 93555916879781915, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
+      propertyPath: loseSightRange
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4681148006017958697, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_Name
       value: Slasher
       objectReference: {fileID: 0}
     - target: {fileID: 4681148006017958697, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6411764044322542698, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_LocalPosition.x

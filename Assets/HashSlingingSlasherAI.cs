@@ -15,6 +15,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public float minTimeBetweenWanderPoints = 0.5f; // Minimum time between finding new wander points
     public float maxTimeBetweenWanderPoints = 1.5f; // Maximum time between finding new wander points
 
+    // Cone detection parameters
+    public float coneAngle = 45f; // Field of view angle
+    public float coneRange = 10f; // Range of the cone
+    public Vector3 conePosition;
+    public Vector3 coneRotation;
+
     private NavMeshAgent agent;
     private Transform player;
     private bool isChasing = false;
@@ -169,6 +175,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (agent.isOnNavMesh)
         {
             float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+
             if (distanceToPlayer <= chaseRange)
             {
                 isChasing = true;
@@ -176,13 +183,34 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 animator.SetBool("isRunning", true);
                 animator.SetBool("isWalking", false);
                 animator.SetBool("isLookingAround", false);
-                Debug.Log("Player detected, starting chase.");
+                Debug.Log("Player detected in chase range, starting chase.");
+            }
+            else if (IsPlayerInCone())
+            {
+                isChasing = true;
+                agent.speed = chaseSpeed;
+                animator.SetBool("isRunning", true);
+                animator.SetBool("isWalking", false);
+                animator.SetBool("isLookingAround", false);
+                Debug.Log("Player detected in cone range, starting chase.");
             }
         }
         else
         {
             Debug.LogError("NavMeshAgent is not on a NavMesh while checking for player.");
         }
+    }
+
+    private bool IsPlayerInCone()
+    {
+        Vector3 directionToPlayer = (player.position - transform.position).normalized;
+        float angleToPlayer = Vector3.Angle(transform.forward, directionToPlayer);
+
+        if (angleToPlayer < coneAngle / 2 && Vector3.Distance(transform.position, player.position) <= coneRange)
+        {
+            return true;
+        }
+        return false;
     }
 
     private void ChasePlayer()
@@ -221,5 +249,24 @@ public class HashSlingingSlasherAI : MonoBehaviour
         // Draw lose sight range
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, loseSightRange);
+
+        // Draw cone range
+        Gizmos.color = Color.yellow;
+        Vector3 coneWorldPosition = transform.position + conePosition;
+        Quaternion coneWorldRotation = Quaternion.Euler(coneRotation);
+
+        Vector3 coneDirection = coneWorldRotation * Vector3.forward * coneRange;
+        Quaternion leftRayRotation = Quaternion.AngleAxis(-coneAngle / 2, Vector3.up);
+        Quaternion rightRayRotation = Quaternion.AngleAxis(coneAngle / 2, Vector3.up);
+        Vector3 leftRayDirection = leftRayRotation * coneDirection;
+        Vector3 rightRayDirection = rightRayRotation * coneDirection;
+
+        Gizmos.DrawRay(coneWorldPosition, leftRayDirection);
+        Gizmos.DrawRay(coneWorldPosition, rightRayDirection);
+        Gizmos.DrawRay(coneWorldPosition, coneDirection);
+        Gizmos.DrawLine(coneWorldPosition + leftRayDirection, coneWorldPosition + coneDirection);
+        Gizmos.DrawLine(coneWorldPosition + rightRayDirection, coneWorldPosition + coneDirection);
     }
+
+
 }
