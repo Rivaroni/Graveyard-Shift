@@ -25,6 +25,8 @@ public class JumpscareHandler : MonoBehaviour
     private DoorInteractionAI doorInteractionAI; // Reference to the DoorInteractionAI script
     private SlasherManager slasherManager;
 
+    private bool isJumpscareActive = false;
+
     void Start()
     {
         InitializeReferences();
@@ -135,19 +137,15 @@ public class JumpscareHandler : MonoBehaviour
 
     public void TriggerJumpscare(Vector3 aiPosition)
     {
+        if (isJumpscareActive) return; // Ensure the jumpscare can only run once at a time
+        isJumpscareActive = true;
+
         if (slasherManager != null)
         {
             slasherManager.OnJumpscareStart();
         }
 
-        // Start the rotation coroutine
-        StartCoroutine(RotateAndTrigger(aiPosition));
-    }
-
-    private IEnumerator RotateAndTrigger(Vector3 aiPosition)
-    {
-        // Now proceed with the jumpscare logic
-        // Deactivate the AI immediately
+        // Hide the original slasher model and disable its AI
         if (aiCollider != null)
         {
             aiCollider.enabled = false;
@@ -157,6 +155,41 @@ public class JumpscareHandler : MonoBehaviour
             modelMesh.SetActive(false);
         }
 
+        // Calculate the final rotation of the jumpscare camera
+        Vector3 directionToAI = aiPosition - jumpscareCamera.transform.position;
+        directionToAI.y = 0; // Ensure rotation only on the Y-axis
+        Quaternion targetRotation = Quaternion.LookRotation(directionToAI);
+
+        // Set the jumpscare slasher position and rotation based on the final camera orientation
+        if (jumpscareSlasher != null)
+        {
+            Vector3 spawnPosition = jumpscareCamera.transform.position + targetRotation * Vector3.forward * Mathf.Abs(slasherSpawnOffset.z);
+            spawnPosition.y = 5; // Set Y position to 5
+
+            jumpscareSlasher.transform.position = spawnPosition;
+
+            // Ensure the JumpscareSlasher faces the camera
+            jumpscareSlasher.transform.LookAt(jumpscareCamera.transform.position);
+            Vector3 slasherRotation = jumpscareSlasher.transform.eulerAngles;
+            slasherRotation.x = slasherSpawnRotation.x;
+            slasherRotation.z = slasherSpawnRotation.z;
+            jumpscareSlasher.transform.eulerAngles = slasherRotation;
+
+            jumpscareSlasher.SetActive(true);
+
+            // Disable the DoorInteractionAI script
+            if (doorInteractionAI != null)
+            {
+                doorInteractionAI.enabled = false;
+            }
+        }
+
+        // Start the rotation coroutine
+        StartCoroutine(RotateAndTrigger(aiPosition));
+    }
+
+    private IEnumerator RotateAndTrigger(Vector3 aiPosition)
+    {
         // Position and rotate the jumpscare camera
         jumpscareCamera.transform.position = mainCamera.transform.position;
         jumpscareCamera.transform.rotation = mainCamera.transform.rotation;
@@ -219,34 +252,19 @@ public class JumpscareHandler : MonoBehaviour
             motionBlur.enabled.value = false;
         }
 
-        // Move the JumpscareSlasher to the center of the camera's forward direction with the specified offset and rotation
-        if (jumpscareSlasher != null)
-        {
-            Vector3 spawnPosition = jumpscareCamera.transform.position + jumpscareCamera.transform.forward * Mathf.Abs(slasherSpawnOffset.z);
-            spawnPosition.y = 5; // Set Y position to 5
-
-            jumpscareSlasher.transform.position = spawnPosition;
-
-            // Ensure the JumpscareSlasher faces the camera
-            jumpscareSlasher.transform.LookAt(jumpscareCamera.transform.position);
-            Vector3 slasherRotation = jumpscareSlasher.transform.eulerAngles;
-            slasherRotation.x = slasherSpawnRotation.x;
-            slasherRotation.z = slasherSpawnRotation.z;
-            jumpscareSlasher.transform.eulerAngles = slasherRotation;
-
-            jumpscareSlasher.SetActive(true);
-
-            // Disable the DoorInteractionAI script
-            if (doorInteractionAI != null)
-            {
-                doorInteractionAI.enabled = false;
-            }
-        }
-
         // Trigger continuous camera shake after rotation is complete
         StartContinuousShake();
 
         Debug.Log("Jumpscare triggered!");
+
+        yield return new WaitForSeconds(5.0f); // Adjust the duration of the jumpscare as needed
+
+        if (slasherManager != null)
+        {
+            slasherManager.OnJumpscareEnd();
+        }
+
+        isJumpscareActive = false;
     }
 
     private void StartContinuousShake()
