@@ -6,11 +6,13 @@ public class GameManager : MonoBehaviour
     public PowerOutageEventManager powerOutageEventManager;
     public GameTimer gameTimer;
     public SlasherManager slasherManager;
+    public CanvasGroup canvasGroup; // Reference to the CanvasGroup you want to fade in
 
     public float minTimeBetweenEvents = 120f; // 2 minutes in seconds
     public float maxTimeBetweenEvents = 360f; // 6 minutes in seconds
     public int minEventCount = 1;
     public int maxEventCount = 3;
+    public float fadeDuration = 0.5f; // Duration of the fade-in effect
 
     private int currentEventCount = 0;
     private int targetEventCount;
@@ -54,5 +56,25 @@ public class GameManager : MonoBehaviour
     {
         currentEventCount++;
         isEventRunning = false;
+    }
+
+    public void TriggerCanvasFadeIn()
+    {
+        StartCoroutine(FadeCanvasGroupAlpha(1));
+    }
+
+    private IEnumerator FadeCanvasGroupAlpha(float targetAlpha)
+    {
+        float startAlpha = canvasGroup.alpha;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < fadeDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsedTime / fadeDuration);
+            yield return null;
+        }
+
+        canvasGroup.alpha = targetAlpha;
     }
 }

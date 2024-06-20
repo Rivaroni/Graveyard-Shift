@@ -24,6 +24,7 @@ public class JumpscareHandler : MonoBehaviour
 
     private DoorInteractionAI doorInteractionAI; // Reference to the DoorInteractionAI script
     private SlasherManager slasherManager;
+    private GameManager gameManager;
 
     private bool isJumpscareActive = false;
 
@@ -112,8 +113,7 @@ public class JumpscareHandler : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("disabling motion blur");
-                    motionBlur.enabled.value = false; // Disable motion blur at start
+                    motionBlur.enabled.value = false; // Disable motion blur at the start
                 }
             }
             else
@@ -137,6 +137,13 @@ public class JumpscareHandler : MonoBehaviour
         if (slasherManager != null)
         {
             slasherManager.OnJumpscareEnd();
+        }
+
+        // Find the GameManager
+        gameManager = FindObjectOfType<GameManager>();
+        if (gameManager == null)
+        {
+            Debug.LogError("GameManager not found in the scene.");
         }
     }
 
@@ -169,7 +176,7 @@ public class JumpscareHandler : MonoBehaviour
         if (jumpscareSlasher != null)
         {
             Vector3 spawnPosition = jumpscareCamera.transform.position + targetRotation * Vector3.forward * Mathf.Abs(slasherSpawnOffset.z);
-            spawnPosition.y = 4.9f; // Set Y position to 5
+            spawnPosition.y = 5; // Set Y position to 5
 
             jumpscareSlasher.transform.position = spawnPosition;
 
@@ -208,6 +215,7 @@ public class JumpscareHandler : MonoBehaviour
         {
             motionBlur.enabled.value = true;
         }
+
         // Disable player movement
         if (playerController != null)
         {
@@ -239,24 +247,22 @@ public class JumpscareHandler : MonoBehaviour
         directionToAI.y = 0; // Ensure rotation only on the Y-axis
         Quaternion targetRotation = Quaternion.LookRotation(directionToAI);
 
-        // Add FOV zoom-in effect
-        float initialFOV = jumpscareCamera.fieldOfView;
-        float targetFOV = initialFOV / 1.5f; // Adjust the target FOV for zoom effect
-        float zoomDuration = 0.25f; // Duration of the zoom effect
-
         float rotationDuration = 0.2f;
         Quaternion initialRotation = jumpscareCamera.transform.rotation;
         float elapsedTime = 0f;
 
+        // Zoom in the camera FOV
+        float initialFOV = jumpscareCamera.fieldOfView;
+        float targetFOV = 45f; // Adjust this value as needed
         while (elapsedTime < rotationDuration)
         {
             jumpscareCamera.transform.rotation = Quaternion.Lerp(initialRotation, targetRotation, elapsedTime / rotationDuration);
-            jumpscareCamera.fieldOfView = Mathf.Lerp(initialFOV, targetFOV, elapsedTime / zoomDuration); // Zoom effect
+            jumpscareCamera.fieldOfView = Mathf.Lerp(initialFOV, targetFOV, elapsedTime / rotationDuration);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
         jumpscareCamera.transform.rotation = targetRotation;
-        jumpscareCamera.fieldOfView = targetFOV; // Ensure FOV is set to the target value
+        jumpscareCamera.fieldOfView = targetFOV;
 
         // Disable motion blur after the rotation is complete
         if (motionBlur != null)
@@ -269,7 +275,7 @@ public class JumpscareHandler : MonoBehaviour
 
         Debug.Log("Jumpscare triggered!");
 
-        yield return new WaitForSeconds(5.0f); // Adjust the duration of the jumpscare as needed
+        yield return new WaitForSeconds(1f); // Adjust the duration of the jumpscare as needed
 
         if (slasherManager != null)
         {
@@ -277,6 +283,15 @@ public class JumpscareHandler : MonoBehaviour
         }
 
         isJumpscareActive = false;
+
+        // Reset camera FOV
+        jumpscareCamera.fieldOfView = initialFOV;
+
+        // Trigger the canvas fade in
+        if (gameManager != null)
+        {
+            gameManager.TriggerCanvasFadeIn();
+        }
     }
 
     private void StartContinuousShake()
