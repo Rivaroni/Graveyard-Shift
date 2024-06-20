@@ -30,6 +30,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private WanderAreaManager wanderAreaManager; // Reference to the WanderAreaManager
     private Animator animator; // Reference to the Animator component
 
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -222,6 +223,11 @@ public class HashSlingingSlasherAI : MonoBehaviour
             {
                 // Use NavMesh to chase the player
                 agent.SetDestination(player.position);
+                agent.speed = chaseSpeed;
+                animator.SetBool("isRunning", true);
+                animator.SetBool("isWalking", false);
+                animator.SetBool("isLookingAround", false);
+
                 float distanceToPlayer = Vector3.Distance(player.position, transform.position);
                 if (distanceToPlayer > loseSightRange)
                 {
@@ -240,13 +246,18 @@ public class HashSlingingSlasherAI : MonoBehaviour
         else
         {
             Debug.LogError("NavMeshAgent is not on a NavMesh while chasing player.");
+            DirectChasePlayer(); // Fallback to direct chase if not on NavMesh
         }
     }
 
+
     private void DirectChasePlayer()
     {
-        // Stop the NavMeshAgent to take manual control
-        agent.isStopped = true;
+        // Set the speed and animation for chasing
+        agent.speed = chaseSpeed;
+        animator.SetBool("isRunning", true);
+        animator.SetBool("isWalking", false);
+        animator.SetBool("isLookingAround", false);
 
         // Calculate the direction to the player and move towards them
         Vector3 directionToPlayer = (player.position - transform.position).normalized;
@@ -259,6 +270,19 @@ public class HashSlingingSlasherAI : MonoBehaviour
         // Move the slasher towards the player
         transform.position = Vector3.MoveTowards(transform.position, player.position, step);
 
+        // Continuously check for the nearest NavMesh point
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
+        {
+            // If a NavMesh point is found, re-enable the NavMeshAgent
+            agent.Warp(hit.position);
+            agent.isStopped = false;
+        }
+        else
+        {
+            Debug.LogWarning("No NavMesh point found near the AI.");
+        }
+
         // Check the distance to the player
         float distanceToPlayer = Vector3.Distance(player.position, transform.position);
         if (distanceToPlayer <= chaseRange)
@@ -270,6 +294,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
             }
         }
     }
+
 
 
     public void OpenDoor()
