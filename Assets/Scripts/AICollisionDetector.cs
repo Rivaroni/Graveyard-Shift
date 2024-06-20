@@ -7,6 +7,7 @@ public class AICollisionDetector : MonoBehaviour
     private bool jumpscareTriggered = false;
     public JumpscareHandler jumpscareHandler; // Reference to the JumpscareHandler
     private GameTimer gameTimer;
+    public LayerMask obstacleLayer; // LayerMask to specify which layers count as obstacles
 
     void Start()
     {
@@ -22,8 +23,25 @@ public class AICollisionDetector : MonoBehaviour
     {
         if (!jumpscareTriggered && Vector3.Distance(transform.position, player.position) <= jumpscareRange)
         {
-            TriggerJumpscare();
+            if (IsClearLineOfSight())
+            {
+                TriggerJumpscare();
+            }
         }
+    }
+
+    bool IsClearLineOfSight()
+    {
+        Vector3 directionToPlayer = (player.position - transform.position).normalized;
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+
+        // Perform a raycast to check for obstacles
+        if (Physics.Raycast(transform.position, directionToPlayer, distanceToPlayer, obstacleLayer))
+        {
+            return false; // There is an obstacle in the way
+        }
+
+        return true; // No obstacle in the way
     }
 
     void TriggerJumpscare()

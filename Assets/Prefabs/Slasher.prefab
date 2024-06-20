@@ -901,6 +901,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   jumpscareRange: 2
   jumpscareHandler: {fileID: -859342578027805771}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!1 &4698622165478458707
 GameObject:
   m_ObjectHideFlags: 0
