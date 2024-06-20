@@ -26,9 +26,9 @@ public class ItemSoundEmitter : MonoBehaviour
     {
         if (hasBeenThrown)
         {
-            Debug.Log($"Item dropped: Emitting sound at {transform.position} with radius {dropSoundRadius} and alert level {dropAlertLevel}");
             SoundEventSystem.Instance.GenerateSound(transform.position, dropSoundRadius, dropAlertLevel);
             hasBeenThrown = false; // Reset after sound generation
         }
     }
+
 }

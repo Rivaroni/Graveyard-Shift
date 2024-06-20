@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2788260689263952437}
   - component: {fileID: 91186994054081600}
   - component: {fileID: 3242692823513478734}
+  - component: {fileID: -4448252043349929524}
   m_Layer: 0
   m_Name: SodaNoLid
   m_TagString: TableTrash
@@ -150,6 +151,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &-4448252043349929524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3807842676819009968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 8
+  dropAlertLevel: 1.5
 --- !u!1 &6581742271951955007
 GameObject:
   m_ObjectHideFlags: 0

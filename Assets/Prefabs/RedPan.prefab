@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 9209649316753992646}
   - component: {fileID: 6171537965705003813}
   - component: {fileID: 1809917463298480670}
+  - component: {fileID: 6110455160367621994}
   m_Layer: 0
   m_Name: RedPan
   m_TagString: Red
@@ -146,3 +147,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3482592, y: 0.62312114, z: 0.03043947}
   m_Center: {x: -0.00000023841858, y: -0.11380961, z: 0.0005093347}
+--- !u!114 &6110455160367621994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8339256021504150592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 8
+  dropAlertLevel: 1.5

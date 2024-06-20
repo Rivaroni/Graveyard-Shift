@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 6805241169070639718}
   - component: {fileID: 334329704220307744}
   - component: {fileID: 8059204241933856489}
+  - component: {fileID: -8481134152762837052}
   m_Layer: 0
   m_Name: Formula
   m_TagString: Safe
@@ -183,6 +184,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &-8481134152762837052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3041984799295256657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 8
+  dropAlertLevel: 1.5
 --- !u!1 &5431797616083084571
 GameObject:
   m_ObjectHideFlags: 0

@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 1824983183631833761}
   - component: {fileID: 3610777059751775931}
   - component: {fileID: 7877298132186869043}
+  - component: {fileID: 8284454093720243676}
   m_Layer: 9
   m_Name: GarbageBag1Pivot
   m_TagString: Trash
@@ -180,3 +181,17 @@ CapsuleCollider:
   m_Height: 0.5798727
   m_Direction: 2
   m_Center: {x: 0.019613754, y: -0.008178999, z: 0.06912513}
+--- !u!114 &8284454093720243676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257986795551894807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 8
+  dropAlertLevel: 1.5

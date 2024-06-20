@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 638542173026995283}
   - component: {fileID: 5743339682475987746}
   - component: {fileID: 577530607369416251}
+  - component: {fileID: 8079109598010120112}
   m_Layer: 9
   m_Name: BluePan
   m_TagString: Blue
@@ -146,3 +147,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.25385177, y: 0.45420295, z: 0.022188198}
   m_Center: {x: -0.000000014901161, y: -0.082957946, z: 0.000367824}
+--- !u!114 &8079109598010120112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3541455560923537837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 8
+  dropAlertLevel: 1.5

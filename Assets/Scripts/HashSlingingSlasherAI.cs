@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using DG.Tweening;
 
 public class HashSlingingSlasherAI : MonoBehaviour
 {
@@ -44,6 +45,9 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public int minSoundsToInvestigate = 2; // Minimum number of sounds needed to trigger an investigation
     public int maxSoundsToInvestigate = 5; // Maximum number of sounds needed to trigger an investigation
     public float soundResetTime = 5f; // Time after which sound count is reset
+    private float lastSoundResponseTime = -Mathf.Infinity;
+    public float soundResponseCooldownMin = 30f; // Minimum cooldown time in seconds
+    public float soundResponseCooldownMax = 45f; // Maximum cooldown time in seconds
 
 
     void Start()
@@ -258,7 +262,25 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 isChasing = false;
                 animator.SetBool("isRunning", false);
                 Debug.Log("Player is hidden and safe, resuming search routine.");
-                StartCoroutine(SearchRoutine());
+
+                // 60% chance to wander around the hiding spot
+                if (Random.value < 0.6f)
+                {
+                    Transform closestWanderPoint = GetClosestWanderAreaPoint(player.position);
+                    if (closestWanderPoint != null)
+                    {
+                        agent.SetDestination(closestWanderPoint.position);
+                        animator.SetBool("isWalking", true);
+                        animator.SetBool("isLookingAround", false);
+                        agent.speed = patrolSpeed;
+                        Debug.Log("Wandering around player's hiding spot.");
+                        StartCoroutine(ResumeSearchAfterDelay(Random.Range(minWanderDuration, maxWanderDuration)));
+                    }
+                }
+                else
+                {
+                    StartCoroutine(SearchRoutine());
+                }
             }
             else
             {
@@ -302,7 +324,11 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
-
+    private IEnumerator ResumeSearchAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        StartCoroutine(SearchRoutine());
+    }
 
 
     private void DirectChasePlayer()
@@ -349,6 +375,83 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
+    private Transform GetClosestWanderAreaPoint(Vector3 position)
+    {
+        float closestDistance = Mathf.Infinity;
+        Transform closestPoint = null;
+
+        foreach (WanderArea wanderArea in wanderAreaManager.wanderAreas)
+        {
+            float distance = Vector3.Distance(position, wanderArea.searchPoint.position);
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestPoint = wanderArea.searchPoint;
+            }
+        }
+
+        return closestPoint;
+    }
+
+
+    private IEnumerator LookTowardsSound(Vector3 soundPosition)
+    {
+        // Calculate direction to the sound on the Y-axis only
+        Vector3 directionToSound = (soundPosition - transform.position).normalized;
+        directionToSound.y = 0; // Lock the Y-axis rotation
+        Quaternion lookRotation = Quaternion.LookRotation(directionToSound);
+        float lookDuration = 2f; // Duration to look towards the sound
+
+        // Temporarily stop the agent from moving
+        agent.isStopped = true;
+        agent.updateRotation = false; // Prevent the agent from rotating automatically
+
+        // Use DOTween to smoothly rotate towards the sound on the Y-axis
+        transform.DORotateQuaternion(lookRotation, lookDuration).OnComplete(() =>
+        {
+            // Resume the agent's movement after the rotation is complete
+            agent.isStopped = false;
+            agent.updateRotation = true; // Allow the agent to control its rotation again
+
+            Debug.Log("Finished looking towards sound.");
+        });
+
+        // Wait for the rotation to complete
+        yield return new WaitForSeconds(lookDuration);
+    }
+
+    private IEnumerator InvestigateSound()
+    {
+        investigatingSound = true;
+        agent.SetDestination(lastHeardSoundPosition);
+        agent.speed = patrolSpeed;
+        animator.SetBool("isWalking", true);
+        animator.SetBool("isRunning", false);
+        animator.SetBool("isLookingAround", false);
+
+        while (agent.pathPending || agent.remainingDistance > 0.5f)
+        {
+            yield return null;
+        }
+
+        animator.SetBool("isWalking", false); // Stop walking animation
+        animator.SetBool("isLookingAround", true); // Set looking around animation
+
+        yield return StartCoroutine(LookTowardsSound(lastHeardSoundPosition));
+
+        yield return new WaitForSeconds(Random.Range(minWanderDuration, maxWanderDuration)); // Look around for a random duration
+
+        animator.SetBool("isLookingAround", false); // Stop looking around animation
+
+        investigatingSound = false;
+        soundCount = 0; // Reset sound count after investigating
+        lastHeardAlertLevel = 0; // Reset the alert level after investigating
+        soundsToInvestigate = Random.Range(minSoundsToInvestigate, maxSoundsToInvestigate); // Randomize for next investigation
+
+        StartCoroutine(SearchRoutine()); // Resume the search routine
+    }
+
+
     public void OnSoundHeard(Vector3 soundPosition, float radius, float alertLevel)
     {
         float distanceToSound = Vector3.Distance(transform.position, soundPosition);
@@ -356,6 +459,13 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (distanceToSound > radius)
         {
             // Sound is out of range, ignore it
+            return;
+        }
+
+        if (Time.time < lastSoundResponseTime + Random.Range(soundResponseCooldownMin, soundResponseCooldownMax))
+        {
+            // Still in cooldown period, ignore the sound
+            Debug.Log("AI is still in cooldown period, ignoring the sound.");
             return;
         }
 
@@ -367,6 +477,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
             animator.SetBool("isRunning", true);
             animator.SetBool("isWalking", false);
             animator.SetBool("isLookingAround", false);
+            lastSoundResponseTime = Time.time; // Update the last response time
             Debug.Log("High alert sound detected, chasing towards sound.");
         }
         else if (alertLevel >= 1f) // Medium alert level, track sound events
@@ -382,62 +493,26 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 {
                     StopCoroutine(SearchRoutine());
                     StartCoroutine(InvestigateSound());
+                    lastSoundResponseTime = Time.time; // Update the last response time
                     Debug.Log("Medium alert sound detected, investigating.");
                 }
-                else
+                else if (!isChasing) // Only look towards the sound if not chasing
                 {
                     StartCoroutine(LookTowardsSound(soundPosition));
+                    lastSoundResponseTime = Time.time; // Update the last response time
                     Debug.Log("Medium alert sound detected, looking towards sound.");
                 }
             }
         }
-        else // Low alert level, just look towards the sound
+        else if (!isChasing) // Low alert level, just look towards the sound if not chasing
         {
             StartCoroutine(LookTowardsSound(soundPosition));
+            lastSoundResponseTime = Time.time; // Update the last response time
             Debug.Log("Low alert sound detected, looking towards sound.");
         }
     }
 
 
-
-    private IEnumerator InvestigateSound()
-    {
-        investigatingSound = true;
-        agent.SetDestination(lastHeardSoundPosition);
-        agent.speed = patrolSpeed;
-        animator.SetBool("isWalking", true);
-        animator.SetBool("isRunning", false);
-
-        while (agent.pathPending || agent.remainingDistance > 0.5f)
-        {
-            yield return null;
-        }
-
-        yield return StartCoroutine(LookTowardsSound(lastHeardSoundPosition));
-        investigatingSound = false;
-        soundCount = 0; // Reset sound count after investigating
-        lastHeardAlertLevel = 0; // Reset the alert level after investigating
-        soundsToInvestigate = Random.Range(minSoundsToInvestigate, maxSoundsToInvestigate); // Randomize for next investigation
-        StartCoroutine(SearchRoutine()); // Resume the search routine
-    }
-
-
-    private IEnumerator LookTowardsSound(Vector3 soundPosition)
-    {
-        Vector3 directionToSound = (soundPosition - transform.position).normalized;
-        Quaternion lookRotation = Quaternion.LookRotation(directionToSound);
-        float elapsedTime = 0f;
-        float lookDuration = 2f; // Duration to look towards the sound
-
-        while (elapsedTime < lookDuration)
-        {
-            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, (elapsedTime / lookDuration));
-            elapsedTime += Time.deltaTime;
-            yield return null;
-        }
-
-        Debug.Log("Finished looking towards sound.");
-    }
 
     public void OpenDoor()
     {

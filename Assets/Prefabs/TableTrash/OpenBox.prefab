@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7253958911708465211}
   - component: {fileID: 3859559156992146583}
   - component: {fileID: 279369185320451292}
+  - component: {fileID: -6873937538477562774}
   m_Layer: 0
   m_Name: OpenBox
   m_TagString: TableTrash
@@ -146,3 +147,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &-6873937538477562774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7772356307924269866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 8
+  dropAlertLevel: 1.5

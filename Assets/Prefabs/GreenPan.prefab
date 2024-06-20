@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3257288552893580668}
   - component: {fileID: 3794624936136997161}
   - component: {fileID: 359733493130423882}
+  - component: {fileID: -6642245016454149866}
   m_Layer: 9
   m_Name: GreenPan
   m_TagString: Green
@@ -146,3 +147,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.28803742, y: 0.5205505, z: 0.031611603}
   m_Center: {x: 0.000000029802322, y: -0.09153932, z: -0.0028003845}
+--- !u!114 &-6642245016454149866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8165341851402669058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 8
+  dropAlertLevel: 1.5

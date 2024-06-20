@@ -20153,7 +20153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   walkSoundRadius: 4
   walkAlertLevel: 1
-  runSoundRadius: 8
+  runSoundRadius: 7
   runAlertLevel: 2
   crouchSoundRadius: 2
   crouchAlertLevel: 0.5
@@ -65048,6 +65048,8 @@ MonoBehaviour:
   minSoundsToInvestigate: 2
   maxSoundsToInvestigate: 5
   soundResetTime: 5
+  soundResponseCooldownMin: 30
+  soundResponseCooldownMax: 45
 --- !u!33 &6881262975104939773
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -65343,7 +65345,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6411764044322542698, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -37.62
+      value: -12.51
       objectReference: {fileID: 0}
     - target: {fileID: 6411764044322542698, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_LocalPosition.y
@@ -65351,7 +65353,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6411764044322542698, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.8
+      value: -15.44
       objectReference: {fileID: 0}
     - target: {fileID: 6411764044322542698, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
       propertyPath: m_LocalRotation.w
