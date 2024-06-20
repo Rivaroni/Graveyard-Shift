@@ -277,13 +277,6 @@ public class JumpscareHandler : MonoBehaviour
 
         yield return new WaitForSeconds(1.2f); // Adjust the duration of the jumpscare as needed
 
-        if (slasherManager != null)
-        {
-            slasherManager.OnJumpscareEnd();
-        }
-
-        isJumpscareActive = false;
-
         // Trigger the canvas fade in
         if (gameManager != null)
         {

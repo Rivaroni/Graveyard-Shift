@@ -49,6 +49,8 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public float soundResponseCooldownMin = 30f; // Minimum cooldown time in seconds
     public float soundResponseCooldownMax = 45f; // Maximum cooldown time in seconds
 
+    public float edgeOffset = 5.0f; // Distance away from the edges
+
 
     void Start()
     {
@@ -198,14 +200,15 @@ public class HashSlingingSlasherAI : MonoBehaviour
         do
         {
             randomPoint = new Vector3(
-                Random.Range(wanderCollider.bounds.min.x, wanderCollider.bounds.max.x),
+                Random.Range(wanderCollider.bounds.min.x + edgeOffset, wanderCollider.bounds.max.x - edgeOffset),
                 wanderCollider.bounds.center.y,
-                Random.Range(wanderCollider.bounds.min.z, wanderCollider.bounds.max.z)
+                Random.Range(wanderCollider.bounds.min.z + edgeOffset, wanderCollider.bounds.max.z - edgeOffset)
             );
         } while (!wanderCollider.bounds.Contains(randomPoint) || randomPoint == lastPoint);
 
         return randomPoint;
     }
+
 
     private bool IsPlayerInCone()
     {
