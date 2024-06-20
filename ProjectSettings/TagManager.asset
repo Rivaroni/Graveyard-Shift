@@ -15,6 +15,9 @@ TagManager:
   - Red
   - Blue
   - Green
+  - Main
+  - Jumpscare
+  - PlayerHUD
   layers:
   - Default
   - TransparentFX

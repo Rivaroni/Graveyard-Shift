@@ -284,5 +284,18 @@ namespace EvolveGames
                 body.AddForce(pushDirection * pushForce, ForceMode.Impulse);
             }
         }
+
+        public void DisableMovement()
+        {
+            canMove = false;
+            canWalk = false;
+        }
+
+        public void EnableMovement()
+        {
+            canMove = true;
+            canWalk = true;
+        }
+
     }
 }
