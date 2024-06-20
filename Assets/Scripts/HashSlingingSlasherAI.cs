@@ -285,7 +285,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
             else
             {
                 Debug.Log("Player is hiding but not safe, initiating jumpscare.");
-                jumpscareHandler.TriggerJumpscare();
+                jumpscareHandler.TriggerJumpscare(transform.position);
             }
             return;
         }
@@ -465,7 +465,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (Time.time < lastSoundResponseTime + Random.Range(soundResponseCooldownMin, soundResponseCooldownMax))
         {
             // Still in cooldown period, ignore the sound
-            Debug.Log("AI is still in cooldown period, ignoring the sound.");
             return;
         }
 
@@ -478,7 +477,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
             animator.SetBool("isWalking", false);
             animator.SetBool("isLookingAround", false);
             lastSoundResponseTime = Time.time; // Update the last response time
-            Debug.Log("High alert sound detected, chasing towards sound.");
         }
         else if (alertLevel >= 1f) // Medium alert level, track sound events
         {
@@ -494,13 +492,11 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     StopCoroutine(SearchRoutine());
                     StartCoroutine(InvestigateSound());
                     lastSoundResponseTime = Time.time; // Update the last response time
-                    Debug.Log("Medium alert sound detected, investigating.");
                 }
                 else if (!isChasing) // Only look towards the sound if not chasing
                 {
                     StartCoroutine(LookTowardsSound(soundPosition));
                     lastSoundResponseTime = Time.time; // Update the last response time
-                    Debug.Log("Medium alert sound detected, looking towards sound.");
                 }
             }
         }
@@ -508,7 +504,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
         {
             StartCoroutine(LookTowardsSound(soundPosition));
             lastSoundResponseTime = Time.time; // Update the last response time
-            Debug.Log("Low alert sound detected, looking towards sound.");
         }
     }
 

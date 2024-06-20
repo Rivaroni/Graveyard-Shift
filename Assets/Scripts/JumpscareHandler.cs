@@ -1,6 +1,8 @@
 using EvolveGames;
 using UnityEngine;
-using DG.Tweening;
+using EZCameraShake; // Ensure you have EZ Camera Shake plugin imported
+using UnityEngine.Rendering.PostProcessing; // Ensure you have the Post-Processing stack imported;
+using System.Collections;
 
 public class JumpscareHandler : MonoBehaviour
 {
@@ -12,7 +14,9 @@ public class JumpscareHandler : MonoBehaviour
     private PlayerController playerController; // Reference to the PlayerController script
     public Collider aiCollider; // Reference to the AI's collider
     private GameObject playerHUD; // Reference to the player's HUD
-    public Transform aiTransform; // Reference to the AI's transform
+    private CameraShakeInstance shakeInstance; // Reference to the continuous shake instance
+    private PostProcessVolume postProcessVolume; // Reference to the Post-Processing Volume
+    private MotionBlur motionBlur;
 
     void Start()
     {
@@ -68,15 +72,40 @@ public class JumpscareHandler : MonoBehaviour
             Debug.LogError("AI collider not assigned. Please assign the AI's collider in the inspector.");
         }
 
-        // Ensure the AI's transform is assigned
-        if (aiTransform == null)
+        // Find the Post-Processing Volume by tag
+        GameObject ppObject = GameObject.FindGameObjectWithTag("PP");
+        if (ppObject != null)
         {
-            Debug.LogError("AI transform not assigned. Please assign the AI's transform in the inspector.");
+            postProcessVolume = ppObject.GetComponent<PostProcessVolume>();
+            if (postProcessVolume != null)
+            {
+                postProcessVolume.profile.TryGetSettings(out motionBlur);
+                if (motionBlur == null)
+                {
+                    Debug.LogError("Motion Blur effect not found in the Post-Processing Volume.");
+                }
+            }
+            else
+            {
+                Debug.LogError("Post-Processing Volume component not found on the object with the 'PP' tag.");
+            }
+        }
+        else
+        {
+            Debug.LogError("Post-Processing Volume object with the 'PP' tag not found.");
         }
     }
 
-    public void TriggerJumpscare()
+    public void TriggerJumpscare(Vector3 aiPosition)
     {
+        // Start the rotation coroutine
+        StartCoroutine(RotateAndTrigger(aiPosition));
+    }
+
+    private IEnumerator RotateAndTrigger(Vector3 aiPosition)
+    {
+
+        // Now proceed with the jumpscare logic
         // Deactivate the AI immediately
         if (aiCollider != null)
         {
@@ -87,6 +116,19 @@ public class JumpscareHandler : MonoBehaviour
             modelMesh.SetActive(false);
         }
 
+        // Position and rotate the jumpscare camera
+        jumpscareCamera.transform.position = mainCamera.transform.position;
+        jumpscareCamera.transform.rotation = mainCamera.transform.rotation;
+
+        // Enable the jumpscare camera and disable the main camera
+        mainCamera.gameObject.SetActive(false);
+        jumpscareCamera.gameObject.SetActive(true);
+
+        // Enable motion blur
+        if (motionBlur != null)
+        {
+            motionBlur.enabled.value = true;
+        }
         // Disable player movement
         if (playerController != null)
         {
@@ -113,27 +155,49 @@ public class JumpscareHandler : MonoBehaviour
             Debug.LogError("SpongebobModel not assigned or not found.");
         }
 
-        // Position and rotate the jumpscare camera
-        jumpscareCamera.transform.position = mainCamera.transform.position;
-        jumpscareCamera.transform.rotation = mainCamera.transform.rotation;
-
-        // Enable the jumpscare camera and disable the main camera
-        mainCamera.gameObject.SetActive(false);
-        jumpscareCamera.gameObject.SetActive(true);
-
-        // Smoothly rotate the jumpscare camera to face the AI's position on the Y-axis only
-        Vector3 directionToAI = new Vector3(aiTransform.position.x, jumpscareCamera.transform.position.y, aiTransform.position.z) - jumpscareCamera.transform.position;
+        // Smoothly rotate the jumpscare camera to face the AI's last position on the Y-axis only
+        Vector3 directionToAI = aiPosition - jumpscareCamera.transform.position;
+        directionToAI.y = 0; // Ensure rotation only on the Y-axis
         Quaternion targetRotation = Quaternion.LookRotation(directionToAI);
-        jumpscareCamera.transform.DORotateQuaternion(targetRotation, 1f); // Adjust the duration as needed
 
-        // Play jumpscare animation (assuming it's an Animator component on the jumpscare camera)
-        Animator jumpscareAnimator = jumpscareCamera.GetComponent<Animator>();
-        if (jumpscareAnimator != null)
+        float rotationDuration = 0.2f;
+        Quaternion initialRotation = jumpscareCamera.transform.rotation;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < rotationDuration)
         {
-            // Uncomment this line if you have an animation to play
-            // jumpscareAnimator.SetTrigger("PlayJumpscare");
+            jumpscareCamera.transform.rotation = Quaternion.Lerp(initialRotation, targetRotation, elapsedTime / rotationDuration);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        jumpscareCamera.transform.rotation = targetRotation;
+
+        // Disable motion blur after the rotation is complete
+        if (motionBlur != null)
+        {
+            motionBlur.enabled.value = false;
         }
 
+
+
+        // Trigger continuous camera shake after rotation is complete
+        StartContinuousShake();
+
         Debug.Log("Jumpscare triggered!");
+    }
+
+    private void StartContinuousShake()
+    {
+        // Start a continuous shake from the original position
+        shakeInstance = CameraShaker.Instance.StartShakeFromOriginalPosition(1f, 1f, 0.05f, new Vector3(0.15f, 0.15f, 0.15f), new Vector3(1, 1, 1));
+    }
+
+    public void StopContinuousShake()
+    {
+        // Stop the continuous shake
+        if (shakeInstance != null)
+        {
+            shakeInstance.StartFadeOut(1f); // Fade out over 1 second, adjust as needed
+        }
     }
 }
