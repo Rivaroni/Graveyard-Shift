@@ -18,6 +18,12 @@ public class DoorController : MonoBehaviour
     private float currentOpenRot;
     private EvolveGames.PlayerController playerController; // Reference to the player controller to check sprinting state
 
+    public bool IsOpen
+    {
+        get { return opening; }
+    }
+
+
     private void Start()
     {
         playerCollider = GameObject.FindWithTag("Player").GetComponent<Collider>();
@@ -45,9 +51,13 @@ public class DoorController : MonoBehaviour
 
     public void AIInteract(Vector3 aiPosition, Vector3 aiForward)
     {
-        ToggleAIDoorDirection(aiPosition, aiForward);
-        opening = !opening;
+        if (!IsOpen) // Only allow interaction if the door is closed
+        {
+            ToggleAIDoorDirection(aiPosition, aiForward);
+            opening = !opening;
+        }
     }
+
 
     void RotateTowards(float targetAngle, float speed)
     {

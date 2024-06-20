@@ -791,7 +791,7 @@ MonoBehaviour:
   maxSearchDuration: 5
   chaseRange: 3.5
   loseSightRange: 20
-  patrolSpeed: 1.5
+  patrolSpeed: 2
   chaseSpeed: 6.5
   minWanderDuration: 1
   maxWanderDuration: 3
@@ -815,8 +815,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   doorCheckRange: 3
-  doorInteractionCooldown: 3
-  doorCloseDelay: 2
+  doorInteractionCooldown: 5
+  doorCloseDelay: 3.5
   doorOpenWait: 0.5
 --- !u!195 &3071306193861186629
 NavMeshAgent:

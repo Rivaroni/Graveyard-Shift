@@ -61,16 +61,45 @@ public class DoorInteractionAI : MonoBehaviour
 
     private IEnumerator WaitAndInteractWithDoor(DoorController doorController)
     {
-        agent.isStopped = true; // Stop the agent
+        // Calculate a point in front of the door with an added offset
+        Vector3 directionToDoor = (doorController.transform.position - transform.position).normalized;
+        float offsetDistance = agent.radius + 0.5f; // Increase the offset distance to set the desired offset
+        Vector3 stopPoint = doorController.transform.position - directionToDoor * offsetDistance;
+
+        // Move the AI to the stopping point
+        agent.SetDestination(stopPoint);
+        agent.isStopped = false;
+
+        // Wait until the AI reaches the stopping point
+        while (!agent.pathPending && agent.remainingDistance > 0.5f)
+        {
+            yield return null;
+        }
+
+        // Ensure the AI faces the door
+        Vector3 lookDirection = (doorController.transform.position - transform.position).normalized;
+        Quaternion lookRotation = Quaternion.LookRotation(lookDirection);
+        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 10f);
+
+        // Stop the agent and wait before interacting with the door
+        agent.isStopped = true;
         yield return new WaitForSeconds(doorOpenWait);
 
         // Trigger the door opening animation
         animator.SetTrigger("openDoor");
 
-        doorController.AIInteract(transform.position, transform.forward); // Use AIInteract method
-        agent.isStopped = false; // Resume the agent
-        StartCoroutine(AutoCloseDoor(doorController)); // Start the auto-close coroutine
+        // Interact with the door
+        doorController.AIInteract(transform.position, transform.forward);
+
+        // Resume the agent
+        agent.isStopped = false;
+
+        // Start the auto-close coroutine
+        StartCoroutine(AutoCloseDoor(doorController));
     }
+
+
+
 
     private IEnumerator AutoCloseDoor(DoorController doorController)
     {
