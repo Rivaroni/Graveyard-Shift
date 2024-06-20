@@ -6,10 +6,16 @@ public class AICollisionDetector : MonoBehaviour
     private Transform player;
     private bool jumpscareTriggered = false;
     public JumpscareHandler jumpscareHandler; // Reference to the JumpscareHandler
+    private GameTimer gameTimer;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        gameTimer = FindObjectOfType<GameTimer>();
+        if (gameTimer == null)
+        {
+            Debug.LogError("GameTimer not found in the scene.");
+        }
     }
 
     void Update()
@@ -22,6 +28,7 @@ public class AICollisionDetector : MonoBehaviour
 
     void TriggerJumpscare()
     {
+        gameTimer.StopTimer();
         jumpscareTriggered = true;
         jumpscareHandler.TriggerJumpscare(transform.position); // Pass the AI's current position
     }

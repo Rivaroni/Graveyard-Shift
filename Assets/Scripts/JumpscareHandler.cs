@@ -71,7 +71,7 @@ public class JumpscareHandler : MonoBehaviour
         else
         {
             // Set the jumpscare camera to inactive initially
-            jumpscareCamera.gameObject.SetActive(false);
+            SetCameraAndChildrenActive(jumpscareCamera.gameObject, false);
         }
 
         // Find the player's HUD by tag
@@ -208,7 +208,7 @@ public class JumpscareHandler : MonoBehaviour
 
         // Enable the jumpscare camera and disable the main camera
         mainCamera.gameObject.SetActive(false);
-        jumpscareCamera.gameObject.SetActive(true);
+        SetCameraAndChildrenActive(jumpscareCamera.gameObject, true);
 
         // Enable motion blur
         if (motionBlur != null)
@@ -275,7 +275,7 @@ public class JumpscareHandler : MonoBehaviour
 
         Debug.Log("Jumpscare triggered!");
 
-        yield return new WaitForSeconds(1f); // Adjust the duration of the jumpscare as needed
+        yield return new WaitForSeconds(1.2f); // Adjust the duration of the jumpscare as needed
 
         if (slasherManager != null)
         {
@@ -283,9 +283,6 @@ public class JumpscareHandler : MonoBehaviour
         }
 
         isJumpscareActive = false;
-
-        // Reset camera FOV
-        jumpscareCamera.fieldOfView = initialFOV;
 
         // Trigger the canvas fade in
         if (gameManager != null)
@@ -308,4 +305,19 @@ public class JumpscareHandler : MonoBehaviour
             shakeInstance.StartFadeOut(1f); // Fade out over 1 second, adjust as needed
         }
     }
+
+    private void SetCameraAndChildrenActive(GameObject cameraObject, bool isActive)
+    {
+        Camera mainCameraComponent = cameraObject.GetComponent<Camera>();
+        if (mainCameraComponent != null)
+        {
+            mainCameraComponent.enabled = isActive;
+        }
+
+        foreach (Camera childCamera in cameraObject.GetComponentsInChildren<Camera>())
+        {
+            childCamera.enabled = isActive;
+        }
+    }
+
 }

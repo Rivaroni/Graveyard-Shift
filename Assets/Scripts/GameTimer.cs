@@ -8,9 +8,12 @@ public class GameTimer : MonoBehaviour
     public TextMeshProUGUI timeText; // Reference to the TextMeshProUGUI component
     public ClockAnimator clockAnimator; // Reference to the ClockAnimator component
 
+    private float savedTime; // Variable to save the time remaining when the timer stops
+
     private void Start()
     {
         timerIsRunning = true;
+        savedTime = timeRemaining;
     }
 
     private void Update()
@@ -49,8 +52,16 @@ public class GameTimer : MonoBehaviour
         // Add your game over or jump scare logic here
     }
 
+    public void StopTimer()
+    {
+        timerIsRunning = false;
+        savedTime = timeRemaining;
+        Debug.Log("Timer stopped. Time remaining: " + savedTime);
+        // Add any additional logic needed when the timer stops
+    }
+
     public float GetTimeRemaining()
     {
-        return timeRemaining;
+        return savedTime;
     }
 }
