@@ -34,6 +34,17 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private JumpscareHandler jumpscareHandler; // Reference to the JumpscareHandler component
     public float hideCheckRadius = 5f; // New radius to check if player is hidden and safe
 
+    private Vector3 lastHeardSoundPosition;
+    private float lastHeardAlertLevel;
+    private bool investigatingSound = false;
+    private int soundCount = 0;
+    private float lastSoundTime = 0f;
+    private int soundsToInvestigate;
+    public float investigationRange = 20f; // Maximum range for investigating sounds
+    public int minSoundsToInvestigate = 2; // Minimum number of sounds needed to trigger an investigation
+    public int maxSoundsToInvestigate = 5; // Maximum number of sounds needed to trigger an investigation
+    public float soundResetTime = 5f; // Time after which sound count is reset
+
 
     void Start()
     {
@@ -52,6 +63,22 @@ public class HashSlingingSlasherAI : MonoBehaviour
         else
         {
             Debug.LogError("NavMeshAgent is not on a NavMesh at Start.");
+        }
+
+        if (SoundEventSystem.Instance != null)
+        {
+            SoundEventSystem.Instance.OnSoundGenerated += OnSoundHeard;
+        }
+
+        soundsToInvestigate = Random.Range(minSoundsToInvestigate, maxSoundsToInvestigate);
+
+    }
+
+    void OnDestroy()
+    {
+        if (SoundEventSystem.Instance != null)
+        {
+            SoundEventSystem.Instance.OnSoundGenerated -= OnSoundHeard; // Unsubscribe from sound events
         }
     }
 
@@ -92,7 +119,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 if (agent.isOnNavMesh)
                 {
                     agent.SetDestination(currentWanderArea.searchPoint.position);
-                    Debug.Log("Setting destination to search point: " + currentWanderArea.searchPoint.position);
 
                     while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f))
                     {
@@ -107,7 +133,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 }
 
                 float searchDuration = Random.Range(minSearchDuration, maxSearchDuration);
-                Debug.Log("Starting to wander around point for " + searchDuration + " seconds.");
                 yield return StartCoroutine(WanderAroundPoint(currentWanderArea, searchDuration));
                 isSearching = false;
             }
@@ -129,7 +154,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
             if (agent.isOnNavMesh)
             {
                 agent.SetDestination(wanderTarget);
-                Debug.Log("Wandering to new point: " + wanderTarget);
             }
             else
             {
@@ -150,12 +174,10 @@ public class HashSlingingSlasherAI : MonoBehaviour
             agent.isStopped = true;
             animator.SetBool("isWalking", false); // Stop walking animation
             animator.SetBool("isLookingAround", true); // Set looking around animation
-            Debug.Log("Looking around for " + wanderDuration + " seconds.");
             yield return new WaitForSeconds(wanderDuration);
 
             animator.SetBool("isLookingAround", false); // Stop looking around animation
             agent.isStopped = false;
-            Debug.Log("Waiting for " + waitTimeBetweenPoints + " seconds before moving to next point.");
             yield return new WaitForSeconds(waitTimeBetweenPoints);
         }
     }
@@ -176,6 +198,23 @@ public class HashSlingingSlasherAI : MonoBehaviour
         } while (!wanderCollider.bounds.Contains(randomPoint) || randomPoint == lastPoint);
 
         return randomPoint;
+    }
+
+    private bool IsPlayerInCone()
+    {
+        if (playerHide.IsHidden)
+        {
+            return false; // Player is hidden, do not detect through cone view
+        }
+
+        Vector3 directionToPlayer = (player.position - transform.position).normalized;
+        float angleToPlayer = Vector3.Angle(transform.forward, directionToPlayer);
+
+        if (angleToPlayer < coneAngle / 2 && Vector3.Distance(transform.position, player.position) <= coneRange)
+        {
+            return true;
+        }
+        return false;
     }
 
     private void CheckForPlayer()
@@ -207,18 +246,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
         {
             Debug.LogError("NavMeshAgent is not on a NavMesh while checking for player.");
         }
-    }
-
-    private bool IsPlayerInCone()
-    {
-        Vector3 directionToPlayer = (player.position - transform.position).normalized;
-        float angleToPlayer = Vector3.Angle(transform.forward, directionToPlayer);
-
-        if (angleToPlayer < coneAngle / 2 && Vector3.Distance(transform.position, player.position) <= coneRange)
-        {
-            return true;
-        }
-        return false;
     }
 
     private void ChasePlayer()
@@ -277,6 +304,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
 
 
+
     private void DirectChasePlayer()
     {
         // Set the speed and animation for chasing
@@ -321,13 +349,100 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
+    public void OnSoundHeard(Vector3 soundPosition, float radius, float alertLevel)
+    {
+        float distanceToSound = Vector3.Distance(transform.position, soundPosition);
 
+        if (distanceToSound > radius)
+        {
+            // Sound is out of range, ignore it
+            return;
+        }
+
+        if (alertLevel >= 2f) // High alert level, switch to chasing
+        {
+            isChasing = true;
+            agent.speed = chaseSpeed;
+            agent.SetDestination(soundPosition);
+            animator.SetBool("isRunning", true);
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isLookingAround", false);
+            Debug.Log("High alert sound detected, chasing towards sound.");
+        }
+        else if (alertLevel >= 1f) // Medium alert level, track sound events
+        {
+            if (distanceToSound <= investigationRange)
+            {
+                soundCount++;
+                lastSoundTime = Time.time;
+                lastHeardSoundPosition = soundPosition;
+                lastHeardAlertLevel = alertLevel;
+
+                if (soundCount >= soundsToInvestigate)
+                {
+                    StopCoroutine(SearchRoutine());
+                    StartCoroutine(InvestigateSound());
+                    Debug.Log("Medium alert sound detected, investigating.");
+                }
+                else
+                {
+                    StartCoroutine(LookTowardsSound(soundPosition));
+                    Debug.Log("Medium alert sound detected, looking towards sound.");
+                }
+            }
+        }
+        else // Low alert level, just look towards the sound
+        {
+            StartCoroutine(LookTowardsSound(soundPosition));
+            Debug.Log("Low alert sound detected, looking towards sound.");
+        }
+    }
+
+
+
+    private IEnumerator InvestigateSound()
+    {
+        investigatingSound = true;
+        agent.SetDestination(lastHeardSoundPosition);
+        agent.speed = patrolSpeed;
+        animator.SetBool("isWalking", true);
+        animator.SetBool("isRunning", false);
+
+        while (agent.pathPending || agent.remainingDistance > 0.5f)
+        {
+            yield return null;
+        }
+
+        yield return StartCoroutine(LookTowardsSound(lastHeardSoundPosition));
+        investigatingSound = false;
+        soundCount = 0; // Reset sound count after investigating
+        lastHeardAlertLevel = 0; // Reset the alert level after investigating
+        soundsToInvestigate = Random.Range(minSoundsToInvestigate, maxSoundsToInvestigate); // Randomize for next investigation
+        StartCoroutine(SearchRoutine()); // Resume the search routine
+    }
+
+
+    private IEnumerator LookTowardsSound(Vector3 soundPosition)
+    {
+        Vector3 directionToSound = (soundPosition - transform.position).normalized;
+        Quaternion lookRotation = Quaternion.LookRotation(directionToSound);
+        float elapsedTime = 0f;
+        float lookDuration = 2f; // Duration to look towards the sound
+
+        while (elapsedTime < lookDuration)
+        {
+            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, (elapsedTime / lookDuration));
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        Debug.Log("Finished looking towards sound.");
+    }
 
     public void OpenDoor()
     {
         // Trigger the door-opening animation
         animator.SetTrigger("openDoor");
-        Debug.Log("Triggering open door animation.");
     }
 
     private void OnDrawGizmosSelected()

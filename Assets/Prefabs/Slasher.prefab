@@ -802,6 +802,10 @@ MonoBehaviour:
   conePosition: {x: 0, y: 2.01, z: 0}
   coneRotation: {x: 0, y: 80, z: 0}
   hideCheckRadius: 4
+  investigationRange: 20
+  minSoundsToInvestigate: 4
+  maxSoundsToInvestigate: 8
+  soundResetTime: 5
 --- !u!114 &2641841033590454703
 MonoBehaviour:
   m_ObjectHideFlags: 0

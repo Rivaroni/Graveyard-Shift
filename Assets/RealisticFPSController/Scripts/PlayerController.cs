@@ -46,7 +46,7 @@ namespace EvolveGames
 
         [HideInInspector] public CharacterController characterController;
         [HideInInspector] public Vector3 moveDirection = Vector3.zero;
-        bool isCrough = false;
+        public bool isCrough = false;
         float InstallCroughHeight;
         float rotationX = 0;
         [HideInInspector] public bool isRunning = false;

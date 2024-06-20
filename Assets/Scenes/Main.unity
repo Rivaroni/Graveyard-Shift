@@ -19844,6 +19844,7 @@ GameObject:
   - component: {fileID: 1049530120}
   - component: {fileID: 1049530121}
   - component: {fileID: 1049530122}
+  - component: {fileID: 1049530123}
   m_Layer: 3
   m_Name: PlayerController
   m_TagString: Player
@@ -19931,6 +19932,7 @@ MonoBehaviour:
   CroughKey: 99
   characterController: {fileID: 0}
   moveDirection: {x: 0, y: 0, z: 0}
+  isCrough: 0
   isRunning: 0
   Moving: 0
   vertical: 0
@@ -20137,6 +20139,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   movementDuration: 0.45
+--- !u!114 &1049530123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049530113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41fd42554b02c4a00ab774a3595f311f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  walkSoundRadius: 4
+  walkAlertLevel: 1
+  runSoundRadius: 8
+  runAlertLevel: 2
+  crouchSoundRadius: 2
+  crouchAlertLevel: 0.5
+  soundEmitInterval: 0.5
 --- !u!1 &1050997898
 GameObject:
   m_ObjectHideFlags: 0
@@ -20216,6 +20237,50 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+--- !u!1 &1053220724
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1053220726}
+  - component: {fileID: 1053220725}
+  m_Layer: 0
+  m_Name: SoundEventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1053220725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053220724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bbf11daf484847a9ad1c77b578562d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1053220726
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053220724}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.13013202, y: 6.7111373, z: -0.035653114}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1056400464
 GameObject:
   m_ObjectHideFlags: 0
@@ -64978,6 +65043,11 @@ MonoBehaviour:
   coneRange: 10
   conePosition: {x: 0, y: 0, z: 0}
   coneRotation: {x: 0, y: 0, z: 0}
+  hideCheckRadius: 5
+  investigationRange: 20
+  minSoundsToInvestigate: 2
+  maxSoundsToInvestigate: 5
+  soundResetTime: 5
 --- !u!33 &6881262975104939773
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -75845,6 +75915,7 @@ SceneRoots:
   - {fileID: 2063396262}
   - {fileID: 814034151}
   - {fileID: 422135730}
+  - {fileID: 1053220726}
   - {fileID: 663068228}
   - {fileID: 1557210808}
   - {fileID: 6130468750266453801}
