@@ -15051,16 +15051,12 @@ MonoBehaviour:
   - {fileID: 1079256628}
   - {fileID: 1276814955}
   - {fileID: 1385654512}
-  krustyKrabWindow: {fileID: 1492423003}
   spawnRadius: 10
-  minScaryEventCooldown: 300
-  maxScaryEventCooldown: 460
-  minSlasherPresenceTime: 25
-  maxSlasherPresenceTime: 45
-  minInitialScaryEventDelay: 60
-  minSpawnCooldown: 10
-  maxSpawnCooldown: 20
-  initialSpawnCooldown: 25
+  minSlasherPresenceTime: 30
+  maxSlasherPresenceTime: 60
+  minSpawnCooldown: 15
+  maxSpawnCooldown: 30
+  initialSpawnCooldown: 60
   finalSpawnCooldown: 5
   initialPresenceTime: 10
   finalPresenceTime: 30
@@ -16715,7 +16711,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 861029494}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &861029498
 Camera:
   m_ObjectHideFlags: 0
@@ -20919,7 +20915,7 @@ Transform:
   m_GameObject: {fileID: 1049530113}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.94, y: 6.27, z: 0.54}
+  m_LocalPosition: {x: 4.94, y: 6.3, z: -54.33}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -110,6 +110,9 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private IEnumerator SearchRoutine()
     {
+
+        InitializeComponents();
+
         while (true)
         {
             if (!isChasing && agent.isOnNavMesh)
@@ -507,7 +510,28 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
+    public void ResetBehavior()
+    {
+        isChasing = false;
+        isSearching = false;
+        StopAllCoroutines(); // Stop any ongoing coroutines
+        StartCoroutine(SearchRoutine()); // Restart the search routine
+    }
 
+    public void InitializeComponents()
+    {
+        if (agent == null) agent = GetComponent<NavMeshAgent>();
+        if (player == null) player = GameObject.FindGameObjectWithTag("Player").transform;
+        if (animator == null) animator = GetComponent<Animator>();
+        if (wanderAreaManager == null) wanderAreaManager = GameObject.FindObjectOfType<WanderAreaManager>();
+        if (playerHide == null) playerHide = player.GetComponent<PlayerHide>();
+        if (jumpscareHandler == null) jumpscareHandler = GetComponent<JumpscareHandler>();
+
+        if (SoundEventSystem.Instance != null)
+        {
+            SoundEventSystem.Instance.OnSoundGenerated += OnSoundHeard;
+        }
+    }
 
     public void OpenDoor()
     {
