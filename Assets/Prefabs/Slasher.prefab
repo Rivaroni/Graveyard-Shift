@@ -884,7 +884,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modelMesh: {fileID: 3426432147493760177}
   aiCollider: {fileID: 1220006885704564415}
-  aiTransform: {fileID: 6411764044322542698}
+  jumpscareSlasherOffset: {x: 0, y: 0, z: 0}
+  slasherSpawnOffset: {x: 0, y: 5, z: -2.5}
+  slasherSpawnRotation: {x: -13, y: 160.065, z: 0}
 --- !u!114 &-1233561139531774323
 MonoBehaviour:
   m_ObjectHideFlags: 0

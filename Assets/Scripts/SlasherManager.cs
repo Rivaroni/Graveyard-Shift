@@ -20,6 +20,7 @@ public class SlasherManager : MonoBehaviour
     private float lastScaryEventTime;
     private GameObject currentSlasher;
     private bool firstEventTriggered = false;
+    private bool isJumpscareActive = false; // Flag to track jumpscare state
 
     // Difficulty scaling parameters
     public float initialSpawnCooldown = 60f;
@@ -74,7 +75,7 @@ public class SlasherManager : MonoBehaviour
 
     public void SpawnSlasher()
     {
-        if (currentSlasher != null)
+        if (currentSlasher != null || isJumpscareActive)
         {
             return;
         }
@@ -155,5 +156,17 @@ public class SlasherManager : MonoBehaviour
         {
             audioSource.Play();
         }
+    }
+
+    // Method to be called when the jumpscare starts
+    public void OnJumpscareStart()
+    {
+        isJumpscareActive = true;
+    }
+
+    // Method to be called when the jumpscare ends
+    public void OnJumpscareEnd()
+    {
+        isJumpscareActive = false;
     }
 }

@@ -17,8 +17,20 @@ public class JumpscareHandler : MonoBehaviour
     private CameraShakeInstance shakeInstance; // Reference to the continuous shake instance
     private PostProcessVolume postProcessVolume; // Reference to the Post-Processing Volume
     private MotionBlur motionBlur;
+    private GameObject jumpscareSlasher; // Reference to the JumpscareSlasher
+    public Vector3 jumpscareSlasherOffset; // Offset for positioning the JumpscareSlasher
+    public Vector3 slasherSpawnOffset = new Vector3(0, 5, -3f);
+    public Vector3 slasherSpawnRotation = new Vector3(-13f, 160.065f, 0);
+
+    private DoorInteractionAI doorInteractionAI; // Reference to the DoorInteractionAI script
+    private SlasherManager slasherManager;
 
     void Start()
+    {
+        InitializeReferences();
+    }
+
+    private void InitializeReferences()
     {
         // Find the player by tag
         player = GameObject.FindGameObjectWithTag("Player");
@@ -66,6 +78,18 @@ public class JumpscareHandler : MonoBehaviour
             Debug.LogError("Player HUD not found. Make sure the HUD has the 'PlayerHUD' tag.");
         }
 
+        // Find the JumpscareSlasher by tag
+        jumpscareSlasher = GameObject.Find("JumpscareSlasher");
+        if (jumpscareSlasher == null)
+        {
+            Debug.LogError("JumpscareSlasher not found. Make sure the JumpscareSlasher has the 'JumpscareSlasher' tag.");
+        }
+        else
+        {
+            // Set the JumpscareSlasher to inactive initially
+            jumpscareSlasher.SetActive(false);
+        }
+
         // Ensure the AI's collider is assigned
         if (aiCollider == null)
         {
@@ -94,17 +118,34 @@ public class JumpscareHandler : MonoBehaviour
         {
             Debug.LogError("Post-Processing Volume object with the 'PP' tag not found.");
         }
+
+        // Find the DoorInteractionAI script on the jumpscareSlasher
+        doorInteractionAI = this.GetComponent<DoorInteractionAI>();
+        if (doorInteractionAI == null)
+        {
+            Debug.LogError("DoorInteractionAI script not found on the JumpscareSlasher object.");
+        }
+
+        slasherManager = FindObjectOfType<SlasherManager>();
+        if (slasherManager != null)
+        {
+            slasherManager.OnJumpscareEnd();
+        }
     }
 
     public void TriggerJumpscare(Vector3 aiPosition)
     {
+        if (slasherManager != null)
+        {
+            slasherManager.OnJumpscareStart();
+        }
+
         // Start the rotation coroutine
         StartCoroutine(RotateAndTrigger(aiPosition));
     }
 
     private IEnumerator RotateAndTrigger(Vector3 aiPosition)
     {
-
         // Now proceed with the jumpscare logic
         // Deactivate the AI immediately
         if (aiCollider != null)
@@ -178,7 +219,29 @@ public class JumpscareHandler : MonoBehaviour
             motionBlur.enabled.value = false;
         }
 
+        // Move the JumpscareSlasher to the center of the camera's forward direction with the specified offset and rotation
+        if (jumpscareSlasher != null)
+        {
+            Vector3 spawnPosition = jumpscareCamera.transform.position + jumpscareCamera.transform.forward * Mathf.Abs(slasherSpawnOffset.z);
+            spawnPosition.y = 5; // Set Y position to 5
 
+            jumpscareSlasher.transform.position = spawnPosition;
+
+            // Ensure the JumpscareSlasher faces the camera
+            jumpscareSlasher.transform.LookAt(jumpscareCamera.transform.position);
+            Vector3 slasherRotation = jumpscareSlasher.transform.eulerAngles;
+            slasherRotation.x = slasherSpawnRotation.x;
+            slasherRotation.z = slasherSpawnRotation.z;
+            jumpscareSlasher.transform.eulerAngles = slasherRotation;
+
+            jumpscareSlasher.SetActive(true);
+
+            // Disable the DoorInteractionAI script
+            if (doorInteractionAI != null)
+            {
+                doorInteractionAI.enabled = false;
+            }
+        }
 
         // Trigger continuous camera shake after rotation is complete
         StartContinuousShake();
