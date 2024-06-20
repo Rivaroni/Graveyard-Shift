@@ -52,7 +52,6 @@ public class SlasherManager : MonoBehaviour
         float cooldownTime = Random.Range(minScaryEventCooldown, maxScaryEventCooldown);
         if (firstEventTriggered && Time.time - lastScaryEventTime >= cooldownTime)
         {
-            Debug.Log("Triggering a scary event.");
             StartCoroutine(TriggerScaryEvent());
             lastScaryEventTime = Time.time;
         }
@@ -77,7 +76,6 @@ public class SlasherManager : MonoBehaviour
     {
         if (currentSlasher != null)
         {
-            Debug.Log("Slasher is already spawned.");
             return;
         }
 
@@ -90,7 +88,6 @@ public class SlasherManager : MonoBehaviour
             if (Vector3.Distance(player.position, spawnPoint.position) > spawnRadius)
             {
                 currentSlasher = Instantiate(slasherPrefab, spawnPoint.position, spawnPoint.rotation);
-                Debug.Log($"Slasher spawned at {spawnPoint}");
                 StartCoroutine(DespawnSlasherAfterDelay());
                 return;
             }
@@ -102,16 +99,13 @@ public class SlasherManager : MonoBehaviour
     private IEnumerator DespawnSlasherAfterDelay()
     {
         float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
-        Debug.Log($"Slasher will despawn after {presenceTime} seconds.");
         yield return new WaitForSeconds(presenceTime);
         if (currentSlasher != null)
         {
-            Debug.Log("Despawning slasher.");
             Destroy(currentSlasher);
             currentSlasher = null;
 
             float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
-            Debug.Log($"Next slasher spawn in {spawnCooldown} seconds.");
             yield return new WaitForSeconds(spawnCooldown);
             SpawnSlasher();
         }
@@ -122,7 +116,6 @@ public class SlasherManager : MonoBehaviour
         // Ensure slasher is present for the scary event
         if (currentSlasher == null)
         {
-            Debug.Log("Spawning slasher for scary event at Krusty Krab window.");
             yield return SpawnAtKrustyKrabWindow();
         }
         else
@@ -131,7 +124,6 @@ public class SlasherManager : MonoBehaviour
             switch (eventIndex)
             {
                 case 0:
-                    Debug.Log("Scary event: slasher at Krusty Krab window.");
                     yield return SpawnAtKrustyKrabWindow();
                     break;
             }
@@ -148,7 +140,6 @@ public class SlasherManager : MonoBehaviour
                 Destroy(currentSlasher);
             }
             currentSlasher = Instantiate(slasherPrefab, krustyKrabWindow.position, krustyKrabWindow.rotation);
-            Debug.Log("Slasher spawned at Krusty Krab window.");
             PlayScarySound();
             yield return new WaitForSeconds(2.0f); // Adjust time as needed
             // Add any additional effects like making the slasher move towards the window or other animations
@@ -163,7 +154,6 @@ public class SlasherManager : MonoBehaviour
         if (audioSource != null)
         {
             audioSource.Play();
-            Debug.Log("Playing scary sound.");
         }
     }
 }

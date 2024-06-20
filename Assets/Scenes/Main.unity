@@ -20124,8 +20124,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   interactRange: 2.5
   interactionCooldown: 1
-  crosshairAnimator: {fileID: 183098501}
-  playerCameraTransform: {fileID: 861029495}
 --- !u!114 &1049530122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64966,16 +64964,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39c99ad7478054b19aabc1102d314b83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSearchDuration: 5
-  maxSearchDuration: 7
+  minSearchDuration: 2
+  maxSearchDuration: 5
   chaseRange: 1
   loseSightRange: 4
   patrolSpeed: 3.5
   chaseSpeed: 5.5
   minWanderDuration: 1
-  maxWanderDuration: 2
-  minTimeBetweenWanderPoints: 0.1
-  maxTimeBetweenWanderPoints: 0.3
+  maxWanderDuration: 3
+  minTimeBetweenWanderPoints: 0.5
+  maxTimeBetweenWanderPoints: 1.5
   coneAngle: 45
   coneRange: 10
   conePosition: {x: 0, y: 0, z: 0}

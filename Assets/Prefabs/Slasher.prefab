@@ -729,6 +729,7 @@ GameObject:
   - component: {fileID: 2641841033590454703}
   - component: {fileID: 3071306193861186629}
   - component: {fileID: 1220006885704564415}
+  - component: {fileID: -859342578027805771}
   m_Layer: 0
   m_Name: Slasher
   m_TagString: Untagged
@@ -786,20 +787,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39c99ad7478054b19aabc1102d314b83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSearchDuration: 10
-  maxSearchDuration: 15
+  minSearchDuration: 2
+  maxSearchDuration: 5
   chaseRange: 3.5
   loseSightRange: 20
-  patrolSpeed: 2
-  chaseSpeed: 5
-  minWanderDuration: 3
-  maxWanderDuration: 4
-  minTimeBetweenWanderPoints: 1
-  maxTimeBetweenWanderPoints: 2
+  patrolSpeed: 1.5
+  chaseSpeed: 6.5
+  minWanderDuration: 1
+  maxWanderDuration: 3
+  minTimeBetweenWanderPoints: 0.5
+  maxTimeBetweenWanderPoints: 1.5
   coneAngle: 60
   coneRange: 8.5
   conePosition: {x: 0, y: 2.01, z: 0}
   coneRotation: {x: 0, y: 80, z: 0}
+  hideCheckRadius: 4
 --- !u!114 &2641841033590454703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -861,6 +863,18 @@ CapsuleCollider:
   m_Height: 2.583271
   m_Direction: 1
   m_Center: {x: -0.035854276, y: 1.3077798, z: -1.4749538e-16}
+--- !u!114 &-859342578027805771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4681148006017958697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ff746cd915840dbba9747e318f32be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4698622165478458707
 GameObject:
   m_ObjectHideFlags: 0

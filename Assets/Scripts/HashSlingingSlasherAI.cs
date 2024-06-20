@@ -30,6 +30,10 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private WanderAreaManager wanderAreaManager; // Reference to the WanderAreaManager
     private Animator animator; // Reference to the Animator component
 
+    private PlayerHide playerHide; // Reference to the PlayerHide component
+    private JumpscareHandler jumpscareHandler; // Reference to the JumpscareHandler component
+    public float hideCheckRadius = 5f; // New radius to check if player is hidden and safe
+
 
     void Start()
     {
@@ -38,6 +42,8 @@ public class HashSlingingSlasherAI : MonoBehaviour
         doorInteraction = GetComponent<DoorInteractionAI>(); // Get the DoorInteraction component
         wanderAreaManager = GameObject.FindObjectOfType<WanderAreaManager>(); // Get the WanderAreaManager in the scene
         animator = GetComponent<Animator>(); // Get the Animator component
+        playerHide = player.GetComponent<PlayerHide>(); // Get the PlayerHide component from the player
+        jumpscareHandler = GetComponent<JumpscareHandler>(); // Get the JumpscareHandler component
 
         if (agent.isOnNavMesh)
         {
@@ -48,6 +54,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
             Debug.LogError("NavMeshAgent is not on a NavMesh at Start.");
         }
     }
+
 
     void Update()
     {
@@ -216,6 +223,24 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private void ChasePlayer()
     {
+        if (playerHide.IsHidden)
+        {
+            float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+            if (distanceToPlayer > hideCheckRadius)
+            {
+                isChasing = false;
+                animator.SetBool("isRunning", false);
+                Debug.Log("Player is hidden and safe, resuming search routine.");
+                StartCoroutine(SearchRoutine());
+            }
+            else
+            {
+                Debug.Log("Player is hiding but not safe, initiating jumpscare.");
+                jumpscareHandler.TriggerJumpscare();
+            }
+            return;
+        }
+
         if (agent.isOnNavMesh)
         {
             NavMeshPath path = new NavMeshPath();
@@ -249,6 +274,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
             DirectChasePlayer(); // Fallback to direct chase if not on NavMesh
         }
     }
+
 
 
     private void DirectChasePlayer()
@@ -330,7 +356,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
         Gizmos.DrawRay(coneWorldPosition, coneDirection);
         Gizmos.DrawLine(coneWorldPosition + leftRayDirection, coneWorldPosition + coneDirection);
         Gizmos.DrawLine(coneWorldPosition + rightRayDirection, coneWorldPosition + coneDirection);
+
+        // Draw hide check radius
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(transform.position, hideCheckRadius);
     }
+
 
 
 }

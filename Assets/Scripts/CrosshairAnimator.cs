@@ -41,7 +41,6 @@ public class CrosshairAnimator : MonoBehaviour
 
             if (grabbable != null)
             {
-                Debug.Log("Grabbable object detected: " + hit.transform.name);
                 if (!isAnimating)
                 {
                     AnimateCrosshair();
@@ -50,7 +49,6 @@ public class CrosshairAnimator : MonoBehaviour
             }
             else
             {
-                Debug.Log("No grabbable object detected.");
                 if (isAnimating)
                 {
                     ResetCrosshair();
@@ -60,7 +58,6 @@ public class CrosshairAnimator : MonoBehaviour
         }
         else
         {
-            Debug.Log("Raycast did not hit any object.");
             if (isAnimating)
             {
                 ResetCrosshair();
@@ -71,7 +68,6 @@ public class CrosshairAnimator : MonoBehaviour
 
     public void AnimateCrosshair()
     {
-        Debug.Log("Animating crosshair.");
         // Animate the crosshair alpha to targetAlpha
         crosshairImage.DOFade(targetAlpha, animationDuration);
 
@@ -90,7 +86,6 @@ public class CrosshairAnimator : MonoBehaviour
 
     public void ResetCrosshair()
     {
-        Debug.Log("Resetting crosshair.");
         // Reset the crosshair alpha to normalAlpha
         crosshairImage.DOFade(normalAlpha, animationDuration);
 
