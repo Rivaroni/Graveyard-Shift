@@ -110,6 +110,11 @@ public class JumpscareHandler : MonoBehaviour
                 {
                     Debug.LogError("Motion Blur effect not found in the Post-Processing Volume.");
                 }
+                else
+                {
+                    Debug.Log("disabling motion blur");
+                    motionBlur.enabled.value = false; // Disable motion blur at start
+                }
             }
             else
             {
@@ -164,7 +169,7 @@ public class JumpscareHandler : MonoBehaviour
         if (jumpscareSlasher != null)
         {
             Vector3 spawnPosition = jumpscareCamera.transform.position + targetRotation * Vector3.forward * Mathf.Abs(slasherSpawnOffset.z);
-            spawnPosition.y = 5; // Set Y position to 5
+            spawnPosition.y = 4.9f; // Set Y position to 5
 
             jumpscareSlasher.transform.position = spawnPosition;
 
@@ -234,6 +239,11 @@ public class JumpscareHandler : MonoBehaviour
         directionToAI.y = 0; // Ensure rotation only on the Y-axis
         Quaternion targetRotation = Quaternion.LookRotation(directionToAI);
 
+        // Add FOV zoom-in effect
+        float initialFOV = jumpscareCamera.fieldOfView;
+        float targetFOV = initialFOV / 1.5f; // Adjust the target FOV for zoom effect
+        float zoomDuration = 0.25f; // Duration of the zoom effect
+
         float rotationDuration = 0.2f;
         Quaternion initialRotation = jumpscareCamera.transform.rotation;
         float elapsedTime = 0f;
@@ -241,10 +251,12 @@ public class JumpscareHandler : MonoBehaviour
         while (elapsedTime < rotationDuration)
         {
             jumpscareCamera.transform.rotation = Quaternion.Lerp(initialRotation, targetRotation, elapsedTime / rotationDuration);
+            jumpscareCamera.fieldOfView = Mathf.Lerp(initialFOV, targetFOV, elapsedTime / zoomDuration); // Zoom effect
             elapsedTime += Time.deltaTime;
             yield return null;
         }
         jumpscareCamera.transform.rotation = targetRotation;
+        jumpscareCamera.fieldOfView = targetFOV; // Ensure FOV is set to the target value
 
         // Disable motion blur after the rotation is complete
         if (motionBlur != null)
