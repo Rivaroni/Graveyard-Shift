@@ -77,7 +77,6 @@ public class SoundDetectionAI : MonoBehaviour
     {
         if (!gameObject.activeInHierarchy || !agent.isOnNavMesh || isCooldownActive)
         {
-            Debug.Log("Agent is inactive, not on NavMesh, or cooldown active, ignoring sound.");
             return;
         }
 

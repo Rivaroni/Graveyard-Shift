@@ -404,13 +404,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         isChasing = false;
         isSearching = false;
-        StopAllCoroutines(); // Stop any ongoing coroutines
+        StopAllCoroutines();
 
         NavMeshHit hit;
         if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
         {
             agent.Warp(hit.position);
-            Debug.Log("Warped AI to closest NavMesh point.");
         }
         else
         {
