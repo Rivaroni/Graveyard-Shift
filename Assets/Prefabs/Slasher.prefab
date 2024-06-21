@@ -793,10 +793,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minSearchDuration: 2
   maxSearchDuration: 5
-  chaseRange: 3
+  chaseRange: 4
   patrolSpeed: 1.5
   coneAngle: 45
-  coneRange: 5
+  coneRange: 6
   conePosition: {x: 0, y: 2, z: 0}
   coneRotation: {x: 0, y: 0, z: 0}
   isChasing: 0
