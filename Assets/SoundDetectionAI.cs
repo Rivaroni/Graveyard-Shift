@@ -25,6 +25,10 @@ public class SoundDetectionAI : MonoBehaviour
     private bool isCooldownActive = false;
     private float cooldownEndTime;
 
+    private bool isLookTowardsSoundCooldownActive = false;
+    public float lookTowardsSoundCooldown = 10f;
+    private float lookTowardsSoundCooldownEndTime;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -69,6 +73,16 @@ public class SoundDetectionAI : MonoBehaviour
             {
                 isCooldownActive = false;
                 currentCooldown = initialSoundResponseCooldown;
+            }
+        }
+
+        if (isLookTowardsSoundCooldownActive)
+        {
+            float lookCooldownTimeLeft = lookTowardsSoundCooldownEndTime - Time.time;
+
+            if (lookCooldownTimeLeft <= 0)
+            {
+                isLookTowardsSoundCooldownActive = false;
             }
         }
     }
@@ -116,15 +130,21 @@ public class SoundDetectionAI : MonoBehaviour
         else if (alertLevel >= 1f)
         {
             lastHeardSoundPosition = soundPosition; // Save the sound position
-            Debug.Log("Alert level >= 1, looking towards sound.");
+            Debug.Log("Alert level >= 1, looking towards sound and moving slowly.");
 
-            StopAllCoroutines(); // Stop all coroutines to ensure no interference
-            StartCoroutine(LookTowardsSound(soundPosition));
+            if (!isLookTowardsSoundCooldownActive)
+            {
+                StopAllCoroutines(); // Stop all coroutines to ensure no interference
+                StartCoroutine(LookTowardsSoundAndMove(soundPosition));
+            }
         }
     }
 
-    private IEnumerator LookTowardsSound(Vector3 soundPosition)
+    private IEnumerator LookTowardsSoundAndMove(Vector3 soundPosition)
     {
+        isLookTowardsSoundCooldownActive = true;
+        lookTowardsSoundCooldownEndTime = Time.time + lookTowardsSoundCooldown;
+
         Vector3 directionToSound = (soundPosition - transform.position).normalized;
         directionToSound.y = 0;
         Quaternion lookRotation = Quaternion.LookRotation(directionToSound);
@@ -140,6 +160,52 @@ public class SoundDetectionAI : MonoBehaviour
         });
 
         yield return new WaitForSeconds(lookDuration);
+
+        Vector3 targetPosition = GetRandomPointAround(soundPosition, 2.0f, Vector3.zero);
+        if (agent.isOnNavMesh)
+        {
+            agent.speed = 2.0f; // Move slowly towards the sound
+            agent.SetDestination(targetPosition);
+            animator.SetBool("isWalking", true);
+
+            while (agent.pathPending || agent.remainingDistance > 0.5f)
+            {
+                yield return null;
+            }
+
+            animator.SetBool("isWalking", false);
+        }
+        else
+        {
+            Debug.LogError("NavMeshAgent is not on a NavMesh while setting destination.");
+        }
+    }
+
+    private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
+    {
+        Vector3 randomPoint;
+        float edgeOffset = 1.0f; // Define an offset to avoid clipping through walls
+
+        for (int i = 0; i < 30; i++) // Attempt to find a valid point up to 30 times
+        {
+            randomPoint = new Vector3(
+                Random.Range(origin.x - radius + edgeOffset, origin.x + radius - edgeOffset),
+                origin.y,
+                Random.Range(origin.z - radius + edgeOffset, origin.z + radius - edgeOffset)
+            );
+
+            if (randomPoint == lastPoint)
+                continue;
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas))
+            {
+                return hit.position;
+            }
+        }
+
+        // Fallback in case no valid point is found
+        return origin;
     }
 
     private IEnumerator InvestigateSound()
@@ -174,33 +240,6 @@ public class SoundDetectionAI : MonoBehaviour
         }
 
         StopInvestigation();
-    }
-
-    private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
-    {
-        Vector3 randomPoint;
-        float edgeOffset = 5.0f; // Define an offset to avoid clipping through walls
-
-        for (int i = 0; i < 30; i++) // Attempt to find a valid point up to 30 times
-        {
-            randomPoint = new Vector3(
-                Random.Range(origin.x - radius + edgeOffset, origin.x + radius - edgeOffset),
-                origin.y,
-                Random.Range(origin.z - radius + edgeOffset, origin.z + radius - edgeOffset)
-            );
-
-            if (randomPoint == lastPoint)
-                continue;
-
-            NavMeshHit hit;
-            if (NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas))
-            {
-                return hit.position;
-            }
-        }
-
-        // Fallback in case no valid point is found
-        return origin;
     }
 
     private IEnumerator WanderAroundPoint(Vector3 centerPoint, float radius)
@@ -273,7 +312,6 @@ public class SoundDetectionAI : MonoBehaviour
         StartCooldown();
         slasherAI.ResetBehavior(); // Ensure the search routine restarts after investigation
     }
-
 
     private void StartCooldown()
     {
