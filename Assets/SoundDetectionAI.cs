@@ -55,8 +55,6 @@ public class SoundDetectionAI : MonoBehaviour
         if (isInvestigating)
         {
             float timeLeft = investigationEndTime - Time.time;
-            Debug.Log("Investigating. Time left: " + timeLeft + " seconds.");
-
             if (timeLeft <= 0)
             {
                 StopInvestigation();
@@ -66,7 +64,6 @@ public class SoundDetectionAI : MonoBehaviour
         if (isCooldownActive)
         {
             float cooldownTimeLeft = cooldownEndTime - Time.time;
-            Debug.Log("Cooldown. Time left: " + cooldownTimeLeft + " seconds.");
 
             if (cooldownTimeLeft <= 0)
             {
@@ -102,7 +99,6 @@ public class SoundDetectionAI : MonoBehaviour
             agent.SetDestination(soundPosition);
             animator.SetBool("isRunning", true);
             animator.SetBool("isWalking", false);
-            animator.SetBool("isLookingAround", false);
             lastSoundResponseTime = Time.time;
             Debug.Log("High alert level, starting chase.");
         }
@@ -113,7 +109,6 @@ public class SoundDetectionAI : MonoBehaviour
             lastHeardSoundPosition = soundPosition; // Save the sound position
             animator.SetBool("isRunning", true);
             animator.SetBool("isWalking", false);
-            animator.SetBool("isLookingAround", false);
             Debug.Log("Alert level >= 1.5, investigating sound.");
 
             StopAllCoroutines(); // Stop all coroutines to ensure no interference
@@ -157,10 +152,9 @@ public class SoundDetectionAI : MonoBehaviour
         }
 
         isInvestigating = true; // Set the flag
-        agent.speed = slasherAI.patrolSpeed;
+        agent.speed = 2.5f; // Bump up the patrol speed to 2.5
         animator.SetBool("isWalking", true);
         animator.SetBool("isRunning", false);
-        animator.SetBool("isLookingAround", false);
 
         float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
         investigationEndTime = Time.time + investigationDuration;
@@ -183,9 +177,37 @@ public class SoundDetectionAI : MonoBehaviour
         StopInvestigation();
     }
 
+    private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
+    {
+        Vector3 randomPoint;
+        float edgeOffset = 5.0f; // Define an offset to avoid clipping through walls
+
+        for (int i = 0; i < 30; i++) // Attempt to find a valid point up to 30 times
+        {
+            randomPoint = new Vector3(
+                Random.Range(origin.x - radius + edgeOffset, origin.x + radius - edgeOffset),
+                origin.y,
+                Random.Range(origin.z - radius + edgeOffset, origin.z + radius - edgeOffset)
+            );
+
+            if (randomPoint == lastPoint)
+                continue;
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas))
+            {
+                return hit.position;
+            }
+        }
+
+        // Fallback in case no valid point is found
+        return origin;
+    }
+
     private IEnumerator WanderAroundPoint(Vector3 centerPoint, float radius)
     {
         Vector3 lastWanderPoint = Vector3.zero;
+        float closeEnoughDistance = 2.0f; // Define what "close enough" means
 
         while (isInvestigating && agent.isOnNavMesh)
         {
@@ -202,7 +224,7 @@ public class SoundDetectionAI : MonoBehaviour
                 yield break;
             }
 
-            while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f))
+            while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > closeEnoughDistance))
             {
                 slasherAI.CheckForPlayer();
                 slasherAI.doorInteraction.CheckForDoors(); // Check for doors while moving
@@ -225,38 +247,16 @@ public class SoundDetectionAI : MonoBehaviour
             agent.isStopped = true;
             animator.SetBool("isWalking", false);
             animator.SetBool("isLookingAround", true);
+            animator.Update(0); // Force the animator to update
+  
+
             yield return new WaitForSeconds(waitTimeBetweenPoints); // Duration of looking around
 
             animator.SetBool("isLookingAround", false);
+            animator.Update(0); // Force the animator to update
             agent.isStopped = false;
             animator.SetBool("isWalking", true);
         }
-    }
-
-    private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
-    {
-        Vector3 randomPoint;
-
-        for (int i = 0; i < 30; i++) // Attempt to find a valid point up to 30 times
-        {
-            randomPoint = new Vector3(
-                Random.Range(origin.x - radius, origin.x + radius),
-                origin.y,
-                Random.Range(origin.z - radius, origin.z + radius)
-            );
-
-            if (randomPoint == lastPoint)
-                continue;
-
-            NavMeshHit hit;
-            if (NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas))
-            {
-                return hit.position;
-            }
-        }
-
-        // Fallback in case no valid point is found
-        return origin;
     }
 
     private void RecalculatePath(Vector3 destination)

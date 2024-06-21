@@ -915,10 +915,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isInvestigating: 0
   initialSoundResponseCooldown: 30
-  cooldownIncreaseFactor: 0
-  minInvestigationDuration: 20
-  maxInvestigationDuration: 30
-  wanderRadius: 3
+  cooldownIncreaseFactor: 6
+  minInvestigationDuration: 10
+  maxInvestigationDuration: 15
+  wanderRadius: 10
   waitTimeBetweenPoints: 3
 --- !u!1 &4698622165478458707
 GameObject:

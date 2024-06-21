@@ -43,16 +43,7 @@ public class DoorInteractionAI : MonoBehaviour
                 }
             }
         }
-        else
-        {
-            // If no door detected, make sure the AI is not stuck
-            if (agent.isStopped)
-            {
-                agent.isStopped = false;
-                animator.SetBool("isWalking", false);
-                animator.SetBool("isLookingAround", false);
-            }
-        }
+
     }
 
     private bool IsDoorInPath(DoorController doorController)
@@ -96,7 +87,7 @@ public class DoorInteractionAI : MonoBehaviour
         // Stop the agent and wait before interacting with the door
         agent.isStopped = true;
         animator.SetBool("isWalking", false);
-        animator.SetBool("isLookingAround", false);
+       // animator.SetBool("isLookingAround", false);
         yield return new WaitForSeconds(doorOpenWait);
 
         // Trigger the door opening animation
@@ -111,7 +102,7 @@ public class DoorInteractionAI : MonoBehaviour
         // Resume the agent
         agent.isStopped = false;
         animator.SetBool("isWalking", true);
-        animator.SetBool("isLookingAround", false);
+       // animator.SetBool("isLookingAround", false);
 
         // Start the auto-close coroutine
         StartCoroutine(AutoCloseDoor(doorController));

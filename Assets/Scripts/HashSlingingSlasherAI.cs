@@ -236,7 +236,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 agent.speed = chaseSpeed;
                 animator.SetBool("isRunning", true);
                 animator.SetBool("isWalking", false);
-                animator.SetBool("isLookingAround", false);
+               // animator.SetBool("isLookingAround", false);
                 Debug.Log("Player detected in chase range, starting chase.");
             }
             else if (IsPlayerInCone())
@@ -245,7 +245,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 agent.speed = chaseSpeed;
                 animator.SetBool("isRunning", true);
                 animator.SetBool("isWalking", false);
-                animator.SetBool("isLookingAround", false);
+               // animator.SetBool("isLookingAround", false);
                 Debug.Log("Player detected in cone range, starting chase.");
             }
         }
@@ -273,7 +273,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     {
                         agent.SetDestination(closestWanderPoint.position);
                         animator.SetBool("isWalking", true);
-                        animator.SetBool("isLookingAround", false);
+                       // animator.SetBool("isLookingAround", false);
                         agent.speed = patrolSpeed;
                         Debug.Log("Wandering around player's hiding spot.");
                         StartCoroutine(ResumeSearchAfterDelay(Random.Range(minWanderDuration, maxWanderDuration)));
@@ -301,7 +301,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 agent.speed = chaseSpeed;
                 animator.SetBool("isRunning", true);
                 animator.SetBool("isWalking", false);
-                animator.SetBool("isLookingAround", false);
+                //animator.SetBool("isLookingAround", false);
 
                 float distanceToPlayer = Vector3.Distance(player.position, transform.position);
                 if (distanceToPlayer > loseSightRange)
@@ -335,7 +335,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         agent.speed = chaseSpeed;
         animator.SetBool("isRunning", true);
         animator.SetBool("isWalking", false);
-        animator.SetBool("isLookingAround", false);
+        //animator.SetBool("isLookingAround", false);
 
         Vector3 directionToPlayer = (player.position - transform.position).normalized;
         float step = chaseSpeed * Time.deltaTime;
