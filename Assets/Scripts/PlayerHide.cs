@@ -1,9 +1,11 @@
 using UnityEngine;
 using DG.Tweening;
+using EvolveGames;
 
 public class PlayerHide : MonoBehaviour
 {
     private CharacterController characterController;
+    private MovementEffects movementEffects;
     public bool IsHidden { get; private set; } = false;
     private Vector3 originalPosition;
 
@@ -12,6 +14,7 @@ public class PlayerHide : MonoBehaviour
     void Start()
     {
         characterController = GetComponent<CharacterController>();
+        movementEffects = GetComponentInChildren<MovementEffects>(); // Assuming MovementEffects is on a child object
     }
 
     private void Update()
@@ -24,6 +27,7 @@ public class PlayerHide : MonoBehaviour
         if (IsHidden)
         {
             // Unhide with smooth movement
+            if (movementEffects != null) movementEffects.SetMovementFX(false); // Disable MovementEffects
             transform.DOMove(originalPosition, movementDuration).OnStart(() =>
             {
                 characterController.enabled = false; // Disable during the movement
@@ -31,12 +35,14 @@ public class PlayerHide : MonoBehaviour
             {
                 characterController.enabled = true;
                 IsHidden = false;
+                if (movementEffects != null) movementEffects.SetMovementFX(true); // Enable MovementEffects
             });
         }
         else
         {
             // Hide with smooth movement
             originalPosition = transform.position; // Store the original position
+            if (movementEffects != null) movementEffects.SetMovementFX(false); // Disable MovementEffects
             transform.DOMove(targetPosition, movementDuration).OnComplete(() =>
             {
                 IsHidden = true;

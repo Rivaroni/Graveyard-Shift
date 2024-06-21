@@ -13,9 +13,10 @@ namespace EvolveGames
         [Header("Movement")]
         [SerializeField] bool CanMovementFX = true;
         [SerializeField, Range(0.1f, 2)] float MovementAmount = 0.5f;
-        
+
         Quaternion InstallRotation;
         Vector3 MovementVector;
+
         private void Start()
         {
             Player = GetComponentInParent<PlayerController>();
@@ -24,10 +25,17 @@ namespace EvolveGames
 
         private void Update()
         {
+            if (!CanMovementFX) return;
+
             float movementX = (Player.vertical * RotationAmount);
             float movementZ = (-Player.horizontal * RotationAmount);
             MovementVector = new Vector3(CanMovementFX ? movementX + Player.characterController.velocity.y * MovementAmount : movementX, 0, movementZ);
             transform.localRotation = Quaternion.Lerp(transform.localRotation, Quaternion.Euler(MovementVector + InstallRotation.eulerAngles), Time.deltaTime * RotationSmooth);
+        }
+
+        public void SetMovementFX(bool value)
+        {
+            CanMovementFX = value;
         }
     }
 }
