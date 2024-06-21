@@ -92,7 +92,7 @@ public class SoundDetectionAI : MonoBehaviour
 
     public void OnSoundHeard(Vector3 soundPosition, float radius, float alertLevel)
     {
-        if (!gameObject.activeInHierarchy || !agent.isOnNavMesh || isCooldownActive)
+        if (!gameObject.activeInHierarchy || !agent.isOnNavMesh)
         {
             return;
         }
@@ -103,11 +103,7 @@ public class SoundDetectionAI : MonoBehaviour
             return;
         }
 
-        if (Time.time < lastSoundResponseTime + currentCooldown)
-        {
-            return;
-        }
-
+        // Alert level 2 should always trigger instantly, bypass cooldown check
         if (alertLevel >= 2f)
         {
             slasherAI.isChasing = true;
@@ -117,8 +113,16 @@ public class SoundDetectionAI : MonoBehaviour
             animator.SetBool("isWalking", false);
             lastSoundResponseTime = Time.time;
             Debug.Log("High alert level, starting chase.");
+            return;
         }
-        else if (alertLevel >= 1.5f)
+
+        // Check for cooldown for other alert levels
+        if (Time.time < lastSoundResponseTime + currentCooldown)
+        {
+            return;
+        }
+
+        if (alertLevel >= 1.5f)
         {
             lastSoundResponseTime = Time.time;
             currentCooldown += cooldownIncreaseFactor;
@@ -142,6 +146,7 @@ public class SoundDetectionAI : MonoBehaviour
             }
         }
     }
+
 
     private IEnumerator LookTowardsSoundAndMove(Vector3 soundPosition)
     {

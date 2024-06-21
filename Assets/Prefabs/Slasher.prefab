@@ -947,7 +947,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chaseSpeed: 7
   loseSightRange: 15
-  hideCheckRadius: 4
+  hideCheckRadius: 2.5
 --- !u!1 &4698622165478458707
 GameObject:
   m_ObjectHideFlags: 0
