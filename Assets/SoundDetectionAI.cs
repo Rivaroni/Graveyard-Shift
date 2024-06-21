@@ -1,0 +1,284 @@
+using UnityEngine;
+using System.Collections;
+using UnityEngine.AI;
+using DG.Tweening;
+
+public class SoundDetectionAI : MonoBehaviour
+{
+    private NavMeshAgent agent;
+    private HashSlingingSlasherAI slasherAI;
+    private Animator animator;
+
+    private Vector3 lastHeardSoundPosition;
+    public bool isInvestigating = false;
+    private float lastSoundResponseTime = -Mathf.Infinity;
+    public float initialSoundResponseCooldown = 30f;
+    public float cooldownIncreaseFactor = 5f;
+    private float currentCooldown;
+
+    public float minInvestigationDuration = 5.0f;
+    public float maxInvestigationDuration = 10.0f;
+    public float wanderRadius = 5f; // Radius for wandering around the sound position
+    public float waitTimeBetweenPoints = 1.0f;
+
+    private float investigationEndTime;
+    private bool isCooldownActive = false;
+    private float cooldownEndTime;
+
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        slasherAI = GetComponent<HashSlingingSlasherAI>();
+        animator = GetComponent<Animator>();
+        currentCooldown = initialSoundResponseCooldown;
+
+        if (SoundEventSystem.Instance != null)
+        {
+            SoundEventSystem.Instance.OnSoundGenerated += OnSoundHeard;
+        }
+        else
+        {
+            Debug.LogError("SoundEventSystem.Instance is null!");
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (SoundEventSystem.Instance != null)
+        {
+            SoundEventSystem.Instance.OnSoundGenerated -= OnSoundHeard;
+        }
+    }
+
+    void Update()
+    {
+        if (isInvestigating)
+        {
+            float timeLeft = investigationEndTime - Time.time;
+            Debug.Log("Investigating. Time left: " + timeLeft + " seconds.");
+
+            if (timeLeft <= 0)
+            {
+                StopInvestigation();
+            }
+        }
+
+        if (isCooldownActive)
+        {
+            float cooldownTimeLeft = cooldownEndTime - Time.time;
+            Debug.Log("Cooldown. Time left: " + cooldownTimeLeft + " seconds.");
+
+            if (cooldownTimeLeft <= 0)
+            {
+                isCooldownActive = false;
+                currentCooldown = initialSoundResponseCooldown;
+            }
+        }
+    }
+
+    public void OnSoundHeard(Vector3 soundPosition, float radius, float alertLevel)
+    {
+        if (!gameObject.activeInHierarchy || !agent.isOnNavMesh || isCooldownActive)
+        {
+            Debug.Log("Agent is inactive, not on NavMesh, or cooldown active, ignoring sound.");
+            return;
+        }
+
+        float distanceToSound = Vector3.Distance(transform.position, soundPosition);
+        if (distanceToSound > radius)
+        {
+            return;
+        }
+
+        if (Time.time < lastSoundResponseTime + currentCooldown)
+        {
+            return;
+        }
+
+        if (alertLevel >= 2f)
+        {
+            slasherAI.isChasing = true;
+            agent.speed = slasherAI.chaseSpeed;
+            agent.SetDestination(soundPosition);
+            animator.SetBool("isRunning", true);
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isLookingAround", false);
+            lastSoundResponseTime = Time.time;
+            Debug.Log("High alert level, starting chase.");
+        }
+        else if (alertLevel >= 1.5f)
+        {
+            lastSoundResponseTime = Time.time;
+            currentCooldown += cooldownIncreaseFactor;
+            lastHeardSoundPosition = soundPosition; // Save the sound position
+            animator.SetBool("isRunning", true);
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isLookingAround", false);
+            Debug.Log("Alert level >= 1.5, investigating sound.");
+
+            StopAllCoroutines(); // Stop all coroutines to ensure no interference
+            StartCoroutine(InvestigateSound());
+        }
+        else if (alertLevel >= 1f)
+        {
+            lastHeardSoundPosition = soundPosition; // Save the sound position
+            Debug.Log("Alert level >= 1, looking towards sound.");
+
+            StopAllCoroutines(); // Stop all coroutines to ensure no interference
+            StartCoroutine(LookTowardsSound(soundPosition));
+        }
+    }
+
+    private IEnumerator LookTowardsSound(Vector3 soundPosition)
+    {
+        Vector3 directionToSound = (soundPosition - transform.position).normalized;
+        directionToSound.y = 0;
+        Quaternion lookRotation = Quaternion.LookRotation(directionToSound);
+        float lookDuration = 2f;
+
+        agent.isStopped = true;
+        agent.updateRotation = false;
+
+        transform.DORotateQuaternion(lookRotation, lookDuration).OnComplete(() =>
+        {
+            agent.isStopped = false;
+            agent.updateRotation = true;
+        });
+
+        yield return new WaitForSeconds(lookDuration);
+    }
+
+    private IEnumerator InvestigateSound()
+    {
+        if (!gameObject.activeInHierarchy || !agent.isOnNavMesh)
+        {
+            Debug.Log("Agent is inactive or not on NavMesh, stopping investigation.");
+            yield break;
+        }
+
+        isInvestigating = true; // Set the flag
+        agent.speed = slasherAI.patrolSpeed;
+        animator.SetBool("isWalking", true);
+        animator.SetBool("isRunning", false);
+        animator.SetBool("isLookingAround", false);
+
+        float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
+        investigationEndTime = Time.time + investigationDuration;
+
+        Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
+
+        while (Time.time < investigationEndTime && agent.isOnNavMesh && isInvestigating)
+        {
+            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
+            yield return StartCoroutine(WanderAroundPoint(lastHeardSoundPosition, wanderRadius));
+
+            if (slasherAI.isChasing || !isInvestigating)
+            {
+                Debug.Log("Investigation interrupted. Ending investigation.");
+                isInvestigating = false;
+                yield break;
+            }
+        }
+
+        StopInvestigation();
+    }
+
+    private IEnumerator WanderAroundPoint(Vector3 centerPoint, float radius)
+    {
+        Vector3 lastWanderPoint = Vector3.zero;
+
+        while (isInvestigating && agent.isOnNavMesh)
+        {
+            Vector3 wanderTarget = GetRandomPointAround(centerPoint, radius, lastWanderPoint);
+            lastWanderPoint = wanderTarget;
+
+            if (agent.isOnNavMesh)
+            {
+                agent.SetDestination(wanderTarget);
+            }
+            else
+            {
+                Debug.LogError("NavMeshAgent is not on a NavMesh while setting wander target.");
+                yield break;
+            }
+
+            while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f))
+            {
+                slasherAI.CheckForPlayer();
+                slasherAI.doorInteraction.CheckForDoors(); // Check for doors while moving
+
+                if (slasherAI.doorInteraction.WasDoorOpened)
+                {
+                    RecalculatePath(wanderTarget);
+                    slasherAI.doorInteraction.ResetDoorOpenedFlag();
+                }
+
+                if (slasherAI.isChasing || !isInvestigating)
+                {
+                    isInvestigating = false;
+                    yield break;
+                }
+
+                yield return null;
+            }
+
+            agent.isStopped = true;
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isLookingAround", true);
+            yield return new WaitForSeconds(waitTimeBetweenPoints); // Duration of looking around
+
+            animator.SetBool("isLookingAround", false);
+            agent.isStopped = false;
+            animator.SetBool("isWalking", true);
+        }
+    }
+
+    private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
+    {
+        Vector3 randomPoint;
+
+        for (int i = 0; i < 30; i++) // Attempt to find a valid point up to 30 times
+        {
+            randomPoint = new Vector3(
+                Random.Range(origin.x - radius, origin.x + radius),
+                origin.y,
+                Random.Range(origin.z - radius, origin.z + radius)
+            );
+
+            if (randomPoint == lastPoint)
+                continue;
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas))
+            {
+                return hit.position;
+            }
+        }
+
+        // Fallback in case no valid point is found
+        return origin;
+    }
+
+    private void RecalculatePath(Vector3 destination)
+    {
+        NavMeshPath path = new NavMeshPath();
+        agent.CalculatePath(destination, path);
+        agent.SetPath(path);
+    }
+
+    private void StopInvestigation()
+    {
+        isInvestigating = false;
+        StopAllCoroutines();
+        StartCoroutine(slasherAI.SearchRoutine());
+        Debug.Log("Finished investigating sound, resuming search routine.");
+        StartCooldown();
+    }
+
+    private void StartCooldown()
+    {
+        isCooldownActive = true;
+        cooldownEndTime = Time.time + currentCooldown;
+        Debug.Log("Cooldown started. Duration: " + currentCooldown + " seconds.");
+    }
+}

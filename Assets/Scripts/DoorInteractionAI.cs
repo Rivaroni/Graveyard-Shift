@@ -14,6 +14,8 @@ public class DoorInteractionAI : MonoBehaviour
     private Dictionary<DoorController, float> doorInteractionTimes; // Track interaction times for each door
     private Animator animator;
 
+    public bool WasDoorOpened { get; private set; } // Flag to indicate if a door was opened
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -39,6 +41,16 @@ public class DoorInteractionAI : MonoBehaviour
                         StartCoroutine(WaitAndInteractWithDoor(doorController));
                     }
                 }
+            }
+        }
+        else
+        {
+            // If no door detected, make sure the AI is not stuck
+            if (agent.isStopped)
+            {
+                agent.isStopped = false;
+                animator.SetBool("isWalking", false);
+                animator.SetBool("isLookingAround", false);
             }
         }
     }
@@ -93,6 +105,9 @@ public class DoorInteractionAI : MonoBehaviour
         // Interact with the door
         doorController.AIInteract(transform.position, transform.forward);
 
+        // Set the flag to indicate a door was opened
+        WasDoorOpened = true;
+
         // Resume the agent
         agent.isStopped = false;
         animator.SetBool("isWalking", true);
@@ -111,4 +126,10 @@ public class DoorInteractionAI : MonoBehaviour
         yield return new WaitForSeconds(doorCloseDelay);
         doorController.Interact(); // Close the door
     }
+
+    public void ResetDoorOpenedFlag()
+    {
+        WasDoorOpened = false;
+    }
 }
+

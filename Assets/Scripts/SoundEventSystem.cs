@@ -27,10 +27,10 @@ public class SoundEventSystem : MonoBehaviour
         Collider[] colliders = Physics.OverlapSphere(position, radius);
         foreach (Collider collider in colliders)
         {
-            HashSlingingSlasherAI ai = collider.GetComponent<HashSlingingSlasherAI>();
-            if (ai != null)
+            SoundDetectionAI soundDetectionAI = collider.GetComponent<SoundDetectionAI>();
+            if (soundDetectionAI != null)
             {
-                ai.OnSoundHeard(position, radius, alertLevel); // Pass all three parameters
+                soundDetectionAI.OnSoundHeard(position, radius, alertLevel);
             }
         }
 
@@ -39,7 +39,6 @@ public class SoundEventSystem : MonoBehaviour
         // Invoke the event
         OnSoundGenerated?.Invoke(position, radius, alertLevel);
     }
-
 
     private void OnDrawGizmos()
     {
