@@ -90,7 +90,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     public IEnumerator SearchRoutine()
     {
-        InitializeComponents();
+       // InitializeComponents();
 
         while (true)
         {
@@ -400,13 +400,26 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
-
     public void ResetBehavior()
     {
         isChasing = false;
         isSearching = false;
         StopAllCoroutines(); // Stop any ongoing coroutines
-        StartCoroutine(SearchRoutine()); // Restart the search routine
+
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
+        {
+            agent.Warp(hit.position);
+            Debug.Log("Warped AI to closest NavMesh point.");
+        }
+        else
+        {
+            Debug.LogError("No NavMesh point found near the AI to warp.");
+        }
+
+        StartCoroutine(SearchRoutine());
     }
+
+
 
 }

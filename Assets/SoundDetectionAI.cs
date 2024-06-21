@@ -238,6 +238,7 @@ public class SoundDetectionAI : MonoBehaviour
                 if (slasherAI.isChasing || !isInvestigating)
                 {
                     isInvestigating = false;
+                    Debug.Log("Ending wandering due to chase or stopping investigation.");
                     yield break;
                 }
 
@@ -248,7 +249,6 @@ public class SoundDetectionAI : MonoBehaviour
             animator.SetBool("isWalking", false);
             animator.SetBool("isLookingAround", true);
             animator.Update(0); // Force the animator to update
-  
 
             yield return new WaitForSeconds(waitTimeBetweenPoints); // Duration of looking around
 
@@ -270,15 +270,15 @@ public class SoundDetectionAI : MonoBehaviour
     {
         isInvestigating = false;
         StopAllCoroutines();
-        StartCoroutine(slasherAI.SearchRoutine());
         Debug.Log("Finished investigating sound, resuming search routine.");
         StartCooldown();
+        slasherAI.ResetBehavior(); // Ensure the search routine restarts after investigation
     }
+
 
     private void StartCooldown()
     {
         isCooldownActive = true;
         cooldownEndTime = Time.time + currentCooldown;
-        Debug.Log("Cooldown started. Duration: " + currentCooldown + " seconds.");
     }
 }
