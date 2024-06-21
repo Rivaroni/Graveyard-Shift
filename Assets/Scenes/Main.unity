@@ -15047,6 +15047,10 @@ MonoBehaviour:
   slasherPrefab: {fileID: 4681148006017958697, guid: f6cc1bf2121b24474be475627fd24b17, type: 3}
   spawnPoints:
   - {fileID: 1820627186}
+  - {fileID: 1192505876}
+  - {fileID: 1079256628}
+  - {fileID: 1276814955}
+  - {fileID: 1385654512}
   spawnRadius: 10
   minSlasherPresenceTime: 30
   maxSlasherPresenceTime: 60
@@ -38108,7 +38112,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8155035212386651544, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.618
+      value: -0.04
       objectReference: {fileID: 0}
     - target: {fileID: 8155035212386651544, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
       propertyPath: m_LocalPosition.z
