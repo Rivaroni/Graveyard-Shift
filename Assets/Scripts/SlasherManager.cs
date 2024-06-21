@@ -35,7 +35,7 @@ public class SlasherManager : MonoBehaviour
         currentSlasher.SetActive(false); // Initially set it inactive
 
         // Initial spawn for testing
-        Debug.Log("Initial spawn for testing purposes.");
+//        Debug.Log("Initial spawn for testing purposes.");
         MoveSlasherToRandomSpawnPoint();
     }
 

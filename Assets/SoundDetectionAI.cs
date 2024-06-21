@@ -29,9 +29,12 @@ public class SoundDetectionAI : MonoBehaviour
     public float lookTowardsSoundCooldown = 10f;
     private float lookTowardsSoundCooldownEndTime;
 
+    private ChaseBehavior chaseBehavior;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        chaseBehavior = GetComponent<ChaseBehavior>();
         slasherAI = GetComponent<HashSlingingSlasherAI>();
         animator = GetComponent<Animator>();
         currentCooldown = initialSoundResponseCooldown;
@@ -108,7 +111,7 @@ public class SoundDetectionAI : MonoBehaviour
         if (alertLevel >= 2f)
         {
             slasherAI.isChasing = true;
-            agent.speed = slasherAI.chaseSpeed;
+            agent.speed = chaseBehavior.chaseSpeed;
             agent.SetDestination(soundPosition);
             animator.SetBool("isRunning", true);
             animator.SetBool("isWalking", false);
@@ -224,16 +227,16 @@ public class SoundDetectionAI : MonoBehaviour
         float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
         investigationEndTime = Time.time + investigationDuration;
 
-        Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
+//        Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
 
         while (Time.time < investigationEndTime && agent.isOnNavMesh && isInvestigating)
         {
-            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
+//            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
             yield return StartCoroutine(WanderAroundPoint(lastHeardSoundPosition, wanderRadius));
 
             if (slasherAI.isChasing || !isInvestigating)
             {
-                Debug.Log("Investigation interrupted. Ending investigation.");
+//                Debug.Log("Investigation interrupted. Ending investigation.");
                 isInvestigating = false;
                 yield break;
             }
@@ -276,7 +279,7 @@ public class SoundDetectionAI : MonoBehaviour
                 if (slasherAI.isChasing || !isInvestigating)
                 {
                     isInvestigating = false;
-                    Debug.Log("Ending wandering due to chase or stopping investigation.");
+//                    Debug.Log("Ending wandering due to chase or stopping investigation.");
                     yield break;
                 }
 

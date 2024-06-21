@@ -8,14 +8,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public float minSearchDuration = 2.0f;
     public float maxSearchDuration = 5.0f;
     public float chaseRange = 10f;
-    public float loseSightRange = 15f;
     public float patrolSpeed = 3.5f;
-    public float chaseSpeed = 5.5f;
-    public float minWanderDuration = 1.0f;
-    public float maxWanderDuration = 3.0f;
-    public float minTimeBetweenWanderPoints = 0.5f;
-    public float maxTimeBetweenWanderPoints = 1.5f;
-
     public float coneAngle = 45f;
     public float coneRange = 10f;
     public Vector3 conePosition;
@@ -32,11 +25,10 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private PlayerHide playerHide;
     private JumpscareHandler jumpscareHandler;
-    public float hideCheckRadius = 5f;
-
-    public float edgeOffset = 5.0f;
 
     private SoundDetectionAI soundDetection;
+    private WanderBehavior wanderBehavior;
+    private ChaseBehavior chaseBehavior;
 
     void Start()
     {
@@ -48,6 +40,8 @@ public class HashSlingingSlasherAI : MonoBehaviour
         playerHide = player.GetComponent<PlayerHide>();
         jumpscareHandler = GetComponent<JumpscareHandler>();
         soundDetection = GetComponent<SoundDetectionAI>();
+        wanderBehavior = GetComponent<WanderBehavior>();
+        chaseBehavior = GetComponent<ChaseBehavior>();
 
         if (agent.isOnNavMesh)
         {
@@ -73,7 +67,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         {
             if (isChasing)
             {
-                ChasePlayer();
+                chaseBehavior.StartChase();
             }
             else if (!isSearching)
             {
@@ -90,8 +84,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     public IEnumerator SearchRoutine()
     {
-       // InitializeComponents();
-
         while (true)
         {
             if (!isChasing && !soundDetection.isInvestigating && agent.isOnNavMesh) // Check the flag
@@ -119,93 +111,13 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 }
 
                 float searchDuration = Random.Range(minSearchDuration, maxSearchDuration);
-                yield return StartCoroutine(WanderAroundPoint(currentWanderArea.searchPoint.position, null, searchDuration)); // No radius
-                isSearching = false;
+                wanderBehavior.SetCurrentWanderArea(currentWanderArea);
+                yield return StartCoroutine(wanderBehavior.WanderAroundPoint(currentWanderArea.searchPoint.position, null, searchDuration, () => isSearching = false));
             }
 
             yield return null;
         }
     }
-
-    public IEnumerator WanderAroundPoint(Vector3 centerPoint, float? radius, float searchDuration)
-    {
-        float wanderEndTime = Time.time + searchDuration;
-        Vector3 lastWanderPoint = Vector3.zero;
-
-        while (Time.time < wanderEndTime && agent.isOnNavMesh)
-        {
-            if (soundDetection.isInvestigating) yield break; // Check if investigating
-
-            Vector3 wanderTarget = radius.HasValue ? GetRandomPointAround(centerPoint, radius.Value, lastWanderPoint) : GetRandomPointInWanderArea(currentWanderArea, lastWanderPoint);
-            lastWanderPoint = wanderTarget;
-
-            if (agent.isOnNavMesh)
-            {
-                agent.SetDestination(wanderTarget);
-            }
-            else
-            {
-                Debug.LogError("NavMeshAgent is not on a NavMesh while setting wander target.");
-            }
-
-            float wanderDuration = Random.Range(minWanderDuration, maxWanderDuration);
-            float waitTimeBetweenPoints = Random.Range(minTimeBetweenWanderPoints, maxTimeBetweenWanderPoints);
-
-            while (agent.isOnNavMesh && (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f)))
-            {
-                CheckForPlayer();
-                if (isChasing || soundDetection.isInvestigating) yield break; // Check if investigating
-                yield return null;
-            }
-
-            agent.isStopped = true;
-            animator.SetBool("isWalking", false);
-            animator.SetBool("isLookingAround", true);
-            yield return new WaitForSeconds(wanderDuration);
-
-            animator.SetBool("isLookingAround", false);
-            agent.isStopped = false;
-            yield return new WaitForSeconds(waitTimeBetweenPoints);
-        }
-    }
-
-    private Vector3 GetRandomPointInWanderArea(WanderArea wanderArea, Vector3 lastPoint)
-    {
-        Collider wanderCollider = wanderArea.wanderCollider;
-        Vector3 randomPoint;
-
-        do
-        {
-            randomPoint = new Vector3(
-                Random.Range(wanderCollider.bounds.min.x + edgeOffset, wanderCollider.bounds.max.x - edgeOffset),
-                wanderCollider.bounds.center.y,
-                Random.Range(wanderCollider.bounds.min.z + edgeOffset, wanderCollider.bounds.max.z - edgeOffset)
-            );
-        } while (!wanderCollider.bounds.Contains(randomPoint) || randomPoint == lastPoint);
-
-        return randomPoint;
-    }
-
-
-    private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
-    {
-        Vector3 randomPoint;
-
-        do
-        {
-            randomPoint = new Vector3(
-                Random.Range(origin.x - radius, origin.x + radius),
-                origin.y,
-                Random.Range(origin.z - radius, origin.z + radius)
-            );
-        } while (randomPoint == lastPoint);
-
-        NavMeshHit hit;
-        NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas);
-        return hit.position;
-    }
-
-
 
     private bool IsPlayerInCone()
     {
@@ -233,20 +145,18 @@ public class HashSlingingSlasherAI : MonoBehaviour
             if (distanceToPlayer <= chaseRange)
             {
                 isChasing = true;
-                agent.speed = chaseSpeed;
+                agent.speed = chaseBehavior.chaseSpeed;
                 animator.SetBool("isRunning", true);
                 animator.SetBool("isWalking", false);
-               // animator.SetBool("isLookingAround", false);
-                Debug.Log("Player detected in chase range, starting chase.");
+       //         Debug.Log("Player detected in chase range, starting chase.");
             }
             else if (IsPlayerInCone())
             {
                 isChasing = true;
-                agent.speed = chaseSpeed;
+                agent.speed = chaseBehavior.chaseSpeed;
                 animator.SetBool("isRunning", true);
                 animator.SetBool("isWalking", false);
-               // animator.SetBool("isLookingAround", false);
-                Debug.Log("Player detected in cone range, starting chase.");
+//                Debug.Log("Player detected in cone range, starting chase.");
             }
         }
         else
@@ -255,133 +165,15 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
-    private void ChasePlayer()
+    public void ResumeSearch()
     {
-        if (playerHide.IsHidden)
-        {
-            float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-            if (distanceToPlayer > hideCheckRadius)
-            {
-                isChasing = false;
-                animator.SetBool("isRunning", false);
-                Debug.Log("Player is hidden and safe, resuming search routine.");
-
-                if (Random.value < 0.6f)
-                {
-                    Transform closestWanderPoint = GetClosestWanderAreaPoint(player.position);
-                    if (closestWanderPoint != null)
-                    {
-                        agent.SetDestination(closestWanderPoint.position);
-                        animator.SetBool("isWalking", true);
-                       // animator.SetBool("isLookingAround", false);
-                        agent.speed = patrolSpeed;
-                        Debug.Log("Wandering around player's hiding spot.");
-                        StartCoroutine(ResumeSearchAfterDelay(Random.Range(minWanderDuration, maxWanderDuration)));
-                    }
-                }
-                else
-                {
-                    StartCoroutine(SearchRoutine());
-                }
-            }
-            else
-            {
-                Debug.Log("Player is hiding but not safe, initiating jumpscare.");
-                jumpscareHandler.TriggerJumpscare(transform.position);
-            }
-            return;
-        }
-
-        if (agent.isOnNavMesh)
-        {
-            NavMeshPath path = new NavMeshPath();
-            if (agent.CalculatePath(player.position, path) && path.status == NavMeshPathStatus.PathComplete)
-            {
-                agent.SetDestination(player.position);
-                agent.speed = chaseSpeed;
-                animator.SetBool("isRunning", true);
-                animator.SetBool("isWalking", false);
-                //animator.SetBool("isLookingAround", false);
-
-                float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-                if (distanceToPlayer > loseSightRange)
-                {
-                    isChasing = false;
-                    animator.SetBool("isRunning", false);
-                    Debug.Log("Lost sight of player, resuming search routine.");
-                    StartCoroutine(SearchRoutine());
-                }
-            }
-            else
-            {
-                DirectChasePlayer();
-            }
-        }
-        else
-        {
-            Debug.LogError("NavMeshAgent is not on a NavMesh while chasing player.");
-            DirectChasePlayer();
-        }
+        StartCoroutine(ResumeSearchAfterDelay(Random.Range(wanderBehavior.minWanderDuration, wanderBehavior.maxWanderDuration)));
     }
 
     private IEnumerator ResumeSearchAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
         StartCoroutine(SearchRoutine());
-    }
-
-    private void DirectChasePlayer()
-    {
-        agent.speed = chaseSpeed;
-        animator.SetBool("isRunning", true);
-        animator.SetBool("isWalking", false);
-        //animator.SetBool("isLookingAround", false);
-
-        Vector3 directionToPlayer = (player.position - transform.position).normalized;
-        float step = chaseSpeed * Time.deltaTime;
-
-        Quaternion lookRotation = Quaternion.LookRotation(directionToPlayer);
-        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * chaseSpeed);
-
-        transform.position = Vector3.MoveTowards(transform.position, player.position, step);
-
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
-        {
-            agent.Warp(hit.position);
-            agent.isStopped = false;
-        }
-        else
-        {
-            Debug.LogWarning("No NavMesh point found near the AI.");
-        }
-
-        float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-        if (distanceToPlayer <= chaseRange)
-        {
-            if (agent.isOnNavMesh)
-            {
-                agent.isStopped = false;
-            }
-        }
-    }
-
-    private Transform GetClosestWanderAreaPoint(Vector3 position)
-    {
-        float closestDistance = Mathf.Infinity;
-        Transform closestPoint = null;
-
-        foreach (WanderArea wanderArea in wanderAreaManager.wanderAreas)
-        {
-            float distance = Vector3.Distance(position, wanderArea.searchPoint.position);
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestPoint = wanderArea.searchPoint;
-            }
-        }
-
-        return closestPoint;
     }
 
     public void InitializeComponents()
@@ -392,7 +184,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (wanderAreaManager == null) wanderAreaManager = GameObject.FindObjectOfType<WanderAreaManager>();
         if (playerHide == null) playerHide = player.GetComponent<PlayerHide>();
         if (jumpscareHandler == null) jumpscareHandler = GetComponent<JumpscareHandler>();
-        if (soundDetection == null) soundDetection = GetComponent<SoundDetectionAI>(); // Ensure soundDetection is initialized
+        if (soundDetection == null) soundDetection = GetComponent<SoundDetectionAI>();
 
         if (SoundEventSystem.Instance != null && soundDetection != null)
         {
@@ -419,6 +211,30 @@ public class HashSlingingSlasherAI : MonoBehaviour
         StartCoroutine(SearchRoutine());
     }
 
+    void OnDrawGizmos()
+    {
+        if (player == null)
+        {
+            player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        }
 
+        Vector3 coneOrigin = transform.position + transform.TransformDirection(conePosition);
+        Vector3 forward = Quaternion.Euler(coneRotation) * transform.forward;
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(coneOrigin, 0.5f);
+        Gizmos.DrawRay(coneOrigin, forward * coneRange);
+
+        Vector3 rightBoundary = Quaternion.Euler(0, coneAngle / 2, 0) * forward;
+        Vector3 leftBoundary = Quaternion.Euler(0, -coneAngle / 2, 0) * forward;
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawRay(coneOrigin, rightBoundary * coneRange);
+        Gizmos.DrawRay(coneOrigin, leftBoundary * coneRange);
+
+        Vector3 endPointRight = coneOrigin + rightBoundary * coneRange;
+        Vector3 endPointLeft = coneOrigin + leftBoundary * coneRange;
+        Gizmos.DrawLine(endPointRight, endPointLeft);
+    }
 
 }

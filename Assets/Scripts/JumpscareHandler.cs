@@ -274,7 +274,7 @@ public class JumpscareHandler : MonoBehaviour
         // Trigger continuous camera shake after rotation is complete
         StartContinuousShake();
 
-        Debug.Log("Jumpscare triggered!");
+//        Debug.Log("Jumpscare triggered!");
 
         yield return new WaitForSeconds(1.2f); // Adjust the duration of the jumpscare as needed
 

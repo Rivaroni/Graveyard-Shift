@@ -733,6 +733,8 @@ GameObject:
   - component: {fileID: -859342578027805771}
   - component: {fileID: -1233561139531774323}
   - component: {fileID: 8254505182809527153}
+  - component: {fileID: 925909617576526485}
+  - component: {fileID: 6720253908191291144}
   m_Layer: 0
   m_Name: Slasher
   m_TagString: Untagged
@@ -791,21 +793,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minSearchDuration: 2
   maxSearchDuration: 5
-  chaseRange: 3.5
-  loseSightRange: 20
-  patrolSpeed: 2
-  chaseSpeed: 7
-  minWanderDuration: 1
-  maxWanderDuration: 3
-  minTimeBetweenWanderPoints: 0.5
-  maxTimeBetweenWanderPoints: 1.5
-  coneAngle: 60
+  chaseRange: 3
+  patrolSpeed: 1.5
+  coneAngle: 45
   coneRange: 5
-  conePosition: {x: 0, y: 2.01, z: 0}
-  coneRotation: {x: 0, y: 80, z: 0}
+  conePosition: {x: 0, y: 2, z: 0}
+  coneRotation: {x: 0, y: 0, z: 0}
   isChasing: 0
-  hideCheckRadius: 4
-  edgeOffset: 5
 --- !u!114 &2641841033590454703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -922,6 +916,38 @@ MonoBehaviour:
   wanderRadius: 10
   waitTimeBetweenPoints: 3
   lookTowardsSoundCooldown: 90
+--- !u!114 &925909617576526485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4681148006017958697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e4706b3d2114e0fbb22bbe87d60e74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minWanderDuration: 3
+  maxWanderDuration: 5
+  minTimeBetweenWanderPoints: 0.5
+  maxTimeBetweenWanderPoints: 1.5
+  edgeOffset: 5
+--- !u!114 &6720253908191291144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4681148006017958697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fa4fde074ceb4414887570e9cad635f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chaseSpeed: 7
+  loseSightRange: 15
+  hideCheckRadius: 4
 --- !u!1 &4698622165478458707
 GameObject:
   m_ObjectHideFlags: 0
