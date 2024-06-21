@@ -16688,7 +16688,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 861029494}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eabda559814d30d45a5e245bcd637aed, type: 3}
   m_Name: 
@@ -28700,7 +28700,7 @@ Transform:
   m_GameObject: {fileID: 1411262948}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000074505806, y: -0.00000008940697, z: -0.48809838, w: -0.8727886}
-  m_LocalPosition: {x: 0, y: 0, z: -0.002700007}
+  m_LocalPosition: {x: -0, y: -0, z: -0.0087}
   m_LocalScale: {x: 0.010049999, y: 0.010049998, z: 0.010050002}
   m_ConstrainProportionsScale: 0
   m_Children: []

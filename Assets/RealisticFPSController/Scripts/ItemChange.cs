@@ -15,12 +15,14 @@ namespace EvolveGames
         int MaxItems;
         int ChangeItemInt;
         [HideInInspector] public bool DefiniteHide;
+        private PlayerHide playerHide;
 
         [SerializeField, Tooltip("Animators for each item if different from main animator")] Animator[] itemAnimators;
 
         private void Start()
         {
             if (ani == null && GetComponent<Animator>()) ani = GetComponent<Animator>();
+            playerHide = GetComponent<PlayerHide>();
             DefiniteHide = false;
             ChangeItemInt = ItemIdInt;
             MaxItems = Items.Length - 1;
@@ -29,7 +31,7 @@ namespace EvolveGames
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Q))
+            if (!playerHide.IsHidden && Input.GetKeyDown(KeyCode.Q))
             {
                 ItemIdInt++;
                 if (ItemIdInt > MaxItems)
@@ -40,6 +42,7 @@ namespace EvolveGames
 
             if (Input.GetKeyDown(KeyCode.H))
             {
+                ItemIdInt = 0;
                 if (ani.GetBool("Hide")) Hide(false);
                 else Hide(true);
             }
