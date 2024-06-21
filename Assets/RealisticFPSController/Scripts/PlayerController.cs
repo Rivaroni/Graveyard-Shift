@@ -1,5 +1,4 @@
-﻿//by EvolveGames
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,6 +26,7 @@ namespace EvolveGames
         [HideInInspector] public bool canMove = true;
         [HideInInspector] public bool CanRunning = true;
         [HideInInspector] public bool canWalk = true; // New boolean to control walking
+        [SerializeField] public bool canJump = true; // New boolean to control jumping
 
         [Space(20)]
         [Header("Climbing")]
@@ -130,7 +130,7 @@ namespace EvolveGames
             }
             moveDirection = moveDir;
 
-            if (Input.GetButton("Jump") && canMove && canWalk && characterController.isGrounded && !isClimbing)
+            if (Input.GetButton("Jump") && canMove && canWalk && canJump && characterController.isGrounded && !isClimbing)
             {
                 moveDirection.y = jumpSpeed;
                 PlayJumpSound();
@@ -297,5 +297,14 @@ namespace EvolveGames
             canWalk = true;
         }
 
+        public void DisableJumping()
+        {
+            canJump = false;
+        }
+
+        public void EnableJumping()
+        {
+            canJump = true;
+        }
     }
 }

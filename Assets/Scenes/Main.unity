@@ -20849,6 +20849,7 @@ MonoBehaviour:
   canMove: 1
   CanRunning: 1
   canWalk: 1
+  canJump: 0
   CanClimbing: 0
   Speed: 12.11
   CanHideDistanceWall: 0
@@ -21076,9 +21077,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41fd42554b02c4a00ab774a3595f311f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSoundRadius: 4
+  walkSoundRadius: 5
   walkAlertLevel: 1
-  runSoundRadius: 7
+  runSoundRadius: 9
   runAlertLevel: 2
   crouchSoundRadius: 2
   crouchAlertLevel: 0.5

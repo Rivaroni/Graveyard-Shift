@@ -83,6 +83,8 @@ public class DoorInteractionAI : MonoBehaviour
 
         // Stop the agent and wait before interacting with the door
         agent.isStopped = true;
+        animator.SetBool("isWalking", false);
+        animator.SetBool("isLookingAround", false);
         yield return new WaitForSeconds(doorOpenWait);
 
         // Trigger the door opening animation
@@ -93,13 +95,16 @@ public class DoorInteractionAI : MonoBehaviour
 
         // Resume the agent
         agent.isStopped = false;
+        animator.SetBool("isWalking", true);
+        animator.SetBool("isLookingAround", false);
 
         // Start the auto-close coroutine
         StartCoroutine(AutoCloseDoor(doorController));
+
+        // Ensure the AI resumes its normal animation state after opening the door
+        yield return new WaitForSeconds(doorCloseDelay);
+
     }
-
-
-
 
     private IEnumerator AutoCloseDoor(DoorController doorController)
     {
