@@ -21,6 +21,7 @@ public class JumpscareHandler : MonoBehaviour
     public Vector3 jumpscareSlasherOffset; // Offset for positioning the JumpscareSlasher
     public Vector3 slasherSpawnOffset = new Vector3(0, 5, -3f);
     public Vector3 slasherSpawnRotation = new Vector3(-13f, 160.065f, 0);
+    public float yOffset = -2.0f; // Y-offset to keep slasher at the same height relative to player
 
     private DoorInteractionAI doorInteractionAI; // Reference to the DoorInteractionAI script
     private SlasherManager slasherManager;
@@ -176,7 +177,7 @@ public class JumpscareHandler : MonoBehaviour
         if (jumpscareSlasher != null)
         {
             Vector3 spawnPosition = jumpscareCamera.transform.position + targetRotation * Vector3.forward * Mathf.Abs(slasherSpawnOffset.z);
-            spawnPosition.y = 5; // Set Y position to 5
+            spawnPosition.y = player.transform.position.y + yOffset; // Adjust the Y position dynamically
 
             jumpscareSlasher.transform.position = spawnPosition;
 
@@ -312,5 +313,4 @@ public class JumpscareHandler : MonoBehaviour
             childCamera.enabled = isActive;
         }
     }
-
 }
