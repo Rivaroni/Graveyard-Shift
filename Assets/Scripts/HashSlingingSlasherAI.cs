@@ -14,14 +14,14 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public Vector3 conePosition;
     public Vector3 coneRotation;
 
-    private NavMeshAgent agent;
+    public NavMeshAgent agent;
     private Transform player;
     public bool isChasing = false;
     private bool isSearching = false;
     private WanderArea currentWanderArea;
     public DoorInteractionAI doorInteraction { get; private set; }
     private WanderAreaManager wanderAreaManager;
-    private Animator animator;
+    public Animator animator;
 
     private PlayerHide playerHide;
     private JumpscareHandler jumpscareHandler;
@@ -119,7 +119,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
-    private bool IsPlayerInCone()
+    public bool IsPlayerInCone()
     {
         if (playerHide.IsHidden)
         {
@@ -135,6 +135,11 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
         return false;
     }
+
+    public bool IsPlayerInChaseRange()
+{
+    return Vector3.Distance(player.position, transform.position) <= chaseRange;
+}
 
     public void CheckForPlayer()
     {

@@ -26,16 +26,19 @@ public class SlasherManager : MonoBehaviour
     private float totalTime = 600f; // Assuming a default total time of 10 minutes (600 seconds)
     private float timeRemaining;
 
+    private ScaryEventManager scaryEvent;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        scaryEvent = FindObjectOfType<ScaryEventManager>();
 
         // Initial spawn of the slasher
         currentSlasher = Instantiate(slasherPrefab, spawnPoints[0].position, spawnPoints[0].rotation);
         currentSlasher.SetActive(false); // Initially set it inactive
 
         // Initial spawn for testing
-//        Debug.Log("Initial spawn for testing purposes.");
+        // Debug.Log("Initial spawn for testing purposes.");
         MoveSlasherToRandomSpawnPoint();
     }
 
@@ -78,7 +81,19 @@ public class SlasherManager : MonoBehaviour
                     slasherAI.ResetBehavior();
                 }
 
-                StartCoroutine(DespawnSlasherAfterDelay());
+                // Initialize the slasher in the scary event
+                scaryEvent.InitializeSlasher(currentSlasher, this);
+
+                if (scaryEvent.ShouldTriggerScaryEvent())
+                {
+                    Debug.Log("Triggering scary event on slasher spawn.");
+                    scaryEvent.TriggerScaryEvent();
+                    scaryEvent.ResetScaryEventFlag();
+                }
+                else
+                {
+                    StartCoroutine(DespawnSlasherAfterDelay());
+                }
                 return;
             }
         }
@@ -106,6 +121,16 @@ public class SlasherManager : MonoBehaviour
                 slasherAI.ResetBehavior();
             }
         }
+
+        // Initialize the slasher in the scary event
+        scaryEvent.InitializeSlasher(currentSlasher, this);
+
+        if (scaryEvent.ShouldTriggerScaryEvent())
+        {
+            Debug.Log("Triggering scary event on slasher spawn.");
+            scaryEvent.TriggerScaryEvent();
+            scaryEvent.ResetScaryEventFlag();
+        }
     }
 
     private IEnumerator DespawnSlasherAfterDelay()
@@ -129,5 +154,15 @@ public class SlasherManager : MonoBehaviour
     public void OnJumpscareEnd()
     {
         isJumpscareActive = false;
+        // Move slasher to a new random spawn point after jumpscare ends
+        MoveSlasherToRandomSpawnPoint();
+    }
+
+    // Method to be called when the scary event ends
+    public void OnScaryEventEnd()
+    {
+        // Reactivate the slasher and start the normal behavior
+        currentSlasher.SetActive(true);
+        MoveSlasherToRandomSpawnPoint();
     }
 }
