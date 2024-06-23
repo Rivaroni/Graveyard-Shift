@@ -125,6 +125,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: kelpShake
       objectReference: {fileID: 0}
+    - target: {fileID: 3218533520144261956, guid: 7ec0f55d7757c4a5a8ba1f92fcc620c5, type: 3}
+      propertyPath: m_Drag
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4586305243129456870, guid: 7ec0f55d7757c4a5a8ba1f92fcc620c5, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.040909097

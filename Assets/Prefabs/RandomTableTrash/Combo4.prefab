@@ -47,6 +47,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 1456641197946228769, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
+      propertyPath: m_Drag
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3767794399503580802, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
       propertyPath: m_Name
       value: Soda

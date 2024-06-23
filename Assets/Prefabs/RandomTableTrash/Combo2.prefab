@@ -124,6 +124,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 1456641197946228769, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
+      propertyPath: m_Drag
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3767794399503580802, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
       propertyPath: m_Name
       value: Soda (1)
@@ -150,7 +154,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8155035212386651544, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: 0.0143
       objectReference: {fileID: 0}
     - target: {fileID: 8155035212386651544, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
       propertyPath: m_LocalPosition.z
