@@ -64,6 +64,7 @@ public class ChaseBehavior : MonoBehaviour
             if (agent.CalculatePath(player.position, path) && path.status == NavMeshPathStatus.PathComplete)
             {
                 agent.SetDestination(player.position);
+                Debug.Log("Chase path set to player position.");
 
                 float distanceToPlayer = Vector3.Distance(player.position, transform.position);
                 if (distanceToPlayer > loseSightRange)
@@ -74,11 +75,13 @@ public class ChaseBehavior : MonoBehaviour
             }
             else
             {
+                Debug.LogWarning("Failed to calculate path to player. Falling back to direct chase.");
                 DirectChasePlayer();
             }
         }
         else
         {
+            Debug.LogError("NavMeshAgent is not on a NavMesh while trying to chase player.");
             DirectChasePlayer();
         }
     }
@@ -98,6 +101,12 @@ public class ChaseBehavior : MonoBehaviour
         {
             agent.Warp(hit.position);
             agent.isStopped = false;
+            Debug.Log("Warped agent to valid NavMesh position after direct chase.");
+        }
+        else
+        {
+            Debug.LogError("No valid NavMesh point found near the AI to warp.");
         }
     }
+
 }

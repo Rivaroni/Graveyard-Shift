@@ -15058,8 +15058,8 @@ MonoBehaviour:
   - {fileID: 1276814955}
   - {fileID: 1385654512}
   spawnRadius: 10
-  minSlasherPresenceTime: 5
-  maxSlasherPresenceTime: 5
+  minSlasherPresenceTime: 20
+  maxSlasherPresenceTime: 20
   minSpawnCooldown: 5
   maxSpawnCooldown: 5
   initialSpawnCooldown: 5
@@ -33128,8 +33128,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 20
-  maxCooldown: 20
+  minCooldown: 4
+  maxCooldown: 4
   doorTransform: {fileID: 1160263764}
   slasherEulerAngles: {x: 0, y: 90, z: 0}
 --- !u!4 &1680811883

@@ -27,6 +27,7 @@ public class SoundDetectionAI : MonoBehaviour
 
     private bool isLookTowardsSoundCooldownActive = false;
     public float lookTowardsSoundCooldown = 10f;
+    public float lookCooldownTimer; // Public property to display cooldown timer in the inspector
     private float lookTowardsSoundCooldownEndTime;
 
     private ChaseBehavior chaseBehavior;
@@ -87,12 +88,14 @@ public class SoundDetectionAI : MonoBehaviour
             {
                 isLookTowardsSoundCooldownActive = false;
             }
+
+            lookCooldownTimer = lookCooldownTimeLeft; // Update the timer in the inspector
         }
     }
 
     public void OnSoundHeard(Vector3 soundPosition, float radius, float alertLevel)
     {
-        if (!gameObject.activeInHierarchy || !agent.isOnNavMesh)
+        if (!gameObject.activeInHierarchy || !agent.isOnNavMesh || ScaryEventManager.isScaryEventActive)
         {
             return;
         }
@@ -112,7 +115,14 @@ public class SoundDetectionAI : MonoBehaviour
             animator.SetBool("isRunning", true);
             animator.SetBool("isWalking", false);
             lastSoundResponseTime = Time.time;
+            ResetLookCooldown(); // Reset the look cooldown when chase begins
             Debug.Log("High alert level, starting chase.");
+            return;
+        }
+
+        // Prevent any action if look cooldown is active
+        if (isLookTowardsSoundCooldownActive)
+        {
             return;
         }
 
@@ -146,6 +156,7 @@ public class SoundDetectionAI : MonoBehaviour
             }
         }
     }
+
 
 
     private IEnumerator LookTowardsSoundAndMove(Vector3 soundPosition)
@@ -232,16 +243,16 @@ public class SoundDetectionAI : MonoBehaviour
         float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
         investigationEndTime = Time.time + investigationDuration;
 
-//        Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
+        //        Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
 
         while (Time.time < investigationEndTime && agent.isOnNavMesh && isInvestigating)
         {
-//            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
+            //            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
             yield return StartCoroutine(WanderAroundPoint(lastHeardSoundPosition, wanderRadius));
 
             if (slasherAI.isChasing || !isInvestigating)
             {
-//                Debug.Log("Investigation interrupted. Ending investigation.");
+                //                Debug.Log("Investigation interrupted. Ending investigation.");
                 isInvestigating = false;
                 yield break;
             }
@@ -284,7 +295,7 @@ public class SoundDetectionAI : MonoBehaviour
                 if (slasherAI.isChasing || !isInvestigating)
                 {
                     isInvestigating = false;
-//                    Debug.Log("Ending wandering due to chase or stopping investigation.");
+                    //                    Debug.Log("Ending wandering due to chase or stopping investigation.");
                     yield break;
                 }
 
@@ -325,5 +336,21 @@ public class SoundDetectionAI : MonoBehaviour
     {
         isCooldownActive = true;
         cooldownEndTime = Time.time + currentCooldown;
+    }
+
+    public void ResetSoundCooldown()
+    {
+        currentCooldown = initialSoundResponseCooldown;
+        isCooldownActive = false;
+        lastSoundResponseTime = -Mathf.Infinity;
+        ResetLookCooldown();
+        Debug.Log("All sound detection cooldowns reset to initial values.");
+    }
+
+    private void ResetLookCooldown()
+    {
+        isLookTowardsSoundCooldownActive = true;
+        lookTowardsSoundCooldownEndTime = Time.time + lookTowardsSoundCooldown;
+        lookCooldownTimer = lookTowardsSoundCooldown; // Reset and start the look cooldown timer
     }
 }

@@ -9,12 +9,13 @@ public class ScaryEventManager : MonoBehaviour
     public Transform doorTransform; // Transform of the door where the slasher will spawn
     public Vector3 slasherEulerAngles; // Manually set rotation for the slasher in the inspector
 
+    public static bool isScaryEventActive = false; // Static flag to indicate if a scary event is active
+
     private HashSlingingSlasherAI slasherAI;
     private SlasherManager slasherManager;
 
     private float cooldownTimer;
     private bool triggerScaryEventOnNextSpawn = false;
-    private bool isScaryEventActive = false;
 
     void Start()
     {
@@ -34,7 +35,6 @@ public class ScaryEventManager : MonoBehaviour
             {
                 triggerScaryEventOnNextSpawn = true;
                 Debug.Log("Cooldown finished. Scary event will trigger on next spawn.");
-
             }
         }
     }
@@ -110,13 +110,44 @@ public class ScaryEventManager : MonoBehaviour
         triggerScaryEventOnNextSpawn = false; // Make sure this is reset only here
     }
 
-
     IEnumerator DisappearAndNotifyManager()
     {
-        // Wait for a few seconds before disappearing
-        yield return new WaitForSeconds(5f);
+        float elapsedTime = 0f;
+        float maxWaitTime = 5f;
 
-        // Deactivate the slasher
+        while (elapsedTime < maxWaitTime)
+        {
+            if (slasherAI.IsPlayerInChaseRange() || slasherAI.IsPlayerInCone())
+            {
+                Debug.Log("Player detected in chase or cone range. Ending scary event early.");
+                isScaryEventActive = false;
+                slasherAI.gameObject.SetActive(true);
+                slasherAI.enabled = true;
+                slasherAI.ResetBehavior();
+
+                // Reset sound detection cooldown
+                SoundDetectionAI soundDetectionAI = slasherAI.GetComponent<SoundDetectionAI>();
+                if (soundDetectionAI != null)
+                {
+                    soundDetectionAI.ResetSoundCooldown();
+                }
+
+                ChaseBehavior chaseBehavior = slasherAI.GetComponent<ChaseBehavior>();
+                if (chaseBehavior != null)
+                {
+                    chaseBehavior.StartChase();
+                }
+
+                StopAllCoroutines();
+
+                yield break;
+            }
+
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        // Deactivate the slasher after the wait time if the player is not detected
         slasherAI.gameObject.SetActive(false);
 
         // Notify the slasher manager to resume normal behavior
