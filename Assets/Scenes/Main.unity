@@ -15060,8 +15060,8 @@ MonoBehaviour:
   spawnRadius: 10
   minSlasherPresenceTime: 5
   maxSlasherPresenceTime: 5
-  minSpawnCooldown: 10
-  maxSpawnCooldown: 10
+  minSpawnCooldown: 5
+  maxSpawnCooldown: 5
   initialSpawnCooldown: 5
   finalSpawnCooldown: 5
   initialPresenceTime: 10
@@ -23183,7 +23183,7 @@ Transform:
   m_GameObject: {fileID: 1160263763}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -19.66, y: 3.137, z: -7.882}
+  m_LocalPosition: {x: -19.66, y: 2.194, z: -7.882}
   m_LocalScale: {x: 0.44436, y: 0.44436, z: 0.44436}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33128,8 +33128,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 0
-  maxCooldown: 0
+  minCooldown: 20
+  maxCooldown: 20
   doorTransform: {fileID: 1160263764}
   slasherEulerAngles: {x: 0, y: 90, z: 0}
 --- !u!4 &1680811883

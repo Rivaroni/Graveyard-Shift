@@ -23,11 +23,6 @@ public class ScaryEventManager : MonoBehaviour
         StartCoroutine(CooldownRoutine());
     }
 
-    void ResetCooldown()
-    {
-        cooldownTimer = Random.Range(minCooldown, maxCooldown);
-    }
-
     IEnumerator CooldownRoutine()
     {
         while (true)
@@ -38,19 +33,32 @@ public class ScaryEventManager : MonoBehaviour
             if (cooldownTimer <= 0f)
             {
                 triggerScaryEventOnNextSpawn = true;
+                Debug.Log("Cooldown finished. Scary event will trigger on next spawn.");
+
             }
         }
+    }
+
+    public bool ShouldTriggerScaryEvent()
+    {
+        return triggerScaryEventOnNextSpawn && !isScaryEventActive;
     }
 
     public void InitializeSlasher(GameObject slasher, SlasherManager manager)
     {
         slasherAI = slasher.GetComponent<HashSlingingSlasherAI>();
         slasherManager = manager;
-    }
 
-    public bool ShouldTriggerScaryEvent()
-    {
-        return triggerScaryEventOnNextSpawn && !isScaryEventActive;
+        // Immediately check if a scary event should be triggered
+        if (ShouldTriggerScaryEvent())
+        {
+            TriggerScaryEvent();
+        }
+        else
+        {
+            // Only reset cooldown if a scary event is not triggered
+            ResetCooldown();
+        }
     }
 
     public void TriggerScaryEvent()
@@ -95,6 +103,13 @@ public class ScaryEventManager : MonoBehaviour
         // Start a coroutine to disappear and then notify the manager to resume normal behavior
         StartCoroutine(DisappearAndNotifyManager());
     }
+
+    public void ResetCooldown()
+    {
+        cooldownTimer = Random.Range(minCooldown, maxCooldown);
+        triggerScaryEventOnNextSpawn = false; // Make sure this is reset only here
+    }
+
 
     IEnumerator DisappearAndNotifyManager()
     {

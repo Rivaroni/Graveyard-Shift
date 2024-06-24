@@ -59,7 +59,12 @@ public class SlasherManager : MonoBehaviour
 
     public void MoveSlasherToRandomSpawnPoint()
     {
-        if (isJumpscareActive) return;
+        Debug.Log("Attempting to move slasher to a random spawn point.");
+        if (isJumpscareActive)
+        {
+            Debug.Log("Jumpscare is active, slasher will not move.");
+            return;
+        }
 
         // Shuffle the spawn points array to ensure randomness
         System.Random rng = new System.Random();
@@ -72,6 +77,7 @@ public class SlasherManager : MonoBehaviour
                 currentSlasher.transform.position = spawnPoint.position;
                 currentSlasher.transform.rotation = spawnPoint.rotation;
                 currentSlasher.SetActive(true); // Activate the slasher
+                Debug.Log("Moved slasher to a random valid spawn point and activated it.");
 
                 // Ensure components are initialized before resetting behavior
                 HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
@@ -79,21 +85,18 @@ public class SlasherManager : MonoBehaviour
                 {
                     slasherAI.InitializeComponents(); // Initialize components before resetting behavior
                     slasherAI.ResetBehavior();
+                    Debug.Log("Initialized and reset slasher AI components.");
                 }
 
                 // Initialize the slasher in the scary event
                 scaryEvent.InitializeSlasher(currentSlasher, this);
 
-                if (scaryEvent.ShouldTriggerScaryEvent())
-                {
-                    Debug.Log("Triggering scary event on slasher spawn.");
-                    scaryEvent.TriggerScaryEvent();
-                    scaryEvent.ResetScaryEventFlag();
-                }
-                else
+                if (!scaryEvent.ShouldTriggerScaryEvent())
                 {
                     StartCoroutine(DespawnSlasherAfterDelay());
+                    Debug.Log("Started coroutine to despawn slasher after delay.");
                 }
+
                 return;
             }
         }
@@ -103,15 +106,18 @@ public class SlasherManager : MonoBehaviour
 
     public void MoveSlasher(Vector3 newPosition)
     {
+        Debug.Log("Attempting to move slasher to a new position.");
         if (currentSlasher == null)
         {
             currentSlasher = Instantiate(slasherPrefab, newPosition, Quaternion.identity);
+            Debug.Log("Instantiated new slasher at position: " + newPosition);
         }
         else
         {
             // Move the existing slasher to the new position
             currentSlasher.transform.position = newPosition;
             currentSlasher.GetComponent<NavMeshAgent>().Warp(newPosition);
+            Debug.Log("Moved existing slasher to position: " + newPosition);
 
             // Ensure components are initialized before resetting behavior
             HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
@@ -119,6 +125,7 @@ public class SlasherManager : MonoBehaviour
             {
                 slasherAI.InitializeComponents(); // Initialize components before resetting behavior
                 slasherAI.ResetBehavior();
+                Debug.Log("Initialized and reset slasher AI components.");
             }
         }
 
@@ -135,11 +142,14 @@ public class SlasherManager : MonoBehaviour
 
     private IEnumerator DespawnSlasherAfterDelay()
     {
+        Debug.Log("Starting coroutine to despawn slasher after delay.");
         float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
         yield return new WaitForSeconds(presenceTime);
         currentSlasher.SetActive(false); // Deactivate the slasher
+        Debug.Log("Slasher deactivated after presence time.");
 
         float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
+        Debug.Log("Waiting for spawn cooldown: " + spawnCooldown);
         yield return new WaitForSeconds(spawnCooldown);
         MoveSlasherToRandomSpawnPoint();
     }
@@ -147,22 +157,26 @@ public class SlasherManager : MonoBehaviour
     // Method to be called when the jumpscare starts
     public void OnJumpscareStart()
     {
+        Debug.Log("Jumpscare started.");
         isJumpscareActive = true;
     }
 
     // Method to be called when the jumpscare ends
     public void OnJumpscareEnd()
     {
+        Debug.Log("Jumpscare ended.");
         isJumpscareActive = false;
         // Move slasher to a new random spawn point after jumpscare ends
-        MoveSlasherToRandomSpawnPoint();
+        //MoveSlasherToRandomSpawnPoint();
     }
 
     // Method to be called when the scary event ends
     public void OnScaryEventEnd()
     {
+        Debug.Log("Scary event ended.");
         // Reactivate the slasher and start the normal behavior
-        currentSlasher.SetActive(true);
+        //currentSlasher.SetActive(true);
+        StopAllCoroutines();
         MoveSlasherToRandomSpawnPoint();
     }
 }
