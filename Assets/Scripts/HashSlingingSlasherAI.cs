@@ -207,7 +207,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
         {
             agent.Warp(hit.position);
-            Debug.Log("ResetBehavior: Warped agent to valid NavMesh position.");
+//            Debug.Log("ResetBehavior: Warped agent to valid NavMesh position.");
 
         }
         else

@@ -33128,10 +33128,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 4
-  maxCooldown: 4
+  minCooldown: 45
+  maxCooldown: 60
   doorTransform: {fileID: 1160263764}
   slasherEulerAngles: {x: 0, y: 90, z: 0}
+  minEventDuration: 10
+  maxEventDuration: 20
 --- !u!4 &1680811883
 Transform:
   m_ObjectHideFlags: 0

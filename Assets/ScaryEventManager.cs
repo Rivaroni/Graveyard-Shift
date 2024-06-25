@@ -9,6 +9,9 @@ public class ScaryEventManager : MonoBehaviour
     public Transform doorTransform; // Transform of the door where the slasher will spawn
     public Vector3 slasherEulerAngles; // Manually set rotation for the slasher in the inspector
 
+    public float minEventDuration = 5f; // Minimum duration of the scary event
+    public float maxEventDuration = 10f; // Maximum duration of the scary event
+
     public static bool isScaryEventActive = false; // Static flag to indicate if a scary event is active
 
     private HashSlingingSlasherAI slasherAI;
@@ -21,21 +24,20 @@ public class ScaryEventManager : MonoBehaviour
     {
         Debug.Log("ScaryEventManager started.");
         ResetCooldown();
-        StartCoroutine(CooldownRoutine());
     }
 
-    IEnumerator CooldownRoutine()
+    void Update()
     {
-        while (true)
+        // Handle cooldown timer
+        if (cooldownTimer > 0)
         {
-            yield return new WaitForSeconds(1f);
-            cooldownTimer -= 1f;
-
-            if (cooldownTimer <= 0f)
-            {
-                triggerScaryEventOnNextSpawn = true;
-                Debug.Log("Cooldown finished. Scary event will trigger on next spawn.");
-            }
+            cooldownTimer -= Time.deltaTime;
+            Debug.Log("Cooldown timer: " + cooldownTimer.ToString("F2") + " seconds remaining.");
+        }
+        else if (!triggerScaryEventOnNextSpawn)
+        {
+            triggerScaryEventOnNextSpawn = true;
+            Debug.Log("Cooldown finished. Scary event will trigger on next spawn.");
         }
     }
 
@@ -57,7 +59,7 @@ public class ScaryEventManager : MonoBehaviour
         else
         {
             // Only reset cooldown if a scary event is not triggered
-            ResetCooldown();
+            //ResetCooldown();
         }
     }
 
@@ -98,7 +100,7 @@ public class ScaryEventManager : MonoBehaviour
         // Set the slasher's rotation manually using the specified Euler angles
         slasherAI.transform.rotation = Quaternion.Euler(slasherEulerAngles);
 
-        Debug.Log("Scary event triggered. Slasher will stay in event for 5 seconds.");
+        Debug.Log("Scary event triggered. Slasher will stay in event for a random duration.");
 
         // Start a coroutine to disappear and then notify the manager to resume normal behavior
         StartCoroutine(DisappearAndNotifyManager());
@@ -108,12 +110,13 @@ public class ScaryEventManager : MonoBehaviour
     {
         cooldownTimer = Random.Range(minCooldown, maxCooldown);
         triggerScaryEventOnNextSpawn = false; // Make sure this is reset only here
+        Debug.Log("Cooldown reset. New cooldown timer: " + cooldownTimer.ToString("F2") + " seconds.");
     }
 
     IEnumerator DisappearAndNotifyManager()
     {
         float elapsedTime = 0f;
-        float maxWaitTime = 5f;
+        float maxWaitTime = Random.Range(minEventDuration, maxEventDuration);
 
         while (elapsedTime < maxWaitTime)
         {
@@ -137,8 +140,6 @@ public class ScaryEventManager : MonoBehaviour
                 {
                     chaseBehavior.StartChase();
                 }
-
-                StopAllCoroutines();
 
                 yield break;
             }

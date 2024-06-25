@@ -799,7 +799,9 @@ MonoBehaviour:
   coneRange: 6
   conePosition: {x: 0, y: 2, z: 0}
   coneRotation: {x: 0, y: 0, z: 0}
+  agent: {fileID: 0}
   isChasing: 0
+  animator: {fileID: 0}
 --- !u!114 &2641841033590454703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -815,7 +817,7 @@ MonoBehaviour:
   doorCheckRange: 3
   doorInteractionCooldown: 5
   doorCloseDelay: 3.5
-  doorOpenWait: 0.5
+  doorOpenWait: 0.4
 --- !u!195 &3071306193861186629
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -916,6 +918,7 @@ MonoBehaviour:
   wanderRadius: 10
   waitTimeBetweenPoints: 3
   lookTowardsSoundCooldown: 90
+  lookCooldownTimer: 0
 --- !u!114 &925909617576526485
 MonoBehaviour:
   m_ObjectHideFlags: 0
