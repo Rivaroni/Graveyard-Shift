@@ -7,7 +7,7 @@ public class SlasherManager : MonoBehaviour
 {
     public GameObject slasherPrefab; // Prefab of the slasher
     public Transform[] spawnPoints; // Array of possible spawn points
-    public float spawnRadius = 10f; // Radius within which the player should not be present
+    public float spawnRadius = 20f; // Radius within which the player should not be present
     public float minSlasherPresenceTime = 10f; // Minimum time the slasher remains after spawning
     public float maxSlasherPresenceTime = 30f; // Maximum time the slasher remains after spawning
     public float minSpawnCooldown = 20f; // Minimum cooldown time between spawns
