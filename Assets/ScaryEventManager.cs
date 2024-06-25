@@ -11,17 +11,20 @@ public class ScaryEventManager : MonoBehaviour
 
     public float minEventDuration = 5f; // Minimum duration of the scary event
     public float maxEventDuration = 10f; // Maximum duration of the scary event
+    public float playerAvoidanceRadius = 7f; // Radius within which the player should not be present for the event to trigger
 
     public static bool isScaryEventActive = false; // Static flag to indicate if a scary event is active
 
     private HashSlingingSlasherAI slasherAI;
     private SlasherManager slasherManager;
+    private Transform player; // Reference to the player transform
 
     private float cooldownTimer;
     private bool triggerScaryEventOnNextSpawn = false;
 
     void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player").transform;
         Debug.Log("ScaryEventManager started.");
         ResetCooldown();
     }
@@ -32,7 +35,7 @@ public class ScaryEventManager : MonoBehaviour
         if (cooldownTimer > 0)
         {
             cooldownTimer -= Time.deltaTime;
-            Debug.Log("Cooldown timer: " + cooldownTimer.ToString("F2") + " seconds remaining.");
+            //Debug.Log("Cooldown timer: " + cooldownTimer.ToString("F2") + " seconds remaining.");
         }
         else if (!triggerScaryEventOnNextSpawn)
         {
@@ -59,7 +62,7 @@ public class ScaryEventManager : MonoBehaviour
         else
         {
             // Only reset cooldown if a scary event is not triggered
-            //ResetCooldown();
+            ResetCooldown();
         }
     }
 
@@ -74,6 +77,13 @@ public class ScaryEventManager : MonoBehaviour
         if (isScaryEventActive)
         {
             Debug.LogWarning("A scary event is already active. Cannot trigger another one.");
+            return;
+        }
+
+        if (Vector3.Distance(player.position, doorTransform.position) < playerAvoidanceRadius)
+        {
+            Debug.Log("Player is too close to the event location. Skipping scary event and resetting cooldown.");
+            ResetCooldown();
             return;
         }
 
@@ -168,4 +178,14 @@ public class ScaryEventManager : MonoBehaviour
     {
         triggerScaryEventOnNextSpawn = false;
     }
+
+    void OnDrawGizmos()
+    {
+        if (doorTransform != null)
+        {
+            Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(doorTransform.position, playerAvoidanceRadius);
+        }
+    }
+
 }

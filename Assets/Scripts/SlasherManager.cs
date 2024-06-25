@@ -27,6 +27,7 @@ public class SlasherManager : MonoBehaviour
     private float timeRemaining;
 
     private ScaryEventManager scaryEvent;
+    private Transform lastSpawnPoint; // Track the last spawn point
 
     void Start()
     {
@@ -39,7 +40,7 @@ public class SlasherManager : MonoBehaviour
 
         // Initial spawn for testing
         // Debug.Log("Initial spawn for testing purposes.");
-        MoveSlasherToRandomSpawnPoint();
+        MoveSlasherToClosestSpawnPoint();
     }
 
     public void UpdateDifficulty(float timeRemaining)
@@ -57,67 +58,65 @@ public class SlasherManager : MonoBehaviour
         return Mathf.Lerp(initialValue, finalValue, timeFraction);
     }
 
-    public void MoveSlasherToRandomSpawnPoint()
+    public void MoveSlasherToClosestSpawnPoint()
     {
-        //Debug.Log("Attempting to move slasher to a random spawn point.");
         if (isJumpscareActive)
         {
             Debug.Log("Jumpscare is active, slasher will not move.");
             return;
         }
 
-        // Shuffle the spawn points array to ensure randomness
-        System.Random rng = new System.Random();
-        Transform[] shuffledSpawnPoints = spawnPoints.OrderBy(x => rng.Next()).ToArray();
+        // Filter the spawn points to ensure they are outside the spawn radius
+        var validSpawnPoints = spawnPoints
+            .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius && sp != lastSpawnPoint)
+            .OrderBy(sp => Vector3.Distance(player.position, sp.position))
+            .ToArray();
 
-        foreach (Transform spawnPoint in shuffledSpawnPoints)
+        // Debug log for valid spawn points
+        Debug.Log($"Found {validSpawnPoints.Length} valid spawn points outside the spawn radius.");
+
+        // If no valid spawn points are found, use the closest one
+        Transform closestSpawnPoint = (validSpawnPoints.Length > 0)
+            ? validSpawnPoints.First()
+            : spawnPoints.OrderBy(sp => Vector3.Distance(player.position, sp.position)).First();
+
+        Debug.Log($"Selected spawn point at position: {closestSpawnPoint.position}");
+
+        currentSlasher.transform.position = closestSpawnPoint.position;
+        currentSlasher.transform.rotation = closestSpawnPoint.rotation;
+        currentSlasher.SetActive(true); // Activate the slasher
+
+        // Update the last spawn point
+        lastSpawnPoint = closestSpawnPoint;
+
+        // Ensure components are initialized before resetting behavior
+        HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
+        if (slasherAI != null)
         {
-            if (Vector3.Distance(player.position, spawnPoint.position) > spawnRadius)
-            {
-                currentSlasher.transform.position = spawnPoint.position;
-                currentSlasher.transform.rotation = spawnPoint.rotation;
-                currentSlasher.SetActive(true); // Activate the slasher
-                //Debug.Log("Moved slasher to a random valid spawn point and activated it.");
-
-                // Ensure components are initialized before resetting behavior
-                HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
-                if (slasherAI != null)
-                {
-                    slasherAI.InitializeComponents(); // Initialize components before resetting behavior
-                    slasherAI.ResetBehavior();
-                    //Debug.Log("Initialized and reset slasher AI components.");
-                }
-
-                // Initialize the slasher in the scary event
-                scaryEvent.InitializeSlasher(currentSlasher, this);
-
-                if (!scaryEvent.ShouldTriggerScaryEvent())
-                {
-                    StartCoroutine(DespawnSlasherAfterDelay());
-                    //Debug.Log("Started coroutine to despawn slasher after delay.");
-                }
-
-                return;
-            }
+            slasherAI.InitializeComponents(); // Initialize components before resetting behavior
+            slasherAI.ResetBehavior();
         }
 
-        Debug.LogWarning("No valid spawn points available.");
+        // Initialize the slasher in the scary event
+        scaryEvent.InitializeSlasher(currentSlasher, this);
+
+        if (!scaryEvent.ShouldTriggerScaryEvent())
+        {
+            StartCoroutine(DespawnSlasherAfterDelay());
+        }
     }
 
     public void MoveSlasher(Vector3 newPosition)
     {
-        //Debug.Log("Attempting to move slasher to a new position.");
         if (currentSlasher == null)
         {
             currentSlasher = Instantiate(slasherPrefab, newPosition, Quaternion.identity);
-            //Debug.Log("Instantiated new slasher at position: " + newPosition);
         }
         else
         {
             // Move the existing slasher to the new position
             currentSlasher.transform.position = newPosition;
             currentSlasher.GetComponent<NavMeshAgent>().Warp(newPosition);
-            //Debug.Log("Moved existing slasher to position: " + newPosition);
 
             // Ensure components are initialized before resetting behavior
             HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
@@ -125,7 +124,6 @@ public class SlasherManager : MonoBehaviour
             {
                 slasherAI.InitializeComponents(); // Initialize components before resetting behavior
                 slasherAI.ResetBehavior();
-                //Debug.Log("Initialized and reset slasher AI components.");
             }
         }
 
@@ -134,7 +132,6 @@ public class SlasherManager : MonoBehaviour
 
         if (scaryEvent.ShouldTriggerScaryEvent())
         {
-           // Debug.Log("Triggering scary event on slasher spawn.");
             scaryEvent.TriggerScaryEvent();
             scaryEvent.ResetScaryEventFlag();
         }
@@ -142,41 +139,42 @@ public class SlasherManager : MonoBehaviour
 
     private IEnumerator DespawnSlasherAfterDelay()
     {
-        //Debug.Log("Starting coroutine to despawn slasher after delay.");
         float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
+        Debug.Log($"Slasher will despawn after {presenceTime} seconds.");
         yield return new WaitForSeconds(presenceTime);
         currentSlasher.SetActive(false); // Deactivate the slasher
-       // Debug.Log("Slasher deactivated after presence time.");
 
         float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
-        //Debug.Log("Waiting for spawn cooldown: " + spawnCooldown);
+        Debug.Log($"Slasher will respawn after a cooldown of {spawnCooldown} seconds.");
         yield return new WaitForSeconds(spawnCooldown);
-        MoveSlasherToRandomSpawnPoint();
+        MoveSlasherToClosestSpawnPoint();
     }
 
     // Method to be called when the jumpscare starts
     public void OnJumpscareStart()
     {
-        //Debug.Log("Jumpscare started.");
         isJumpscareActive = true;
     }
 
     // Method to be called when the jumpscare ends
     public void OnJumpscareEnd()
     {
-        //Debug.Log("Jumpscare ended.");
         isJumpscareActive = false;
-        // Move slasher to a new random spawn point after jumpscare ends
-        //MoveSlasherToRandomSpawnPoint();
     }
 
     // Method to be called when the scary event ends
     public void OnScaryEventEnd()
     {
-       // Debug.Log("Scary event ended.");
-        // Reactivate the slasher and start the normal behavior
-        //currentSlasher.SetActive(true);
         StopAllCoroutines();
-        MoveSlasherToRandomSpawnPoint();
+        MoveSlasherToClosestSpawnPoint();
+    }
+
+    void OnDrawGizmos()
+    {
+        if (player != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(player.position, spawnRadius);
+        }
     }
 }
