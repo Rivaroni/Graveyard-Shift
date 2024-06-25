@@ -28,10 +28,13 @@ public class SlasherManager : MonoBehaviour
 
     private ScaryEventManager scaryEvent;
     private Transform lastSpawnPoint; // Track the last spawn point
+    private Camera mainCamera;
+
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        mainCamera = GameObject.FindGameObjectWithTag("Main").GetComponent<Camera>(); // Get the reference to the main camera
         scaryEvent = FindObjectOfType<ScaryEventManager>();
 
         // Initial spawn of the slasher
@@ -42,6 +45,7 @@ public class SlasherManager : MonoBehaviour
         // Debug.Log("Initial spawn for testing purposes.");
         MoveSlasherToClosestSpawnPoint();
     }
+
 
     public void UpdateDifficulty(float timeRemaining)
     {
@@ -66,19 +70,28 @@ public class SlasherManager : MonoBehaviour
             return;
         }
 
-        // Filter the spawn points to ensure they are outside the spawn radius
+        // Filter the spawn points to ensure they are outside the spawn radius and not in view of the player's camera
         var validSpawnPoints = spawnPoints
-            .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius && sp != lastSpawnPoint)
+            .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius && sp != lastSpawnPoint && !IsPointInView(sp.position))
             .OrderBy(sp => Vector3.Distance(player.position, sp.position))
             .ToArray();
 
         // Debug log for valid spawn points
-        Debug.Log($"Found {validSpawnPoints.Length} valid spawn points outside the spawn radius.");
+        Debug.Log($"Found {validSpawnPoints.Length} valid spawn points outside the spawn radius and player's view.");
 
-        // If no valid spawn points are found, use the closest one
+        // If no valid spawn points are found, use the closest one that is outside the spawn radius
         Transform closestSpawnPoint = (validSpawnPoints.Length > 0)
             ? validSpawnPoints.First()
-            : spawnPoints.OrderBy(sp => Vector3.Distance(player.position, sp.position)).First();
+            : spawnPoints
+                .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius && sp != lastSpawnPoint)
+                .OrderBy(sp => Vector3.Distance(player.position, sp.position))
+                .FirstOrDefault();
+
+        // If still no valid spawn points are found, use the closest one available
+        if (closestSpawnPoint == null)
+        {
+            closestSpawnPoint = spawnPoints.OrderBy(sp => Vector3.Distance(player.position, sp.position)).First();
+        }
 
         Debug.Log($"Selected spawn point at position: {closestSpawnPoint.position}");
 
@@ -105,6 +118,7 @@ public class SlasherManager : MonoBehaviour
             StartCoroutine(DespawnSlasherAfterDelay());
         }
     }
+
 
     public void MoveSlasher(Vector3 newPosition)
     {
@@ -172,6 +186,20 @@ public class SlasherManager : MonoBehaviour
         StopAllCoroutines();
         MoveSlasherToClosestSpawnPoint();
     }
+
+    private bool IsPointInView(Vector3 point)
+    {
+        if (mainCamera == null)
+        {
+            Debug.LogError("Main camera not found!");
+            return false;
+        }
+
+        Vector3 viewportPoint = mainCamera.WorldToViewportPoint(point);
+        return viewportPoint.x >= 0 && viewportPoint.x <= 1 && viewportPoint.y >= 0 && viewportPoint.y <= 1 && viewportPoint.z > 0;
+    }
+
+
 
     void OnDrawGizmos()
     {
