@@ -7832,14 +7832,16 @@ MonoBehaviour:
   - {fileID: 1479884012}
   minIntensityPercentage: 0.15
   maxIntensityPercentage: 0.03
-  flickerInterval: 1
+  flickerInterval: 0.8
   flickerIntervalMinOffset: 0
   flickerIntervalMaxOffset: 0.6
-  dimmingLoopDuration: 0.45
+  dimmingLoopDuration: 0.6
   dimmingLoopDurationMinOffset: 0
-  dimmingLoopDurationMaxOffset: 0.35
-  dimmingTime: 7
-  flickeringTime: 45
+  dimmingLoopDurationMaxOffset: 0.3
+  minDimmingTime: 7
+  maxDimmingTime: 12
+  minFlickeringTime: 10
+  maxFlickeringTime: 15
 --- !u!4 &427328475
 Transform:
   m_ObjectHideFlags: 0
@@ -12622,7 +12624,7 @@ Light:
   m_Shape: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1.5
-  m_Range: 7
+  m_Range: 12
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
