@@ -43933,7 +43933,6 @@ GameObject:
   - component: {fileID: 8274470405898559822}
   - component: {fileID: 5573531429925072811}
   - component: {fileID: 8274470405898559823}
-  - component: {fileID: 8274470405898559824}
   m_Layer: 9
   m_Name: Table
   m_TagString: Untagged
@@ -46094,6 +46093,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 543450653498905959}
+  - component: {fileID: 919132149229146079}
+  - component: {fileID: 919132149229146078}
+  - component: {fileID: 919132149229146080}
   m_Layer: 0
   m_Name: OldPhone
   m_TagString: Untagged
@@ -46101,6 +46103,140 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!65 &919132149229146078
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132149229146077}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 100, y: 100, z: 100}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &919132149229146079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132149229146077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0935f738b1ca2406483a006080afe110, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  phoneRingingClip: {fileID: 8300000, guid: c56d5d347b7b64be883a6a622c08c30c, type: 3}
+  phoneConversationClip: {fileID: 8300000, guid: 516133c21016a4ad7af234bb4202eb6b, type: 3}
+  ringDuration: 10
+  minTimeBetweenRings: 0
+  maxTimeBetweenRings: 0
+--- !u!82 &919132149229146080
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132149229146077}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!4 &920109122177935206
 Transform:
   m_ObjectHideFlags: 0
@@ -52975,7 +53111,6 @@ GameObject:
   - component: {fileID: 2648511431263910672}
   - component: {fileID: 6977748262869959418}
   - component: {fileID: 6977748262869959419}
-  - component: {fileID: 6977748262869959420}
   m_Layer: 9
   m_Name: Table
   m_TagString: Untagged
@@ -64445,7 +64580,6 @@ GameObject:
   - component: {fileID: 9105937449363700839}
   - component: {fileID: 4773068485520092457}
   - component: {fileID: 9105937449363700840}
-  - component: {fileID: 9105937449363700841}
   m_Layer: 9
   m_Name: Circle.004
   m_TagString: Untagged
@@ -67188,23 +67322,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2124705421725058983, guid: a1029023bd4e44a7caf6353f8d38068a, type: 3}
---- !u!114 &6977748262869959420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2891746525758950148}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c80dbd10d76d47ad9bb42c696a96bae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hidePosition: {fileID: 1240178093}
-  exitPosition: {fileID: 0}
-  useExitSpot: 0
-  hideText: Hide
-  exitText: Exit
 --- !u!4 &6988828074786338265
 Transform:
   m_ObjectHideFlags: 0
@@ -69223,7 +69340,6 @@ GameObject:
   - component: {fileID: 1070658778653284713}
   - component: {fileID: 3695666859447449504}
   - component: {fileID: 9078949021650289671}
-  - component: {fileID: 9078949021650289672}
   m_Layer: 9
   m_Name: Table
   m_TagString: Untagged
@@ -72612,23 +72728,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2124705421725058983, guid: a1029023bd4e44a7caf6353f8d38068a, type: 3}
---- !u!114 &8274470405898559824
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 492440803173112448}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c80dbd10d76d47ad9bb42c696a96bae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hidePosition: {fileID: 359796296}
-  exitPosition: {fileID: 0}
-  useExitSpot: 0
-  hideText: Hide
-  exitText: Exit
 --- !u!23 &8278112088311058945
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -76183,23 +76282,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2124705421725058983, guid: a1029023bd4e44a7caf6353f8d38068a, type: 3}
---- !u!114 &9078949021650289672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7534754110556432744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c80dbd10d76d47ad9bb42c696a96bae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hidePosition: {fileID: 1411262949}
-  exitPosition: {fileID: 0}
-  useExitSpot: 0
-  hideText: Hide
-  exitText: Exit
 --- !u!33 &9080429345404847302
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -76296,23 +76378,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2124705421725058983, guid: a1029023bd4e44a7caf6353f8d38068a, type: 3}
---- !u!114 &9105937449363700841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6335250784537400027}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c80dbd10d76d47ad9bb42c696a96bae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hidePosition: {fileID: 1452796582}
-  exitPosition: {fileID: 0}
-  useExitSpot: 0
-  hideText: Hide
-  exitText: Exit
 --- !u!4 &9116146985071325598
 Transform:
   m_ObjectHideFlags: 0

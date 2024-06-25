@@ -39,6 +39,10 @@ public class PlayerInteract : MonoBehaviour
                 {
                     doorController.Interact();
                 }
+                else if (collider.TryGetComponent(out PhoneManager phoneManager))
+                {
+                    phoneManager.Interact();
+                }
             }
         }
     }
@@ -67,6 +71,10 @@ public class PlayerInteract : MonoBehaviour
             if (collider.TryGetComponent(out HidingSpot hidingSpot))
             {
                 interactableList.Add(hidingSpot);
+            }
+            if (collider.TryGetComponent(out PhoneManager phoneManager))
+            {
+                interactableList.Add(phoneManager);
             }
         }
 
