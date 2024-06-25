@@ -745,11 +745,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   powerOutageEventManager: {fileID: 774560917}
+  lightFlickeringManager: {fileID: 427328474}
   gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
   canvasGroup: {fileID: 1081040950}
-  minTimeBetweenEvents: 120
-  maxTimeBetweenEvents: 360
+  minTimeBetweenEvents: 10
+  maxTimeBetweenEvents: 10
   minEventCount: 1
   maxEventCount: 1
   fadeDuration: 0.2
@@ -7832,10 +7833,12 @@ MonoBehaviour:
   minIntensityPercentage: 0.15
   maxIntensityPercentage: 0.03
   flickerInterval: 1
-  flickerIntervalOffset: 0.3
+  flickerIntervalMinOffset: 0
+  flickerIntervalMaxOffset: 0.6
   dimmingLoopDuration: 0.45
-  dimmingLoopDurationOffset: 0.15
-  dimmingTime: 15
+  dimmingLoopDurationMinOffset: 0
+  dimmingLoopDurationMaxOffset: 0.35
+  dimmingTime: 7
   flickeringTime: 45
 --- !u!4 &427328475
 Transform:

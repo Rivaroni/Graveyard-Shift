@@ -8,17 +8,21 @@ public class LightFlickeringManager : MonoBehaviour
     [SerializeField] private float minIntensityPercentage = 0.5f; // percentage change for minimum intensity
     [SerializeField] private float maxIntensityPercentage = 0.5f; // percentage change for maximum intensity
     [SerializeField] private float flickerInterval = 0.1f; // base interval between flicks
-    [SerializeField] private float flickerIntervalOffset = 0.05f; // offset for randomizing flicker interval
+    [SerializeField] private float flickerIntervalMinOffset = 0.05f; // minimum offset for randomizing flicker interval
+    [SerializeField] private float flickerIntervalMaxOffset = 0.2f; // maximum offset for randomizing flicker interval
     [SerializeField] private float dimmingLoopDuration = 1f; // base duration for each dimming and brightening cycle
-    [SerializeField] private float dimmingLoopDurationOffset = 0.5f; // offset for randomizing dimming loop duration
+    [SerializeField] private float dimmingLoopDurationMinOffset = 0.2f; // minimum offset for randomizing dimming loop duration
+    [SerializeField] private float dimmingLoopDurationMaxOffset = 0.5f; // maximum offset for randomizing dimming loop duration
     [SerializeField] private float dimmingTime = 5f; // total time for the dimming phase
-    [SerializeField] private float flickeringTime = 5f; // total time for the flickering phase
+    [SerializeField] public float flickeringTime = 5f; // total time for the flickering phase
 
     private Dictionary<Light, float> baseIntensities = new Dictionary<Light, float>();
-    private float dimmingTimer;
-    private bool isDimming;
-    private bool isDimmingUp; // to track if we are dimming down or up
-    private float dimmingCycleTimer;
+    private Coroutine dimmingCoroutine;
+    private Coroutine flickeringCoroutine;
+
+    public List<Light> Lights => lights;
+    public float FlickeringTime => flickeringTime;
+    public float FlickerInterval => flickerInterval;
 
     private void Start()
     {
@@ -26,16 +30,24 @@ public class LightFlickeringManager : MonoBehaviour
         {
             baseIntensities[light] = light.intensity;
         }
-        StartCoroutine(DimmingPhase());
     }
 
-    private IEnumerator DimmingPhase()
+    public IEnumerator StartDimmingPhase()
     {
-        isDimming = true;
-        isDimmingUp = false; // start with dimming down
-        dimmingTimer = dimmingTime;
-        dimmingCycleTimer = GetRandomDimmingLoopDuration();
+        if (dimmingCoroutine != null)
+        {
+            StopCoroutine(dimmingCoroutine);
+        }
+        dimmingCoroutine = StartCoroutine(DimmingPhase());
+        yield return dimmingCoroutine;
+    }
+
+    public IEnumerator DimmingPhase()
+    {
         Debug.Log("Starting dimming phase");
+        float dimmingTimer = dimmingTime;
+        bool isDimmingUp = false; // start with dimming down
+        float dimmingCycleTimer = GetRandomDimmingLoopDuration();
 
         while (dimmingTimer > 0)
         {
@@ -75,18 +87,33 @@ public class LightFlickeringManager : MonoBehaviour
             }
             yield return null;
         }
-
-        StartCoroutine(FlickeringPhase());
     }
 
-    private IEnumerator FlickeringPhase()
+    public IEnumerator StartFlickeringPhase()
     {
-        float flickeringTimer = flickeringTime;
+        if (dimmingCoroutine != null)
+        {
+            StopCoroutine(dimmingCoroutine);
+            dimmingCoroutine = null;
+        }
+
+        if (flickeringCoroutine != null)
+        {
+            StopCoroutine(flickeringCoroutine);
+        }
+        flickeringCoroutine = StartCoroutine(FlickeringPhase());
+        yield return flickeringCoroutine;
+    }
+
+    public IEnumerator FlickeringPhase()
+    {
         Debug.Log("Starting flickering phase");
+        float flickeringTimer = flickeringTime;
 
         while (flickeringTimer > 0)
         {
-            flickeringTimer -= flickerInterval;
+            float currentFlickerInterval = GetRandomFlickerInterval();
+            flickeringTimer -= currentFlickerInterval;
 
             foreach (var light in lights)
             {
@@ -94,7 +121,7 @@ public class LightFlickeringManager : MonoBehaviour
                 // Debug.Log($"{(light.intensity > 0 ? "Flickering light on" : "Flickering light off")}: {light.name}");
             }
 
-            yield return new WaitForSeconds(GetRandomFlickerInterval());
+            yield return new WaitForSeconds(currentFlickerInterval);
         }
 
         ShutOffLights();
@@ -111,11 +138,15 @@ public class LightFlickeringManager : MonoBehaviour
 
     private float GetRandomDimmingLoopDuration()
     {
-        return dimmingLoopDuration + Random.Range(-dimmingLoopDurationOffset, dimmingLoopDurationOffset);
+        float randomOffset = Random.Range(dimmingLoopDurationMinOffset, dimmingLoopDurationMaxOffset);
+        return dimmingLoopDuration + (Random.value > 0.5f ? randomOffset : -randomOffset);
     }
 
     private float GetRandomFlickerInterval()
     {
-        return flickerInterval + Random.Range(-flickerIntervalOffset, flickerIntervalOffset);
+        float randomOffset = Random.Range(flickerIntervalMinOffset, flickerIntervalMaxOffset);
+        return flickerInterval + (Random.value > 0.5f ? randomOffset : -randomOffset);
     }
+
+
 }

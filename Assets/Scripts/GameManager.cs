@@ -4,6 +4,7 @@ using System.Collections;
 public class GameManager : MonoBehaviour
 {
     public PowerOutageEventManager powerOutageEventManager;
+    public LightFlickeringManager lightFlickeringManager;
     public GameTimer gameTimer;
     public SlasherManager slasherManager;
     public CanvasGroup canvasGroup; // Reference to the CanvasGroup you want to fade in
@@ -17,11 +18,18 @@ public class GameManager : MonoBehaviour
     private int currentEventCount = 0;
     private int targetEventCount;
     private bool isEventRunning = false;
+    private float timeToNextEvent;
+    private float elapsedTime;
+
+    private Coroutine manageEventsCoroutine;
+    private Coroutine dimmingCoroutine;
+    private Coroutine flickeringCoroutine;
 
     private void Start()
     {
         targetEventCount = Random.Range(minEventCount, maxEventCount + 1);
-        StartCoroutine(ManageEvents());
+        manageEventsCoroutine = StartCoroutine(ManageEvents());
+        Debug.Log("Started managing events.");
     }
 
     private void Update()
@@ -34,21 +42,87 @@ public class GameManager : MonoBehaviour
     {
         while (currentEventCount < targetEventCount)
         {
-            float timeToNextEvent = Random.Range(minTimeBetweenEvents, maxTimeBetweenEvents);
-            yield return new WaitForSeconds(timeToNextEvent);
+            timeToNextEvent = Random.Range(minTimeBetweenEvents, maxTimeBetweenEvents);
+            elapsedTime = 0f;
 
-            if (!isEventRunning)
+            Debug.Log($"Time to next event: {timeToNextEvent} seconds");
+
+            while (elapsedTime < timeToNextEvent)
             {
-                StartPowerOutageEvent();
-                // Wait until the event is completed before starting the next one
-                yield return new WaitUntil(() => !isEventRunning);
+                elapsedTime += Time.deltaTime;
+
+                if (!isEventRunning)
+                {
+                    float percentageElapsed = elapsedTime / timeToNextEvent;
+
+                    if (percentageElapsed >= 0.5f && percentageElapsed < 0.5f + Time.deltaTime / timeToNextEvent)
+                    {
+                        StartOrRestartDimmingPhase();
+                    }
+
+                    if (percentageElapsed >= 0.75f && percentageElapsed < 0.75f + Time.deltaTime / timeToNextEvent)
+                    {
+                        StartOrRestartDimmingPhase();
+                    }
+
+                    if (percentageElapsed >= 1f)
+                    {
+                        StartOrRestartControlLightsBeforePowerOutage();
+                        yield return new WaitUntil(() => !isEventRunning);
+                    }
+                }
+
+                yield return null;
             }
         }
     }
 
-    private void StartPowerOutageEvent()
+    private void StartOrRestartDimmingPhase()
+    {
+        if (dimmingCoroutine != null)
+        {
+            StopCoroutine(dimmingCoroutine);
+        }
+        dimmingCoroutine = StartCoroutine(StartDimmingPhase());
+    }
+
+    private IEnumerator StartDimmingPhase()
+    {
+        Debug.Log("Starting dimming phase.");
+        yield return lightFlickeringManager.StartDimmingPhase();
+        dimmingCoroutine = null;
+        Debug.Log("Dimming phase completed.");
+    }
+
+    private void StartOrRestartControlLightsBeforePowerOutage()
+    {
+        if (flickeringCoroutine != null)
+        {
+            StopCoroutine(flickeringCoroutine);
+        }
+        flickeringCoroutine = StartCoroutine(ControlLightsBeforePowerOutage());
+    }
+
+    private IEnumerator ControlLightsBeforePowerOutage()
     {
         isEventRunning = true;
+        Debug.Log("Starting flickering phase.");
+
+        // Start flickering lights
+        if (dimmingCoroutine != null)
+        {
+            StopCoroutine(dimmingCoroutine);
+            dimmingCoroutine = null;
+        }
+        if (flickeringCoroutine != null)
+        {
+            StopCoroutine(flickeringCoroutine);
+        }
+
+        yield return lightFlickeringManager.StartFlickeringPhase();
+
+        Debug.Log("Flickering phase completed. Starting power outage event.");
+        // Start the power outage event
         powerOutageEventManager.StartPowerOutageEvent();
     }
 
@@ -56,6 +130,7 @@ public class GameManager : MonoBehaviour
     {
         currentEventCount++;
         isEventRunning = false;
+        Debug.Log("Power outage event completed.");
     }
 
     public void TriggerCanvasFadeIn()
