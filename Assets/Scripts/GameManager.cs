@@ -15,8 +15,15 @@ public class GameManager : MonoBehaviour
     public int maxEventCount = 3;
     public float fadeDuration = 0.5f; // Duration of the fade-in effect
 
+    public int minRandomFlickerCount = 1;
+    public int maxRandomFlickerCount = 3;
+    public float minTimeBetweenRandomFlickers = 90f; // 1.5 minutes in seconds
+    private float nextRandomFlickerTime;
+
     private int currentEventCount = 0;
     private int targetEventCount;
+    private int currentRandomFlickerCount = 0;
+    private int targetRandomFlickerCount;
     private bool isEventRunning = false;
     private float timeToNextEvent;
     private float elapsedTime;
@@ -24,12 +31,15 @@ public class GameManager : MonoBehaviour
     private Coroutine manageEventsCoroutine;
     private Coroutine dimmingCoroutine;
     private Coroutine flickeringCoroutine;
+    private Coroutine randomFlickerCoroutine;
 
     private void Start()
     {
         targetEventCount = Random.Range(minEventCount, maxEventCount + 1);
+        targetRandomFlickerCount = Random.Range(minRandomFlickerCount, maxRandomFlickerCount + 1);
         manageEventsCoroutine = StartCoroutine(ManageEvents());
-        Debug.Log("Started managing events.");
+        randomFlickerCoroutine = StartCoroutine(ManageRandomFlickers());
+        Debug.Log("Started managing events and random flickers.");
     }
 
     private void Update()
@@ -109,21 +119,35 @@ public class GameManager : MonoBehaviour
         Debug.Log("Starting flickering phase.");
 
         // Start flickering lights
-        if (dimmingCoroutine != null)
-        {
-            StopCoroutine(dimmingCoroutine);
-            dimmingCoroutine = null;
-        }
-        if (flickeringCoroutine != null)
-        {
-            StopCoroutine(flickeringCoroutine);
-        }
-
         yield return lightFlickeringManager.StartFlickeringPhase();
 
         Debug.Log("Flickering phase completed. Starting power outage event.");
         // Start the power outage event
         powerOutageEventManager.StartPowerOutageEvent();
+    }
+
+    private IEnumerator ManageRandomFlickers()
+    {
+        while (currentRandomFlickerCount < targetRandomFlickerCount)
+        {
+            nextRandomFlickerTime = Random.Range(minTimeBetweenRandomFlickers, gameTimer.GetTimeRemaining() / (targetRandomFlickerCount - currentRandomFlickerCount));
+
+            Debug.Log($"Next random flicker in: {nextRandomFlickerTime} seconds");
+
+            yield return new WaitForSeconds(nextRandomFlickerTime);
+
+            if (!isEventRunning)
+            {
+                StartCoroutine(PerformRandomFlicker());
+                currentRandomFlickerCount++;
+            }
+        }
+    }
+
+    private IEnumerator PerformRandomFlicker()
+    {
+        Debug.Log("Performing random flicker.");
+        yield return lightFlickeringManager.StartFlickeringPhase();
     }
 
     public void OnPowerOutageEventComplete()

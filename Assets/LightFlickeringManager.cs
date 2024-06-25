@@ -125,8 +125,6 @@ public class LightFlickeringManager : MonoBehaviour
 
             yield return new WaitForSeconds(currentFlickerInterval);
         }
-
-        ShutOffLights();
     }
 
     private void ShutOffLights()
