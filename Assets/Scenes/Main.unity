@@ -1361,7 +1361,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &89857074
 Transform:
   m_ObjectHideFlags: 0
@@ -7792,6 +7792,66 @@ MonoBehaviour:
   - {fileID: 610455324}
   - {fileID: 1505709187}
   - {fileID: 1192064997}
+--- !u!1 &427328473
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 427328475}
+  - component: {fileID: 427328474}
+  m_Layer: 0
+  m_Name: LightFlickeringManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &427328474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427328473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e28c851b2f7c425aab7b1f7e9d6d216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lights:
+  - {fileID: 837272777}
+  - {fileID: 661986199}
+  - {fileID: 1587816612}
+  - {fileID: 1416795278}
+  - {fileID: 1435586442}
+  - {fileID: 969585071}
+  - {fileID: 1479884012}
+  minIntensityPercentage: 0.15
+  maxIntensityPercentage: 0.03
+  flickerInterval: 1
+  flickerIntervalOffset: 0.3
+  dimmingLoopDuration: 0.45
+  dimmingLoopDurationOffset: 0.15
+  dimmingTime: 15
+  flickeringTime: 45
+--- !u!4 &427328475
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427328473}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.236722, y: 2.3268013, z: 8.212319}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &427513896
 GameObject:
   m_ObjectHideFlags: 0
@@ -15153,7 +15213,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &814034150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15183,11 +15243,11 @@ MonoBehaviour:
   - {fileID: 1280206000}
   - {fileID: 1499195342}
   spawnRadius: 13
-  minSlasherPresenceTime: 12
-  maxSlasherPresenceTime: 12
+  minSlasherPresenceTime: 0
+  maxSlasherPresenceTime: 0
   minSpawnCooldown: 5
   maxSpawnCooldown: 5
-  initialSpawnCooldown: 5
+  initialSpawnCooldown: 1e+10
   finalSpawnCooldown: 5
   initialPresenceTime: 10
   finalPresenceTime: 30
@@ -20718,7 +20778,7 @@ Transform:
   m_GameObject: {fileID: 1049530113}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.75, y: 6.3, z: -6.67}
+  m_LocalPosition: {x: -0.13, y: 6.3, z: -8.895}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -50404,7 +50464,7 @@ GameObject:
   - component: {fileID: 7153948646079178970}
   - component: {fileID: 6469512736245806483}
   m_Layer: 0
-  m_Name: SM_light
+  m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76224,6 +76284,7 @@ SceneRoots:
   - {fileID: 2053075459}
   - {fileID: 343946465}
   - {fileID: 142839006}
+  - {fileID: 427328475}
   - {fileID: 35234358}
   - {fileID: 1680811883}
   - {fileID: 2063396262}
