@@ -77,7 +77,7 @@ public class SlasherManager : MonoBehaviour
             .ToArray();
 
         // Debug log for valid spawn points
-        Debug.Log($"Found {validSpawnPoints.Length} valid spawn points outside the spawn radius and player's view.");
+//        Debug.Log($"Found {validSpawnPoints.Length} valid spawn points outside the spawn radius and player's view.");
 
         // If no valid spawn points are found, use the closest one that is outside the spawn radius
         Transform closestSpawnPoint = (validSpawnPoints.Length > 0)
@@ -93,7 +93,7 @@ public class SlasherManager : MonoBehaviour
             closestSpawnPoint = spawnPoints.OrderBy(sp => Vector3.Distance(player.position, sp.position)).First();
         }
 
-        Debug.Log($"Selected spawn point at position: {closestSpawnPoint.position}");
+//        Debug.Log($"Selected spawn point at position: {closestSpawnPoint.position}");
 
         currentSlasher.transform.position = closestSpawnPoint.position;
         currentSlasher.transform.rotation = closestSpawnPoint.rotation;
@@ -156,12 +156,12 @@ public class SlasherManager : MonoBehaviour
         if (!ScaryEventManager.isScaryEventActive)
         {
             float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
-            Debug.Log($"Slasher will despawn after {presenceTime} seconds.");
+//            Debug.Log($"Slasher will despawn after {presenceTime} seconds.");
             yield return new WaitForSeconds(presenceTime);
             currentSlasher.SetActive(false); // Deactivate the slasher
 
             float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
-            Debug.Log($"Slasher will respawn after a cooldown of {spawnCooldown} seconds.");
+//            Debug.Log($"Slasher will respawn after a cooldown of {spawnCooldown} seconds.");
             yield return new WaitForSeconds(spawnCooldown);
             MoveSlasherToClosestSpawnPoint();
         }

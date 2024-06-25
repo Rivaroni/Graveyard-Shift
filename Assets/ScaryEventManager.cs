@@ -35,7 +35,7 @@ public class ScaryEventManager : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
-        Debug.Log("ScaryEventManager started.");
+//        Debug.Log("ScaryEventManager started.");
         ResetCooldown();
     }
 
@@ -127,7 +127,7 @@ public class ScaryEventManager : MonoBehaviour
         // Set the slasher's rotation manually using the specified Euler angles
         slasherAI.transform.rotation = Quaternion.Euler(selectedEvent.slasherEulerAngles);
 
-        Debug.Log("Scary event triggered. Slasher will stay in event for a random duration.");
+//        Debug.Log("Scary event triggered. Slasher will stay in event for a random duration.");
 
         // Start a coroutine to handle the scary event
         StartCoroutine(HandleScaryEvent(selectedEvent));
@@ -137,7 +137,7 @@ public class ScaryEventManager : MonoBehaviour
     {
         cooldownTimer = Random.Range(minCooldown, maxCooldown);
         triggerScaryEventOnNextSpawn = false; // Make sure this is reset only here
-        Debug.Log("Cooldown reset. New cooldown timer: " + cooldownTimer.ToString("F2") + " seconds.");
+//        Debug.Log("Cooldown reset. New cooldown timer: " + cooldownTimer.ToString("F2") + " seconds.");
     }
 
     private IEnumerator HandleScaryEvent(ScaryEvent scaryEvent)
@@ -148,7 +148,7 @@ public class ScaryEventManager : MonoBehaviour
 
         if (movingToEndPosition)
         {
-            Debug.Log("Moving slasher to end position.");
+//            Debug.Log("Moving slasher to end position.");
             slasherAI.agent.SetDestination(scaryEvent.endTransform.position);
             slasherAI.animator.SetBool("isWalking", true);
         }

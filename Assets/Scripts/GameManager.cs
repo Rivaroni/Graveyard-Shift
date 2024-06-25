@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
         targetRandomFlickerCount = Random.Range(minRandomFlickerCount, maxRandomFlickerCount + 1);
         manageEventsCoroutine = StartCoroutine(ManageEvents());
         randomFlickerCoroutine = StartCoroutine(ManageRandomFlickers());
-        Debug.Log("Started managing events and random flickers.");
+//        Debug.Log("Started managing events and random flickers.");
     }
 
     private void Update()
@@ -55,7 +55,7 @@ public class GameManager : MonoBehaviour
             timeToNextEvent = Random.Range(minTimeBetweenEvents, maxTimeBetweenEvents);
             elapsedTime = 0f;
 
-            Debug.Log($"Time to next event: {timeToNextEvent} seconds");
+//            Debug.Log($"Time to next event: {timeToNextEvent} seconds");
 
             while (elapsedTime < timeToNextEvent)
             {
@@ -132,7 +132,7 @@ public class GameManager : MonoBehaviour
         {
             nextRandomFlickerTime = Random.Range(minTimeBetweenRandomFlickers, gameTimer.GetTimeRemaining() / (targetRandomFlickerCount - currentRandomFlickerCount));
 
-            Debug.Log($"Next random flicker in: {nextRandomFlickerTime} seconds");
+//            Debug.Log($"Next random flicker in: {nextRandomFlickerTime} seconds");
 
             yield return new WaitForSeconds(nextRandomFlickerTime);
 
