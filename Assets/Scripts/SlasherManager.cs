@@ -139,16 +139,20 @@ public class SlasherManager : MonoBehaviour
 
     private IEnumerator DespawnSlasherAfterDelay()
     {
-        float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
-        Debug.Log($"Slasher will despawn after {presenceTime} seconds.");
-        yield return new WaitForSeconds(presenceTime);
-        currentSlasher.SetActive(false); // Deactivate the slasher
+        if (!ScaryEventManager.isScaryEventActive)
+        {
+            float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
+            Debug.Log($"Slasher will despawn after {presenceTime} seconds.");
+            yield return new WaitForSeconds(presenceTime);
+            currentSlasher.SetActive(false); // Deactivate the slasher
 
-        float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
-        Debug.Log($"Slasher will respawn after a cooldown of {spawnCooldown} seconds.");
-        yield return new WaitForSeconds(spawnCooldown);
-        MoveSlasherToClosestSpawnPoint();
+            float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
+            Debug.Log($"Slasher will respawn after a cooldown of {spawnCooldown} seconds.");
+            yield return new WaitForSeconds(spawnCooldown);
+            MoveSlasherToClosestSpawnPoint();
+        }
     }
+
 
     // Method to be called when the jumpscare starts
     public void OnJumpscareStart()

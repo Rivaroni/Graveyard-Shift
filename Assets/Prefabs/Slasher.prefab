@@ -948,7 +948,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa4fde074ceb4414887570e9cad635f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chaseSpeed: 7.3
+  chaseSpeed: 7.2
   loseSightRange: 15
   hideCheckRadius: 2.5
 --- !u!1 &4698622165478458707

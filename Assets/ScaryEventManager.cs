@@ -1,16 +1,24 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine.AI;
+
+[System.Serializable]
+public class ScaryEvent
+{
+    public Transform startTransform; // Start position of the event
+    public Transform endTransform; // End position of the event (optional)
+    public Vector3 slasherEulerAngles; // Rotation for the slasher
+    public float minEventDuration = 5f; // Minimum duration of the event
+    public float maxEventDuration = 10f; // Maximum duration of the event
+}
 
 public class ScaryEventManager : MonoBehaviour
 {
     public float minCooldown = 10f;
     public float maxCooldown = 30f;
-    public Transform doorTransform; // Transform of the door where the slasher will spawn
-    public Vector3 slasherEulerAngles; // Manually set rotation for the slasher in the inspector
-
-    public float minEventDuration = 5f; // Minimum duration of the scary event
-    public float maxEventDuration = 10f; // Maximum duration of the scary event
+    public List<ScaryEvent> scaryEvents; // List of scary events
     public float playerAvoidanceRadius = 7f; // Radius within which the player should not be present for the event to trigger
 
     public static bool isScaryEventActive = false; // Static flag to indicate if a scary event is active
@@ -21,6 +29,8 @@ public class ScaryEventManager : MonoBehaviour
 
     private float cooldownTimer;
     private bool triggerScaryEventOnNextSpawn = false;
+    private bool playerCaughtDuringEvent = false;
+
 
     void Start()
     {
@@ -31,13 +41,13 @@ public class ScaryEventManager : MonoBehaviour
 
     void Update()
     {
-        // Handle cooldown timer
-        if (cooldownTimer > 0)
+        // Handle cooldown timer only if no scary event is active
+        if (!isScaryEventActive && cooldownTimer > 0)
         {
             cooldownTimer -= Time.deltaTime;
-            //Debug.Log("Cooldown timer: " + cooldownTimer.ToString("F2") + " seconds remaining.");
+            // Debug.Log("Cooldown timer: " + cooldownTimer.ToString("F2") + " seconds remaining.");
         }
-        else if (!triggerScaryEventOnNextSpawn)
+        else if (!isScaryEventActive && cooldownTimer <= 0 && !triggerScaryEventOnNextSpawn)
         {
             triggerScaryEventOnNextSpawn = true;
             Debug.Log("Cooldown finished. Scary event will trigger on next spawn.");
@@ -62,7 +72,7 @@ public class ScaryEventManager : MonoBehaviour
         else
         {
             // Only reset cooldown if a scary event is not triggered
-            ResetCooldown();
+            // ResetCooldown();
         }
     }
 
@@ -80,14 +90,21 @@ public class ScaryEventManager : MonoBehaviour
             return;
         }
 
-        if (Vector3.Distance(player.position, doorTransform.position) < playerAvoidanceRadius)
+        // Find a random scary event that is clear from the avoidance radius
+        ScaryEvent selectedEvent = scaryEvents
+            .Where(e => Vector3.Distance(player.position, e.startTransform.position) > playerAvoidanceRadius)
+            .OrderBy(e => Random.value)
+            .FirstOrDefault();
+
+        if (selectedEvent == null)
         {
-            Debug.Log("Player is too close to the event location. Skipping scary event and resetting cooldown.");
+            Debug.Log("No valid scary event found. Resetting cooldown.");
             ResetCooldown();
             return;
         }
 
         isScaryEventActive = true;
+        triggerScaryEventOnNextSpawn = false; // Reset the trigger for the next spawn
 
         // Stop all coroutines in the slasher AI
         slasherAI.StopAllCoroutines();
@@ -96,24 +113,24 @@ public class ScaryEventManager : MonoBehaviour
         slasherAI.enabled = false;
         slasherAI.animator.SetBool("isWalking", false);
 
-        // Warp the slasher to the door position
+        // Warp the slasher to the start position
         NavMeshHit hit;
-        if (NavMesh.SamplePosition(doorTransform.position, out hit, 1.0f, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(selectedEvent.startTransform.position, out hit, 1.0f, NavMesh.AllAreas))
         {
             slasherAI.agent.Warp(hit.position);
         }
         else
         {
-            Debug.LogError("No NavMesh point found near the door to warp the slasher.");
+            Debug.LogError("No NavMesh point found near the start position to warp the slasher.");
         }
 
         // Set the slasher's rotation manually using the specified Euler angles
-        slasherAI.transform.rotation = Quaternion.Euler(slasherEulerAngles);
+        slasherAI.transform.rotation = Quaternion.Euler(selectedEvent.slasherEulerAngles);
 
         Debug.Log("Scary event triggered. Slasher will stay in event for a random duration.");
 
-        // Start a coroutine to disappear and then notify the manager to resume normal behavior
-        StartCoroutine(DisappearAndNotifyManager());
+        // Start a coroutine to handle the scary event
+        StartCoroutine(HandleScaryEvent(selectedEvent));
     }
 
     public void ResetCooldown()
@@ -123,34 +140,34 @@ public class ScaryEventManager : MonoBehaviour
         Debug.Log("Cooldown reset. New cooldown timer: " + cooldownTimer.ToString("F2") + " seconds.");
     }
 
-    IEnumerator DisappearAndNotifyManager()
+    private IEnumerator HandleScaryEvent(ScaryEvent scaryEvent)
     {
         float elapsedTime = 0f;
-        float maxWaitTime = Random.Range(minEventDuration, maxEventDuration);
+        float maxWaitTime = Random.Range(scaryEvent.minEventDuration, scaryEvent.maxEventDuration);
+        bool movingToEndPosition = scaryEvent.endTransform != null;
+
+        if (movingToEndPosition)
+        {
+            Debug.Log("Moving slasher to end position.");
+            slasherAI.agent.SetDestination(scaryEvent.endTransform.position);
+            slasherAI.animator.SetBool("isWalking", true);
+        }
 
         while (elapsedTime < maxWaitTime)
         {
             if (slasherAI.IsPlayerInChaseRange() || slasherAI.IsPlayerInCone())
             {
                 Debug.Log("Player detected in chase or cone range. Ending scary event early.");
-                isScaryEventActive = false;
-                slasherAI.gameObject.SetActive(true);
-                slasherAI.enabled = true;
-                slasherAI.ResetBehavior();
+                playerCaughtDuringEvent = true;
+                EndScaryEvent();
+                yield break;
+            }
 
-                // Reset sound detection cooldown
-                SoundDetectionAI soundDetectionAI = slasherAI.GetComponent<SoundDetectionAI>();
-                if (soundDetectionAI != null)
-                {
-                    soundDetectionAI.ResetSoundCooldown();
-                }
-
-                ChaseBehavior chaseBehavior = slasherAI.GetComponent<ChaseBehavior>();
-                if (chaseBehavior != null)
-                {
-                    chaseBehavior.StartChase();
-                }
-
+            // Ensure the slasher AI is active and on the NavMesh before checking remaining distance
+            if (movingToEndPosition && slasherAI.agent.enabled && slasherAI.agent.isOnNavMesh && !slasherAI.agent.pathPending && slasherAI.agent.remainingDistance <= 0.5f)
+            {
+                Debug.Log("Slasher reached end position. Ending scary event.");
+                EndScaryEvent();
                 yield break;
             }
 
@@ -158,8 +175,39 @@ public class ScaryEventManager : MonoBehaviour
             yield return null;
         }
 
-        // Deactivate the slasher after the wait time if the player is not detected
-        slasherAI.gameObject.SetActive(false);
+        Debug.Log("Event duration ended. Ending scary event.");
+        EndScaryEvent();
+    }
+
+    private void EndScaryEvent()
+    {
+        isScaryEventActive = false;
+
+        if (playerCaughtDuringEvent)
+        {
+            Debug.Log("Player caught during scary event. Skipping deactivation and cooldown reset.");
+            slasherAI.gameObject.SetActive(true);
+            slasherAI.enabled = true;
+            slasherAI.ResetBehavior();
+
+            // Reset sound detection cooldown
+            SoundDetectionAI soundDetectionAI = slasherAI.GetComponent<SoundDetectionAI>();
+            if (soundDetectionAI != null)
+            {
+                soundDetectionAI.ResetSoundCooldown();
+            }
+
+            ChaseBehavior chaseBehavior = slasherAI.GetComponent<ChaseBehavior>();
+            if (chaseBehavior != null)
+            {
+                chaseBehavior.StartChase();
+            }
+
+            playerCaughtDuringEvent = false;
+            return;
+        }
+
+        slasherAI.gameObject.SetActive(false); // Deactivate the slasher
 
         // Notify the slasher manager to resume normal behavior
         if (slasherManager != null)
@@ -170,9 +218,8 @@ public class ScaryEventManager : MonoBehaviour
 
         // Reset cooldown after the scary event is completely over
         ResetCooldown();
-        isScaryEventActive = false;
-        triggerScaryEventOnNextSpawn = false;
     }
+
 
     public void ResetScaryEventFlag()
     {
@@ -181,11 +228,14 @@ public class ScaryEventManager : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        if (doorTransform != null)
+        // Draw gizmos for each scary event
+        Gizmos.color = Color.red;
+        foreach (var scaryEvent in scaryEvents)
         {
-            Gizmos.color = Color.blue;
-            Gizmos.DrawWireSphere(doorTransform.position, playerAvoidanceRadius);
+            if (scaryEvent.startTransform != null)
+            {
+                Gizmos.DrawWireSphere(scaryEvent.startTransform.position, playerAvoidanceRadius);
+            }
         }
     }
-
 }
