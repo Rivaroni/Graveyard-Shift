@@ -166,7 +166,7 @@ public class ScaryEventManager : MonoBehaviour
             // Ensure the slasher AI is active and on the NavMesh before checking remaining distance
             if (movingToEndPosition && slasherAI.agent.enabled && slasherAI.agent.isOnNavMesh && !slasherAI.agent.pathPending && slasherAI.agent.remainingDistance <= 0.5f)
             {
-                Debug.Log("Slasher reached end position. Ending scary event.");
+//                Debug.Log("Slasher reached end position. Ending scary event.");
                 EndScaryEvent();
                 yield break;
             }
