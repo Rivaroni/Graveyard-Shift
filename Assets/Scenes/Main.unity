@@ -20989,7 +20989,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 8300000, guid: 6bce40c2ad02b48aca646213a82b5199, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.1
+  m_Volume: 0.05
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -21033,7 +21033,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -46446,15 +46446,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   phoneConversationClips:
-  - {fileID: 8300000, guid: 17d84cdf258db446c830707a2e42eed6, type: 3}
-  - {fileID: 8300000, guid: 9d1b52bf6f8fe403eb5d52ffeda31ad3, type: 3}
-  - {fileID: 8300000, guid: 846b6c01f307a4ad78cc362bf5de8f21, type: 3}
-  - {fileID: 8300000, guid: 04a96ae2e8a8a4f4284e63603c6f1ffb, type: 3}
+  - {fileID: 8300000, guid: ed076803af9e749988d5d39f5148a6e5, type: 3}
+  - {fileID: 8300000, guid: edd4540a89f7141d3be8ef51e16e4370, type: 3}
+  - {fileID: 8300000, guid: 7f0d98830429d46aabef59fe530542b1, type: 3}
+  - {fileID: 8300000, guid: 22f954dff63f04297a1fb4f0e40a4eb1, type: 3}
   minRingDuration: 10
-  maxRingDuration: 10
-  minTimeBetweenRings: 5
-  maxTimeBetweenRings: 5
-  convoPercentChance: 1
+  maxRingDuration: 30
+  minTimeBetweenRings: 60
+  maxTimeBetweenRings: 240
+  convoPercentChance: 0.3
 --- !u!82 &919132149229146080
 AudioSource:
   m_ObjectHideFlags: 0

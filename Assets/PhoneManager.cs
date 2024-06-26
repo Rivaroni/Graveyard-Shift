@@ -117,7 +117,7 @@ public class PhoneManager : MonoBehaviour
         isRinging = true;
         isPickedUp = false;
         phoneCollider.enabled = true; // Enable the collider when the phone starts ringing
-        AudioManager.Instance.PlaySFXFromSource("sfx_phonering", audioSource, 0.5f, 1f, loop: true);
+        AudioManager.Instance.PlaySFXFromSource("sfx_phonering", audioSource, 0.8f, 1f, loop: true);
       //  Debug.Log("Phone is ringing.");
     }
 
@@ -199,8 +199,6 @@ public class PhoneManager : MonoBehaviour
         audioSource.volume = 0.3f;
         EnableAudioEffects(); // Enable audio effects for the conversation
 
-        audioSource.rolloffMode = AudioRolloffMode.Logarithmic; // Logarithmic rolloff
-
         audioSource.Play();
         Debug.Log("Playing conversation audio: " + audioSource.clip.name);
         currentCoroutine = StartCoroutine(CheckIfConversationAudioFinished());
@@ -215,7 +213,6 @@ public class PhoneManager : MonoBehaviour
 
     private IEnumerator HangUpPhoneRoutine()
     {
-        audioSource.rolloffMode = AudioRolloffMode.Linear;
         isPickedUp = false;
         audioSource.Stop();
         DisableAudioEffects();
