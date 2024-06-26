@@ -18,7 +18,13 @@ public class PhoneManager : MonoBehaviour
     private bool isRinging = false;
     private bool isPickedUp = false;
     private int lastConversationClipIndex = -1;
-    
+    private Coroutine conversationCoroutine;
+
+    private float ringTimer = 0f;
+    private float waitTimer = 0f;
+    private float ringDuration;
+    private float waitDuration;
+    private bool waitingToRing = true;
 
     void Start()
     {
@@ -33,7 +39,41 @@ public class PhoneManager : MonoBehaviour
 
         ConfigureAudioFilters();
 
-        StartCoroutine(RingPhoneRandomly());
+        ResetPhone();
+    }
+
+    void Update()
+    {
+        if (waitingToRing)
+        {
+            waitTimer += Time.deltaTime;
+            if (waitTimer >= waitDuration)
+            {
+                StartRinging();
+                waitTimer = 0f;
+                waitingToRing = false;
+            }
+        }
+        else if (isRinging)
+        {
+            ringTimer += Time.deltaTime;
+            if (ringTimer >= ringDuration)
+            {
+                StopRinging();
+                ringTimer = 0f;
+                waitingToRing = true;
+                waitDuration = Random.Range(minTimeBetweenRings, maxTimeBetweenRings);
+
+                if (Random.value < convoPercentChance)
+                {
+                    PlayConversationAudio();
+                }
+                else
+                {
+                    ResetPhone();
+                }
+            }
+        }
     }
 
     private void ConfigureAudioFilters()
@@ -54,7 +94,6 @@ public class PhoneManager : MonoBehaviour
         reverbFilter.reverbLevel = 0;
     }
 
-
     private void DisableAudioEffects()
     {
         distortionFilter.enabled = false;
@@ -69,32 +108,12 @@ public class PhoneManager : MonoBehaviour
         reverbFilter.enabled = true;
     }
 
-    private IEnumerator RingPhoneRandomly()
-    {
-        while (true)
-        {
-            float waitTime = Random.Range(minTimeBetweenRings, maxTimeBetweenRings);
-            Debug.Log("Waiting for " + waitTime + " seconds before ringing.");
-            yield return new WaitForSeconds(waitTime);
-
-            RingPhone();
-            float ringTime = Random.Range(minRingDuration, maxRingDuration);
-            Debug.Log("Phone will ring for " + ringTime + " seconds.");
-            yield return new WaitForSeconds(ringTime);
-
-            if (isRinging)
-            {
-                StopRinging();
-                PlayPhonePickupSound(false); // Play conversation audio with a chance if not picked up
-            }
-        }
-    }
-
-    private void RingPhone()
+    private void StartRinging()
     {
         isRinging = true;
         isPickedUp = false;
         phoneCollider.enabled = true; // Enable the collider when the phone starts ringing
+        ringDuration = Random.Range(minRingDuration, maxRingDuration);
         AudioManager.Instance.PlaySFXFromSource("sfx_phonering", audioSource, 0.5f, 1f, loop: true);
         Debug.Log("Phone is ringing.");
     }
@@ -114,11 +133,15 @@ public class PhoneManager : MonoBehaviour
             isPickedUp = true;
             PlayPhonePickupSound(true); // Always play conversation audio if picked up
             Debug.Log("Phone picked up!");
-            // Add any additional logic for picking up the phone
         }
         else if (isPickedUp)
         {
-            StartCoroutine(HangUpPhoneRoutine());
+            if (conversationCoroutine != null)
+            {
+                StopCoroutine(conversationCoroutine);
+                conversationCoroutine = null;
+            }
+            conversationCoroutine = StartCoroutine(HangUpPhoneRoutine());
         }
     }
 
@@ -141,20 +164,32 @@ public class PhoneManager : MonoBehaviour
 
     private IEnumerator PlayRandomConversationWithDelay()
     {
-        yield return new WaitForSeconds(0.5f); // 1 second delay before deciding to play the conversation clip
+        yield return new WaitForSeconds(0.5f); // 0.5 second delay before deciding to play the conversation clip
         if (Random.value < convoPercentChance) // 50% chance to play a conversation clip
         {
             PlayConversationAudio();
+        }
+        else
+        {
+            ResetPhone();
         }
     }
 
     private void PlayConversationAudio()
     {
         int conversationClipIndex;
-        do
+
+        if (phoneConversationClips.Length == 1)
         {
-            conversationClipIndex = Random.Range(0, phoneConversationClips.Length);
-        } while (conversationClipIndex == lastConversationClipIndex); // Ensure it's not the same clip as last time
+            conversationClipIndex = 0; // Use the only available voice line
+        }
+        else
+        {
+            do
+            {
+                conversationClipIndex = Random.Range(0, phoneConversationClips.Length);
+            } while (conversationClipIndex == lastConversationClipIndex); // Ensure it's not the same clip as last time
+        }
 
         lastConversationClipIndex = conversationClipIndex;
         audioSource.clip = phoneConversationClips[conversationClipIndex];
@@ -163,8 +198,13 @@ public class PhoneManager : MonoBehaviour
         EnableAudioEffects(); // Enable audio effects for the conversation
         audioSource.Play();
         Debug.Log("Playing conversation audio: " + audioSource.clip.name);
-        StartCoroutine(CheckIfConversationAudioFinished());
+        if (conversationCoroutine != null)
+        {
+            StopCoroutine(conversationCoroutine);
+        }
+        conversationCoroutine = StartCoroutine(CheckIfConversationAudioFinished());
     }
+
 
     private IEnumerator CheckIfConversationAudioFinished()
     {
@@ -175,16 +215,15 @@ public class PhoneManager : MonoBehaviour
     private IEnumerator HangUpPhoneRoutine()
     {
         isPickedUp = false;
-        audioSource.Stop();
         DisableAudioEffects();
         AudioManager.Instance.PlaySFXFromSource("sfx_phonehangup", audioSource);
         Debug.Log("Phone hung up!");
         // Wait for the hang-up sound to finish playing
+        // Add any additional logic for hanging up the phone
         phoneCollider.enabled = false;
         yield return new WaitForSeconds(audioSource.clip.length);
 
-        // Add any additional logic for hanging up the phone
-        // Disable the collider when the phone is hung up
+
         ResetPhone();
     }
 
@@ -192,8 +231,11 @@ public class PhoneManager : MonoBehaviour
     {
         StopRinging();
         EnableAudioEffects();
-        StopAllCoroutines(); // Ensure all coroutines are stopped before starting the ring again
-        StartCoroutine(RingPhoneRandomly());
+        waitTimer = 0f;
+        waitDuration = Random.Range(minTimeBetweenRings, maxTimeBetweenRings);
+        waitingToRing = true;
+        isRinging = false;
+        isPickedUp = false;
         Debug.Log("Phone reset.");
     }
 
