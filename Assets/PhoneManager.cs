@@ -17,6 +17,8 @@ public class PhoneManager : MonoBehaviour
     private Collider phoneCollider;
     private bool isRinging = false;
     private bool isPickedUp = false;
+    private bool isCoroutineRunning = false;
+    private Coroutine currentCoroutine = null;
     private int lastConversationClipIndex = -1;
 
     void Start()
@@ -32,7 +34,7 @@ public class PhoneManager : MonoBehaviour
 
         ConfigureAudioFilters();
 
-        StartCoroutine(RingPhoneRandomly());
+        StartRingPhoneCoroutine();
     }
 
     private void ConfigureAudioFilters()
@@ -67,6 +69,25 @@ public class PhoneManager : MonoBehaviour
         reverbFilter.enabled = true;
     }
 
+    private void StartRingPhoneCoroutine()
+    {
+        if (!isCoroutineRunning)
+        {
+            isCoroutineRunning = true;
+            currentCoroutine = StartCoroutine(RingPhoneRandomly());
+        }
+    }
+
+    private void StopRingPhoneCoroutine()
+    {
+        if (currentCoroutine != null)
+        {
+            StopCoroutine(currentCoroutine);
+            isCoroutineRunning = false;
+            currentCoroutine = null;
+        }
+    }
+
     private IEnumerator RingPhoneRandomly()
     {
         while (true)
@@ -85,8 +106,8 @@ public class PhoneManager : MonoBehaviour
                 // Play conversation audio with a chance if not picked up
                 Debug.Log("Phone was not picked up, checking if conversation audio should play.");
                 PlayPhonePickupSound(false);
+                //StopRingPhoneCoroutine();
                 break;
-
             }
         }
     }
@@ -119,6 +140,7 @@ public class PhoneManager : MonoBehaviour
         }
         else if (isPickedUp)
         {
+            StopAllCoroutines();
             StartCoroutine(HangUpPhoneRoutine());
         }
     }
@@ -136,13 +158,13 @@ public class PhoneManager : MonoBehaviour
         {
             DisableAudioEffects();
             AudioManager.Instance.PlaySFXFromSource("sfx_phonepickup", audioSource);
-            StartCoroutine(PlayRandomConversationWithDelay());
+            currentCoroutine = StartCoroutine(PlayRandomConversationWithDelay());
         }
     }
 
     private IEnumerator PlayRandomConversationWithDelay()
     {
-        yield return new WaitForSeconds(0.1f); // 1 second delay before deciding to play the conversation clip
+        yield return new WaitForSeconds(0.1f); // 0.1 second delay before deciding to play the conversation clip
         if (Random.value < convoPercentChance) // 50% chance to play a conversation clip
         {
             Debug.Log("Playing conversation audio after delay.");
@@ -173,18 +195,18 @@ public class PhoneManager : MonoBehaviour
         lastConversationClipIndex = conversationClipIndex;
         audioSource.clip = phoneConversationClips[conversationClipIndex];
         audioSource.loop = false; // Ensure the conversation doesn't loop
-        audioSource.volume = 0.2f;
+        audioSource.volume = 0.3f;
         EnableAudioEffects(); // Enable audio effects for the conversation
         audioSource.Play();
         Debug.Log("Playing conversation audio: " + audioSource.clip.name);
-        StartCoroutine(CheckIfConversationAudioFinished());
+        currentCoroutine = StartCoroutine(CheckIfConversationAudioFinished());
     }
 
     private IEnumerator CheckIfConversationAudioFinished()
     {
-        yield return new WaitForSeconds(audioSource.clip.length);
+        yield return new WaitForSeconds(audioSource.clip.length + 0.3f);
         Debug.Log("Conversation audio finished playing.");
-        StartCoroutine(HangUpPhoneRoutine());
+        currentCoroutine = StartCoroutine(HangUpPhoneRoutine());
     }
 
     private IEnumerator HangUpPhoneRoutine()
@@ -207,9 +229,11 @@ public class PhoneManager : MonoBehaviour
     {
         StopRinging();
         EnableAudioEffects();
-        StopAllCoroutines(); // Ensure all coroutines are stopped before starting the ring again
         Debug.Log("Resetting phone and starting ring routine again.");
-        StartCoroutine(RingPhoneRandomly());
+        isCoroutineRunning = false;
+        isPickedUp = false;
+        StopAllCoroutines();
+        StartRingPhoneCoroutine();
         Debug.Log("Phone reset.");
     }
 
@@ -234,3 +258,4 @@ public class PhoneManager : MonoBehaviour
         return isRinging;
     }
 }
+
