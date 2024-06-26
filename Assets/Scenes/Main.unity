@@ -46451,8 +46451,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 846b6c01f307a4ad78cc362bf5de8f21, type: 3}
   minRingDuration: 10
   maxRingDuration: 10
-  minTimeBetweenRings: 20
-  maxTimeBetweenRings: 20
+  minTimeBetweenRings: 12
+  maxTimeBetweenRings: 12
+  convoPercentChance: 0.5
 --- !u!82 &919132149229146080
 AudioSource:
   m_ObjectHideFlags: 0

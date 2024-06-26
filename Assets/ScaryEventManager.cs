@@ -50,7 +50,7 @@ public class ScaryEventManager : MonoBehaviour
         else if (!isScaryEventActive && cooldownTimer <= 0 && !triggerScaryEventOnNextSpawn)
         {
             triggerScaryEventOnNextSpawn = true;
-            Debug.Log("Cooldown finished. Scary event will trigger on next spawn.");
+//            Debug.Log("Cooldown finished. Scary event will trigger on next spawn.");
         }
     }
 
@@ -175,7 +175,7 @@ public class ScaryEventManager : MonoBehaviour
             yield return null;
         }
 
-        Debug.Log("Event duration ended. Ending scary event.");
+       // Debug.Log("Event duration ended. Ending scary event.");
         EndScaryEvent();
     }
 
@@ -213,7 +213,7 @@ public class ScaryEventManager : MonoBehaviour
         if (slasherManager != null)
         {
             slasherManager.OnScaryEventEnd();
-            Debug.Log("Scary event ended. Going back to normal behavior.");
+           // Debug.Log("Scary event ended. Going back to normal behavior.");
         }
 
         // Reset cooldown after the scary event is completely over
