@@ -39,20 +39,21 @@ public class PhoneManager : MonoBehaviour
     private void ConfigureAudioFilters()
     {
         // Configure Distortion Filter
-        distortionFilter.distortionLevel = 0.7f;
+        distortionFilter.distortionLevel = 0.5f;
 
         // Configure Echo Filter
-        echoFilter.delay = 100f;
-        echoFilter.decayRatio = 0.3f;
-        echoFilter.wetMix = 0.5f;
-        echoFilter.dryMix = 0.5f;
+        echoFilter.delay = 20f;
+        echoFilter.decayRatio = 0.5f;
+        echoFilter.wetMix = 0.3f;
+        echoFilter.dryMix = 0.7f;
 
         // Configure Reverb Filter
-        reverbFilter.reverbPreset = AudioReverbPreset.Room;
+        reverbFilter.reverbPreset = AudioReverbPreset.Off; // Turn off reverb
         reverbFilter.dryLevel = -1000;
-        reverbFilter.room = -2000;
-        reverbFilter.reverbLevel = 500;
+        reverbFilter.room = -1000;
+        reverbFilter.reverbLevel = 0;
     }
+
 
     private void DisableAudioEffects()
     {

@@ -46446,14 +46446,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   phoneConversationClips:
-  - {fileID: 8300000, guid: 17d84cdf258db446c830707a2e42eed6, type: 3}
-  - {fileID: 8300000, guid: 9d1b52bf6f8fe403eb5d52ffeda31ad3, type: 3}
-  - {fileID: 8300000, guid: 846b6c01f307a4ad78cc362bf5de8f21, type: 3}
+  - {fileID: 8300000, guid: 04a96ae2e8a8a4f4284e63603c6f1ffb, type: 3}
   minRingDuration: 10
   maxRingDuration: 10
-  minTimeBetweenRings: 12
-  maxTimeBetweenRings: 12
-  convoPercentChance: 0.5
+  minTimeBetweenRings: 3
+  maxTimeBetweenRings: 3
+  convoPercentChance: 1
 --- !u!82 &919132149229146080
 AudioSource:
   m_ObjectHideFlags: 0
