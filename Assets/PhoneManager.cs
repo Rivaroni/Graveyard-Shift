@@ -172,7 +172,7 @@ public class PhoneManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("No conversation audio will play.");
+            ResetPhone();
         }
     }
 

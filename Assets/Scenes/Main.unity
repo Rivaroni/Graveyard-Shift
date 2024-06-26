@@ -46454,7 +46454,7 @@ MonoBehaviour:
   maxRingDuration: 10
   minTimeBetweenRings: 3
   maxTimeBetweenRings: 3
-  convoPercentChance: 1
+  convoPercentChance: 0
 --- !u!82 &919132149229146080
 AudioSource:
   m_ObjectHideFlags: 0
