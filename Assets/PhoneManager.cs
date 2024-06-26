@@ -19,7 +19,6 @@ public class PhoneManager : MonoBehaviour
     private bool isPickedUp = false;
     private int lastConversationClipIndex = -1;
 
-
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -54,7 +53,6 @@ public class PhoneManager : MonoBehaviour
         reverbFilter.reverbLevel = 0;
     }
 
-
     private void DisableAudioEffects()
     {
         distortionFilter.enabled = false;
@@ -84,8 +82,11 @@ public class PhoneManager : MonoBehaviour
 
             if (isRinging)
             {
-                StopRinging();
-                PlayPhonePickupSound(false); // Play conversation audio with a chance if not picked up
+                // Play conversation audio with a chance if not picked up
+                Debug.Log("Phone was not picked up, checking if conversation audio should play.");
+                PlayPhonePickupSound(false);
+                break;
+
             }
         }
     }
@@ -141,10 +142,15 @@ public class PhoneManager : MonoBehaviour
 
     private IEnumerator PlayRandomConversationWithDelay()
     {
-        yield return new WaitForSeconds(0.5f); // 1 second delay before deciding to play the conversation clip
+        yield return new WaitForSeconds(0.1f); // 1 second delay before deciding to play the conversation clip
         if (Random.value < convoPercentChance) // 50% chance to play a conversation clip
         {
+            Debug.Log("Playing conversation audio after delay.");
             PlayConversationAudio();
+        }
+        else
+        {
+            Debug.Log("No conversation audio will play.");
         }
     }
 
@@ -177,6 +183,7 @@ public class PhoneManager : MonoBehaviour
     private IEnumerator CheckIfConversationAudioFinished()
     {
         yield return new WaitForSeconds(audioSource.clip.length);
+        Debug.Log("Conversation audio finished playing.");
         StartCoroutine(HangUpPhoneRoutine());
     }
 
@@ -201,6 +208,7 @@ public class PhoneManager : MonoBehaviour
         StopRinging();
         EnableAudioEffects();
         StopAllCoroutines(); // Ensure all coroutines are stopped before starting the ring again
+        Debug.Log("Resetting phone and starting ring routine again.");
         StartCoroutine(RingPhoneRandomly());
         Debug.Log("Phone reset.");
     }
