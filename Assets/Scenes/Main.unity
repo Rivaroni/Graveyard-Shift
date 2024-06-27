@@ -1257,8 +1257,8 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
-  m_Intensity: 0.94
-  m_Range: 30.79
+  m_Intensity: 0.8
+  m_Range: 32.14
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -6250,7 +6250,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &313781652
 Transform:
   m_ObjectHideFlags: 0
@@ -8141,7 +8141,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &401560011
 Transform:
   m_ObjectHideFlags: 0
@@ -11020,8 +11020,8 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
-  m_Intensity: 1.21
-  m_Range: 15.83
+  m_Intensity: 0.8
+  m_Range: 37.52
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -26345,7 +26345,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1182698847
 Transform:
   m_ObjectHideFlags: 0
@@ -27866,7 +27866,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: 0.5, z: -0.5, w: 0.5}
   m_LocalPosition: {x: 5.271, y: 0.985, z: 6.261}
-  m_LocalScale: {x: 0.21889879, y: 1, z: 0.55531085}
+  m_LocalScale: {x: 0.26423272, y: 1, z: 0.5630297}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1857657844}
@@ -35918,7 +35918,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1652966996
 Transform:
   m_ObjectHideFlags: 0
@@ -38437,8 +38437,8 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
-  m_Intensity: 1.52
-  m_Range: 7.88
+  m_Intensity: 0.77
+  m_Range: 35.91
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
