@@ -27,6 +27,7 @@ public class PowerOutageEventManager : MonoBehaviour
     private Dictionary<Renderer, Color> originalEmissiveColors = new Dictionary<Renderer, Color>();
     public EmissionToggle emissionToggle;
     private float originalPlayerLightIntensity;
+    public AudioSource generatorAudioSource;
 
     private void Start()
     {
@@ -81,7 +82,7 @@ public class PowerOutageEventManager : MonoBehaviour
 
         isPowerOutageActive = true;
         TurnOffLightsAndDimEmissiveObjects();
-        AudioManager.Instance.PlaySFXPitch("sfx_powerdown", 1.0f);
+        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown",generatorAudioSource ,1.0f);
 
         // Activate generator canvas before initializing task
         if (generatorCanvas != null) generatorCanvas.gameObject.SetActive(true);

@@ -29,6 +29,7 @@ public class LightFlickeringManager : MonoBehaviour
     public List<Light> Lights => lights;
     public float FlickeringTime => Random.Range(minFlickeringTime, maxFlickeringTime);
     public float FlickerInterval => flickerInterval;
+    public AudioSource dimmingAudioSource;
 
     private void Start()
     {
@@ -62,7 +63,7 @@ public class LightFlickeringManager : MonoBehaviour
         Debug.Log("Starting dimming phase");
 
         // Play the dimming buzz sound
-        AudioManager.Instance.PlaySFXWithLoop("sfx_dimmingbuzz", 0.2f);
+        AudioManager.Instance.PlaySFXFromSource("sfx_dimmingbuzz", dimmingAudioSource,0.5f, loop: true);
 
         float dimmingTimer = Random.Range(minDimmingTime, maxDimmingTime);
         bool isDimmingUp = false; // start with dimming down
@@ -123,13 +124,13 @@ public class LightFlickeringManager : MonoBehaviour
         }
 
         // Stop the dimming buzz sound
-        AudioManager.Instance.StopSFXLoop(AudioManager.Instance.sfxSource);
+        AudioManager.Instance.StopSFXLoop(dimmingAudioSource);
     }
 
 
     public IEnumerator StartFlickeringPhase()
     {
-        AudioManager.Instance.StopSFXLoop(AudioManager.Instance.sfxSource);
+        AudioManager.Instance.StopSFXLoop(dimmingAudioSource);
         if (dimmingCoroutine != null)
         {
             StopCoroutine(dimmingCoroutine);
