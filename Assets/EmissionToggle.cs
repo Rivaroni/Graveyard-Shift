@@ -9,6 +9,9 @@ public class EmissionToggle : MonoBehaviour
     public float delay = 1.0f; // Delay between toggles
     public float lerpRate = 1.0f; // Rate at which the emission intensity lerps
     public Light targetLight; // The light to toggle on and off
+    public float audioVolume = 1.0f; // Volume for the light buzz sound effect
+    public float minPitch = 0.9f; // Minimum pitch for the sound effect
+    public float maxPitch = 1.1f; // Maximum pitch for the sound effect
 
     public float openLightRange = 20f; // Range for the "OPEN" light
     public float foreverLightRange = 30f; // Range for the "FOREVER" light
@@ -23,10 +26,17 @@ public class EmissionToggle : MonoBehaviour
     private Coroutine foreverCoroutine;
     private Coroutine bothCoroutine;
 
+    private AudioSource audioSource; // AudioSource for light buzz sound effect
+
     void Start()
     {
         if (openMaterial != null && foreverMaterial != null && targetLight != null)
         {
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                audioSource = gameObject.AddComponent<AudioSource>();
+            }
             SetInitialEmission(openMaterial, openInitialEmissionColor, minEmissionIntensity);
             SetInitialEmission(foreverMaterial, foreverInitialEmissionColor, minEmissionIntensity);
             lightInitialIntensity = targetLight.intensity;
@@ -88,6 +98,17 @@ public class EmissionToggle : MonoBehaviour
         float startLightIntensity = isOn ? 0f : lightInitialIntensity;
         float endLightIntensity = isOn ? lightInitialIntensity : 0f;
 
+        if (isOn)
+        {
+            audioSource.loop = true;
+            audioSource.pitch = Random.Range(minPitch, maxPitch);
+            AudioManager.Instance.PlaySFXFromSource("sfx_lightbuzz", audioSource, audioVolume, audioSource.pitch, true);
+        }
+        else
+        {
+            audioSource.Stop();
+        }
+
         while (elapsedTime < lerpRate)
         {
             float newEmissionIntensity = Mathf.Lerp(startEmissionIntensity, endEmissionIntensity, elapsedTime / lerpRate);
@@ -121,6 +142,10 @@ public class EmissionToggle : MonoBehaviour
         float endForeverEmissionIntensity = foreverInitialEmissionIntensity;
         float startLightIntensity = 0f;
         float endLightIntensity = lightInitialIntensity;
+
+        audioSource.loop = true;
+        audioSource.pitch = Random.Range(minPitch, maxPitch);
+        AudioManager.Instance.PlaySFXFromSource("sfx_lightbuzz", audioSource, audioVolume, audioSource.pitch, true);
 
         while (elapsedTime < lerpRate)
         {
