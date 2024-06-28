@@ -23,7 +23,6 @@ public class DoorController : MonoBehaviour
         get { return opening; }
     }
 
-
     private void Start()
     {
         playerCollider = GameObject.FindWithTag("Player").GetComponent<Collider>();
@@ -47,6 +46,7 @@ public class DoorController : MonoBehaviour
     {
         ToggleDoorDirection();
         opening = !opening;
+        PlayRandomDoorSound(opening ? "sfx_metaldooropen" : "sfx_metaldoorclose"); // Play the appropriate sound
     }
 
     public void AIInteract(Vector3 aiPosition, Vector3 aiForward)
@@ -55,9 +55,9 @@ public class DoorController : MonoBehaviour
         {
             ToggleAIDoorDirection(aiPosition, aiForward);
             opening = !opening;
+            PlayRandomDoorSound(opening ? "sfx_metaldooropen" : "sfx_metaldoorclose"); // Play the appropriate sound
         }
     }
-
 
     void RotateTowards(float targetAngle, float speed)
     {
@@ -186,4 +186,23 @@ public class DoorController : MonoBehaviour
     {
         return opening ? closeText : openText;
     }
+
+    private void PlayRandomDoorSound(string soundPrefix)
+    {
+        int randomIndex = Random.Range(0, 3); // Assuming there are 3 clips: 00, 01, 02
+        string soundName = $"{soundPrefix}0{randomIndex}";
+        AudioSource audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null)
+        {
+            Debug.Log($"Playing sound: {soundName}"); // Debug log to indicate which clip is playing
+            AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, 0.3f);
+        }
+        else
+        {
+            Debug.Log("No AudioSource component found on the GameObject.");
+        }
+    }
+
+
 }
