@@ -5,6 +5,7 @@ using UnityEngine;
 public class LightFlickeringManager : MonoBehaviour
 {
     [SerializeField] private List<Light> lights;
+    [SerializeField] private List<GameObject> emissiveObjects; // List of game objects with emissive materials
     [SerializeField] private float minIntensityPercentage = 0.5f; // percentage change for minimum intensity
     [SerializeField] private float maxIntensityPercentage = 0.5f; // percentage change for maximum intensity
     [SerializeField] private float flickerInterval = 0.1f; // base interval between flicks
@@ -19,8 +20,10 @@ public class LightFlickeringManager : MonoBehaviour
     [SerializeField] private float maxFlickeringTime = 7f; // maximum total time for the flickering phase
 
     private Dictionary<Light, float> baseIntensities = new Dictionary<Light, float>();
+    private Dictionary<Renderer, Color> originalEmissiveColors = new Dictionary<Renderer, Color>();
     private Coroutine dimmingCoroutine;
     private Coroutine flickeringCoroutine;
+    public AudioSource switchAudioSource; // Reference to the AudioSource
 
     public List<Light> Lights => lights;
     public float FlickeringTime => Random.Range(minFlickeringTime, maxFlickeringTime);
@@ -31,6 +34,15 @@ public class LightFlickeringManager : MonoBehaviour
         foreach (var light in lights)
         {
             baseIntensities[light] = light.intensity;
+        }
+
+        foreach (var emissiveObject in emissiveObjects)
+        {
+            Renderer renderer = emissiveObject.GetComponent<Renderer>();
+            if (renderer != null && renderer.material.HasProperty("_EmissionColor"))
+            {
+                originalEmissiveColors[renderer] = renderer.material.GetColor("_EmissionColor");
+            }
         }
     }
 
@@ -47,6 +59,7 @@ public class LightFlickeringManager : MonoBehaviour
     public IEnumerator DimmingPhase()
     {
         Debug.Log("Starting dimming phase");
+
         float dimmingTimer = Random.Range(minDimmingTime, maxDimmingTime);
         bool isDimmingUp = false; // start with dimming down
         float dimmingCycleTimer = GetRandomDimmingLoopDuration();
@@ -110,6 +123,7 @@ public class LightFlickeringManager : MonoBehaviour
     public IEnumerator FlickeringPhase()
     {
         Debug.Log("Starting flickering phase");
+
         float flickeringTimer = Random.Range(minFlickeringTime, maxFlickeringTime);
 
         while (flickeringTimer > 0)
@@ -117,15 +131,63 @@ public class LightFlickeringManager : MonoBehaviour
             float currentFlickerInterval = GetRandomFlickerInterval();
             flickeringTimer -= currentFlickerInterval;
 
-            foreach (var light in lights)
+            bool isLightOn = lights[0].intensity > 0; // Check the state of the first light to determine the current state
+            if (isLightOn)
             {
-                light.intensity = (light.intensity > 0) ? 0f : baseIntensities[light];
-                // Debug.Log($"{(light.intensity > 0 ? "Flickering light on" : "Flickering light off")}: {light.name}");
+                // Turn off lights and emissive objects
+                foreach (var light in lights)
+                {
+                    light.intensity = 0f;
+                }
+
+                foreach (var renderer in originalEmissiveColors.Keys)
+                {
+                    renderer.material.SetColor("_EmissionColor", Color.black);
+                    renderer.material.EnableKeyword("_EMISSION");
+                }
             }
+            else
+            {
+                // Turn on lights and emissive objects
+                foreach (var light in lights)
+                {
+                    light.intensity = baseIntensities[light];
+                }
+
+                foreach (var renderer in originalEmissiveColors.Keys)
+                {
+                    renderer.material.SetColor("_EmissionColor", originalEmissiveColors[renderer]);
+                    renderer.material.EnableKeyword("_EMISSION");
+                }
+            }
+
+            // Play the switch sound effect
+            PlayRandomFlickSound();
 
             yield return new WaitForSeconds(currentFlickerInterval);
         }
+
+        // Ensure everything is restored after the flickering phase
+        foreach (var light in lights)
+        {
+            light.intensity = baseIntensities[light];
+        }
+
+        foreach (var renderer in originalEmissiveColors.Keys)
+        {
+            renderer.material.SetColor("_EmissionColor", originalEmissiveColors[renderer]);
+            renderer.material.EnableKeyword("_EMISSION");
+        }
     }
+
+
+    private void PlayRandomFlickSound()
+    {
+            int randomIndex = Random.Range(0, 5); // Random index between 0 and 4
+            string soundName = $"sfx_lightflick0{randomIndex}"; // Construct the sound name
+            AudioManager.Instance.PlaySFXFromSource(soundName, switchAudioSource, 1f, 1f, false); // Play the sound
+    }
+
 
     private void ShutOffLights()
     {
@@ -133,6 +195,19 @@ public class LightFlickeringManager : MonoBehaviour
         {
             Debug.Log($"Shutting off light: {light.name}");
             light.intensity = 0f;
+        }
+
+        foreach (var renderer in originalEmissiveColors.Keys)
+        {
+            renderer.material.SetColor("_EmissionColor", Color.black);
+        }
+    }
+
+    private void RestoreEmissiveObjects()
+    {
+        foreach (var kvp in originalEmissiveColors)
+        {
+            kvp.Key.material.SetColor("_EmissionColor", kvp.Value);
         }
     }
 

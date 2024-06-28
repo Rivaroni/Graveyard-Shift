@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
+using System.Collections.Generic;
 
 public class PowerOutageEventManager : MonoBehaviour
 {
@@ -21,6 +22,8 @@ public class PowerOutageEventManager : MonoBehaviour
     private bool isPowerOutageActive = false;
     private AutoExposure autoExposure;
     private float originalAutoExposureMin;
+    private Dictionary<Renderer, Color> originalEmissiveColors = new Dictionary<Renderer, Color>();
+    public EmissionToggle emissionToggle;
 
     private void Start()
     {
@@ -55,6 +58,16 @@ public class PowerOutageEventManager : MonoBehaviour
         {
             playerLight.enabled = false;
         }
+
+        // Store the original emissive intensities
+        foreach (var emissiveObject in emissiveObjects)
+        {
+            Renderer renderer = emissiveObject.GetComponent<Renderer>();
+            if (renderer != null && renderer.material.HasProperty("_EmissionColor"))
+            {
+                originalEmissiveColors[renderer] = renderer.material.GetColor("_EmissionColor");
+            }
+        }
     }
 
     public void StartPowerOutageEvent()
@@ -62,7 +75,7 @@ public class PowerOutageEventManager : MonoBehaviour
         if (isPowerOutageActive) return;
 
         isPowerOutageActive = true;
-        TurnOffLightsAndEmissiveObjects();
+        TurnOffLightsAndDimEmissiveObjects();
 
         // Activate generator canvas before initializing task
         if (generatorCanvas != null) generatorCanvas.gameObject.SetActive(true);
@@ -83,31 +96,37 @@ public class PowerOutageEventManager : MonoBehaviour
         {
             playerLight.enabled = true;
         }
+
     }
 
-    private void TurnOffLightsAndEmissiveObjects()
+    private void TurnOffLightsAndDimEmissiveObjects()
     {
         foreach (var light in lights)
         {
             light.enabled = false;
         }
 
-        foreach (var emissiveObject in emissiveObjects)
+        foreach (var kvp in originalEmissiveColors)
         {
-            emissiveObject.SetActive(false);
+            kvp.Key.material.SetColor("_EmissionColor", Color.black);
         }
     }
 
-    private void TurnOnLightsAndEmissiveObjects()
+    private void TurnOnLightsAndRestoreEmissiveObjects()
     {
         foreach (var light in lights)
         {
             light.enabled = true;
         }
 
-        foreach (var emissiveObject in emissiveObjects)
+        foreach (var kvp in originalEmissiveColors)
         {
-            emissiveObject.SetActive(true);
+            kvp.Key.material.SetColor("_EmissionColor", kvp.Value);
+        }
+
+        if (emissionToggle != null)
+        {
+            emissionToggle.StartEmissionLoop();
         }
     }
 
@@ -134,7 +153,7 @@ public class PowerOutageEventManager : MonoBehaviour
         // Deactivate lightswitch canvas
         if (lightswitchCanvas != null) lightswitchCanvas.gameObject.SetActive(false);
 
-        TurnOnLightsAndEmissiveObjects();
+        TurnOnLightsAndRestoreEmissiveObjects();
         isPowerOutageActive = false;
 
         // Reset auto exposure level if post processing is enabled
@@ -147,6 +166,11 @@ public class PowerOutageEventManager : MonoBehaviour
         if (playerLight != null)
         {
             playerLight.enabled = false;
+        }
+
+        if (emissionToggle != null)
+        {
+            emissionToggle.StartEmissionLoop();
         }
 
         // Notify the GameManager that the event is complete

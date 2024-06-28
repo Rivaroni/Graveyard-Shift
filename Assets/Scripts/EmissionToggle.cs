@@ -41,8 +41,28 @@ public class EmissionToggle : MonoBehaviour
             SetInitialEmission(foreverMaterial, foreverInitialEmissionColor, minEmissionIntensity);
             lightInitialIntensity = targetLight.intensity;
             targetLight.intensity = 0f;
-            StartCoroutine(ToggleEmission());
+            StartEmissionLoop();
         }
+    }
+
+    public void StartEmissionLoop()
+    {
+        if (openCoroutine != null) StopCoroutine(openCoroutine);
+        if (foreverCoroutine != null) StopCoroutine(foreverCoroutine);
+        if (bothCoroutine != null) StopCoroutine(bothCoroutine);
+        bothCoroutine = StartCoroutine(ToggleEmission());
+    }
+
+    public void StopEmissionLoop()
+    {
+        if (openCoroutine != null) StopCoroutine(openCoroutine);
+        if (foreverCoroutine != null) StopCoroutine(foreverCoroutine);
+        if (bothCoroutine != null) StopCoroutine(bothCoroutine);
+
+        // Turn off emissions immediately when stopping the loop
+        SetInitialEmission(openMaterial, openInitialEmissionColor, minEmissionIntensity);
+        SetInitialEmission(foreverMaterial, foreverInitialEmissionColor, minEmissionIntensity);
+        targetLight.intensity = 0f;
     }
 
     private void SetInitialEmission(Material material, Color color, float intensity)
