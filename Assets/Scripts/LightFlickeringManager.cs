@@ -24,6 +24,7 @@ public class LightFlickeringManager : MonoBehaviour
     private Coroutine dimmingCoroutine;
     private Coroutine flickeringCoroutine;
     public AudioSource switchAudioSource; // Reference to the AudioSource
+    public SwitchRotator switchRotator; // Reference to the SwitchRotator script
 
     public List<Light> Lights => lights;
     public float FlickeringTime => Random.Range(minFlickeringTime, maxFlickeringTime);
@@ -82,12 +83,20 @@ public class LightFlickeringManager : MonoBehaviour
                 float maxIntensity = baseIntensities[light] * (1 + maxIntensityPercentage);
                 float targetIntensity = isDimmingUp ? maxIntensity : minIntensity;
                 light.intensity = Mathf.Lerp(light.intensity, targetIntensity, Time.deltaTime / dimmingLoopDuration);
-                // Debug.Log($"Dimming light: {light.name}, Target: {targetIntensity}");
             }
+
+            foreach (var renderer in originalEmissiveColors.Keys)
+            {
+                Color originalColor = originalEmissiveColors[renderer];
+                Color targetEmissionColor = isDimmingUp ? originalColor : Color.black;
+                renderer.material.SetColor("_EmissionColor", Color.Lerp(renderer.material.GetColor("_EmissionColor"), targetEmissionColor, Time.deltaTime / dimmingLoopDuration));
+                renderer.material.EnableKeyword("_EMISSION");
+            }
+
             yield return null;
         }
 
-        // Lerp back to original intensity
+        // Lerp back to original intensity for both lights and emissive objects
         bool allLightsRestored = false;
         while (!allLightsRestored)
         {
@@ -100,6 +109,13 @@ public class LightFlickeringManager : MonoBehaviour
                     allLightsRestored = false;
                 }
             }
+
+            foreach (var renderer in originalEmissiveColors.Keys)
+            {
+                renderer.material.SetColor("_EmissionColor", Color.Lerp(renderer.material.GetColor("_EmissionColor"), originalEmissiveColors[renderer], Time.deltaTime / dimmingLoopDuration));
+                renderer.material.EnableKeyword("_EMISSION");
+            }
+
             yield return null;
         }
     }
@@ -145,6 +161,11 @@ public class LightFlickeringManager : MonoBehaviour
                     renderer.material.SetColor("_EmissionColor", Color.black);
                     renderer.material.EnableKeyword("_EMISSION");
                 }
+
+                if (switchRotator != null)
+                {
+                    switchRotator.RotateToOffSwitch();
+                }
             }
             else
             {
@@ -158,6 +179,11 @@ public class LightFlickeringManager : MonoBehaviour
                 {
                     renderer.material.SetColor("_EmissionColor", originalEmissiveColors[renderer]);
                     renderer.material.EnableKeyword("_EMISSION");
+                }
+
+                if (switchRotator != null)
+                {
+                    switchRotator.RotateToOnSwitch();
                 }
             }
 
@@ -180,14 +206,15 @@ public class LightFlickeringManager : MonoBehaviour
         }
     }
 
-
     private void PlayRandomFlickSound()
     {
+        if (!switchAudioSource.isPlaying)
+        {
             int randomIndex = Random.Range(0, 5); // Random index between 0 and 4
             string soundName = $"sfx_lightflick0{randomIndex}"; // Construct the sound name
             AudioManager.Instance.PlaySFXFromSource(soundName, switchAudioSource, 1f, 1f, false); // Play the sound
+        }
     }
-
 
     private void ShutOffLights()
     {
@@ -223,3 +250,4 @@ public class LightFlickeringManager : MonoBehaviour
         return flickerInterval + (Random.value > 0.5f ? randomOffset : -randomOffset);
     }
 }
+

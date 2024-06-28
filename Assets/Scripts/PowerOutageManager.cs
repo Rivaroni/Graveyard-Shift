@@ -96,6 +96,10 @@ public class PowerOutageEventManager : MonoBehaviour
         {
             playerLight.enabled = true;
         }
+        if (emissionToggle != null)
+        {
+            emissionToggle.StopEmissionLoop();
+        }
 
     }
 
