@@ -749,8 +749,8 @@ MonoBehaviour:
   gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
   canvasGroup: {fileID: 1081040950}
-  minTimeBetweenEvents: 30
-  maxTimeBetweenEvents: 30
+  minTimeBetweenEvents: 20
+  maxTimeBetweenEvents: 20
   minEventCount: 1
   maxEventCount: 1
   fadeDuration: 0.2
@@ -8852,7 +8852,7 @@ MonoBehaviour:
   minIntensityPercentage: 0.7
   maxIntensityPercentage: 0.05
   flickerInterval: 0.8
-  flickerIntervalMinOffset: 0.5
+  flickerIntervalMinOffset: 0.1
   flickerIntervalMaxOffset: 0.6
   dimmingLoopDuration: 1.6
   dimmingLoopDurationMinOffset: 0.2
@@ -9474,6 +9474,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 449014508}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &450224538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 450224539}
+  m_Layer: 0
+  m_Name: SwitchPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &450224539
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450224538}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7382916, y: -0, z: 0.000000029802322, w: 0.67448175}
+  m_LocalPosition: {x: 0, y: 0.06649998, z: 0.00030001102}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 913375529}
+  m_Father: {fileID: 543450652418592577}
+  m_LocalEulerAnglesHint: {x: -95.172, y: 0, z: 0}
 --- !u!1 &459974478
 GameObject:
   m_ObjectHideFlags: 0
@@ -19950,14 +19982,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 913375528}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7933534, y: 0, z: 0, w: 0.6087614}
-  m_LocalPosition: {x: 0, y: 0.06649998, z: 0.00030001102}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalRotation: {x: 0.53729963, y: 0, z: 0, w: 0.8433915}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1089330893229289728}
-  m_Father: {fileID: 543450652418592577}
-  m_LocalEulerAnglesHint: {x: -105, y: 0, z: 0}
+  m_Father: {fileID: 450224539}
+  m_LocalEulerAnglesHint: {x: 65, y: 0, z: 0}
 --- !u!114 &913375530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19970,9 +20002,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f67401ff646c34970b723ff4266c634a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  onSwitchAngle: -40
-  offSwitchAngle: -105
-  rotationDuration: 0.2
+  onSwitchAngle: 65
+  offSwitchAngle: 0
+  rotationDuration: 0.1
 --- !u!1 &916769832
 GameObject:
   m_ObjectHideFlags: 0
@@ -46827,7 +46859,7 @@ Transform:
   - {fileID: 4167280742394471056}
   - {fileID: 6168494368440764731}
   - {fileID: 7736772989127545736}
-  - {fileID: 913375529}
+  - {fileID: 450224539}
   m_Father: {fileID: 774560916}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!4 &543450652466464812
@@ -48357,7 +48389,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 20
+  MaxDistance: 30
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -58336,7 +58368,7 @@ MonoBehaviour:
   openMaterial: {fileID: 2100000, guid: 177c4f5e64b2746898e4f12245d48cb0, type: 2}
   foreverMaterial: {fileID: 2100000, guid: c7d2309f4c2e440318285e3d97635ba6, type: 2}
   minEmissionIntensity: -10
-  delay: 3
+  delay: 2.5
   lerpRate: 1
   targetLight: {fileID: 303352082}
   audioVolume: 0.0025

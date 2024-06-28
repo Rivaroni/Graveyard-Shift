@@ -22,9 +22,7 @@ public class EmissionToggle : MonoBehaviour
     private float foreverInitialEmissionIntensity = 2.38f; // Default max intensity for FOREVER
     private float lightInitialIntensity = 1.85f; // Default max intensity for the light
 
-    private Coroutine openCoroutine;
-    private Coroutine foreverCoroutine;
-    private Coroutine bothCoroutine;
+    private Coroutine emissionCoroutine;
 
     private AudioSource audioSource; // AudioSource for light buzz sound effect
 
@@ -47,17 +45,13 @@ public class EmissionToggle : MonoBehaviour
 
     public void StartEmissionLoop()
     {
-        if (openCoroutine != null) StopCoroutine(openCoroutine);
-        if (foreverCoroutine != null) StopCoroutine(foreverCoroutine);
-        if (bothCoroutine != null) StopCoroutine(bothCoroutine);
-        bothCoroutine = StartCoroutine(ToggleEmission());
+        if (emissionCoroutine != null) StopCoroutine(emissionCoroutine);
+        emissionCoroutine = StartCoroutine(ToggleEmission());
     }
 
     public void StopEmissionLoop()
     {
-        if (openCoroutine != null) StopCoroutine(openCoroutine);
-        if (foreverCoroutine != null) StopCoroutine(foreverCoroutine);
-        if (bothCoroutine != null) StopCoroutine(bothCoroutine);
+        if (emissionCoroutine != null) StopCoroutine(emissionCoroutine);
 
         // Turn off emissions immediately when stopping the loop
         SetInitialEmission(openMaterial, openInitialEmissionColor, minEmissionIntensity);
@@ -77,35 +71,27 @@ public class EmissionToggle : MonoBehaviour
         while (true)
         {
             // Turn on "OPEN" emission
-            if (openCoroutine != null) StopCoroutine(openCoroutine);
-            openCoroutine = StartCoroutine(LerpEmissionAndLight(openMaterial, openInitialEmissionColor, openInitialEmissionIntensity, true, openLightRange));
+            yield return LerpEmissionAndLight(openMaterial, openInitialEmissionColor, openInitialEmissionIntensity, true, openLightRange);
             yield return new WaitForSeconds(delay);
 
             // Turn off "OPEN" emission
-            if (openCoroutine != null) StopCoroutine(openCoroutine);
-            openCoroutine = StartCoroutine(LerpEmissionAndLight(openMaterial, openInitialEmissionColor, openInitialEmissionIntensity, false, openLightRange));
+            yield return LerpEmissionAndLight(openMaterial, openInitialEmissionColor, openInitialEmissionIntensity, false, openLightRange);
             yield return new WaitForSeconds(delay);
 
             // Turn on "FOREVER" emission and the light
-            if (foreverCoroutine != null) StopCoroutine(foreverCoroutine);
-            foreverCoroutine = StartCoroutine(LerpEmissionAndLight(foreverMaterial, foreverInitialEmissionColor, foreverInitialEmissionIntensity, true, foreverLightRange));
+            yield return LerpEmissionAndLight(foreverMaterial, foreverInitialEmissionColor, foreverInitialEmissionIntensity, true, foreverLightRange);
             yield return new WaitForSeconds(delay);
 
             // Turn off "FOREVER" emission and the light
-            if (foreverCoroutine != null) StopCoroutine(foreverCoroutine);
-            foreverCoroutine = StartCoroutine(LerpEmissionAndLight(foreverMaterial, foreverInitialEmissionColor, foreverInitialEmissionIntensity, false, foreverLightRange));
+            yield return LerpEmissionAndLight(foreverMaterial, foreverInitialEmissionColor, foreverInitialEmissionIntensity, false, foreverLightRange);
             yield return new WaitForSeconds(delay);
 
             // Turn on both emissions (using "FOREVER" light settings)
-            if (bothCoroutine != null) StopCoroutine(bothCoroutine);
-            bothCoroutine = StartCoroutine(LerpBothEmissionsAndLight());
+            yield return LerpBothEmissionsAndLight(true);
             yield return new WaitForSeconds(delay);
 
             // Turn off both emissions
-            if (openCoroutine != null) StopCoroutine(openCoroutine);
-            openCoroutine = StartCoroutine(LerpEmissionAndLight(openMaterial, openInitialEmissionColor, openInitialEmissionIntensity, false, openLightRange));
-            if (foreverCoroutine != null) StopCoroutine(foreverCoroutine);
-            foreverCoroutine = StartCoroutine(LerpEmissionAndLight(foreverMaterial, foreverInitialEmissionColor, foreverInitialEmissionIntensity, false, foreverLightRange));
+            yield return LerpBothEmissionsAndLight(false);
             yield return new WaitForSeconds(delay);
         }
     }
@@ -153,19 +139,26 @@ public class EmissionToggle : MonoBehaviour
         targetLight.color = initialColor;
     }
 
-    private IEnumerator LerpBothEmissionsAndLight()
+    private IEnumerator LerpBothEmissionsAndLight(bool isOn)
     {
         float elapsedTime = 0f;
-        float startOpenEmissionIntensity = minEmissionIntensity;
-        float endOpenEmissionIntensity = openInitialEmissionIntensity;
-        float startForeverEmissionIntensity = minEmissionIntensity;
-        float endForeverEmissionIntensity = foreverInitialEmissionIntensity;
-        float startLightIntensity = 0f;
-        float endLightIntensity = lightInitialIntensity;
+        float startOpenEmissionIntensity = isOn ? minEmissionIntensity : openInitialEmissionIntensity;
+        float endOpenEmissionIntensity = isOn ? openInitialEmissionIntensity : minEmissionIntensity;
+        float startForeverEmissionIntensity = isOn ? minEmissionIntensity : foreverInitialEmissionIntensity;
+        float endForeverEmissionIntensity = isOn ? foreverInitialEmissionIntensity : minEmissionIntensity;
+        float startLightIntensity = isOn ? 0f : lightInitialIntensity;
+        float endLightIntensity = isOn ? lightInitialIntensity : 0f;
 
-        audioSource.loop = true;
-        audioSource.pitch = Random.Range(minPitch, maxPitch);
-        AudioManager.Instance.PlaySFXFromSource("sfx_lightbuzz", audioSource, audioVolume, audioSource.pitch, true);
+        if (isOn)
+        {
+            audioSource.loop = true;
+            audioSource.pitch = Random.Range(minPitch, maxPitch);
+            AudioManager.Instance.PlaySFXFromSource("sfx_lightbuzz", audioSource, audioVolume, audioSource.pitch, true);
+        }
+        else
+        {
+            audioSource.Stop();
+        }
 
         while (elapsedTime < lerpRate)
         {

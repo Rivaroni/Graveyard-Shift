@@ -164,7 +164,7 @@ public class LightFlickeringManager : MonoBehaviour
 
                 if (switchRotator != null)
                 {
-                    switchRotator.RotateToOffSwitch();
+                    switchRotator.ToggleSwitch();
                 }
             }
             else
@@ -183,7 +183,7 @@ public class LightFlickeringManager : MonoBehaviour
 
                 if (switchRotator != null)
                 {
-                    switchRotator.RotateToOnSwitch();
+                    switchRotator.ToggleSwitch();
                 }
             }
 
