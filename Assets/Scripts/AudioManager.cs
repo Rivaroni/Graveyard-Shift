@@ -5,7 +5,7 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get; private set; }
 
     [Header("Audio Sources")]
-    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] public AudioSource sfxSource;
     [SerializeField] private AudioSource musicSource;
 
     [Header("Audio Clips")]
@@ -89,6 +89,41 @@ public class AudioManager : MonoBehaviour
             musicSource.Play();
         }
     }
+
+    // Play a sound effect with looping enabled.
+    public void PlaySFXWithLoop(string name, float volume = 1f, float pitch = 1f)
+    {
+        AudioClip clip = GetSFXClipByName(name);
+        if (clip != null)
+        {
+            sfxSource.clip = clip;
+            sfxSource.volume = volume;
+            sfxSource.pitch = pitch;
+            sfxSource.loop = true;
+            sfxSource.Play();
+        }
+    }
+
+    // Play a one-shot sound effect from a specific AudioSource.
+    public void PlaySFXOneShotFromSource(string name, AudioSource source, float volume = 1f, float pitch = 1f)
+    {
+        AudioClip clip = GetSFXClipByName(name);
+        if (clip != null)
+        {
+            source.pitch = pitch;
+            source.PlayOneShot(clip, volume);
+        }
+    }
+
+    public void StopSFXLoop(AudioSource source)
+{
+    if (source.isPlaying)
+    {
+            source.loop = false;
+            source.Stop();
+    }
+}
+
 
     private AudioClip GetSFXClipByName(string name)
     {

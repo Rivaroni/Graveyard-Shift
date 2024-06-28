@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
+using System.Collections;
 using System.Collections.Generic;
 
 public class PowerOutageEventManager : MonoBehaviour
@@ -14,6 +15,7 @@ public class PowerOutageEventManager : MonoBehaviour
     public Light playerLight; // Reference to the player's dim light
     public float autoExposureMinDuringOutage = 2.2f; // Auto exposure level during the outage
     public GameManager gameManager; // Reference to the GameManager
+    public float lerpSpeed = 1.0f; // Speed of light intensity lerp
 
     private Collider generatorCollider;
     private Collider lightswitchCollider;
@@ -24,6 +26,7 @@ public class PowerOutageEventManager : MonoBehaviour
     private float originalAutoExposureMin;
     private Dictionary<Renderer, Color> originalEmissiveColors = new Dictionary<Renderer, Color>();
     public EmissionToggle emissionToggle;
+    private float originalPlayerLightIntensity;
 
     private void Start()
     {
@@ -53,9 +56,11 @@ public class PowerOutageEventManager : MonoBehaviour
             }
         }
 
-        // Ensure player light is initially off
+        // Store the original intensity of the player light and ensure it is initially off
         if (playerLight != null)
         {
+            originalPlayerLightIntensity = playerLight.intensity;
+            playerLight.intensity = 0f;
             playerLight.enabled = false;
         }
 
@@ -76,6 +81,7 @@ public class PowerOutageEventManager : MonoBehaviour
 
         isPowerOutageActive = true;
         TurnOffLightsAndDimEmissiveObjects();
+        AudioManager.Instance.PlaySFXPitch("sfx_powerdown", 1.0f);
 
         // Activate generator canvas before initializing task
         if (generatorCanvas != null) generatorCanvas.gameObject.SetActive(true);
@@ -91,16 +97,17 @@ public class PowerOutageEventManager : MonoBehaviour
             autoExposure.minLuminance.value = autoExposureMinDuringOutage;
         }
 
-        // Enable player's dim light
+        // Enable and lerp the player's dim light
         if (playerLight != null)
         {
             playerLight.enabled = true;
+            StartCoroutine(LerpLightIntensity(playerLight, 0f, originalPlayerLightIntensity));
         }
+
         if (emissionToggle != null)
         {
             emissionToggle.StopEmissionLoop();
         }
-
     }
 
     private void TurnOffLightsAndDimEmissiveObjects()
@@ -166,10 +173,10 @@ public class PowerOutageEventManager : MonoBehaviour
             autoExposure.minLuminance.value = originalAutoExposureMin;
         }
 
-        // Disable player's dim light
+        // Lerp the player's dim light intensity back to 0 and then disable it
         if (playerLight != null)
         {
-            playerLight.enabled = false;
+            StartCoroutine(LerpLightIntensity(playerLight, originalPlayerLightIntensity, 0f, () => playerLight.enabled = false));
         }
 
         if (emissionToggle != null)
@@ -182,5 +189,18 @@ public class PowerOutageEventManager : MonoBehaviour
         {
             gameManager.OnPowerOutageEventComplete();
         }
+    }
+
+    private IEnumerator LerpLightIntensity(Light light, float startIntensity, float endIntensity, System.Action onComplete = null)
+    {
+        float elapsedTime = 0f;
+        while (elapsedTime < lerpSpeed)
+        {
+            light.intensity = Mathf.Lerp(startIntensity, endIntensity, elapsedTime / lerpSpeed);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        light.intensity = endIntensity;
+        onComplete?.Invoke();
     }
 }

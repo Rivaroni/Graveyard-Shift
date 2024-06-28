@@ -61,6 +61,9 @@ public class LightFlickeringManager : MonoBehaviour
     {
         Debug.Log("Starting dimming phase");
 
+        // Play the dimming buzz sound
+        AudioManager.Instance.PlaySFXWithLoop("sfx_dimmingbuzz", 0.2f);
+
         float dimmingTimer = Random.Range(minDimmingTime, maxDimmingTime);
         bool isDimmingUp = false; // start with dimming down
         float dimmingCycleTimer = GetRandomDimmingLoopDuration();
@@ -118,10 +121,15 @@ public class LightFlickeringManager : MonoBehaviour
 
             yield return null;
         }
+
+        // Stop the dimming buzz sound
+        AudioManager.Instance.StopSFXLoop(AudioManager.Instance.sfxSource);
     }
+
 
     public IEnumerator StartFlickeringPhase()
     {
+        AudioManager.Instance.StopSFXLoop(AudioManager.Instance.sfxSource);
         if (dimmingCoroutine != null)
         {
             StopCoroutine(dimmingCoroutine);
@@ -212,7 +220,7 @@ public class LightFlickeringManager : MonoBehaviour
         {
             int randomIndex = Random.Range(0, 5); // Random index between 0 and 4
             string soundName = $"sfx_lightflick0{randomIndex}"; // Construct the sound name
-            AudioManager.Instance.PlaySFXFromSource(soundName, switchAudioSource, 1f, 1f, false); // Play the sound
+            AudioManager.Instance.PlaySFXOneShotFromSource(soundName, switchAudioSource, 1f, 1f); // Play the sound
         }
     }
 
