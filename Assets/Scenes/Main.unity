@@ -1164,7 +1164,7 @@ Light:
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
   m_Intensity: 0.9
-  m_Range: 28.68
+  m_Range: 19
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -10956,7 +10956,7 @@ Light:
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
   m_Intensity: 0.8
-  m_Range: 37.52
+  m_Range: 26.52
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -16268,7 +16268,7 @@ Transform:
   m_GameObject: {fileID: 779097685}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.09, y: 0, z: 0.013}
+  m_LocalPosition: {x: 0.944, y: 0, z: 0.013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -23827,8 +23827,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objPrefabs:
   - {fileID: 8938286425519765735, guid: a783a016dbb524666bfe1ee8c167da7a, type: 3}
-  center: {x: 14.1, y: 5.88, z: 11.9}
-  size: {x: 2.02, y: 1, z: 0.47}
+  center: {x: 14.1, y: 6.01, z: 11.9}
+  size: {x: 2.02, y: 0.34, z: 0.47}
   groundLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -23839,7 +23839,7 @@ MonoBehaviour:
   raycastHeightOffset: 0.3
   maxAttempts: 50
   minDistanceBetweenSpawns: 1.5
-  spawnYOffset: 0.15
+  spawnYOffset: 0.4
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
@@ -26543,8 +26543,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objPrefabs:
   - {fileID: 6920261175735172611, guid: 7d971476b52284a339bd44f4ef071bcd, type: 3}
-  center: {x: 22.4, y: 4.28, z: 2.43}
-  size: {x: 0.83, y: 0.77, z: 3.37}
+  center: {x: 22.4, y: 4.28, z: 1.2}
+  size: {x: 0.83, y: 0.77, z: 2.7}
   groundLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -37978,7 +37978,7 @@ Light:
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
   m_Intensity: 0.77
-  m_Range: 28.36
+  m_Range: 24
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -43909,7 +43909,7 @@ MonoBehaviour:
   raycastHeightOffset: 0.3
   maxAttempts: 50
   minDistanceBetweenSpawns: 1.5
-  spawnYOffset: 0.15
+  spawnYOffset: 0.3
   spawnRotation: {x: 0, y: 180, z: 0}
   randomizeYRotation: 0
   uniqueSpawns: 0
@@ -46896,7 +46896,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.50001776, y: 0.49998224, z: 0.49998224, w: 0.50001776}
   m_LocalPosition: {x: -1.0635288, y: 0.31325412, z: -5.4483895}
-  m_LocalScale: {x: 18.022625, y: 26.060724, z: 18.022627}
+  m_LocalScale: {x: 18.022625, y: 20.164486, z: 18.022627}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 779097686}
@@ -53430,7 +53430,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 126
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &2281501687485291307
 Transform:
@@ -54785,7 +54785,7 @@ Transform:
   m_GameObject: {fileID: 3394815597238789621}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.839, y: 1.013, z: -5.084}
+  m_LocalPosition: {x: 1.415, y: 1.013, z: -5.084}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
