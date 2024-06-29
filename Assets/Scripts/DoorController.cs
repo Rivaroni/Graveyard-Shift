@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class DoorController : MonoBehaviour
@@ -13,6 +14,9 @@ public class DoorController : MonoBehaviour
 
     [SerializeField] private bool ignorePlayerDirection = false; // New field to ignore player's direction
     [SerializeField] private bool useZDirection = false; // New field to use Z direction for calculating door direction
+    [SerializeField] private bool isGlassDoor = false; // New field to determine if it's a glass door
+    [SerializeField] private bool isWoodDoor = false; // New field to determine if it's a wood door
+    [SerializeField] private bool isSafeDoor = false; // New field to determine if it's a safe door
 
     private Collider playerCollider;
     private float currentOpenRot;
@@ -30,6 +34,12 @@ public class DoorController : MonoBehaviour
         currentOpenRot = openRot;
         normalSpeed = 5f;
         sprintSpeed = 10f;
+
+        // Check if AudioSource is attached to the GameObject
+        if (GetComponent<AudioSource>() == null)
+        {
+            Debug.LogError("No AudioSource component found on the GameObject.");
+        }
     }
 
     private void Update()
@@ -46,7 +56,7 @@ public class DoorController : MonoBehaviour
     {
         ToggleDoorDirection();
         opening = !opening;
-        PlayRandomDoorSound(opening ? "sfx_metaldooropen" : "sfx_metaldoorclose"); // Play the appropriate sound
+        PlayRandomDoorSound(opening ? "open" : "close"); // Play the appropriate sound
     }
 
     public void AIInteract(Vector3 aiPosition, Vector3 aiForward)
@@ -55,7 +65,7 @@ public class DoorController : MonoBehaviour
         {
             ToggleAIDoorDirection(aiPosition, aiForward);
             opening = !opening;
-            PlayRandomDoorSound(opening ? "sfx_metaldooropen" : "sfx_metaldoorclose"); // Play the appropriate sound
+            PlayRandomDoorSound(opening ? "open" : "close"); // Play the appropriate sound
         }
     }
 
@@ -187,21 +197,64 @@ public class DoorController : MonoBehaviour
         return opening ? closeText : openText;
     }
 
-    private void PlayRandomDoorSound(string soundPrefix)
+    private void PlayRandomDoorSound(string action)
     {
-        int randomIndex = Random.Range(0, 3); // Assuming there are 3 clips: 00, 01, 02
-        string soundName = $"{soundPrefix}0{randomIndex}";
         AudioSource audioSource = GetComponent<AudioSource>();
 
         if (audioSource != null)
         {
-            Debug.Log($"Playing sound: {soundName}"); // Debug log to indicate which clip is playing
-            AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, 0.3f);
+            string soundName;
+            float volume = 0.3f;
+
+            if (isGlassDoor)
+            {
+                soundName = $"sfx_glassdoor{action}00";
+                audioSource.pitch = Random.Range(0.8f, 1.2f);
+                volume = 0.2f;
+                AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
+            }
+            else if (isWoodDoor)
+            {
+                soundName = $"sfx_wooddoor{action}00";
+                audioSource.pitch = Random.Range(0.8f, 1.2f);
+                volume = 0.3f;
+                AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
+            }
+            else if (isSafeDoor)
+            {
+                if (action == "open")
+                {
+                    soundName = "sfx_safedooropen";
+                    AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
+                }
+                else if (action == "close")
+                {
+                    soundName = "sfx_safedoorclose";
+                    AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
+                    StartCoroutine(PlaySafeDoorLockAfterClose(audioSource, volume, "sfx_safedoorlock"));
+                }
+            }
+            else
+            {
+                int randomIndex = Random.Range(0, 3); // Assuming there are 3 clips: 00, 01, 02
+                soundName = $"sfx_metaldoor{action}0{randomIndex}";
+                audioSource.pitch = 1f;
+                volume = 0.3f;
+                AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
+            }
+
+            //Debug.Log($"Playing sound: {soundName}"); // Debug log to indicate which clip is playing
         }
         else
         {
-            Debug.Log("No AudioSource component found on the GameObject.");
+            Debug.LogError("No AudioSource component found on the GameObject.");
         }
+    }
+
+    private IEnumerator PlaySafeDoorLockAfterClose(AudioSource audioSource, float volume, string nextSoundName)
+    {
+        yield return new WaitForSeconds(0.8f);
+        AudioManager.Instance.PlaySFXOneShotFromSource(nextSoundName, audioSource, volume);
     }
 
 

@@ -749,8 +749,8 @@ MonoBehaviour:
   gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
   canvasGroup: {fileID: 1081040950}
-  minTimeBetweenEvents: 20
-  maxTimeBetweenEvents: 20
+  minTimeBetweenEvents: 999
+  maxTimeBetweenEvents: 999
   minEventCount: 1
   maxEventCount: 1
   fadeDuration: 0.2
@@ -1163,7 +1163,7 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
-  m_Intensity: 0.9
+  m_Intensity: 1.07
   m_Range: 19
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2799,6 +2799,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 0
 --- !u!65 &135918468
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8125,6 +8128,7 @@ GameObject:
   - component: {fileID: 408417023}
   - component: {fileID: 408417025}
   - component: {fileID: 408417024}
+  - component: {fileID: 408417026}
   m_Layer: 9
   m_Name: RightDoor
   m_TagString: Untagged
@@ -8193,6 +8197,105 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 1
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 1
+  isSafeDoor: 0
+--- !u!82 &408417026
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408417022}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &411879455
 GameObject:
   m_ObjectHideFlags: 0
@@ -14183,6 +14286,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 0b198d845eb124cd096a6dc04324aeca, type: 3}
   - {fileID: 8300000, guid: 413b4d8af881d421c8ff09152404e4bb, type: 3}
   - {fileID: 8300000, guid: 4aa377445dbd44feaac2fef63d658504, type: 3}
+  - {fileID: 8300000, guid: c5e0b647de7774ea7bcd043e7262708e, type: 3}
+  - {fileID: 8300000, guid: e1f7b35f20d26403abdb9f5916181d9a, type: 3}
+  - {fileID: 8300000, guid: b195a65119a6a4633acafe136b0e6c55, type: 3}
+  - {fileID: 8300000, guid: a677806f056c243ca867768501f811ca, type: 3}
+  - {fileID: 8300000, guid: ec6ce65ada30440b5bec4e39090aeae5, type: 3}
+  - {fileID: 8300000, guid: 48c9c6c5130f24fc6a2d850036de60a7, type: 3}
+  - {fileID: 8300000, guid: 7fb0eddb3efd343db97fc9245b362fdd, type: 3}
+  - {fileID: 8300000, guid: f0908944d150d4b67b210cec790439f9, type: 3}
   musicClips: []
 --- !u!4 &666971493
 Transform:
@@ -16803,12 +16914,12 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 0
   maxSlasherPresenceTime: 0
-  minSpawnCooldown: 5
-  maxSpawnCooldown: 5
-  initialSpawnCooldown: 1e+10
-  finalSpawnCooldown: 5
-  initialPresenceTime: 10
-  finalPresenceTime: 30
+  minSpawnCooldown: 20
+  maxSpawnCooldown: 60
+  initialSpawnCooldown: 1e+20
+  finalSpawnCooldown: 10
+  initialPresenceTime: 30
+  finalPresenceTime: 45
 --- !u!4 &814034151
 Transform:
   m_ObjectHideFlags: 0
@@ -17398,6 +17509,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 1
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 0
 --- !u!82 &826582168
 AudioSource:
   m_ObjectHideFlags: 0
@@ -20595,6 +20709,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 0
 --- !u!1 &933543612
 GameObject:
   m_ObjectHideFlags: 0
@@ -22756,6 +22873,7 @@ GameObject:
   - component: {fileID: 1050997899}
   - component: {fileID: 1050997900}
   - component: {fileID: 1050997901}
+  - component: {fileID: 1050997902}
   m_Layer: 9
   m_Name: LeftDoor
   m_TagString: Untagged
@@ -22824,6 +22942,105 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 1
+  isWoodDoor: 0
+  isSafeDoor: 0
+--- !u!82 &1050997902
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050997898}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 30
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1053220724
 GameObject:
   m_ObjectHideFlags: 0
@@ -29269,6 +29486,7 @@ GameObject:
   - component: {fileID: 1343703185}
   - component: {fileID: 1343703186}
   - component: {fileID: 1343703187}
+  - component: {fileID: 1343703188}
   m_Layer: 9
   m_Name: LeftDoor
   m_TagString: Untagged
@@ -29337,6 +29555,105 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 1
+  isWoodDoor: 0
+  isSafeDoor: 0
+--- !u!82 &1343703188
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343703184}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 30
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1352312925
 GameObject:
   m_ObjectHideFlags: 0
@@ -30274,6 +30591,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 0
 --- !u!65 &1392792255
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -30988,6 +31308,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 0
 --- !u!1 &1452796581
 GameObject:
   m_ObjectHideFlags: 0
@@ -39331,6 +39654,7 @@ GameObject:
   - component: {fileID: 1822825569}
   - component: {fileID: 1822825571}
   - component: {fileID: 1822825570}
+  - component: {fileID: 1822825572}
   m_Layer: 9
   m_Name: LeftDoor
   m_TagString: Untagged
@@ -39399,6 +39723,105 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 1
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 1
+  isSafeDoor: 0
+--- !u!82 &1822825572
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822825568}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1825514264
 GameObject:
   m_ObjectHideFlags: 0
@@ -61512,6 +61935,7 @@ GameObject:
   - component: {fileID: 8150836992431846028}
   - component: {fileID: 8150836992431846029}
   - component: {fileID: 8150836992431846031}
+  - component: {fileID: 8150836992431846032}
   m_Layer: 0
   m_Name: SafeDoor
   m_TagString: Untagged
@@ -63153,6 +63577,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 0
 --- !u!82 &5092708245960850366
 AudioSource:
   m_ObjectHideFlags: 0
@@ -65819,6 +66246,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 0
 --- !u!82 &5837523471165603061
 AudioSource:
   m_ObjectHideFlags: 0
@@ -66248,6 +66678,7 @@ GameObject:
   - component: {fileID: 8313153640374752376}
   - component: {fileID: 8313153640374752377}
   - component: {fileID: 8313153640374752378}
+  - component: {fileID: 8313153640374752379}
   m_Layer: 9
   m_Name: InsideBathroomDoor
   m_TagString: Untagged
@@ -75536,8 +75967,11 @@ MonoBehaviour:
   opening: 0
   playerCamera: {fileID: 861029498}
   maxInteractAngle: 45
-  ignorePlayerDirection: 0
+  ignorePlayerDirection: 1
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 1
 --- !u!64 &8150836992431846031
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -75560,6 +75994,102 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4692317238045009761, guid: 424372ef14c054d89b4b8e57ebaeddd9, type: 3}
+--- !u!82 &8150836992431846032
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4556012706982543977}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8160168807062800997
 GameObject:
   m_ObjectHideFlags: 0
@@ -76460,6 +76990,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 1
+  isSafeDoor: 0
 --- !u!65 &8313153640374752378
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -76481,6 +77014,102 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.07756212, y: 1.7319909, z: 0.68999845}
   m_Center: {x: 0.0000009592623, y: 0.066289775, z: 0.3075803}
+--- !u!82 &8313153640374752379
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5892219837367049866}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8319803537133221210
 GameObject:
   m_ObjectHideFlags: 0
@@ -79039,6 +79668,9 @@ MonoBehaviour:
   maxInteractAngle: 45
   ignorePlayerDirection: 0
   useZDirection: 0
+  isGlassDoor: 0
+  isWoodDoor: 0
+  isSafeDoor: 0
 --- !u!82 &8918280150440747752
 AudioSource:
   m_ObjectHideFlags: 0
