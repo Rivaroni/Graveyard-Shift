@@ -5,6 +5,7 @@ public class QuestManager : MonoBehaviour
 {
     public List<Quest> quests = new List<Quest>();
     public QuestUIManager questUIManager; // Reference to the QuestUIManager
+    private float audioVolume = 0.3f;
 
     private void Start()
     {
@@ -17,6 +18,10 @@ public class QuestManager : MonoBehaviour
         if (quest != null)
         {
             quest.CheckCompletionStatus();
+            if (quest.IsCompleted)
+            {
+                AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
+            }
             UpdateQuestList();
         }
     }
@@ -26,7 +31,19 @@ public class QuestManager : MonoBehaviour
         Quest quest = quests.Find(q => q.Description == description);
         if (quest != null)
         {
+            bool wasCompleted = quest.IsCompleted;
             quest.IncrementCount();
+
+            if (!wasCompleted && quest.IsCompleted)
+            {
+                AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
+            }
+            else if (!quest.IsCompleted)
+            {
+                float pitch = CalculatePitch(quest.CurrentCount, quest.TargetCount);
+                AudioManager.Instance.PlaySFXPitch("sfx_incgoal", 0.15f, pitch);
+            }
+
             UpdateQuestList();
         }
     }
@@ -37,8 +54,15 @@ public class QuestManager : MonoBehaviour
         if (quest != null)
         {
             quest.DecrementCount();
+            AudioManager.Instance.PlaySFX("sfx_decgoal", 0.1f);
             UpdateQuestList();
         }
+    }
+
+    private float CalculatePitch(int currentCount, int targetCount)
+    {
+        float progress = (float)currentCount / targetCount;
+        return Mathf.Lerp(1.0f, 2.0f, progress); // Adjust the pitch range as needed
     }
 
     private void UpdateQuestList()
@@ -57,5 +81,6 @@ public class QuestManager : MonoBehaviour
     private void EndGame()
     {
         Debug.Log("All quests completed! Game over.");
+        AudioManager.Instance.PlaySFX("sfx_questscomplete", audioVolume);
     }
 }

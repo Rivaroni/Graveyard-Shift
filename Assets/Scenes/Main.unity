@@ -14323,6 +14323,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 943ef9a95d73e42d08c3147000c735a1, type: 3}
   - {fileID: 8300000, guid: ab0057c67a6be4a60b20ebb70a2e8093, type: 3}
   - {fileID: 8300000, guid: 6c5826afb67244534b0b0016b7489acb, type: 3}
+  - {fileID: 8300000, guid: a89825fea5b2f45e1b5bcdb3db4bcac2, type: 3}
+  - {fileID: 8300000, guid: 0a81283247e734d7caf4e7d6cafaa69c, type: 3}
+  - {fileID: 8300000, guid: 9e3f91cf6d8fb4f98be36c79e1783499, type: 3}
+  - {fileID: 8300000, guid: 25ad47768efe643189a888861f97dabd, type: 3}
   musicClips: []
 --- !u!4 &666971493
 Transform:
