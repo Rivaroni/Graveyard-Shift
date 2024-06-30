@@ -12,15 +12,19 @@ public class ObjectGrabbable : MonoBehaviour
     private Vector3 previousMousePosition;
     private Vector3 currentVelocity;
     private GameObject player; // Reference to the player object
+    private AudioSource audioSource; // Reference to the AudioSource component
 
-    private float forwardForceMultiplier = 0.5f; // Multiplier for the forward force
-    private float rotationalForceMultiplier = 0.5f; // Multiplier for the rotational force
-    private float movementThreshold = 0.1f; // Threshold to consider as movement
-    private float playerSpeedThreshold = 3.0f; // Speed threshold for applying forward force
-    private float maxForwardForce = 10f; // Maximum forward force applied to the object
-    private float lerpSpeed = 10f; // Speed for lerping the position
-    private float grabDrag = 5.0f; // Drag value when object is grabbed
-    private float dropDrag = 0.5f; // Drag value when object is dropped
+    [SerializeField] private float forwardForceMultiplier = 0.5f; // Multiplier for the forward force
+    [SerializeField] private float rotationalForceMultiplier = 0.5f; // Multiplier for the rotational force
+    [SerializeField] private float movementThreshold = 0.1f; // Threshold to consider as movement
+    [SerializeField] private float playerSpeedThreshold = 3.0f; // Speed threshold for applying forward force
+    [SerializeField] private float maxForwardForce = 10f; // Maximum forward force applied to the object
+    [SerializeField] private float lerpSpeed = 10f; // Speed for lerping the position
+    [SerializeField] private float grabDrag = 5.0f; // Drag value when object is grabbed
+    [SerializeField] private float dropDrag = 0.5f; // Drag value when object is dropped
+    [SerializeField] private string soundBaseName = "default"; // Base name for the sound effects
+
+    private float audioVolume = 0.2f;
 
     private void Awake()
     {
@@ -36,6 +40,12 @@ public class ObjectGrabbable : MonoBehaviour
         else
         {
             Debug.LogError("Player not found. Ensure the player has the 'Player' tag.");
+        }
+
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+           // Debug.LogError("No AudioSource component found on the GameObject.");
         }
     }
 
@@ -55,6 +65,17 @@ public class ObjectGrabbable : MonoBehaviour
         // Initialize the previous positions
         previousObjectPosition = transform.position;
         previousMousePosition = Input.mousePosition;
+
+        // Play grab sound effect
+        if (audioSource != null && !string.IsNullOrEmpty(soundBaseName))
+        {
+            audioSource.pitch = Random.Range(0.8f, 1.2f);
+            AudioManager.Instance.PlaySFXOneShotFromSource($"sfx_{soundBaseName}grab", audioSource, audioVolume);
+        }
+        else
+        {
+            Debug.LogWarning("Grab sound effect not played. Either AudioSource is null or soundBaseName is empty.");
+        }
     }
 
     public void Drop()
@@ -87,6 +108,17 @@ public class ObjectGrabbable : MonoBehaviour
         {
             Vector3 rotationalForce = new Vector3(mouseMovement.y, -mouseMovement.x, 0) * rotationalForceMultiplier;
             objectRigidbody.AddTorque(rotationalForce, ForceMode.VelocityChange);
+        }
+
+        // Play drop sound effect
+        if (audioSource != null && !string.IsNullOrEmpty(soundBaseName))
+        {
+            audioSource.pitch = Random.Range(0.8f, 1.2f);
+            AudioManager.Instance.PlaySFXOneShotFromSource($"sfx_{soundBaseName}drop", audioSource, audioVolume);
+        }
+        else
+        {
+            Debug.LogWarning("Drop sound effect not played. Either AudioSource is null or soundBaseName is empty.");
         }
     }
 

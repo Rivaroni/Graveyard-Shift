@@ -4954,7 +4954,7 @@ GameObject:
   - component: {fileID: 236574544}
   - component: {fileID: 236574546}
   - component: {fileID: 236574545}
-  m_Layer: 9
+  m_Layer: 2
   m_Name: Urinal (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14294,6 +14294,28 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 48c9c6c5130f24fc6a2d850036de60a7, type: 3}
   - {fileID: 8300000, guid: 7fb0eddb3efd343db97fc9245b362fdd, type: 3}
   - {fileID: 8300000, guid: f0908944d150d4b67b210cec790439f9, type: 3}
+  - {fileID: 8300000, guid: 93903125d71c3486e8f6ca0ab6e04382, type: 3}
+  - {fileID: 8300000, guid: 98f7d2c75e1b14ca2852f1b244569151, type: 3}
+  - {fileID: 8300000, guid: 75025703badaa46ff8c00d769deac3dd, type: 3}
+  - {fileID: 8300000, guid: 582862dc93e5f4859ab18510c2e81228, type: 3}
+  - {fileID: 8300000, guid: 5837652137bd548a093cf2a3b327599b, type: 3}
+  - {fileID: 8300000, guid: b61a87f2ec36e430ab0e9418c7df18ad, type: 3}
+  - {fileID: 8300000, guid: 7fcafe280f74a41be94accaf6bf4a015, type: 3}
+  - {fileID: 8300000, guid: 4eb106723ceb549c6b4b86b5664fa55b, type: 3}
+  - {fileID: 8300000, guid: dd27edcc0b73a4e5fa7357b7123bd480, type: 3}
+  - {fileID: 8300000, guid: 427d6a9af51924925989d42ef22a45c9, type: 3}
+  - {fileID: 8300000, guid: 3e3ffac0491ad4eebb36d5552d0437bc, type: 3}
+  - {fileID: 8300000, guid: c5482dcf1e6b34c1895d3fb8fa2def28, type: 3}
+  - {fileID: 8300000, guid: d4c79fe7fa8b94fe481b2f2c71aad83c, type: 3}
+  - {fileID: 8300000, guid: b4506c4e779204f1986222507b18cfc6, type: 3}
+  - {fileID: 8300000, guid: 3bfe296153c1448d3a3dfd07f9cba0d5, type: 3}
+  - {fileID: 8300000, guid: 5b04803dfaa584895b8cf380f3f4b2bb, type: 3}
+  - {fileID: 8300000, guid: e0ef1759b84fd4ec2a977b1a55bf0df2, type: 3}
+  - {fileID: 8300000, guid: ca4beb1dd34784910be595fa574113ac, type: 3}
+  - {fileID: 8300000, guid: 5cd307054f054467195af4de92597822, type: 3}
+  - {fileID: 8300000, guid: 3db36faf0b68248de99c09967af63cd6, type: 3}
+  - {fileID: 8300000, guid: b9ab130e0bb9c4b9886b7e116ff8f9c7, type: 3}
+  - {fileID: 8300000, guid: 327d4b4b228a64bd1b2dadf68be5c739, type: 3}
   musicClips: []
 --- !u!4 &666971493
 Transform:
@@ -16006,6 +16028,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!54 &756637241
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16797,7 +16828,7 @@ GameObject:
   - component: {fileID: 813187197}
   - component: {fileID: 813187199}
   - component: {fileID: 813187198}
-  m_Layer: 9
+  m_Layer: 2
   m_Name: Urinal (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38907,6 +38938,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!54 &1794584618
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -45270,6 +45310,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!54 &2137275426
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -56038,6 +56087,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!54 &2777248177669448581
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -64235,7 +64293,7 @@ GameObject:
   - component: {fileID: 2001263135489231829}
   - component: {fileID: 3859947754137750341}
   - component: {fileID: 5252682845151224866}
-  m_Layer: 11
+  m_Layer: 9
   m_Name: COLLIDER
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64261,8 +64319,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.0060641146, y: 0.0030257958, z: 0.011649922}
-  m_Center: {x: -0.00062231463, y: 0.00020373666, z: 0.0035979177}
+  m_Size: {x: 0.0060641146, y: 0.0030257958, z: 0.0035119895}
+  m_Center: {x: -0.00062231463, y: 0.00020373666, z: -0.0004710472}
 --- !u!4 &5256422298149215167
 Transform:
   m_ObjectHideFlags: 0
@@ -67120,7 +67178,7 @@ GameObject:
   - component: {fileID: 6392218903155368383}
   - component: {fileID: 6392218903155368385}
   - component: {fileID: 6392218903155368384}
-  m_Layer: 9
+  m_Layer: 2
   m_Name: Urinal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72376,6 +72434,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!54 &7249909262858641293
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -73340,6 +73407,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!54 &7545034361193431070
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -73537,6 +73613,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!4 &7560241696320343566
 Transform:
   m_ObjectHideFlags: 0
@@ -79019,6 +79104,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!54 &8701377909996744062
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -79885,7 +79979,7 @@ AudioSource:
   m_GameObject: {fileID: 8594120194990094794}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -80430,6 +80524,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a353478bec394c5bb0316cb02299241, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forwardForceMultiplier: 0.5
+  rotationalForceMultiplier: 0.5
+  movementThreshold: 0.1
+  playerSpeedThreshold: 3
+  maxForwardForce: 10
+  lerpSpeed: 10
+  grabDrag: 5
+  dropDrag: 0.5
+  soundBaseName: default
 --- !u!54 &9035655752007314972
 Rigidbody:
   m_ObjectHideFlags: 0
