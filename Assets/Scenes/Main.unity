@@ -14316,6 +14316,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3db36faf0b68248de99c09967af63cd6, type: 3}
   - {fileID: 8300000, guid: b9ab130e0bb9c4b9886b7e116ff8f9c7, type: 3}
   - {fileID: 8300000, guid: 327d4b4b228a64bd1b2dadf68be5c739, type: 3}
+  - {fileID: 8300000, guid: 58f3074b8bda64f559021299a2ae4b21, type: 3}
+  - {fileID: 8300000, guid: 8e09775a4be9940fcb383676ae9a2f7b, type: 3}
+  - {fileID: 8300000, guid: 6903bda3267744dd6bc65193a7cd0d34, type: 3}
+  - {fileID: 8300000, guid: 530b01e986cc74805a6df1ef98aace80, type: 3}
+  - {fileID: 8300000, guid: 943ef9a95d73e42d08c3147000c735a1, type: 3}
+  - {fileID: 8300000, guid: ab0057c67a6be4a60b20ebb70a2e8093, type: 3}
+  - {fileID: 8300000, guid: 6c5826afb67244534b0b0016b7489acb, type: 3}
   musicClips: []
 --- !u!4 &666971493
 Transform:
@@ -22631,6 +22638,9 @@ MonoBehaviour:
   itemAnimators:
   - {fileID: 0}
   - {fileID: 919132148634726942}
+  showSoundName: sfx_papershow
+  hideSoundName: sfx_paperaway
+  screamDelay: 0.4
 --- !u!114 &1049530116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36307,11 +36317,11 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 1
+  m_audioClip: {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.04
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
