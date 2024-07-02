@@ -24,11 +24,13 @@ public class Puddle : MonoBehaviour
 
     private QuestManager questManager; // Reference to the QuestManager
     public string questDescription = "Mop Quest"; // Description of the quest
+    private AudioSource audioSource;
 
     void Start()
     {
         // Find QuestManager in the scene
         questManager = FindObjectOfType<QuestManager>();
+        audioSource = GetComponent<AudioSource>();
 
         // Randomize clicks and time
         clicksToClean = Random.Range(minClicksToClean, maxClicksToClean);
@@ -66,6 +68,11 @@ public class Puddle : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.E))
             {
+                if (audioSource != null && !audioSource.isPlaying)
+                {
+                    AudioManager.Instance.PlaySFXFromSource("sfx_mop", audioSource, 0.6f, 1f, true);
+                }
+
                 currentClicks++;
                 UpdateProgressBar();
 
@@ -134,8 +141,14 @@ public class Puddle : MonoBehaviour
         if (radialProgressBar != null)
         {
             radialProgressBar.DOValue((float)currentClicks / clicksToClean, 0.5f).SetEase(Ease.OutCubic);
+
+            if (currentClicks == 0 && audioSource != null && audioSource.isPlaying)
+            {
+                AudioManager.Instance.StopSFXLoop(audioSource);
+            }
         }
     }
+
 
     void CleanPuddle()
     {
@@ -143,9 +156,16 @@ public class Puddle : MonoBehaviour
         isCleaning = false;
         canvasGroup.blocksRaycasts = false; // Disable interaction
 
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            AudioManager.Instance.StopSFXLoop(audioSource);
+        }
+
         // Animate the slider fill to stay full
         radialProgressBar.DOValue(1f, 0.3f).SetEase(Ease.OutCubic);
 
+
+        AudioManager.Instance.PlaySFXFromSource("sfx_mopdone", audioSource, 0.1f);
         // Animate the slider to disappear
         radialProgressBar.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).OnComplete(() =>
         {

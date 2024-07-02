@@ -14511,6 +14511,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 25d307dd691e54c2dbd63b2e673bd255, type: 3}
   - {fileID: 8300000, guid: 6377f414bb3954159bf6168144745e0e, type: 3}
   - {fileID: 8300000, guid: 147e762a05658415295f5abf3a00f119, type: 3}
+  - {fileID: 8300000, guid: 4dfe324517da74b48a295d65dbe08579, type: 3}
+  - {fileID: 8300000, guid: 9f66f1a46f07d4f65b589cb90cdc261f, type: 3}
   musicClips: []
 --- !u!4 &666971493
 Transform:
