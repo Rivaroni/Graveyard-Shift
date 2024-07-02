@@ -204,20 +204,20 @@ public class DoorController : MonoBehaviour
         if (audioSource != null)
         {
             string soundName;
-            float volume = 0.3f;
+            float volume = 0.1f;
 
             if (isGlassDoor)
             {
                 soundName = $"sfx_glassdoor{action}00";
                 audioSource.pitch = Random.Range(0.8f, 1.2f);
-                volume = 0.2f;
+                volume = 0.1f;
                 AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
             }
             else if (isWoodDoor)
             {
                 soundName = $"sfx_wooddoor{action}00";
                 audioSource.pitch = Random.Range(0.8f, 1.2f);
-                volume = 0.3f;
+                volume = 0.1f;
                 AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
             }
             else if (isSafeDoor)
@@ -239,7 +239,7 @@ public class DoorController : MonoBehaviour
                 int randomIndex = Random.Range(0, 3); // Assuming there are 3 clips: 00, 01, 02
                 soundName = $"sfx_metaldoor{action}0{randomIndex}";
                 audioSource.pitch = 1f;
-                volume = 0.3f;
+                volume = 0.1f;
                 AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
             }
 

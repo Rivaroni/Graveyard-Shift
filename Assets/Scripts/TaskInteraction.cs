@@ -34,11 +34,24 @@ public class TaskInteraction : MonoBehaviour
     private QuestManager questManager;
     public string questDescription; // No default value needed
     public Animator animator;
+    public string holdAudioClipName = null;
+    public string doneAudioClipName = null;
+    public AudioSource audioSource;
+    private bool isAudioPlaying = false;
+    public float holdAudioVolume = 0.4f;
+    public float doneAudioVolume = 0.5f;
+
 
     public bool IsInteracting
     {
         get { return isInteracting; }
         private set { isInteracting = value; }
+    }
+
+    private void Start()
+    {
+        if(audioSource == null)
+            audioSource = GetComponent<AudioSource>();
     }
 
     public void InitializeTask()
@@ -94,6 +107,15 @@ public class TaskInteraction : MonoBehaviour
 
     void HandleHoldMode()
     {
+        if (Input.GetKeyDown(interactKey) && !isAudioPlaying)
+        {
+            if (!string.IsNullOrEmpty(holdAudioClipName) && audioSource != null)
+            {
+                AudioManager.Instance.PlaySFXFromSource(holdAudioClipName, audioSource, holdAudioVolume, 1f, true);
+                isAudioPlaying = true;
+            }
+        }
+
         if (Input.GetKey(interactKey))
         {
             currentHoldTime += Time.deltaTime;
@@ -108,11 +130,26 @@ public class TaskInteraction : MonoBehaviour
         {
             currentHoldTime = 0;
             UpdateProgressBar(currentHoldTime / holdDuration);
+
+            if (!string.IsNullOrEmpty(holdAudioClipName) && audioSource != null && audioSource.isPlaying)
+            {
+                AudioManager.Instance.StopSFXLoop(audioSource);
+                isAudioPlaying = false;
+            }
         }
     }
 
     void HandleRapidClickMode()
     {
+        if (Input.GetKeyDown(interactKey) && !isAudioPlaying)
+        {
+            if (!string.IsNullOrEmpty(holdAudioClipName) && audioSource != null)
+            {
+                AudioManager.Instance.PlaySFXFromSource(holdAudioClipName, audioSource, holdAudioVolume, 1f, true);
+                isAudioPlaying = true;
+            }
+        }
+
         if (Input.GetKeyDown(interactKey))
         {
             currentClicks++;
@@ -130,6 +167,12 @@ public class TaskInteraction : MonoBehaviour
             currentTime = 0f;
             currentClicks = Mathf.Max(0, currentClicks - 1);
             UpdateProgressBar((float)currentClicks / clicksToComplete);
+
+            if (currentClicks == 0 && audioSource != null && audioSource.isPlaying)
+            {
+                AudioManager.Instance.StopSFXLoop(audioSource);
+                isAudioPlaying = false;
+            }
         }
     }
 
@@ -185,13 +228,26 @@ public class TaskInteraction : MonoBehaviour
         if (progressBar != null)
         {
             progressBar.DOValue(progress, 0.5f).SetEase(Ease.OutCubic);
+
+            if (progress == 0 && audioSource != null && audioSource.isPlaying)
+            {
+                //AudioManager.Instance.StopSFXLoop(audioSource);
+                //isAudioPlaying = false;
+            }
         }
     }
+
 
     void CompleteTask()
     {
         IsInteracting = false;
         canvasGroup.blocksRaycasts = false;
+
+        if (!string.IsNullOrEmpty(holdAudioClipName) && audioSource != null && audioSource.isPlaying)
+        {
+            AudioManager.Instance.StopSFXLoop(audioSource);
+            isAudioPlaying = false;
+        }
 
         progressBar.DOValue(1f, 0.3f).SetEase(Ease.OutCubic);
         progressBar.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).OnComplete(() =>
@@ -215,8 +271,16 @@ public class TaskInteraction : MonoBehaviour
             }
 
             Debug.Log("Task completed.");
+
+            if (!string.IsNullOrEmpty(doneAudioClipName) && audioSource != null)
+            {
+                AudioManager.Instance.PlaySFXOneShotFromSource(doneAudioClipName, audioSource, doneAudioVolume, 1f);
+                Debug.Log("playing done clip : " + doneAudioClipName);
+            }
         });
     }
+
+
 
     void StartPulsingInteractionImage()
     {

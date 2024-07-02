@@ -57,7 +57,7 @@ public class QuestManager : MonoBehaviour
             else if (!quest.IsCompleted)
             {
                 float pitch = CalculatePitch(quest.CurrentCount, quest.TargetCount);
-                AudioManager.Instance.PlaySFXPitch("sfx_incgoal", 0.15f, pitch);
+                AudioManager.Instance.PlaySFXPitch("sfx_incgoal", 0.1f, pitch);
             }
 
             UpdateQuestList();
@@ -70,7 +70,7 @@ public class QuestManager : MonoBehaviour
         if (quest != null)
         {
             quest.DecrementCount();
-            AudioManager.Instance.PlaySFX("sfx_decgoal", 0.1f);
+            AudioManager.Instance.PlaySFX("sfx_decgoal", 0.05f);
             UpdateQuestList();
         }
     }
