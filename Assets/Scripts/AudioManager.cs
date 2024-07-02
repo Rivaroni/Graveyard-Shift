@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -112,6 +113,31 @@ public class AudioManager : MonoBehaviour
         {
             source.pitch = pitch;
             source.PlayOneShot(clip, volume);
+        }
+    }
+
+    // New method to play SFX with a delay
+    public void PlaySFXWithDelay(string name, float delay, AudioSource source = null, float volume = 1f, float pitch = 1f, bool loop = false)
+    {
+        StartCoroutine(PlaySFXAfterDelay(name, delay, source, volume, pitch, loop));
+    }
+
+    private IEnumerator PlaySFXAfterDelay(string name, float delay, AudioSource source, float volume, float pitch, bool loop)
+    {
+        yield return new WaitForSeconds(delay);
+
+        AudioClip clip = GetSFXClipByName(name);
+        if (clip != null)
+        {
+            if (source == null)
+            {
+                source = sfxSource;
+            }
+            source.clip = clip;
+            source.volume = volume;
+            source.pitch = pitch;
+            source.loop = loop;
+            source.Play();
         }
     }
 

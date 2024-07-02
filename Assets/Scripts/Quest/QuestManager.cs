@@ -17,12 +17,23 @@ public class QuestManager : MonoBehaviour
         Quest quest = quests.Find(q => q.Description == description);
         if (quest != null)
         {
+            bool wasCompleted = quest.IsCompleted;
             quest.CheckCompletionStatus();
-            if (quest.IsCompleted)
+
+            if (!wasCompleted && quest.IsCompleted)
             {
                 AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
+                UpdateQuestList();
+
+                if (quests.TrueForAll(q => q.IsCompleted))
+                {
+                    EndGame();
+                }
             }
-            UpdateQuestList();
+            else
+            {
+                UpdateQuestList();
+            }
         }
     }
 
@@ -37,6 +48,11 @@ public class QuestManager : MonoBehaviour
             if (!wasCompleted && quest.IsCompleted)
             {
                 AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
+
+                if (quests.TrueForAll(q => q.IsCompleted))
+                {
+                    EndGame();
+                }
             }
             else if (!quest.IsCompleted)
             {
@@ -70,11 +86,6 @@ public class QuestManager : MonoBehaviour
         if (questUIManager != null)
         {
             questUIManager.UpdateQuestUI(quests);
-        }
-
-        if (quests.TrueForAll(q => q.IsCompleted))
-        {
-            EndGame();
         }
     }
 

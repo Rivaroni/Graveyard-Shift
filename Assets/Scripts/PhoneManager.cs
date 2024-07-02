@@ -233,6 +233,7 @@ public class PhoneManager : MonoBehaviour
         EnableAudioEffects();
       //  Debug.Log("Resetting phone and starting ring routine again.");
         isCoroutineRunning = false;
+        phoneCollider.enabled = false;
         isPickedUp = false;
         StopAllCoroutines();
         StartRingPhoneCoroutine();

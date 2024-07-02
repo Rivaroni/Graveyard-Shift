@@ -65,6 +65,11 @@ public class PowerOutageEventManager : MonoBehaviour
             playerLight.enabled = false;
         }
 
+        if(generatorAudioSource != null)
+        {
+            AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.1f, loop: true);
+        }
+
         // Store the original emissive intensities
         foreach (var emissiveObject in emissiveObjects)
         {
@@ -82,6 +87,7 @@ public class PowerOutageEventManager : MonoBehaviour
 
         isPowerOutageActive = true;
         TurnOffLightsAndDimEmissiveObjects();
+        AudioManager.Instance.StopSFXLoop(generatorAudioSource);
         AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown",generatorAudioSource ,1.0f);
 
         // Activate generator canvas before initializing task
@@ -185,11 +191,17 @@ public class PowerOutageEventManager : MonoBehaviour
             emissionToggle.StartEmissionLoop();
         }
 
+        if (generatorAudioSource != null)
+        {
+            AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.1f, loop: true);
+        }
+
         // Notify the GameManager that the event is complete
         if (gameManager != null)
         {
             gameManager.OnPowerOutageEventComplete();
         }
+
     }
 
     private IEnumerator LerpLightIntensity(Light light, float startIntensity, float endIntensity, System.Action onComplete = null)

@@ -64,7 +64,6 @@ namespace EvolveGames
                 {
                     Hide(false);
 
-                    AudioManager.Instance.PlaySFX(hideSoundName, audioVolume);
                 }
                 else
                 {
