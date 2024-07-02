@@ -31,6 +31,8 @@ public class PowerOutageEventManager : MonoBehaviour
     public EmissionToggle emissionToggle;
     private float originalPlayerLightIntensity;
     public AudioSource generatorAudioSource;
+    public AudioSource switchAudioSource;
+    public SwitchRotator switchRotator;
 
     private void Start()
     {
@@ -159,6 +161,11 @@ public class PowerOutageEventManager : MonoBehaviour
         // Disable generator collider after interaction
         generatorCollider.enabled = false;
 
+        if (generatorAudioSource != null)
+        {
+            AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.1f, loop: true);
+        }
+
         // Activate lightswitch collider for interaction
         lightswitchCollider.enabled = true;
 
@@ -173,6 +180,9 @@ public class PowerOutageEventManager : MonoBehaviour
     {
         // Disable lightswitch collider after interaction
         lightswitchCollider.enabled = false;
+
+        PlayRandomFlickSound();
+        switchRotator.ToggleSwitch();
 
         // Deactivate lightswitch canvas
         if (lightswitchCanvas != null) lightswitchCanvas.gameObject.SetActive(false);
@@ -200,17 +210,22 @@ public class PowerOutageEventManager : MonoBehaviour
             emissionToggle.StartEmissionLoop();
         }
 
-        if (generatorAudioSource != null)
-        {
-            AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.1f, loop: true);
-        }
-
         // Notify the GameManager that the event is complete
         if (gameManager != null)
         {
             gameManager.OnPowerOutageEventComplete();
         }
 
+    }
+
+    private void PlayRandomFlickSound()
+    {
+        if (!switchAudioSource.isPlaying)
+        {
+            int randomIndex = Random.Range(0, 5); // Random index between 0 and 4
+            string soundName = $"sfx_lightflick0{randomIndex}"; // Construct the sound name
+            AudioManager.Instance.PlaySFXOneShotFromSource(soundName, switchAudioSource, 1f, 1f); // Play the sound
+        }
     }
 
     private IEnumerator LerpLightIntensity(Light light, float startIntensity, float endIntensity, System.Action onComplete = null)
