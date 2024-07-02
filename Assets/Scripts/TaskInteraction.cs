@@ -41,6 +41,9 @@ public class TaskInteraction : MonoBehaviour
     public float holdAudioVolume = 0.4f;
     public float doneAudioVolume = 0.5f;
 
+    public GameObject objectToDeactivate; // GameObject to deactivate once the task is completed
+
+
 
     public bool IsInteracting
     {
@@ -277,8 +280,18 @@ public class TaskInteraction : MonoBehaviour
                 AudioManager.Instance.PlaySFXOneShotFromSource(doneAudioClipName, audioSource, doneAudioVolume, 1f);
                 Debug.Log("playing done clip : " + doneAudioClipName);
             }
+
+            // Deactivate the optional GameObject if it's set
+            if (objectToDeactivate != null)
+            {
+                objectToDeactivate.transform.DOScale(Vector3.zero, 1.0f).SetEase(Ease.InBack).OnComplete(() =>
+                {
+                    objectToDeactivate.SetActive(false);
+                });
+            }
         });
     }
+
 
 
 

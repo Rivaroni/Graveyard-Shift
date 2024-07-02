@@ -14,6 +14,7 @@ public class CrosshairAnimator : MonoBehaviour
     private Color originalColor;
     private Vector3 originalScale;
     private bool isAnimating;
+    private bool isObjectGrabbed;
 
     void Start()
     {
@@ -29,6 +30,11 @@ public class CrosshairAnimator : MonoBehaviour
 
     private void CheckForObjectGrabbable()
     {
+        if (isObjectGrabbed) // If an object is grabbed, do not animate the crosshair
+        {
+            return;
+        }
+
         float checkDistance = 3f;
         if (Physics.Raycast(playerCameraTransform.position, playerCameraTransform.forward, out RaycastHit hit, checkDistance))
         {
@@ -91,5 +97,16 @@ public class CrosshairAnimator : MonoBehaviour
 
         // Reset the crosshair scale to the original scale smoothly
         crosshairImage.rectTransform.DOScale(originalScale, animationDuration);
+    }
+
+    public void OnObjectGrabbed()
+    {
+        isObjectGrabbed = true;
+        ResetCrosshair();
+    }
+
+    public void OnObjectReleased()
+    {
+        isObjectGrabbed = false;
     }
 }

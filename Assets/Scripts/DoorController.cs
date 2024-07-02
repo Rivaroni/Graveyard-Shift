@@ -225,11 +225,13 @@ public class DoorController : MonoBehaviour
                 if (action == "open")
                 {
                     soundName = "sfx_safedooropen";
+                    volume = 0.08f;
                     AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
                 }
                 else if (action == "close")
                 {
                     soundName = "sfx_safedoorclose";
+                    volume = 0.1f;
                     AudioManager.Instance.PlaySFXOneShotFromSource(soundName, audioSource, volume);
                     StartCoroutine(PlaySafeDoorLockAfterClose(audioSource, volume, "sfx_safedoorlock"));
                 }
