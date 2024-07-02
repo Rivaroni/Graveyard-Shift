@@ -15663,6 +15663,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 6419c1ce6d02d4112a5b980f9b078c65, type: 3}
   - {fileID: 8300000, guid: 156062ab30da14f7abec37bd06865ff6, type: 3}
   - {fileID: 8300000, guid: 6b3e061cdc911483e93b341039791a41, type: 3}
+  - {fileID: 8300000, guid: d560f2fef7ca142d68468b188f1c9ba9, type: 3}
+  - {fileID: 8300000, guid: 7c9019344f4484f509ad98348bafdc4f, type: 3}
   musicClips: []
 --- !u!4 &666971493
 Transform:
@@ -16632,7 +16634,7 @@ GameObject:
   - component: {fileID: 736361535}
   - component: {fileID: 736361534}
   m_Layer: 9
-  m_Name: WindowEndTransform
+  m_Name: RightWindowEndTransform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27387,7 +27389,7 @@ Transform:
   m_GameObject: {fileID: 1160263763}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -19.66, y: 2.194, z: -7.882}
+  m_LocalPosition: {x: -17.03, y: 2.194, z: -7.882}
   m_LocalScale: {x: 0.44436, y: 0.44436, z: 0.44436}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -38811,8 +38813,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 10
-  maxCooldown: 60
+  minCooldown: 0
+  maxCooldown: 0
   scaryEvents:
   - startTransform: {fileID: 1160263764}
     endTransform: {fileID: 0}
@@ -43300,7 +43302,7 @@ GameObject:
   - component: {fileID: 1866634089}
   - component: {fileID: 1866634088}
   m_Layer: 9
-  m_Name: WindowBeginTransform
+  m_Name: LeftWindowBeginTransform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

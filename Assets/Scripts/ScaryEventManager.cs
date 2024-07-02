@@ -31,6 +31,25 @@ public class ScaryEventManager : MonoBehaviour
     private bool triggerScaryEventOnNextSpawn = false;
     private bool playerCaughtDuringEvent = false;
 
+    private Dictionary<string, string> eventStartSFXMap = new Dictionary<string, string>
+    {
+        { "DoorTransform", "sfx_doorspawn" },
+        { "WindowBeginTransform", "sfx_windowspawn" },
+        { "LeftWindowBeginTransform", "sfx_windowspawn" }
+    };
+
+    private void PlaySpawnSFX(Transform eventStartTransform)
+    {
+        foreach (var kvp in eventStartSFXMap)
+        {
+            if (eventStartTransform.name.Contains(kvp.Key))
+            {
+                Debug.Log("Playing: " + kvp.Value);
+                AudioManager.Instance.PlaySFXFromSource(kvp.Value, slasherAI.GetComponent<AudioSource>(), 0.5f, loop: true);
+                break;
+            }
+        }
+    }
 
     void Start()
     {
@@ -127,16 +146,22 @@ public class ScaryEventManager : MonoBehaviour
         // Set the slasher's rotation manually using the specified Euler angles
         slasherAI.transform.rotation = Quaternion.Euler(selectedEvent.slasherEulerAngles);
 
-//        Debug.Log("Scary event triggered. Slasher will stay in event for a random duration.");
+        Debug.Log(selectedEvent.startTransform);
+        // Play the spawn sound effect
+        PlaySpawnSFX(selectedEvent.startTransform);
+
+        // Debug.Log("Scary event triggered. Slasher will stay in event for a random duration.");
 
         // Start a coroutine to handle the scary event
         StartCoroutine(HandleScaryEvent(selectedEvent));
     }
 
+
     public void ResetCooldown()
     {
         cooldownTimer = Random.Range(minCooldown, maxCooldown);
-        triggerScaryEventOnNextSpawn = false; // Make sure this is reset only here
+        triggerScaryEventOnNextSpawn = false;
+        // Make sure this is reset only here
 //        Debug.Log("Cooldown reset. New cooldown timer: " + cooldownTimer.ToString("F2") + " seconds.");
     }
 
