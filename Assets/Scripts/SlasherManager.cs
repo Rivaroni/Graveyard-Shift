@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Linq; // To use the LINQ for shuffling the spawn points
 using UnityEngine.AI;
+using System.Collections.Generic;
 
 public class SlasherManager : MonoBehaviour
 {
@@ -29,6 +30,28 @@ public class SlasherManager : MonoBehaviour
     private ScaryEventManager scaryEvent;
     private Transform lastSpawnPoint; // Track the last spawn point
     private Camera mainCamera;
+
+    // Dictionary to map spawn points to sound effects
+    private Dictionary<string, string> spawnPointSFXMap = new Dictionary<string, string>
+{
+    { "DiningSpawnPoint", "sfx_diningspawn" },
+    { "GarbageSpawnPoint", "sfx_garbagespawn" },
+    { "OfficeSpawnPoint", "sfx_officespawn" },
+    { "KitchenSpawnPoint", "sfx_kitchenspawn" },
+    { "BathroomSpawnPoint", "sfx_bathroomspawn" }
+};
+    private void PlaySpawnSFX(Transform spawnPoint)
+    {
+        foreach (var kvp in spawnPointSFXMap)
+        {
+            if (spawnPoint.name.Contains(kvp.Key))
+            {
+                Debug.Log("playing : " + kvp.Value);
+                AudioManager.Instance.PlaySFXFromSource(kvp.Value, currentSlasher.GetComponent<AudioSource>(),0.3f);
+                break;
+            }
+        }
+    }
 
 
     void Start()
@@ -77,7 +100,7 @@ public class SlasherManager : MonoBehaviour
             .ToArray();
 
         // Debug log for valid spawn points
-//        Debug.Log($"Found {validSpawnPoints.Length} valid spawn points outside the spawn radius and player's view.");
+        // Debug.Log($"Found {validSpawnPoints.Length} valid spawn points outside the spawn radius and player's view.");
 
         // If no valid spawn points are found, use the closest one that is outside the spawn radius
         Transform closestSpawnPoint = (validSpawnPoints.Length > 0)
@@ -93,7 +116,7 @@ public class SlasherManager : MonoBehaviour
             closestSpawnPoint = spawnPoints.OrderBy(sp => Vector3.Distance(player.position, sp.position)).First();
         }
 
-//        Debug.Log($"Selected spawn point at position: {closestSpawnPoint.position}");
+        // Debug.Log($"Selected spawn point at position: {closestSpawnPoint.position}");
 
         currentSlasher.transform.position = closestSpawnPoint.position;
         currentSlasher.transform.rotation = closestSpawnPoint.rotation;
@@ -113,10 +136,21 @@ public class SlasherManager : MonoBehaviour
         // Initialize the slasher in the scary event
         scaryEvent.InitializeSlasher(currentSlasher, this);
 
+        if(ScaryEventManager.isScaryEventActive)
+        {
+            Debug.Log("Scary event spawn happening play scary event sfx here");
+        }
+        else
+        {
+            Debug.Log("Play spawnpoint sfx");
+            PlaySpawnSFX(lastSpawnPoint);
+        }
+
         if (!scaryEvent.ShouldTriggerScaryEvent())
         {
             StartCoroutine(DespawnSlasherAfterDelay());
         }
+
     }
 
 

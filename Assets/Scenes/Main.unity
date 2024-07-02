@@ -15658,6 +15658,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b443b69dcbacc487dac37ccf6ad57d3c, type: 3}
   - {fileID: 8300000, guid: 7236347a9841341c2b6b13a4522ae32d, type: 3}
   - {fileID: 8300000, guid: 3e2b61cd6c5764ec59dec56378cb223b, type: 3}
+  - {fileID: 8300000, guid: dfc61774311f14b08aa19423e67f74c6, type: 3}
+  - {fileID: 8300000, guid: ddb7cf70ee631462e9f81462ef08cc8f, type: 3}
+  - {fileID: 8300000, guid: 6419c1ce6d02d4112a5b980f9b078c65, type: 3}
+  - {fileID: 8300000, guid: 156062ab30da14f7abec37bd06865ff6, type: 3}
+  - {fileID: 8300000, guid: 6b3e061cdc911483e93b341039791a41, type: 3}
   musicClips: []
 --- !u!4 &666971493
 Transform:
@@ -18302,11 +18307,11 @@ MonoBehaviour:
   - {fileID: 1280206000}
   - {fileID: 1499195342}
   spawnRadius: 13
-  minSlasherPresenceTime: 0
-  maxSlasherPresenceTime: 0
-  minSpawnCooldown: 20
-  maxSpawnCooldown: 60
-  initialSpawnCooldown: 1e+20
+  minSlasherPresenceTime: 5
+  maxSlasherPresenceTime: 5
+  minSpawnCooldown: 5
+  maxSpawnCooldown: 5
+  initialSpawnCooldown: 5
   finalSpawnCooldown: 10
   initialPresenceTime: 30
   finalPresenceTime: 45
@@ -38807,7 +38812,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   minCooldown: 10
-  maxCooldown: 10
+  maxCooldown: 60
   scaryEvents:
   - startTransform: {fileID: 1160263764}
     endTransform: {fileID: 0}
