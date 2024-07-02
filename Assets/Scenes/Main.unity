@@ -756,8 +756,8 @@ MonoBehaviour:
   gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
   canvasGroup: {fileID: 1081040950}
-  minTimeBetweenEvents: 999
-  maxTimeBetweenEvents: 999
+  minTimeBetweenEvents: 5
+  maxTimeBetweenEvents: 5
   minEventCount: 1
   maxEventCount: 1
   fadeDuration: 0.2
@@ -52021,7 +52021,7 @@ MonoBehaviour:
   maxClicksToComplete: 30
   minTimeToDecrease: 0.2
   maxTimeToDecrease: 0.3
-  useRapidClickMode: 1
+  useRapidClickMode: 0
   interactKey: 101
   progressBar: {fileID: 844597888}
   interactionImage: {fileID: 844597887}

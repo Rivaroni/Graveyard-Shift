@@ -5,6 +5,9 @@ using System.Collections.Generic;
 
 public class PowerOutageEventManager : MonoBehaviour
 {
+    public delegate void PowerOutageEventHandler(bool isOutage);
+    public static event PowerOutageEventHandler OnPowerOutage;
+
     public GameObject generator; // The generator object
     public GameObject lightswitch; // The lightswitch object
     public Light[] lights; // Array of lights in the scene
@@ -65,7 +68,7 @@ public class PowerOutageEventManager : MonoBehaviour
             playerLight.enabled = false;
         }
 
-        if(generatorAudioSource != null)
+        if (generatorAudioSource != null)
         {
             AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.1f, loop: true);
         }
@@ -88,7 +91,10 @@ public class PowerOutageEventManager : MonoBehaviour
         isPowerOutageActive = true;
         TurnOffLightsAndDimEmissiveObjects();
         AudioManager.Instance.StopSFXLoop(generatorAudioSource);
-        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown",generatorAudioSource ,1.0f);
+        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown", generatorAudioSource, 1.0f);
+
+        // Notify listeners that the power outage has started
+        OnPowerOutage?.Invoke(true);
 
         // Activate generator canvas before initializing task
         if (generatorCanvas != null) generatorCanvas.gameObject.SetActive(true);
@@ -173,6 +179,9 @@ public class PowerOutageEventManager : MonoBehaviour
 
         TurnOnLightsAndRestoreEmissiveObjects();
         isPowerOutageActive = false;
+
+        // Notify listeners that the power outage has ended
+        OnPowerOutage?.Invoke(false);
 
         // Reset auto exposure level if post processing is enabled
         if (autoExposure != null)

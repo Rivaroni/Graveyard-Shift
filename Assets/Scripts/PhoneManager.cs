@@ -3,11 +3,11 @@ using System.Collections;
 
 public class PhoneManager : MonoBehaviour
 {
-    public AudioClip[] phoneConversationClips; // Array of audio clips for conversations after picking up the phone
-    public float minRingDuration = 5f; // Minimum duration for which the phone rings
-    public float maxRingDuration = 15f; // Maximum duration for which the phone rings
-    public float minTimeBetweenRings = 20f; // Minimum time between rings
-    public float maxTimeBetweenRings = 60f; // Maximum time between rings
+    public AudioClip[] phoneConversationClips;
+    public float minRingDuration = 5f;
+    public float maxRingDuration = 15f;
+    public float minTimeBetweenRings = 20f;
+    public float maxTimeBetweenRings = 60f;
     public float convoPercentChance = 0.5f;
 
     private AudioSource audioSource;
@@ -21,20 +21,43 @@ public class PhoneManager : MonoBehaviour
     private Coroutine currentCoroutine = null;
     private int lastConversationClipIndex = -1;
 
+    private bool isPowerOutageActive = false;
+
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
         phoneCollider = GetComponent<Collider>();
-        phoneCollider.enabled = false; // Initially disable the collider
+        phoneCollider.enabled = false;
 
-        // Add and configure audio filters
         distortionFilter = gameObject.AddComponent<AudioDistortionFilter>();
         echoFilter = gameObject.AddComponent<AudioEchoFilter>();
         reverbFilter = gameObject.AddComponent<AudioReverbFilter>();
 
         ConfigureAudioFilters();
 
+        PowerOutageEventManager.OnPowerOutage += HandlePowerOutage;
         StartRingPhoneCoroutine();
+    }
+
+    private void OnDestroy()
+    {
+        PowerOutageEventManager.OnPowerOutage -= HandlePowerOutage;
+    }
+
+    private void HandlePowerOutage(bool isOutage)
+    {
+        isPowerOutageActive = isOutage;
+        if (isPowerOutageActive)
+        {
+            Debug.Log("Power event started stopping ringing");
+            StopRinging();
+            StopRingPhoneCoroutine();
+        }
+        else
+        {
+            Debug.Log("Power event ended starting ringing");
+            StartRingPhoneCoroutine();
+        }
     }
 
     private void ConfigureAudioFilters()
@@ -49,7 +72,7 @@ public class PhoneManager : MonoBehaviour
         echoFilter.dryMix = 0.7f;
 
         // Configure Reverb Filter
-        reverbFilter.reverbPreset = AudioReverbPreset.Off; // Turn off reverb
+        reverbFilter.reverbPreset = AudioReverbPreset.Off;
         reverbFilter.dryLevel = -1000;
         reverbFilter.room = -1000;
         reverbFilter.reverbLevel = 0;
@@ -71,7 +94,7 @@ public class PhoneManager : MonoBehaviour
 
     private void StartRingPhoneCoroutine()
     {
-        if (!isCoroutineRunning)
+        if (!isCoroutineRunning && !isPowerOutageActive)
         {
             isCoroutineRunning = true;
             currentCoroutine = StartCoroutine(RingPhoneRandomly());
@@ -93,20 +116,15 @@ public class PhoneManager : MonoBehaviour
         while (true)
         {
             float waitTime = Random.Range(minTimeBetweenRings, maxTimeBetweenRings);
-           // Debug.Log("Waiting for " + waitTime + " seconds before ringing.");
             yield return new WaitForSeconds(waitTime);
 
             RingPhone();
             float ringTime = Random.Range(minRingDuration, maxRingDuration);
-          //  Debug.Log("Phone will ring for " + ringTime + " seconds.");
             yield return new WaitForSeconds(ringTime);
 
             if (isRinging)
             {
-                // Play conversation audio with a chance if not picked up
-               // Debug.Log("Phone was not picked up, checking if conversation audio should play.");
                 PlayPhonePickupSound(false);
-                //StopRingPhoneCoroutine();
                 break;
             }
         }
@@ -116,16 +134,14 @@ public class PhoneManager : MonoBehaviour
     {
         isRinging = true;
         isPickedUp = false;
-        phoneCollider.enabled = true; // Enable the collider when the phone starts ringing
+        phoneCollider.enabled = true;
         AudioManager.Instance.PlaySFXFromSource("sfx_phonering", audioSource, 0.8f, 1f, loop: true);
-      //  Debug.Log("Phone is ringing.");
     }
 
     public void StopRinging()
     {
         isRinging = false;
         audioSource.Stop();
-      //  Debug.Log("Stopped ringing.");
     }
 
     public void Interact()
@@ -134,9 +150,7 @@ public class PhoneManager : MonoBehaviour
         {
             StopRinging();
             isPickedUp = true;
-            PlayPhonePickupSound(true); // Always play conversation audio if picked up
-         //   Debug.Log("Phone picked up!");
-            // Add any additional logic for picking up the phone
+            PlayPhonePickupSound(true);
         }
         else if (isPickedUp)
         {
@@ -164,10 +178,9 @@ public class PhoneManager : MonoBehaviour
 
     private IEnumerator PlayRandomConversationWithDelay()
     {
-        yield return new WaitForSeconds(0.1f); // 0.1 second delay before deciding to play the conversation clip
-        if (Random.value < convoPercentChance) // 50% chance to play a conversation clip
+        yield return new WaitForSeconds(0.1f);
+        if (Random.value < convoPercentChance)
         {
-            //  Debug.Log("Playing conversation audio after delay.");
             phoneCollider.enabled = false;
             PlayConversationAudio();
         }
@@ -183,31 +196,29 @@ public class PhoneManager : MonoBehaviour
 
         if (phoneConversationClips.Length == 1)
         {
-            conversationClipIndex = 0; // Use the only available voice line
+            conversationClipIndex = 0;
         }
         else
         {
             do
             {
                 conversationClipIndex = Random.Range(0, phoneConversationClips.Length);
-            } while (conversationClipIndex == lastConversationClipIndex); // Ensure it's not the same clip as last time
+            } while (conversationClipIndex == lastConversationClipIndex);
         }
 
         lastConversationClipIndex = conversationClipIndex;
         audioSource.clip = phoneConversationClips[conversationClipIndex];
-        audioSource.loop = false; // Ensure the conversation doesn't loop
+        audioSource.loop = false;
         audioSource.volume = 0.3f;
-        EnableAudioEffects(); // Enable audio effects for the conversation
+        EnableAudioEffects();
 
         audioSource.Play();
-        Debug.Log("Playing conversation audio: " + audioSource.clip.name);
         currentCoroutine = StartCoroutine(CheckIfConversationAudioFinished());
     }
 
     private IEnumerator CheckIfConversationAudioFinished()
     {
         yield return new WaitForSeconds(audioSource.clip.length + 0.3f);
-       // Debug.Log("Conversation audio finished playing.");
         currentCoroutine = StartCoroutine(HangUpPhoneRoutine());
     }
 
@@ -217,13 +228,10 @@ public class PhoneManager : MonoBehaviour
         audioSource.Stop();
         DisableAudioEffects();
         AudioManager.Instance.PlaySFXFromSource("sfx_phonehangup", audioSource);
-//        Debug.Log("Phone hung up!");
-        // Wait for the hang-up sound to finish playing
+
         phoneCollider.enabled = false;
         yield return new WaitForSeconds(audioSource.clip.length);
 
-        // Add any additional logic for hanging up the phone
-        // Disable the collider when the phone is hung up
         ResetPhone();
     }
 
@@ -231,13 +239,11 @@ public class PhoneManager : MonoBehaviour
     {
         StopRinging();
         EnableAudioEffects();
-      //  Debug.Log("Resetting phone and starting ring routine again.");
         isCoroutineRunning = false;
         phoneCollider.enabled = false;
         isPickedUp = false;
         StopAllCoroutines();
         StartRingPhoneCoroutine();
-       // Debug.Log("Phone reset.");
     }
 
     public string GetInteractText()
@@ -261,4 +267,3 @@ public class PhoneManager : MonoBehaviour
         return isRinging;
     }
 }
-
