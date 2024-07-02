@@ -756,8 +756,8 @@ MonoBehaviour:
   gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
   canvasGroup: {fileID: 1081040950}
-  minTimeBetweenEvents: 5
-  maxTimeBetweenEvents: 5
+  minTimeBetweenEvents: 999
+  maxTimeBetweenEvents: 999
   minEventCount: 1
   maxEventCount: 1
   fadeDuration: 0.2
@@ -3156,10 +3156,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 3
+  raycastHeightOffset: 1
   maxAttempts: 50
-  minDistanceBetweenSpawns: 0.7
-  spawnYOffset: 0.2
+  minDistanceBetweenSpawns: 1
+  spawnYOffset: 0.7
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
@@ -10096,10 +10096,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 3
+  raycastHeightOffset: 1
   maxAttempts: 50
-  minDistanceBetweenSpawns: 0.7
-  spawnYOffset: 0.2
+  minDistanceBetweenSpawns: 1.1
+  spawnYOffset: 0.7
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
@@ -21314,7 +21314,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 3
+  raycastHeightOffset: 1
   maxAttempts: 50
   minDistanceBetweenSpawns: 0.4
   spawnYOffset: 0.7
@@ -34540,10 +34540,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 3
+  raycastHeightOffset: 1
   maxAttempts: 50
-  minDistanceBetweenSpawns: 0.7
-  spawnYOffset: 0.2
+  minDistanceBetweenSpawns: 1.1
+  spawnYOffset: 0.8
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
@@ -35934,7 +35934,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.5
-  raycastHeightOffset: 3
+  raycastHeightOffset: 1
   maxAttempts: 50
   minDistanceBetweenSpawns: 0.6
   spawnYOffset: 0.7
@@ -46937,10 +46937,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 3
+  raycastHeightOffset: 1
   maxAttempts: 50
-  minDistanceBetweenSpawns: 0.7
-  spawnYOffset: 0.4
+  minDistanceBetweenSpawns: 1.1
+  spawnYOffset: 0.5
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
