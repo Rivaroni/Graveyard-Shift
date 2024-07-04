@@ -187,6 +187,9 @@ public class SoundDetectionAI : MonoBehaviour
             agent.SetDestination(targetPosition);
             animator.SetBool("isWalking", true);
 
+            float pathCalculationTimeout = 5.0f; // Time in seconds to force path recalculation
+            float pathCalculationStartTime = Time.time;
+
             while (agent.pathPending || agent.remainingDistance > 0.5f)
             {
                 slasherAI.CheckForPlayer(); // Check for the player while moving
@@ -195,6 +198,20 @@ public class SoundDetectionAI : MonoBehaviour
                 {
                     Debug.Log("Player spotted during move, starting chase.");
                     yield break;
+                }
+
+                // If the path is not calculated within the timeout, force recalculation
+                if (Time.time - pathCalculationStartTime > pathCalculationTimeout)
+                {
+                    agent.SetDestination(targetPosition);
+                    pathCalculationStartTime = Time.time;
+                }
+
+                // Check if a door opened and recalculates the path
+                if (slasherAI.doorInteraction.WasDoorOpened)
+                {
+                    RecalculatePath(targetPosition);
+                    slasherAI.doorInteraction.ResetDoorOpenedFlag();
                 }
 
                 yield return null;
@@ -207,6 +224,7 @@ public class SoundDetectionAI : MonoBehaviour
             Debug.LogError("NavMeshAgent is not on a NavMesh while setting destination.");
         }
     }
+
 
 
 
@@ -266,6 +284,41 @@ public class SoundDetectionAI : MonoBehaviour
             }
 
             Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
+
+            // Set destination to the last heard sound position
+            agent.SetDestination(lastHeardSoundPosition);
+
+            float pathCalculationTimeout = 5.0f; // Time in seconds to force path recalculation
+            float pathCalculationStartTime = Time.time;
+
+            while (agent.pathPending || agent.remainingDistance > 0.5f)
+            {
+                slasherAI.CheckForPlayer(); // Check for the player while moving
+
+                if (slasherAI.IsChasing)
+                {
+                    Debug.Log("Player spotted during move, starting chase.");
+                    yield break;
+                }
+
+                // If the path is not calculated within the timeout, force recalculation
+                if (Time.time - pathCalculationStartTime > pathCalculationTimeout)
+                {
+                    agent.SetDestination(lastHeardSoundPosition);
+                    pathCalculationStartTime = Time.time;
+                }
+
+                // If a door was opened, recalculate the path
+                if (slasherAI.doorInteraction.WasDoorOpened)
+                {
+                    RecalculatePath(lastHeardSoundPosition);
+                    slasherAI.doorInteraction.ResetDoorOpenedFlag();
+                }
+
+                yield return null;
+            }
+
+            // Once the agent reaches the destination, start wandering around the point
             yield return StartCoroutine(WanderAroundPoint(lastHeardSoundPosition, wanderRadius));
 
             slasherAI.CheckForPlayer();
@@ -280,6 +333,7 @@ public class SoundDetectionAI : MonoBehaviour
 
         StopInvestigation();
     }
+
 
 
     private IEnumerator WanderAroundPoint(Vector3 centerPoint, float radius)
@@ -310,6 +364,9 @@ public class SoundDetectionAI : MonoBehaviour
                 yield break;
             }
 
+            float pathCalculationTimeout = 5.0f; // Time in seconds to force path recalculation
+            float pathCalculationStartTime = Time.time;
+
             while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > closeEnoughDistance))
             {
                 slasherAI.CheckForPlayer();
@@ -321,7 +378,12 @@ public class SoundDetectionAI : MonoBehaviour
                     slasherAI.doorInteraction.ResetDoorOpenedFlag();
                 }
 
-                slasherAI.CheckForPlayer();
+                // If the path is not calculated within the timeout, force recalculation
+                if (Time.time - pathCalculationStartTime > pathCalculationTimeout)
+                {
+                    agent.SetDestination(wanderTarget);
+                    pathCalculationStartTime = Time.time;
+                }
 
                 if (slasherAI.IsChasing || !isInvestigating)
                 {
