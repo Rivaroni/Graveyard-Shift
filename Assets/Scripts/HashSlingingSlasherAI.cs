@@ -29,6 +29,24 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private SoundDetectionAI soundDetection;
     private WanderBehavior wanderBehavior;
     private ChaseBehavior chaseBehavior;
+    private bool hasPlayedChaseAudio = false;
+
+    public bool IsChasing
+    {
+        get { return isChasing; }
+        set
+        {
+            if (isChasing != value)
+            {
+                isChasing = value;
+                if (isChasing && !hasPlayedChaseAudio)
+                {
+                    AudioManager.Instance.PlaySFX("sfx_caught", 0.05f);
+                    hasPlayedChaseAudio = true;
+                }
+            }
+        }
+    }
 
     void Start()
     {
@@ -65,7 +83,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         if (agent.isOnNavMesh)
         {
-            if (isChasing)
+            if (IsChasing)
             {
                 chaseBehavior.StartChase();
             }
@@ -86,7 +104,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         while (true)
         {
-            if (!isChasing && !soundDetection.isInvestigating && agent.isOnNavMesh) // Check the flag
+            if (!IsChasing && !soundDetection.isInvestigating && agent.isOnNavMesh) // Check the flag
             {
                 isSearching = true;
                 currentWanderArea = wanderAreaManager.GetRandomWanderArea();
@@ -101,7 +119,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f))
                     {
                         CheckForPlayer();
-                        if (isChasing || soundDetection.isInvestigating) yield break; // Check the flag
+                        if (IsChasing || soundDetection.isInvestigating) yield break; // Check the flag
                         yield return null;
                     }
                 }
@@ -123,43 +141,42 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         if (playerHide.IsHidden)
         {
-           // Debug.Log("Player is hidden, not in cone.");
+            // Debug.Log("Player is hidden, not in cone.");
             return false;
         }
 
         Vector3 directionToPlayer = (player.position - transform.position).normalized;
         float angleToPlayer = Vector3.Angle(transform.forward, directionToPlayer);
 
-        //Debug.Log($"Angle to player: {angleToPlayer}, Cone angle: {coneAngle / 2}");
+        // Debug.Log($"Angle to player: {angleToPlayer}, Cone angle: {coneAngle / 2}");
 
         if (angleToPlayer < coneAngle / 2)
         {
             float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-           // Debug.Log($"Distance to player: {distanceToPlayer}, Cone range: {coneRange}");
+            // Debug.Log($"Distance to player: {distanceToPlayer}, Cone range: {coneRange}");
 
             if (distanceToPlayer <= coneRange)
             {
-                //Debug.Log("Player is within cone range and angle.");
+                // Debug.Log("Player is within cone range and angle.");
                 return true;
             }
             else
             {
-                //Debug.Log("Player is within cone angle but out of range.");
+                // Debug.Log("Player is within cone angle but out of range.");
             }
         }
         else
         {
-           // Debug.Log("Player is outside of cone angle.");
+            // Debug.Log("Player is outside of cone angle.");
         }
 
         return false;
     }
 
-
     public bool IsPlayerInChaseRange()
-{
-    return Vector3.Distance(player.position, transform.position) <= chaseRange;
-}
+    {
+        return Vector3.Distance(player.position, transform.position) <= chaseRange;
+    }
 
     public void CheckForPlayer()
     {
@@ -169,19 +186,19 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
             if (distanceToPlayer <= chaseRange)
             {
-                isChasing = true;
+                IsChasing = true;
                 agent.speed = chaseBehavior.chaseSpeed;
                 animator.SetBool("isRunning", true);
                 animator.SetBool("isWalking", false);
-       //         Debug.Log("Player detected in chase range, starting chase.");
+                // Debug.Log("Player detected in chase range, starting chase.");
             }
             else if (IsPlayerInCone())
             {
-                isChasing = true;
+                IsChasing = true;
                 agent.speed = chaseBehavior.chaseSpeed;
                 animator.SetBool("isRunning", true);
                 animator.SetBool("isWalking", false);
-//                Debug.Log("Player detected in cone range, starting chase.");
+                // Debug.Log("Player detected in cone range, starting chase.");
             }
         }
         else
@@ -220,17 +237,17 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     public void ResetBehavior()
     {
-        isChasing = false;
+        IsChasing = false;
         isSearching = false;
         chaseBehavior.StopChase();
+        hasPlayedChaseAudio = false;
         StopAllCoroutines();
 
         NavMeshHit hit;
         if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
         {
             agent.Warp(hit.position);
-//            Debug.Log("ResetBehavior: Warped agent to valid NavMesh position.");
-
+            // Debug.Log("ResetBehavior: Warped agent to valid NavMesh position.");
         }
         else
         {
@@ -265,5 +282,4 @@ public class HashSlingingSlasherAI : MonoBehaviour
         Vector3 endPointLeft = coneOrigin + leftBoundary * coneRange;
         Gizmos.DrawLine(endPointRight, endPointLeft);
     }
-
 }

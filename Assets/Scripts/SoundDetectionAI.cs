@@ -101,7 +101,7 @@ public class SoundDetectionAI : MonoBehaviour
         }
 
         // If the slasher is already chasing, ignore all alerts
-        if (slasherAI.isChasing)
+        if (slasherAI.IsChasing) // Use the property here
         {
             return;
         }
@@ -115,9 +115,9 @@ public class SoundDetectionAI : MonoBehaviour
         // Alert level 2 should always trigger instantly, bypass cooldown check and should only play once
         if (alertLevel >= 2f)
         {
-            if (!slasherAI.isChasing) // Ensure chase starts only once
+            if (!slasherAI.IsChasing) // Ensure chase starts only once, use the property here
             {
-                slasherAI.isChasing = true;
+                slasherAI.IsChasing = true; // Use the property here
                 agent.speed = chaseBehavior.chaseSpeed;
                 agent.SetDestination(soundPosition);
                 animator.SetBool("isRunning", true);
