@@ -234,8 +234,8 @@ public class TaskInteraction : MonoBehaviour
 
             if (progress == 0 && audioSource != null && audioSource.isPlaying)
             {
-                //AudioManager.Instance.StopSFXLoop(audioSource);
-                //isAudioPlaying = false;
+                AudioManager.Instance.StopSFXLoop(audioSource,false);
+                isAudioPlaying = false;
             }
         }
     }

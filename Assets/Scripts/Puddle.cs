@@ -121,6 +121,8 @@ public class Puddle : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isCleaning = false;
+            ResetProgressBar();
+            UpdateProgressBar();
             if (canvasGroup != null)
             {
                 radialProgressBar.transform.DOKill();
@@ -133,8 +135,20 @@ public class Puddle : MonoBehaviour
                     });
                 });
             }
+           
         }
     }
+
+    void ResetProgressBar()
+    {
+        if (radialProgressBar != null)
+        {
+            radialProgressBar.value = 0;
+            currentClicks = 0;
+            currentTime = 0f;
+        }
+    }
+
 
     void UpdateProgressBar()
     {

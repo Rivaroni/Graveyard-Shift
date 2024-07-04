@@ -16,7 +16,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     public NavMeshAgent agent;
     private Transform player;
-    public bool isChasing = false;
+    private bool isChasing = false;
     private bool isSearching = false;
     private WanderArea currentWanderArea;
     public DoorInteractionAI doorInteraction { get; private set; }
@@ -30,6 +30,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private WanderBehavior wanderBehavior;
     private ChaseBehavior chaseBehavior;
     private bool hasPlayedChaseAudio = false;
+    private bool hasPlayedGotAwayAudio = false;
 
     public bool IsChasing
     {
@@ -43,6 +44,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX("sfx_caught", 0.05f);
                     hasPlayedChaseAudio = true;
+                    hasPlayedGotAwayAudio = false; // Reset got away audio flag
+                }
+                else if (!isChasing && !hasPlayedGotAwayAudio)
+                {
+                    AudioManager.Instance.PlaySFX("sfx_gotaway", 0.05f);
+                    hasPlayedGotAwayAudio = true;
                 }
             }
         }
@@ -237,7 +244,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     public void ResetBehavior()
     {
-        IsChasing = false;
+        IsChasing = false; // Use the property to reset the flag and play got away audio
         isSearching = false;
         chaseBehavior.StopChase();
         hasPlayedChaseAudio = false;

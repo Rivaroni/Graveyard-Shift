@@ -141,12 +141,13 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void StopSFXLoop(AudioSource source)
+    public void StopSFXLoop(AudioSource source, bool stop = true)
 {
     if (source.isPlaying)
     {
             source.loop = false;
-            source.Stop();
+            if(stop)
+                source.Stop();
     }
 }
 
@@ -165,6 +166,17 @@ public class AudioManager : MonoBehaviour
     public void StopMusic()
     {
         musicSource.Stop();
+    }
+
+    public void StopSFX()
+    {
+        sfxSource.Stop();
+    }
+
+    public void StopAllAudio()
+    {
+        musicSource.Stop();
+        sfxSource.Stop();
     }
 
     public void SetMusicVolume(float volume)

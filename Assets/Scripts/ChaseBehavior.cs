@@ -30,7 +30,7 @@ public class ChaseBehavior : MonoBehaviour
         isChasing = true;
         agent.speed = chaseSpeed;
         animator.SetBool("isRunning", true);
-        aiController.isChasing = true;
+        aiController.IsChasing = true;
         ChasePlayer();
     }
 
@@ -38,7 +38,7 @@ public class ChaseBehavior : MonoBehaviour
     {
         isChasing = false;
         animator.SetBool("isRunning", false);
-        aiController.isChasing = false;
+        aiController.IsChasing = false;
     }
 
     private void ChasePlayer()

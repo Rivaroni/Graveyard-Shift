@@ -247,16 +247,24 @@ public class SoundDetectionAI : MonoBehaviour
         float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
         investigationEndTime = Time.time + investigationDuration;
 
-        //        Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
+        Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
 
         while (Time.time < investigationEndTime && agent.isOnNavMesh && isInvestigating)
         {
-            //            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
+            // Check if the slasher is still active
+            if (!gameObject.activeInHierarchy)
+            {
+                Debug.Log("Slasher despawned during investigation, stopping investigation.");
+                StopInvestigation();
+                yield break;
+            }
+
+            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
             yield return StartCoroutine(WanderAroundPoint(lastHeardSoundPosition, wanderRadius));
 
-            if (slasherAI.isChasing || !isInvestigating)
+            if (slasherAI.IsChasing || !isInvestigating)
             {
-                //                Debug.Log("Investigation interrupted. Ending investigation.");
+                Debug.Log("Investigation interrupted. Ending investigation.");
                 isInvestigating = false;
                 yield break;
             }
@@ -272,6 +280,14 @@ public class SoundDetectionAI : MonoBehaviour
 
         while (isInvestigating && agent.isOnNavMesh)
         {
+            // Check if the slasher is still active
+            if (!gameObject.activeInHierarchy)
+            {
+                Debug.Log("Slasher despawned during wandering, stopping investigation.");
+                StopInvestigation();
+                yield break;
+            }
+
             Vector3 wanderTarget = GetRandomPointAround(centerPoint, radius, lastWanderPoint);
             lastWanderPoint = wanderTarget;
 
@@ -296,10 +312,18 @@ public class SoundDetectionAI : MonoBehaviour
                     slasherAI.doorInteraction.ResetDoorOpenedFlag();
                 }
 
-                if (slasherAI.isChasing || !isInvestigating)
+                if (slasherAI.IsChasing || !isInvestigating)
                 {
                     isInvestigating = false;
-                    //                    Debug.Log("Ending wandering due to chase or stopping investigation.");
+                    Debug.Log("Ending wandering due to chase or stopping investigation.");
+                    yield break;
+                }
+
+                // Check if the slasher is still active
+                if (!gameObject.activeInHierarchy)
+                {
+                    Debug.Log("Slasher despawned during wandering, stopping investigation.");
+                    StopInvestigation();
                     yield break;
                 }
 
@@ -320,20 +344,21 @@ public class SoundDetectionAI : MonoBehaviour
         }
     }
 
-    private void RecalculatePath(Vector3 destination)
-    {
-        NavMeshPath path = new NavMeshPath();
-        agent.CalculatePath(destination, path);
-        agent.SetPath(path);
-    }
-
-    private void StopInvestigation()
+    public void StopInvestigation()
     {
         isInvestigating = false;
         StopAllCoroutines();
         Debug.Log("Finished investigating sound, resuming search routine.");
         StartCooldown();
         slasherAI.ResetBehavior(); // Ensure the search routine restarts after investigation
+    }
+
+
+    private void RecalculatePath(Vector3 destination)
+    {
+        NavMeshPath path = new NavMeshPath();
+        agent.CalculatePath(destination, path);
+        agent.SetPath(path);
     }
 
     private void StartCooldown()
