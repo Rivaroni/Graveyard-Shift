@@ -46,7 +46,7 @@ public class SlasherManager : MonoBehaviour
         {
             if (spawnPoint.name.Contains(kvp.Key))
             {
-                Debug.Log("playing : " + kvp.Value);
+//                Debug.Log("playing : " + kvp.Value);
                 AudioManager.Instance.PlaySFXFromSource(kvp.Value, currentSlasher.GetComponent<AudioSource>(),0.3f);
                 break;
             }
@@ -142,7 +142,7 @@ public class SlasherManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Play spawnpoint sfx");
+//            Debug.Log("Play spawnpoint sfx");
             PlaySpawnSFX(lastSpawnPoint);
         }
 
@@ -192,6 +192,12 @@ public class SlasherManager : MonoBehaviour
             float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
 //            Debug.Log($"Slasher will despawn after {presenceTime} seconds.");
             yield return new WaitForSeconds(presenceTime);
+            HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
+            if (slasherAI != null)
+            {
+                slasherAI.InitializeComponents(); // Initialize components before resetting behavior
+                slasherAI.ResetBehavior();
+            }
             currentSlasher.SetActive(false); // Deactivate the slasher
 
             float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);

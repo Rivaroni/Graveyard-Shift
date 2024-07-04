@@ -123,18 +123,38 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         if (playerHide.IsHidden)
         {
+           // Debug.Log("Player is hidden, not in cone.");
             return false;
         }
 
         Vector3 directionToPlayer = (player.position - transform.position).normalized;
         float angleToPlayer = Vector3.Angle(transform.forward, directionToPlayer);
 
-        if (angleToPlayer < coneAngle / 2 && Vector3.Distance(transform.position, player.position) <= coneRange)
+        //Debug.Log($"Angle to player: {angleToPlayer}, Cone angle: {coneAngle / 2}");
+
+        if (angleToPlayer < coneAngle / 2)
         {
-            return true;
+            float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+           // Debug.Log($"Distance to player: {distanceToPlayer}, Cone range: {coneRange}");
+
+            if (distanceToPlayer <= coneRange)
+            {
+                //Debug.Log("Player is within cone range and angle.");
+                return true;
+            }
+            else
+            {
+                //Debug.Log("Player is within cone angle but out of range.");
+            }
         }
+        else
+        {
+           // Debug.Log("Player is outside of cone angle.");
+        }
+
         return false;
     }
+
 
     public bool IsPlayerInChaseRange()
 {
@@ -190,6 +210,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (playerHide == null) playerHide = player.GetComponent<PlayerHide>();
         if (jumpscareHandler == null) jumpscareHandler = GetComponent<JumpscareHandler>();
         if (soundDetection == null) soundDetection = GetComponent<SoundDetectionAI>();
+        if (chaseBehavior == null) chaseBehavior = GetComponent<ChaseBehavior>();
 
         if (SoundEventSystem.Instance != null && soundDetection != null)
         {
@@ -201,6 +222,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         isChasing = false;
         isSearching = false;
+        chaseBehavior.StopChase();
         StopAllCoroutines();
 
         NavMeshHit hit;

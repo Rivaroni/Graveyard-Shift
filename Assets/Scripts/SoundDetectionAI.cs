@@ -100,23 +100,32 @@ public class SoundDetectionAI : MonoBehaviour
             return;
         }
 
+        // If the slasher is already chasing, ignore all alerts
+        if (slasherAI.isChasing)
+        {
+            return;
+        }
+
         float distanceToSound = Vector3.Distance(transform.position, soundPosition);
         if (distanceToSound > radius)
         {
             return;
         }
 
-        // Alert level 2 should always trigger instantly, bypass cooldown check
+        // Alert level 2 should always trigger instantly, bypass cooldown check and should only play once
         if (alertLevel >= 2f)
         {
-            slasherAI.isChasing = true;
-            agent.speed = chaseBehavior.chaseSpeed;
-            agent.SetDestination(soundPosition);
-            animator.SetBool("isRunning", true);
-            animator.SetBool("isWalking", false);
-            lastSoundResponseTime = Time.time;
-            ResetLookCooldown(); // Reset the look cooldown when chase begins
-            Debug.Log("High alert level, starting chase.");
+            if (!slasherAI.isChasing) // Ensure chase starts only once
+            {
+                slasherAI.isChasing = true;
+                agent.speed = chaseBehavior.chaseSpeed;
+                agent.SetDestination(soundPosition);
+                animator.SetBool("isRunning", true);
+                animator.SetBool("isWalking", false);
+                lastSoundResponseTime = Time.time;
+                ResetLookCooldown(); // Reset the look cooldown when chase begins
+                Debug.Log("High alert level, starting chase.");
+            }
             return;
         }
 
@@ -147,7 +156,7 @@ public class SoundDetectionAI : MonoBehaviour
         else if (alertLevel >= 1f)
         {
             lastHeardSoundPosition = soundPosition; // Save the sound position
-            Debug.Log("Alert level >= 1, looking towards sound and moving slowly.");
+            Debug.Log("Alert level >= 1, moving towards sound.");
 
             if (!isLookTowardsSoundCooldownActive)
             {
@@ -159,28 +168,22 @@ public class SoundDetectionAI : MonoBehaviour
 
 
 
+
     private IEnumerator LookTowardsSoundAndMove(Vector3 soundPosition)
     {
+        // Ensure the agent is on a NavMesh before proceeding
+        if (!agent.isOnNavMesh)
+        {
+            Debug.LogError("NavMeshAgent is not on a NavMesh.");
+            yield break;
+        }
+
         isLookTowardsSoundCooldownActive = true;
         lookTowardsSoundCooldownEndTime = Time.time + lookTowardsSoundCooldown;
 
-        Vector3 directionToSound = (soundPosition - transform.position).normalized;
-        directionToSound.y = 0;
-        Quaternion lookRotation = Quaternion.LookRotation(directionToSound);
-        float lookDuration = 2f;
-
-        agent.isStopped = true;
-        agent.updateRotation = false;
-
-        transform.DORotateQuaternion(lookRotation, lookDuration).OnComplete(() =>
-        {
-            agent.isStopped = false;
-            agent.updateRotation = true;
-        });
-
-        yield return new WaitForSeconds(lookDuration);
-
         Vector3 targetPosition = GetRandomPointAround(soundPosition, 2.0f, Vector3.zero);
+
+        // Ensure the agent is on a NavMesh before setting the destination
         if (agent.isOnNavMesh)
         {
             agent.speed = 2.0f; // Move slowly towards the sound
@@ -199,6 +202,7 @@ public class SoundDetectionAI : MonoBehaviour
             Debug.LogError("NavMeshAgent is not on a NavMesh while setting destination.");
         }
     }
+
 
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {
