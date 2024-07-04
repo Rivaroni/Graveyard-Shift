@@ -3,7 +3,7 @@ using UnityEngine;
 public class ItemSoundEmitter : MonoBehaviour
 {
     [Header("Sound Settings")]
-    public float dropSoundRadius = 8f;
+    private float dropSoundRadius = 14f;
     public float dropAlertLevel = 1.5f;
 
     private Rigidbody rb;

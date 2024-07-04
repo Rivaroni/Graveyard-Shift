@@ -917,7 +917,7 @@ MonoBehaviour:
   maxInvestigationDuration: 15
   wanderRadius: 7
   waitTimeBetweenPoints: 5
-  lookTowardsSoundCooldown: 5
+  lookTowardsSoundCooldown: 10
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485
 MonoBehaviour:
