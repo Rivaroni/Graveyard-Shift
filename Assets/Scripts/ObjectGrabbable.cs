@@ -24,7 +24,7 @@ public class ObjectGrabbable : MonoBehaviour
     [SerializeField] private float dropDrag = 0.5f; // Drag value when object is dropped
     [SerializeField] private string soundBaseName = "default"; // Base name for the sound effects
 
-    private float audioVolume = 0.2f;
+    public float audioVolume = 0.2f;
 
     private void Awake()
     {

@@ -18313,14 +18313,14 @@ MonoBehaviour:
   - {fileID: 1280206000}
   - {fileID: 1499195342}
   spawnRadius: 13
-  minSlasherPresenceTime: 20
-  maxSlasherPresenceTime: 20
-  minSpawnCooldown: 2
-  maxSpawnCooldown: 2
-  initialSpawnCooldown: 5
+  minSlasherPresenceTime: 30
+  maxSlasherPresenceTime: 75
+  minSpawnCooldown: 15
+  maxSpawnCooldown: 45
+  initialSpawnCooldown: 0
   finalSpawnCooldown: 10
   initialPresenceTime: 30
-  finalPresenceTime: 45
+  finalPresenceTime: 75
 --- !u!4 &814034151
 Transform:
   m_ObjectHideFlags: 0
@@ -24454,15 +24454,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049530113}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.39, y: 6.3, z: -8.895}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 4.25, y: 5.84, z: 0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2978039229360407885}
   - {fileID: 507611370}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!82 &1049530119
 AudioSource:
   m_ObjectHideFlags: 0
@@ -24616,12 +24616,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41fd42554b02c4a00ab774a3595f311f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSoundRadius: 6
+  walkSoundRadius: 7
   walkAlertLevel: 1
   runSoundRadius: 9
   runAlertLevel: 2
-  crouchSoundRadius: 2
-  crouchAlertLevel: 0.5
+  crouchSoundRadius: 5
+  crouchAlertLevel: 1
   soundEmitInterval: 0.5
 --- !u!1 &1050997898
 GameObject:
@@ -38817,8 +38817,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 60
-  maxCooldown: 120
+  minCooldown: 30
+  maxCooldown: 150
   scaryEvents:
   - startTransform: {fileID: 1160263764}
     endTransform: {fileID: 0}

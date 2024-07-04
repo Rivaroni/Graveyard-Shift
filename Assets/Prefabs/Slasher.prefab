@@ -794,14 +794,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minSearchDuration: 2
   maxSearchDuration: 5
-  chaseRange: 4
+  chaseRange: 4.5
   patrolSpeed: 1.5
-  coneAngle: 45
-  coneRange: 6
+  coneAngle: 70
+  coneRange: 8
   conePosition: {x: 0, y: 2, z: 0}
   coneRotation: {x: 0, y: 0, z: 0}
   agent: {fileID: 0}
-  isChasing: 0
   animator: {fileID: 0}
 --- !u!114 &2641841033590454703
 MonoBehaviour:
@@ -830,9 +829,9 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 1.69
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 24
   avoidancePriority: 99
-  m_AngularSpeed: 1600
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.5
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
@@ -894,7 +893,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 955e7a74d4b61451cad3e207681a74a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  jumpscareRange: 3
+  jumpscareRange: 4
   jumpscareHandler: {fileID: -859342578027805771}
   obstacleLayer:
     serializedVersion: 2
@@ -912,13 +911,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isInvestigating: 0
-  initialSoundResponseCooldown: 30
+  initialSoundResponseCooldown: 5
   cooldownIncreaseFactor: 6
   minInvestigationDuration: 10
   maxInvestigationDuration: 15
-  wanderRadius: 10
-  waitTimeBetweenPoints: 3
-  lookTowardsSoundCooldown: 90
+  wanderRadius: 7
+  waitTimeBetweenPoints: 5
+  lookTowardsSoundCooldown: 5
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485
 MonoBehaviour:
@@ -949,8 +948,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa4fde074ceb4414887570e9cad635f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chaseSpeed: 7.2
-  loseSightRange: 15
+  chaseSpeed: 6.7
+  loseSightRange: 13
   hideCheckRadius: 2.5
 --- !u!82 &-816091586470359259
 AudioSource:

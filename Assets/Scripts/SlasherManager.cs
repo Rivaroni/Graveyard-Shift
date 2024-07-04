@@ -62,13 +62,21 @@ public class SlasherManager : MonoBehaviour
 
         // Initial spawn of the slasher
         currentSlasher = Instantiate(slasherPrefab, spawnPoints[0].position, spawnPoints[0].rotation);
-        currentSlasher.SetActive(false); // Initially set it inactive
+        currentSlasher.SetActive(true); // Initially set it inactive
 
-        // Initial spawn for testing
-        // Debug.Log("Initial spawn for testing purposes.");
-        MoveSlasherToClosestSpawnPoint();
+        // Start the initial spawn cooldown coroutine
+        StartCoroutine(InitialSpawnCooldown());
     }
 
+
+    private IEnumerator InitialSpawnCooldown()
+    {
+        yield return new WaitForSeconds(1f);
+        currentSlasher.SetActive(false);
+
+        yield return new WaitForSeconds(initialSpawnCooldown);
+        MoveSlasherToClosestSpawnPoint();
+    }
 
     public void UpdateDifficulty(float timeRemaining)
     {

@@ -166,9 +166,6 @@ public class SoundDetectionAI : MonoBehaviour
         }
     }
 
-
-
-
     private IEnumerator LookTowardsSoundAndMove(Vector3 soundPosition)
     {
         // Ensure the agent is on a NavMesh before proceeding
@@ -186,12 +183,20 @@ public class SoundDetectionAI : MonoBehaviour
         // Ensure the agent is on a NavMesh before setting the destination
         if (agent.isOnNavMesh)
         {
-            agent.speed = 2.0f; // Move slowly towards the sound
+            agent.speed = 3.0f; // Move slowly towards the sound
             agent.SetDestination(targetPosition);
             animator.SetBool("isWalking", true);
 
             while (agent.pathPending || agent.remainingDistance > 0.5f)
             {
+                slasherAI.CheckForPlayer(); // Check for the player while moving
+
+                if (slasherAI.IsChasing)
+                {
+                    Debug.Log("Player spotted during move, starting chase.");
+                    yield break;
+                }
+
                 yield return null;
             }
 
@@ -202,6 +207,7 @@ public class SoundDetectionAI : MonoBehaviour
             Debug.LogError("NavMeshAgent is not on a NavMesh while setting destination.");
         }
     }
+
 
 
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
@@ -240,7 +246,7 @@ public class SoundDetectionAI : MonoBehaviour
         }
 
         isInvestigating = true; // Set the flag
-        agent.speed = 2.5f; // Bump up the patrol speed to 2.5
+        agent.speed = 3.0f; // Bump up the patrol speed to 2.5
         animator.SetBool("isWalking", true);
         animator.SetBool("isRunning", false);
 
@@ -262,6 +268,8 @@ public class SoundDetectionAI : MonoBehaviour
             Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
             yield return StartCoroutine(WanderAroundPoint(lastHeardSoundPosition, wanderRadius));
 
+            slasherAI.CheckForPlayer();
+
             if (slasherAI.IsChasing || !isInvestigating)
             {
                 Debug.Log("Investigation interrupted. Ending investigation.");
@@ -272,6 +280,7 @@ public class SoundDetectionAI : MonoBehaviour
 
         StopInvestigation();
     }
+
 
     private IEnumerator WanderAroundPoint(Vector3 centerPoint, float radius)
     {
@@ -312,6 +321,8 @@ public class SoundDetectionAI : MonoBehaviour
                     slasherAI.doorInteraction.ResetDoorOpenedFlag();
                 }
 
+                slasherAI.CheckForPlayer();
+
                 if (slasherAI.IsChasing || !isInvestigating)
                 {
                     isInvestigating = false;
@@ -343,6 +354,7 @@ public class SoundDetectionAI : MonoBehaviour
             animator.SetBool("isWalking", true);
         }
     }
+
 
     public void StopInvestigation()
     {

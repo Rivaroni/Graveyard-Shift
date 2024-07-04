@@ -92,6 +92,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         {
             if (IsChasing)
             {
+                animator.SetBool("isWalking", false);
                 chaseBehavior.StartChase();
             }
             else if (!isSearching)
