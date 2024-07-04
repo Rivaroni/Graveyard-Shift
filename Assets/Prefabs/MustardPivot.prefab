@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 4811280633101020810}
   - component: {fileID: 3890733275133274102}
   - component: {fileID: -8392288752750961309}
+  - component: {fileID: -2361175263249928137}
   m_Layer: 9
   m_Name: MustardPivot
   m_TagString: Mustard
@@ -190,6 +191,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: condiment
+  audioVolume: 0.2
 --- !u!82 &-8392288752750961309
 AudioSource:
   m_ObjectHideFlags: 0
@@ -286,3 +288,17 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &-2361175263249928137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6442947259271030978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 20
+  dropAlertLevel: 1.5

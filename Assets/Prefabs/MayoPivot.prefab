@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8748694913512646957}
   - component: {fileID: 3137671285044972230}
   - component: {fileID: 3133063215979713465}
+  - component: {fileID: -1837355378949340946}
   m_Layer: 9
   m_Name: MayoPivot
   m_TagString: Mayo
@@ -107,6 +108,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: condiment
+  audioVolume: 0.2
 --- !u!82 &3133063215979713465
 AudioSource:
   m_ObjectHideFlags: 0
@@ -203,6 +205,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &-1837355378949340946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439466956280716824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropSoundRadius: 20
+  dropAlertLevel: 1.5
 --- !u!1 &7678046169727878002
 GameObject:
   m_ObjectHideFlags: 0

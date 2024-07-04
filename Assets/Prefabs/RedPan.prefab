@@ -136,6 +136,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: pan
+  audioVolume: 0.2
 --- !u!65 &1809917463298480670
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -169,7 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dropSoundRadius: 8
+  dropSoundRadius: 20
   dropAlertLevel: 1.5
 --- !u!82 &-4318742876347490366
 AudioSource:

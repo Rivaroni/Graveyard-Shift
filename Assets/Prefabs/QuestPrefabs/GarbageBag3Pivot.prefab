@@ -141,6 +141,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: trash
+  audioVolume: 0.2
 --- !u!54 &455892474783089641
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -203,7 +204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dropSoundRadius: 8
+  dropSoundRadius: 20
   dropAlertLevel: 1.5
 --- !u!82 &6419378913141068433
 AudioSource:
