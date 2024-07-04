@@ -207,6 +207,7 @@ public class ScaryEventManager : MonoBehaviour
     private void EndScaryEvent()
     {
         isScaryEventActive = false;
+        AudioManager.Instance.StopSFXLoop(slasherAI.GetComponent<AudioSource>());
 
         if (playerCaughtDuringEvent)
         {
