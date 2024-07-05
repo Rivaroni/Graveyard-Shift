@@ -54,7 +54,6 @@ public class ScaryEventManager : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
-//        Debug.Log("ScaryEventManager started.");
         ResetCooldown();
     }
 
@@ -64,12 +63,10 @@ public class ScaryEventManager : MonoBehaviour
         if (!isScaryEventActive && cooldownTimer > 0)
         {
             cooldownTimer -= Time.deltaTime;
-            // Debug.Log("Cooldown timer: " + cooldownTimer.ToString("F2") + " seconds remaining.");
         }
         else if (!isScaryEventActive && cooldownTimer <= 0 && !triggerScaryEventOnNextSpawn)
         {
             triggerScaryEventOnNextSpawn = true;
-//            Debug.Log("Cooldown finished. Scary event will trigger on next spawn.");
         }
     }
 
@@ -128,9 +125,8 @@ public class ScaryEventManager : MonoBehaviour
         // Stop all coroutines in the slasher AI
         slasherAI.StopAllCoroutines();
 
-        // Disable the AI behavior for the scary event
-        slasherAI.enabled = false;
-        slasherAI.animator.SetBool("isWalking", false);
+        // Transition to a special state for the scary event
+        slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Investigating);
 
         // Warp the slasher to the start position
         NavMeshHit hit;
@@ -150,19 +146,14 @@ public class ScaryEventManager : MonoBehaviour
         // Play the spawn sound effect
         PlaySpawnSFX(selectedEvent.startTransform);
 
-        // Debug.Log("Scary event triggered. Slasher will stay in event for a random duration.");
-
         // Start a coroutine to handle the scary event
         StartCoroutine(HandleScaryEvent(selectedEvent));
     }
-
 
     public void ResetCooldown()
     {
         cooldownTimer = Random.Range(minCooldown, maxCooldown);
         triggerScaryEventOnNextSpawn = false;
-        // Make sure this is reset only here
-//        Debug.Log("Cooldown reset. New cooldown timer: " + cooldownTimer.ToString("F2") + " seconds.");
     }
 
     private IEnumerator HandleScaryEvent(ScaryEvent scaryEvent)
@@ -173,7 +164,6 @@ public class ScaryEventManager : MonoBehaviour
 
         if (movingToEndPosition)
         {
-//            Debug.Log("Moving slasher to end position.");
             slasherAI.agent.SetDestination(scaryEvent.endTransform.position);
             slasherAI.animator.SetBool("isWalking", true);
         }
@@ -191,7 +181,6 @@ public class ScaryEventManager : MonoBehaviour
             // Ensure the slasher AI is active and on the NavMesh before checking remaining distance
             if (movingToEndPosition && slasherAI.agent.enabled && slasherAI.agent.isOnNavMesh && !slasherAI.agent.pathPending && slasherAI.agent.remainingDistance <= 0.5f)
             {
-//                Debug.Log("Slasher reached end position. Ending scary event.");
                 EndScaryEvent();
                 yield break;
             }
@@ -200,7 +189,6 @@ public class ScaryEventManager : MonoBehaviour
             yield return null;
         }
 
-       // Debug.Log("Event duration ended. Ending scary event.");
         EndScaryEvent();
     }
 
@@ -213,8 +201,7 @@ public class ScaryEventManager : MonoBehaviour
         {
             Debug.Log("Player caught during scary event. Skipping deactivation and cooldown reset.");
             slasherAI.gameObject.SetActive(true);
-            slasherAI.enabled = true;
-            slasherAI.ResetBehavior();
+            slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Chasing); // Transition to chasing state
 
             // Reset sound detection cooldown
             SoundDetectionAI soundDetectionAI = slasherAI.GetComponent<SoundDetectionAI>();
@@ -239,13 +226,11 @@ public class ScaryEventManager : MonoBehaviour
         if (slasherManager != null)
         {
             slasherManager.OnScaryEventEnd();
-           // Debug.Log("Scary event ended. Going back to normal behavior.");
         }
 
         // Reset cooldown after the scary event is completely over
         ResetCooldown();
     }
-
 
     public void ResetScaryEventFlag()
     {

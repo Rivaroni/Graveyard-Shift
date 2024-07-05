@@ -13,6 +13,7 @@ public class DoorInteractionAI : MonoBehaviour
     private NavMeshAgent agent;
     private Dictionary<DoorController, float> doorInteractionTimes; // Track interaction times for each door
     private Animator animator;
+    private HashSlingingSlasherAI slasherAI; // Reference to the AI controller
 
     public bool WasDoorOpened { get; private set; } // Flag to indicate if a door was opened
 
@@ -20,6 +21,7 @@ public class DoorInteractionAI : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
+        slasherAI = GetComponent<HashSlingingSlasherAI>();
         doorInteractionTimes = new Dictionary<DoorController, float>();
     }
 
@@ -38,7 +40,7 @@ public class DoorInteractionAI : MonoBehaviour
             if (Time.time - doorInteractionTimes[door] > doorInteractionCooldown)
             {
                 doorInteractionTimes.Remove(door);
-               // Debug.Log($"Door interaction cooldown expired for {door.name}.");
+                // Debug.Log($"Door interaction cooldown expired for {door.name}.");
             }
         }
     }
@@ -58,17 +60,17 @@ public class DoorInteractionAI : MonoBehaviour
                     if (!doorInteractionTimes.ContainsKey(doorController))
                     {
                         doorInteractionTimes[doorController] = Time.time;
-                       // Debug.Log($"Interacting with door {doorController.name}.");
+                        // Debug.Log($"Interacting with door {doorController.name}.");
                         StartCoroutine(WaitAndInteractWithDoor(doorController));
                     }
                     else
                     {
-                      //  Debug.Log($"Cooldown active for door {doorController.name}, skipping interaction.");
+                        //  Debug.Log($"Cooldown active for door {doorController.name}, skipping interaction.");
                     }
                 }
                 else
                 {
-                   // Debug.Log($"Door {doorController.name} is not in path, skipping interaction.");
+                    // Debug.Log($"Door {doorController.name} is not in path, skipping interaction.");
                 }
             }
         }
@@ -83,18 +85,18 @@ public class DoorInteractionAI : MonoBehaviour
         {
             if (Vector3.Distance(corner, doorController.transform.position) < agent.radius)
             {
-                Debug.Log($"Door {doorController.name} is in path.");
+               // Debug.Log($"Door {doorController.name} is in path.");
                 return true;
             }
         }
 
-        Debug.Log($"Door {doorController.name} is not in path.");
+       // Debug.Log($"Door {doorController.name} is not in path.");
         return false;
     }
 
     private IEnumerator WaitAndInteractWithDoor(DoorController doorController)
     {
-      //  Debug.Log($"Started interacting with door {doorController.name}.");
+        //  Debug.Log($"Started interacting with door {doorController.name}.");
 
         // Calculate a point in front of the door with an added offset
         Vector3 directionToDoor = (doorController.transform.position - transform.position).normalized;
@@ -118,22 +120,22 @@ public class DoorInteractionAI : MonoBehaviour
 
         // Stop the agent and wait before interacting with the door
         agent.isStopped = true;
-        animator.SetBool("isWalking", false);
+        slasherAI.SetAnimatorState("isWalking", false); // Set the walking animation to false
         yield return new WaitForSeconds(doorOpenWait);
 
         // Trigger the door opening animation
-        animator.SetTrigger("openDoor");
+        slasherAI.SetAnimatorState("openDoor", true); // Use the slasherAI's method to set the animation state
 
         // Interact with the door
         doorController.AIInteract(transform.position, transform.forward);
-       // Debug.Log($"Interacted with door {doorController.name}.");
+        // Debug.Log($"Interacted with door {doorController.name}.");
 
         // Set the flag to indicate a door was opened
         WasDoorOpened = true;
 
         // Resume the agent
         agent.isStopped = false;
-        animator.SetBool("isWalking", true);
+        slasherAI.SetAnimatorState("isWalking", true); // Set the walking animation to true
 
         // Start the auto-close coroutine
         StartCoroutine(AutoCloseDoor(doorController));
@@ -146,12 +148,12 @@ public class DoorInteractionAI : MonoBehaviour
     {
         yield return new WaitForSeconds(doorCloseDelay);
         doorController.Interact(); // Close the door
-      //  Debug.Log($"Auto-closed door {doorController.name}.");
+                                   //  Debug.Log($"Auto-closed door {doorController.name}.");
     }
 
     public void ResetDoorOpenedFlag()
     {
         WasDoorOpened = false;
-     //   Debug.Log("Door opened flag reset.");
+        //   Debug.Log("Door opened flag reset.");
     }
 }

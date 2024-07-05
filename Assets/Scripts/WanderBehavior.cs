@@ -14,6 +14,7 @@ public class WanderBehavior : MonoBehaviour
     private Animator animator;
     private HashSlingingSlasherAI slasherAI;
     private WanderArea currentWanderArea;
+    private Coroutine wanderCoroutine;
 
     void Awake()
     {
@@ -21,9 +22,10 @@ public class WanderBehavior : MonoBehaviour
         animator = GetComponent<Animator>();
         slasherAI = GetComponent<HashSlingingSlasherAI>();
     }
-
     public IEnumerator WanderAroundPoint(Vector3 centerPoint, float? radius, float searchDuration, System.Action onComplete)
     {
+        slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Searching); // Set state to Searching
+
         Debug.Log("Started WanderAroundPoint coroutine.");
 
         float wanderEndTime = Time.time + searchDuration;
@@ -34,6 +36,7 @@ public class WanderBehavior : MonoBehaviour
             if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
             {
                 Debug.Log("Stopping wander due to investigation starting.");
+                onComplete?.Invoke();
                 yield break; // Check if investigating
             }
 
@@ -43,7 +46,7 @@ public class WanderBehavior : MonoBehaviour
             if (agent.isOnNavMesh)
             {
                 agent.SetDestination(wanderTarget);
-                Debug.Log($"Set new wander target to {wanderTarget}");
+//                Debug.Log($"Set new wander target to {wanderTarget}");
             }
             else
             {
@@ -55,6 +58,12 @@ public class WanderBehavior : MonoBehaviour
 
             while (agent.isOnNavMesh && (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f)))
             {
+                if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+                {
+                    Debug.Log("Stopping wander due to investigation starting.");
+                    onComplete?.Invoke();
+                    yield break; // Check if investigating
+                }
                 yield return null;
             }
 
@@ -71,12 +80,21 @@ public class WanderBehavior : MonoBehaviour
         }
 
         onComplete?.Invoke();
+        slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Idle); // Transition back to Idle or appropriate state
         Debug.Log("Completed wander behavior.");
     }
 
+    public void StartWandering(Vector3 centerPoint, float? radius, float searchDuration, System.Action onComplete)
+    {
+        StopWandering(); // Stop any existing wandering coroutine
+        wanderCoroutine = StartCoroutine(WanderAroundPoint(centerPoint, radius, searchDuration, onComplete));
+    }
+
+
+
     private Vector3 GetRandomPointInWanderArea(WanderArea wanderArea, Vector3 lastPoint)
     {
-        Debug.Log("GET RANDOM POINT IN WANDER AREA CALLED");
+//        Debug.Log("GET RANDOM POINT IN WANDER AREA CALLED");
         Collider wanderCollider = wanderArea.wanderCollider;
         Vector3 randomPoint;
 
@@ -94,7 +112,7 @@ public class WanderBehavior : MonoBehaviour
 
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {
-        Debug.Log("GET RANDOM POINT AROUND AREA CALLED");
+       // Debug.Log("GET RANDOM POINT AROUND AREA CALLED");
         Vector3 randomPoint;
 
         do
@@ -116,4 +134,14 @@ public class WanderBehavior : MonoBehaviour
         currentWanderArea = wanderArea;
         Debug.Log($"Current wander area set to {wanderArea}");
     }
+
+    public void StopWandering()
+    {
+        if (wanderCoroutine != null)
+        {
+            StopCoroutine(wanderCoroutine);
+            wanderCoroutine = null;
+        }
+    }
+
 }
