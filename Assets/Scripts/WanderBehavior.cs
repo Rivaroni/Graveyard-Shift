@@ -1,6 +1,6 @@
 using UnityEngine;
-using UnityEngine.AI;
 using System.Collections;
+using UnityEngine.AI;
 
 public class WanderBehavior : MonoBehaviour
 {
@@ -22,7 +22,8 @@ public class WanderBehavior : MonoBehaviour
         animator = GetComponent<Animator>();
         slasherAI = GetComponent<HashSlingingSlasherAI>();
     }
-    public IEnumerator WanderAroundPoint(Vector3 centerPoint, float? radius, float searchDuration, System.Action onComplete)
+
+    public IEnumerator WanderAroundPoint(Vector3 centerPoint, float searchDuration)
     {
         slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Searching); // Set state to Searching
 
@@ -36,17 +37,15 @@ public class WanderBehavior : MonoBehaviour
             if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
             {
                 Debug.Log("Stopping wander due to investigation starting.");
-                onComplete?.Invoke();
                 yield break; // Check if investigating
             }
 
-            Vector3 wanderTarget = radius.HasValue ? GetRandomPointAround(centerPoint, radius.Value, lastWanderPoint) : GetRandomPointInWanderArea(currentWanderArea, lastWanderPoint);
+            Vector3 wanderTarget = GetRandomPointAround(centerPoint, slasherAI.coneRange, lastWanderPoint);
             lastWanderPoint = wanderTarget;
 
             if (agent.isOnNavMesh)
             {
                 agent.SetDestination(wanderTarget);
-//                Debug.Log($"Set new wander target to {wanderTarget}");
             }
             else
             {
@@ -61,7 +60,6 @@ public class WanderBehavior : MonoBehaviour
                 if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
                 {
                     Debug.Log("Stopping wander due to investigation starting.");
-                    onComplete?.Invoke();
                     yield break; // Check if investigating
                 }
                 yield return null;
@@ -79,54 +77,34 @@ public class WanderBehavior : MonoBehaviour
             yield return new WaitForSeconds(waitTimeBetweenPoints);
         }
 
-        onComplete?.Invoke();
         slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Idle); // Transition back to Idle or appropriate state
         Debug.Log("Completed wander behavior.");
     }
 
-    public void StartWandering(Vector3 centerPoint, float? radius, float searchDuration, System.Action onComplete)
-    {
-        StopWandering(); // Stop any existing wandering coroutine
-        wanderCoroutine = StartCoroutine(WanderAroundPoint(centerPoint, radius, searchDuration, onComplete));
-    }
-
-
-
-    private Vector3 GetRandomPointInWanderArea(WanderArea wanderArea, Vector3 lastPoint)
-    {
-//        Debug.Log("GET RANDOM POINT IN WANDER AREA CALLED");
-        Collider wanderCollider = wanderArea.wanderCollider;
-        Vector3 randomPoint;
-
-        do
-        {
-            randomPoint = new Vector3(
-                Random.Range(wanderCollider.bounds.min.x + edgeOffset, wanderCollider.bounds.max.x - edgeOffset),
-                wanderCollider.bounds.center.y,
-                Random.Range(wanderCollider.bounds.min.z + edgeOffset, wanderCollider.bounds.max.z - edgeOffset)
-            );
-        } while (!wanderCollider.bounds.Contains(randomPoint) || randomPoint == lastPoint);
-
-        return randomPoint;
-    }
-
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {
-       // Debug.Log("GET RANDOM POINT AROUND AREA CALLED");
         Vector3 randomPoint;
+        float edgeOffset = 1.0f;
 
-        do
+        for (int i = 0; i < 30; i++)
         {
             randomPoint = new Vector3(
-                Random.Range(origin.x - radius, origin.x + radius),
+                Random.Range(origin.x - radius + edgeOffset, origin.x + radius - edgeOffset),
                 origin.y,
-                Random.Range(origin.z - radius, origin.z + radius)
+                Random.Range(origin.z - radius + edgeOffset, origin.z + radius - edgeOffset)
             );
-        } while (randomPoint == lastPoint);
 
-        NavMeshHit hit;
-        NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas);
-        return hit.position;
+            if (randomPoint == lastPoint)
+                continue;
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas))
+            {
+                return hit.position;
+            }
+        }
+
+        return origin;
     }
 
     public void SetCurrentWanderArea(WanderArea wanderArea)
@@ -144,4 +122,9 @@ public class WanderBehavior : MonoBehaviour
         }
     }
 
+    public void StartWandering(Vector3 centerPoint, float searchDuration)
+    {
+        StopWandering(); // Ensure any existing wandering coroutine is stopped
+        wanderCoroutine = StartCoroutine(WanderAroundPoint(centerPoint, searchDuration));
+    }
 }

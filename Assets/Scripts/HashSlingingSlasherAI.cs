@@ -49,16 +49,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
-        player = GameObject.FindGameObjectWithTag("Player").transform;
-        doorInteraction = GetComponent<DoorInteractionAI>();
-        wanderAreaManager = GameObject.FindObjectOfType<WanderAreaManager>();
-        animator = GetComponent<Animator>();
-        playerHide = player.GetComponent<PlayerHide>();
-        jumpscareHandler = GetComponent<JumpscareHandler>();
-        soundDetection = GetComponent<SoundDetectionAI>();
-        wanderBehavior = GetComponent<WanderBehavior>();
-        chaseBehavior = GetComponent<ChaseBehavior>();
+        InitializeComponents();
 
         if (agent.isOnNavMesh)
         {
@@ -110,15 +101,11 @@ public class HashSlingingSlasherAI : MonoBehaviour
             return;
 
         ExitState(CurrentState);
-
-        if (newState == AIState.Investigating && wanderBehavior != null)
-        {
-            wanderBehavior.StopWandering();
-        }
-
         EnterState(newState);
-    }
 
+        CurrentState = newState;
+        Debug.Log($"NEW STATE: {newState}");
+    }
 
     private void EnterState(AIState newState)
     {
@@ -151,9 +138,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 SetAnimatorState("isRunning", false);
                 break;
         }
-
-        CurrentState = newState;
-        Debug.Log($"NEW STATE: {newState}");
     }
 
     private void ExitState(AIState oldState)
@@ -187,7 +171,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
         animator.SetBool(parameter, state);
     }
 
-
     private void StartSearch()
     {
         if (currentRoutine != null)
@@ -205,8 +188,8 @@ public class HashSlingingSlasherAI : MonoBehaviour
             {
                 currentWanderArea = wanderAreaManager.GetRandomWanderArea();
                 agent.speed = patrolSpeed;
-                animator.SetBool("isWalking", true);
-                animator.SetBool("isLookingAround", false);
+                SetAnimatorState("isWalking", true);
+                SetAnimatorState("isLookingAround", false);
                 Debug.Log("Started searching. Moving to a new wander area.");
 
                 if (agent.isOnNavMesh)
@@ -231,7 +214,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 float searchDuration = Random.Range(minSearchDuration, maxSearchDuration);
                 wanderBehavior.SetCurrentWanderArea(currentWanderArea);
                 Debug.Log($"Wandering around point for {searchDuration} seconds.");
-                yield return StartCoroutine(wanderBehavior.WanderAroundPoint(currentWanderArea.searchPoint.position, null, searchDuration, () => TransitionToState(AIState.Idle)));
+                yield return StartCoroutine(wanderBehavior.WanderAroundPoint(currentWanderArea.searchPoint.position, searchDuration));
             }
 
             yield return null;
@@ -310,6 +293,8 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (jumpscareHandler == null) jumpscareHandler = GetComponent<JumpscareHandler>();
         if (soundDetection == null) soundDetection = GetComponent<SoundDetectionAI>();
         if (chaseBehavior == null) chaseBehavior = GetComponent<ChaseBehavior>();
+        if (doorInteraction == null) doorInteraction = GetComponent<DoorInteractionAI>();
+        if (wanderBehavior == null) wanderBehavior = GetComponent<WanderBehavior>();
 
         if (SoundEventSystem.Instance != null && soundDetection != null)
         {
