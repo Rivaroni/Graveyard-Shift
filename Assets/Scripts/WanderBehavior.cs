@@ -12,24 +12,30 @@ public class WanderBehavior : MonoBehaviour
 
     private NavMeshAgent agent;
     private Animator animator;
-    private SoundDetectionAI soundDetection;
+    private HashSlingingSlasherAI slasherAI;
     private WanderArea currentWanderArea;
 
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
-        soundDetection = GetComponent<SoundDetectionAI>();
+        slasherAI = GetComponent<HashSlingingSlasherAI>();
     }
 
     public IEnumerator WanderAroundPoint(Vector3 centerPoint, float? radius, float searchDuration, System.Action onComplete)
     {
+        Debug.Log("Started WanderAroundPoint coroutine.");
+
         float wanderEndTime = Time.time + searchDuration;
         Vector3 lastWanderPoint = Vector3.zero;
 
         while (Time.time < wanderEndTime && agent.isOnNavMesh)
         {
-            if (soundDetection.isInvestigating) yield break; // Check if investigating
+            if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+            {
+                Debug.Log("Stopping wander due to investigation starting.");
+                yield break; // Check if investigating
+            }
 
             Vector3 wanderTarget = radius.HasValue ? GetRandomPointAround(centerPoint, radius.Value, lastWanderPoint) : GetRandomPointInWanderArea(currentWanderArea, lastWanderPoint);
             lastWanderPoint = wanderTarget;
@@ -37,6 +43,7 @@ public class WanderBehavior : MonoBehaviour
             if (agent.isOnNavMesh)
             {
                 agent.SetDestination(wanderTarget);
+                Debug.Log($"Set new wander target to {wanderTarget}");
             }
             else
             {
@@ -54,18 +61,22 @@ public class WanderBehavior : MonoBehaviour
             agent.isStopped = true;
             animator.SetBool("isWalking", false);
             animator.SetBool("isLookingAround", true);
+            Debug.Log($"Reached wander point. Looking around for {wanderDuration} seconds.");
             yield return new WaitForSeconds(wanderDuration);
 
             animator.SetBool("isLookingAround", false);
             agent.isStopped = false;
+            Debug.Log($"Waiting {waitTimeBetweenPoints} seconds before moving to next point.");
             yield return new WaitForSeconds(waitTimeBetweenPoints);
         }
 
         onComplete?.Invoke();
+        Debug.Log("Completed wander behavior.");
     }
 
     private Vector3 GetRandomPointInWanderArea(WanderArea wanderArea, Vector3 lastPoint)
     {
+        Debug.Log("GET RANDOM POINT IN WANDER AREA CALLED");
         Collider wanderCollider = wanderArea.wanderCollider;
         Vector3 randomPoint;
 
@@ -83,6 +94,7 @@ public class WanderBehavior : MonoBehaviour
 
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {
+        Debug.Log("GET RANDOM POINT AROUND AREA CALLED");
         Vector3 randomPoint;
 
         do
@@ -102,5 +114,6 @@ public class WanderBehavior : MonoBehaviour
     public void SetCurrentWanderArea(WanderArea wanderArea)
     {
         currentWanderArea = wanderArea;
+        Debug.Log($"Current wander area set to {wanderArea}");
     }
 }

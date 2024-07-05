@@ -20,7 +20,7 @@ namespace EvolveGames
 
         [Header("Audio")]
         [SerializeField] private string showSoundName = "sfx_papershow";
-        [SerializeField] private string hideSoundName = "sfx_paperaway";
+//        [SerializeField] private string hideSoundName = "sfx_paperaway";
         private string[] screamSoundNames; // Array to hold scream sound effect names
         private float audioVolume = 0.1f;
         private float screamAudioVolume = 0.05f;

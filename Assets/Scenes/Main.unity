@@ -17390,6 +17390,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!54 &756637241
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -18315,8 +18316,8 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 30
   maxSlasherPresenceTime: 75
-  minSpawnCooldown: 15
-  maxSpawnCooldown: 45
+  minSpawnCooldown: 5
+  maxSpawnCooldown: 5
   initialSpawnCooldown: 0
   finalSpawnCooldown: 10
   initialPresenceTime: 30
@@ -24358,7 +24359,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 919132148634726942}
   showSoundName: sfx_papershow
-  hideSoundName: sfx_paperaway
   screamDelay: 0.4
 --- !u!114 &1049530116
 MonoBehaviour:
@@ -24616,11 +24616,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41fd42554b02c4a00ab774a3595f311f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSoundRadius: 7
+  walkSoundRadius: 9
   walkAlertLevel: 1
-  runSoundRadius: 9
+  runSoundRadius: 11
   runAlertLevel: 2
-  crouchSoundRadius: 5
+  crouchSoundRadius: 7
   crouchAlertLevel: 1
   soundEmitInterval: 0.5
 --- !u!1 &1050997898
@@ -41507,6 +41507,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!54 &1794584618
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -48239,6 +48240,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!54 &2137275426
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -59140,6 +59142,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!54 &2777248177669448581
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -75494,6 +75497,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!54 &7249909262858641293
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -76467,6 +76471,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!54 &7545034361193431070
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -76673,6 +76678,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!4 &7560241696320343566
 Transform:
   m_ObjectHideFlags: 0
@@ -82266,6 +82272,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!54 &8701377909996744062
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -83686,6 +83693,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
+  audioVolume: 0.2
 --- !u!54 &9035655752007314972
 Rigidbody:
   m_ObjectHideFlags: 0

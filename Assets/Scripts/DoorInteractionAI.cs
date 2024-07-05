@@ -38,6 +38,7 @@ public class DoorInteractionAI : MonoBehaviour
             if (Time.time - doorInteractionTimes[door] > doorInteractionCooldown)
             {
                 doorInteractionTimes.Remove(door);
+               // Debug.Log($"Door interaction cooldown expired for {door.name}.");
             }
         }
     }
@@ -57,8 +58,17 @@ public class DoorInteractionAI : MonoBehaviour
                     if (!doorInteractionTimes.ContainsKey(doorController))
                     {
                         doorInteractionTimes[doorController] = Time.time;
+                       // Debug.Log($"Interacting with door {doorController.name}.");
                         StartCoroutine(WaitAndInteractWithDoor(doorController));
                     }
+                    else
+                    {
+                      //  Debug.Log($"Cooldown active for door {doorController.name}, skipping interaction.");
+                    }
+                }
+                else
+                {
+                   // Debug.Log($"Door {doorController.name} is not in path, skipping interaction.");
                 }
             }
         }
@@ -73,15 +83,19 @@ public class DoorInteractionAI : MonoBehaviour
         {
             if (Vector3.Distance(corner, doorController.transform.position) < agent.radius)
             {
+                Debug.Log($"Door {doorController.name} is in path.");
                 return true;
             }
         }
 
+        Debug.Log($"Door {doorController.name} is not in path.");
         return false;
     }
 
     private IEnumerator WaitAndInteractWithDoor(DoorController doorController)
     {
+      //  Debug.Log($"Started interacting with door {doorController.name}.");
+
         // Calculate a point in front of the door with an added offset
         Vector3 directionToDoor = (doorController.transform.position - transform.position).normalized;
         float offsetDistance = agent.radius + 0.5f; // Increase the offset distance to set the desired offset
@@ -105,7 +119,6 @@ public class DoorInteractionAI : MonoBehaviour
         // Stop the agent and wait before interacting with the door
         agent.isStopped = true;
         animator.SetBool("isWalking", false);
-        // animator.SetBool("isLookingAround", false);
         yield return new WaitForSeconds(doorOpenWait);
 
         // Trigger the door opening animation
@@ -113,6 +126,7 @@ public class DoorInteractionAI : MonoBehaviour
 
         // Interact with the door
         doorController.AIInteract(transform.position, transform.forward);
+       // Debug.Log($"Interacted with door {doorController.name}.");
 
         // Set the flag to indicate a door was opened
         WasDoorOpened = true;
@@ -120,7 +134,6 @@ public class DoorInteractionAI : MonoBehaviour
         // Resume the agent
         agent.isStopped = false;
         animator.SetBool("isWalking", true);
-        // animator.SetBool("isLookingAround", false);
 
         // Start the auto-close coroutine
         StartCoroutine(AutoCloseDoor(doorController));
@@ -133,10 +146,12 @@ public class DoorInteractionAI : MonoBehaviour
     {
         yield return new WaitForSeconds(doorCloseDelay);
         doorController.Interact(); // Close the door
+      //  Debug.Log($"Auto-closed door {doorController.name}.");
     }
 
     public void ResetDoorOpenedFlag()
     {
         WasDoorOpened = false;
+     //   Debug.Log("Door opened flag reset.");
     }
 }
