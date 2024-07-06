@@ -162,7 +162,7 @@ public class SoundDetectionAI : MonoBehaviour
             slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Investigating);
             currentInvestigationCoroutine = StartCoroutine(InvestigateSound());
         }
-        else if (alertLevel >= 1f)
+        else if (alertLevel >= 1f && slasherAI.CurrentState != HashSlingingSlasherAI.AIState.Investigating)
         {
             lastHeardSoundPosition = soundPosition;
             Debug.Log("Alert level >= 1, moving towards sound.");
@@ -174,6 +174,7 @@ public class SoundDetectionAI : MonoBehaviour
                 currentInvestigationCoroutine = StartCoroutine(LookTowardsSoundAndMove(soundPosition));
             }
         }
+
     }
 
     private IEnumerator LookTowardsSoundAndMove(Vector3 soundPosition)

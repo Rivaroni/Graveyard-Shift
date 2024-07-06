@@ -40,7 +40,7 @@ public class DoorInteractionAI : MonoBehaviour
             if (Time.time - doorInteractionTimes[door] > doorInteractionCooldown)
             {
                 doorInteractionTimes.Remove(door);
-              //  Debug.Log($"Door interaction cooldown expired for {door.name}.");
+                Debug.Log($"Door interaction cooldown expired for {door.name}.");
             }
         }
     }

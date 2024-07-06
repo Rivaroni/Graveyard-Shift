@@ -211,12 +211,28 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f))
                     {
                         CheckForPlayer();
+
+                        // If the AI is not moving, set the walking animation to false
+                        if (agent.velocity.sqrMagnitude == 0f)
+                        {
+                            SetAnimatorState("isWalking", false);
+                            Debug.Log("AI is not moving. Setting walking animation to false.");
+                        }
+                        else
+                        {
+                            SetAnimatorState("isWalking", true);
+                            Debug.Log("AI is moving. Setting walking animation to true.");
+                        }
+
                         if (IsChasing || CurrentState == AIState.Investigating)
                         {
                             yield break;
                         }
+
                         yield return null;
                     }
+
+                    SetAnimatorState("isWalking", true);
                 }
                 else
                 {

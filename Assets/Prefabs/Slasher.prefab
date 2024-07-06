@@ -912,8 +912,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   initialSoundResponseCooldown: 5
   cooldownIncreaseFactor: 6
-  minInvestigationDuration: 10
-  maxInvestigationDuration: 15
+  minInvestigationDuration: 15
+  maxInvestigationDuration: 25
   wanderRadius: 7
   minLookAroundDuration: 3
   maxLookAroundDuration: 5
