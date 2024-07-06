@@ -14,6 +14,7 @@ public class ChaseBehavior : MonoBehaviour
     public float hideCheckRadius = 5f;
     private HashSlingingSlasherAI aiController;
 
+
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -27,14 +28,16 @@ public class ChaseBehavior : MonoBehaviour
     public void StartChase()
     {
         agent.speed = chaseSpeed;
-        animator.SetBool("isRunning", true);
+        aiController.SetAnimatorState("isRunning", true);
+        aiController.SetAnimatorState("isWalking", false);
         aiController.IsChasing = true;
         StartCoroutine(ChasePlayer());
     }
 
     public void StopChase()
     {
-        animator.SetBool("isRunning", false);
+        aiController.SetAnimatorState("isRunning", false);
+        aiController.SetAnimatorState("isWalking", false);
         aiController.IsChasing = false;
     }
 
@@ -42,6 +45,7 @@ public class ChaseBehavior : MonoBehaviour
     {
         while (aiController.CurrentState == HashSlingingSlasherAI.AIState.Chasing)
         {
+            aiController.SetAnimatorState("isWalking", false);
             if (playerHide.IsHidden)
             {
                 float distanceToPlayer = Vector3.Distance(player.position, transform.position);

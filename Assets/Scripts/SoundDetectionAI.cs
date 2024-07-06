@@ -130,7 +130,7 @@ public class SoundDetectionAI : MonoBehaviour
                 animator.SetBool("isWalking", false);
                 lastSoundResponseTime = Time.time;
                 ResetLookCooldown();
-                wanderBehavior.StopWandering(); // Stop wandering when alert is triggered
+           //     wanderBehavior.StopWandering(); // Stop wandering when alert is triggered
                 Debug.Log("High alert level, starting chase.");
             }
             return;
@@ -355,6 +355,17 @@ public class SoundDetectionAI : MonoBehaviour
             {
                 if (Vector3.Distance(transform.position, lastPosition) < stuckDistanceThreshold)
                 {
+                    NavMeshHit hit2;
+                    if (NavMesh.SamplePosition(transform.position, out hit2, 2.0f, NavMesh.AllAreas))
+                    {
+                        agent.Warp(hit2.position);
+                        //Debug.Log($"Warped to closest NavMesh point at {hit.position}");
+                    }
+                    else
+                    {
+                        Debug.LogError("Could not find a valid position on the NavMesh close to the current position.");
+                        yield break;
+                    }
                     Debug.Log("AI is stuck, recalculating path.");
                     RecalculatePath(lastHeardSoundPosition);
                     lastPosition = transform.position; // Update last position after recalculation

@@ -80,7 +80,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     break;
                 case AIState.Chasing:
                     chaseBehavior.StartChase();
-                    Debug.Log("Chase behavior started.");
                     break;
                 case AIState.Investigating:
                     // Investigation behavior is handled in the SoundDetectionAI
@@ -217,6 +216,16 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isLookingAround", false);
                 Debug.Log("Started searching. Moving to a new wander area.");
+                NavMeshHit hit2;
+                if (NavMesh.SamplePosition(transform.position, out hit2, 1.0f, NavMesh.AllAreas))
+                {
+                    agent.Warp(hit2.position);
+                    Debug.Log("SearchRoutine: Warped agent to valid NavMesh position.");
+                }
+                else
+                {
+                    Debug.LogError("SearchRoutine: No NavMesh point found near the AI to warp.");
+                }
 
                 if (agent.isOnNavMesh)
                 {
