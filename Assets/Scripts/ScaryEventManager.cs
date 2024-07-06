@@ -126,7 +126,7 @@ public class ScaryEventManager : MonoBehaviour
         slasherAI.StopAllCoroutines();
 
         // Transition to a special state for the scary event
-        slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Investigating);
+        slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Event);
 
         // Warp the slasher to the start position
         NavMeshHit hit;
@@ -165,7 +165,12 @@ public class ScaryEventManager : MonoBehaviour
         if (movingToEndPosition)
         {
             slasherAI.agent.SetDestination(scaryEvent.endTransform.position);
-            slasherAI.animator.SetBool("isWalking", true);
+            slasherAI.SetAnimatorState("isWalking", true);
+        }
+        else
+        {
+            slasherAI.SetAnimatorState("isWalking", false);
+            slasherAI.SetAnimatorState("isRunning", false);
         }
 
         while (elapsedTime < maxWaitTime)
@@ -220,6 +225,9 @@ public class ScaryEventManager : MonoBehaviour
             return;
         }
 
+        slasherAI.SetAnimatorState("isWalking", false);
+        slasherAI.SetAnimatorState("isRunning", false);
+
         slasherAI.gameObject.SetActive(false); // Deactivate the slasher
 
         // Notify the slasher manager to resume normal behavior
@@ -231,6 +239,8 @@ public class ScaryEventManager : MonoBehaviour
         // Reset cooldown after the scary event is completely over
         ResetCooldown();
     }
+
+
 
     public void ResetScaryEventFlag()
     {

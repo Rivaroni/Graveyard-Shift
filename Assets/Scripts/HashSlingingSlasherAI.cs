@@ -1,11 +1,11 @@
 using UnityEngine;
-using UnityEngine.AI;
 using System.Collections;
+using UnityEngine.AI;
 using DG.Tweening;
 
 public class HashSlingingSlasherAI : MonoBehaviour
 {
-    public enum AIState { Idle, Searching, Chasing, Investigating }
+    public enum AIState { Idle, Searching, Chasing, Investigating, Event }
 
     public AIState CurrentState { get; private set; }
 
@@ -85,6 +85,9 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 case AIState.Investigating:
                     // Investigation behavior is handled in the SoundDetectionAI
                     break;
+                case AIState.Event:
+                    // Event behavior handled in ScaryEventManager
+                    break;
             }
 
             doorInteraction.CheckForDoors();
@@ -137,6 +140,16 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isRunning", false);
                 break;
+            case AIState.Event:
+                // Handle event-specific initialization
+                if (currentRoutine != null)
+                {
+                    StopCoroutine(currentRoutine);
+                    currentRoutine = null;
+                }
+                SetAnimatorState("isWalking", true);
+                SetAnimatorState("isRunning", false);
+                break;
         }
     }
 
@@ -155,6 +168,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 }
                 break;
             case AIState.Searching:
+            case AIState.Event:
                 if (currentRoutine != null)
                 {
                     StopCoroutine(currentRoutine);
@@ -211,28 +225,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f))
                     {
                         CheckForPlayer();
-
-                        // If the AI is not moving, set the walking animation to false
-                        if (agent.velocity.sqrMagnitude == 0f)
-                        {
-                            SetAnimatorState("isWalking", false);
-                            Debug.Log("AI is not moving. Setting walking animation to false.");
-                        }
-                        else
-                        {
-                            SetAnimatorState("isWalking", true);
-                            Debug.Log("AI is moving. Setting walking animation to true.");
-                        }
-
                         if (IsChasing || CurrentState == AIState.Investigating)
                         {
                             yield break;
                         }
-
                         yield return null;
                     }
-
-                    SetAnimatorState("isWalking", true);
                 }
                 else
                 {
@@ -265,12 +263,17 @@ public class HashSlingingSlasherAI : MonoBehaviour
             float distanceToPlayer = Vector3.Distance(transform.position, player.position);
             if (distanceToPlayer <= coneRange)
             {
-                return true;
+                // Cast a ray to check if there is an obstacle between the AI and the player
+                if (!Physics.Raycast(transform.position, directionToPlayer, distanceToPlayer, LayerMask.GetMask("Obstacle")))
+                {
+                    return true;
+                }
             }
         }
 
         return false;
     }
+
 
     public bool IsPlayerInChaseRange()
     {

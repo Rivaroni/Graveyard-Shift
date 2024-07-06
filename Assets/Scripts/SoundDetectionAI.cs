@@ -190,6 +190,19 @@ public class SoundDetectionAI : MonoBehaviour
         isLookTowardsSoundCooldownActive = true;
         lookTowardsSoundCooldownEndTime = Time.time + lookTowardsSoundCooldown;
 
+        // Find the closest point on the NavMesh to the current position and warp the agent there
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(transform.position, out hit, 2.0f, NavMesh.AllAreas))
+        {
+            agent.Warp(hit.position);
+            Debug.Log($"Warped to closest NavMesh point at {hit.position}");
+        }
+        else
+        {
+            Debug.LogError("Could not find a valid position on the NavMesh close to the current position.");
+            yield break;
+        }
+
         Vector3 targetPosition = GetRandomPointAround(soundPosition, 2.0f, Vector3.zero);
 
         if (agent.isOnNavMesh)
@@ -197,12 +210,12 @@ public class SoundDetectionAI : MonoBehaviour
             agent.speed = 3.0f;
             agent.SetDestination(targetPosition);
             animator.SetBool("isWalking", true);
-          //  Debug.Log($"Moving towards sound position at {targetPosition}.");
+            Debug.Log($"Moving towards sound position at {targetPosition}.");
 
             float pathCalculationTimeout = 5.0f;
             float pathCalculationStartTime = Time.time;
 
-            while (agent.pathPending || agent.remainingDistance > 0.5f)
+            while (agent.pathPending || Vector3.Distance(agent.transform.position, targetPosition) > 0.5f)
             {
                 slasherAI.CheckForPlayer();
 
@@ -230,12 +243,24 @@ public class SoundDetectionAI : MonoBehaviour
 
             animator.SetBool("isWalking", false);
             Debug.Log("Reached target position in LookTowardsSoundAndMove coroutine.");
+
+            // Look around for a random duration
+            float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
+            slasherAI.SetAnimatorState("isLookingAround", true);
+            Debug.Log($"Looking around for {lookAroundDuration} seconds.");
+            yield return new WaitForSeconds(lookAroundDuration);
+            slasherAI.SetAnimatorState("isLookingAround", false);
+
+            // Proceed to search normally
+            slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Searching);
         }
         else
         {
             Debug.LogError("NavMeshAgent is not on a NavMesh while setting destination.");
         }
     }
+
+
 
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {

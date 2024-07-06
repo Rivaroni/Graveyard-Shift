@@ -794,7 +794,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minSearchDuration: 2
   maxSearchDuration: 5
-  chaseRange: 4.5
+  chaseRange: 3
   patrolSpeed: 1.5
   coneAngle: 70
   coneRange: 8
