@@ -81,7 +81,7 @@ public class SoundDetectionAI : MonoBehaviour
             {
                 isCooldownActive = false;
                 currentCooldown = initialSoundResponseCooldown;
-                Debug.Log("Cooldown period is over. Ready to respond to new sounds.");
+               // Debug.Log("Cooldown period is over. Ready to respond to new sounds.");
             }
         }
 
@@ -92,7 +92,7 @@ public class SoundDetectionAI : MonoBehaviour
             if (lookCooldownTimeLeft <= 0)
             {
                 isLookTowardsSoundCooldownActive = false;
-                Debug.Log("Look towards sound cooldown period is over.");
+               // Debug.Log("Look towards sound cooldown period is over.");
             }
 
             lookCooldownTimer = lookCooldownTimeLeft; // Update the timer in the inspector
@@ -112,6 +112,8 @@ public class SoundDetectionAI : MonoBehaviour
         }
 
         float distanceToSound = Vector3.Distance(transform.position, soundPosition);
+        //Debug.Log($"Sound heard at {soundPosition}. Distance to sound: {distanceToSound}, Radius: {radius}");
+
         if (distanceToSound > radius)
         {
             return;
@@ -136,11 +138,13 @@ public class SoundDetectionAI : MonoBehaviour
 
         if (isLookTowardsSoundCooldownActive)
         {
+           // Debug.Log("Look towards sound cooldown active. Ignoring sound.");
             return;
         }
 
         if (Time.time < lastSoundResponseTime + currentCooldown)
         {
+          //  Debug.Log("Cooldown active. Ignoring sound.");
             return;
         }
 
@@ -192,6 +196,7 @@ public class SoundDetectionAI : MonoBehaviour
             agent.speed = 3.0f;
             agent.SetDestination(targetPosition);
             animator.SetBool("isWalking", true);
+          //  Debug.Log($"Moving towards sound position at {targetPosition}.");
 
             float pathCalculationTimeout = 5.0f;
             float pathCalculationStartTime = Time.time;
@@ -216,6 +221,7 @@ public class SoundDetectionAI : MonoBehaviour
                 {
                     RecalculatePath(targetPosition);
                     slasherAI.doorInteraction.ResetDoorOpenedFlag();
+                    Debug.Log("Door opened, recalculating path.");
                 }
 
                 yield return null;
@@ -275,6 +281,7 @@ public class SoundDetectionAI : MonoBehaviour
         if (NavMesh.SamplePosition(transform.position, out hit, 2.0f, NavMesh.AllAreas))
         {
             agent.Warp(hit.position);
+            //Debug.Log($"Warped to closest NavMesh point at {hit.position}");
         }
         else
         {
@@ -284,7 +291,7 @@ public class SoundDetectionAI : MonoBehaviour
 
         // Move to the sound position
         agent.SetDestination(lastHeardSoundPosition);
-        Debug.Log("Moving to the sound position.");
+       // Debug.Log($"Moving to the sound position at {lastHeardSoundPosition}.");
 
         bool reachedDestination = false;
         Vector3 lastPosition = transform.position;
@@ -292,7 +299,6 @@ public class SoundDetectionAI : MonoBehaviour
         float stuckDistanceThreshold = 0.05f; // Smaller distance threshold for more sensitivity
         float nextStuckCheckTime = Time.time + stuckCheckInterval;
 
-        // Wait until the agent reaches the sound position
         while (!reachedDestination)
         {
             slasherAI.CheckForPlayer();
@@ -307,13 +313,16 @@ public class SoundDetectionAI : MonoBehaviour
             {
                 RecalculatePath(lastHeardSoundPosition);
                 slasherAI.doorInteraction.ResetDoorOpenedFlag();
+                Debug.Log("Door opened, recalculating path.");
             }
 
             // Check if the agent reached the destination
-            if (!agent.pathPending && agent.remainingDistance <= 0.5f)
+            if (!agent.pathPending && Vector3.Distance(agent.transform.position, lastHeardSoundPosition) <= 0.5f && agent.hasPath && agent.velocity.sqrMagnitude != 0f)
             {
+                Debug.Log($"Turning reachDestination to true AI is close to sound pos at {lastHeardSoundPosition}, current position: {agent.transform.position}");
                 reachedDestination = true;
             }
+
 
             // Check if the AI is stuck
             if (Time.time >= nextStuckCheckTime)
@@ -395,6 +404,7 @@ public class SoundDetectionAI : MonoBehaviour
                     {
                         RecalculatePath(wanderTarget);
                         slasherAI.doorInteraction.ResetDoorOpenedFlag();
+                        Debug.Log("Door opened, recalculating path.");
                     }
 
                     // Check if the AI is stuck
@@ -431,10 +441,6 @@ public class SoundDetectionAI : MonoBehaviour
             Debug.Log("Did not reach the sound position due to interruption.");
         }
     }
-
-
-
-
 
     private IEnumerator WanderAroundPoint(Vector3 centerPoint, float radius)
     {
@@ -477,6 +483,7 @@ public class SoundDetectionAI : MonoBehaviour
                 {
                     RecalculatePath(wanderTarget);
                     slasherAI.doorInteraction.ResetDoorOpenedFlag();
+                    Debug.Log("Door opened, recalculating path.");
                 }
 
                 if (Time.time - pathCalculationStartTime > pathCalculationTimeout)

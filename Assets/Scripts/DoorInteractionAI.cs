@@ -40,7 +40,7 @@ public class DoorInteractionAI : MonoBehaviour
             if (Time.time - doorInteractionTimes[door] > doorInteractionCooldown)
             {
                 doorInteractionTimes.Remove(door);
-                // Debug.Log($"Door interaction cooldown expired for {door.name}.");
+              //  Debug.Log($"Door interaction cooldown expired for {door.name}.");
             }
         }
     }
@@ -83,6 +83,7 @@ public class DoorInteractionAI : MonoBehaviour
             float distanceToPath = Vector3.Distance(doorController.transform.position, NearestPointOnLineSegment(start, end, doorController.transform.position));
             if (distanceToPath < agent.radius)
             {
+//                Debug.Log($"Door {doorController.name} is in the path.");
                 return true;
             }
         }
@@ -101,7 +102,7 @@ public class DoorInteractionAI : MonoBehaviour
 
     private IEnumerator WaitAndInteractWithDoor(DoorController doorController)
     {
-        //  Debug.Log($"Started interacting with door {doorController.name}.");
+      //  Debug.Log($"Started interacting with door {doorController.name}.");
 
         // Calculate a point in front of the door with an added offset
         Vector3 directionToDoor = (doorController.transform.position - transform.position).normalized;
@@ -133,7 +134,7 @@ public class DoorInteractionAI : MonoBehaviour
 
         // Interact with the door
         doorController.AIInteract(transform.position, transform.forward);
-        // Debug.Log($"Interacted with door {doorController.name}.");
+       // Debug.Log($"Interacted with door {doorController.name}.");
 
         // Set the flag to indicate a door was opened
         WasDoorOpened = true;
@@ -153,12 +154,12 @@ public class DoorInteractionAI : MonoBehaviour
     {
         yield return new WaitForSeconds(doorCloseDelay);
         doorController.Interact(); // Close the door
-                                   //  Debug.Log($"Auto-closed door {doorController.name}.");
+       // Debug.Log($"Auto-closed door {doorController.name}.");
     }
 
     public void ResetDoorOpenedFlag()
     {
         WasDoorOpened = false;
-        //   Debug.Log("Door opened flag reset.");
+       // Debug.Log("Door opened flag reset.");
     }
 }

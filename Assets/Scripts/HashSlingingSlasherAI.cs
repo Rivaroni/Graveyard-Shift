@@ -182,6 +182,18 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private IEnumerator SearchRoutine()
     {
+        // Warp the slasher to the closest NavMesh point before starting the search routine
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
+        {
+            agent.Warp(hit.position);
+            Debug.Log("SearchRoutine: Warped agent to valid NavMesh position.");
+        }
+        else
+        {
+            Debug.LogError("SearchRoutine: No NavMesh point found near the AI to warp.");
+        }
+
         while (true)
         {
             if (!IsChasing && CurrentState != AIState.Investigating && agent.isOnNavMesh)
@@ -220,6 +232,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
             yield return null;
         }
     }
+
 
     public bool IsPlayerInCone()
     {
