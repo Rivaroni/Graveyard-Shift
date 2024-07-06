@@ -18314,10 +18314,10 @@ MonoBehaviour:
   - {fileID: 1280206000}
   - {fileID: 1499195342}
   spawnRadius: 13
-  minSlasherPresenceTime: 60
+  minSlasherPresenceTime: 45
   maxSlasherPresenceTime: 75
-  minSpawnCooldown: 5
-  maxSpawnCooldown: 5
+  minSpawnCooldown: 0
+  maxSpawnCooldown: 0
   initialSpawnCooldown: 0
   finalSpawnCooldown: 10
   initialPresenceTime: 30
@@ -38817,8 +38817,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 30
-  maxCooldown: 30
+  minCooldown: 20
+  maxCooldown: 160
   scaryEvents:
   - startTransform: {fileID: 1160263764}
     endTransform: {fileID: 0}

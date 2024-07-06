@@ -187,6 +187,13 @@ public class SoundDetectionAI : MonoBehaviour
             yield break;
         }
 
+        if (slasherAI.IsChasing)
+        {
+            StopInvestigation();
+            yield break;
+        }
+            
+
         isLookTowardsSoundCooldownActive = true;
         lookTowardsSoundCooldownEndTime = Time.time + lookTowardsSoundCooldown;
 
@@ -207,6 +214,7 @@ public class SoundDetectionAI : MonoBehaviour
 
         if (agent.isOnNavMesh)
         {
+           // wanderBehavior.StopWandering();
             agent.speed = 3.0f;
             agent.SetDestination(targetPosition);
             animator.SetBool("isWalking", true);
@@ -215,7 +223,7 @@ public class SoundDetectionAI : MonoBehaviour
             float pathCalculationTimeout = 5.0f;
             float pathCalculationStartTime = Time.time;
 
-            while (agent.pathPending || Vector3.Distance(agent.transform.position, targetPosition) > 0.5f)
+            while (agent.pathPending || Vector3.Distance(agent.transform.position, targetPosition) > 2.5f)
             {
                 slasherAI.CheckForPlayer();
 
@@ -298,6 +306,12 @@ public class SoundDetectionAI : MonoBehaviour
             yield break;
         }
 
+        if (slasherAI.IsChasing)
+        {
+            StopInvestigation();
+            yield break;
+        }
+
         agent.speed = 3.0f;
         slasherAI.SetAnimatorState("isWalking", true);
         slasherAI.SetAnimatorState("isRunning", false);
@@ -321,7 +335,7 @@ public class SoundDetectionAI : MonoBehaviour
 
         bool reachedDestination = false;
         Vector3 lastPosition = transform.position;
-        float stuckCheckInterval = 0.2f; // Reduced interval to check if the AI is stuck
+        float stuckCheckInterval = 3f; // Reduced interval to check if the AI is stuck
         float stuckDistanceThreshold = 0.05f; // Smaller distance threshold for more sensitivity
         float nextStuckCheckTime = Time.time + stuckCheckInterval;
 
@@ -337,13 +351,13 @@ public class SoundDetectionAI : MonoBehaviour
 
             if (slasherAI.doorInteraction.WasDoorOpened)
             {
-                RecalculatePath(lastHeardSoundPosition);
+               // RecalculatePath(lastHeardSoundPosition);
                 slasherAI.doorInteraction.ResetDoorOpenedFlag();
                 Debug.Log("Door opened, recalculating path.");
             }
 
             // Check if the agent reached the destination
-            if (!agent.pathPending && Vector3.Distance(agent.transform.position, lastHeardSoundPosition) <= 0.5f && agent.hasPath && agent.velocity.sqrMagnitude != 0f)
+            if (!agent.pathPending && Vector3.Distance(agent.transform.position, lastHeardSoundPosition) <= 5.0f && agent.hasPath && agent.velocity.sqrMagnitude != 0f)
             {
                 Debug.Log($"Turning reachDestination to true AI is close to sound pos at {lastHeardSoundPosition}, current position: {agent.transform.position}");
                 reachedDestination = true;

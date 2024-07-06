@@ -68,15 +68,26 @@ public class WanderBehavior : MonoBehaviour
             agent.isStopped = true;
             animator.SetBool("isWalking", false);
             animator.SetBool("isLookingAround", true);
+            if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+            {
+                Debug.Log("Stopping wander due to investigation starting.");
+                yield break; // Check if investigating
+            }
             Debug.Log($"Reached wander point. Looking around for {wanderDuration} seconds.");
             yield return new WaitForSeconds(wanderDuration);
 
             animator.SetBool("isLookingAround", false);
             agent.isStopped = false;
+            if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+            {
+                Debug.Log("Stopping wander due to investigation starting.");
+                yield break; // Check if investigating
+            }
             Debug.Log($"Waiting {waitTimeBetweenPoints} seconds before moving to next point.");
             yield return new WaitForSeconds(waitTimeBetweenPoints);
         }
-
+        if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+            yield break;
         slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Idle); // Transition back to Idle or appropriate state
         Debug.Log("Completed wander behavior.");
     }
