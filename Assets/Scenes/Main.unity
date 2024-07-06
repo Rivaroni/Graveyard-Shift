@@ -18314,8 +18314,8 @@ MonoBehaviour:
   - {fileID: 1280206000}
   - {fileID: 1499195342}
   spawnRadius: 13
-  minSlasherPresenceTime: 30
-  maxSlasherPresenceTime: 75
+  minSlasherPresenceTime: 75
+  maxSlasherPresenceTime: 90
   minSpawnCooldown: 5
   maxSpawnCooldown: 5
   initialSpawnCooldown: 0

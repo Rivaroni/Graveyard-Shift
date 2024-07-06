@@ -120,6 +120,9 @@ public class WanderBehavior : MonoBehaviour
             StopCoroutine(wanderCoroutine);
             wanderCoroutine = null;
         }
+        agent.isStopped = true; // Stop the agent immediately
+        animator.SetBool("isWalking", false);
+        animator.SetBool("isLookingAround", false);
     }
 
     public void StartWandering(Vector3 centerPoint, float searchDuration)

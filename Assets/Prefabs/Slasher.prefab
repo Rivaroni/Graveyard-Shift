@@ -910,13 +910,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 459547b165c714918a8dc23fc66881b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isInvestigating: 0
   initialSoundResponseCooldown: 5
   cooldownIncreaseFactor: 6
   minInvestigationDuration: 10
   maxInvestigationDuration: 15
   wanderRadius: 7
-  waitTimeBetweenPoints: 5
+  minLookAroundDuration: 3
+  maxLookAroundDuration: 5
   lookTowardsSoundCooldown: 10
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485

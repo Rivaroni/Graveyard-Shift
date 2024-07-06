@@ -53,46 +53,51 @@ public class DoorInteractionAI : MonoBehaviour
         {
             if (hit.collider.TryGetComponent(out DoorController doorController))
             {
-                // Check if the door is in the path to the destination
-                if (IsDoorInPath(doorController))
+                // Check if the door is in the path to the destination and not a short wander point
+                if (IsDoorInPath(doorController) && Vector3.Distance(agent.destination, transform.position) > doorCheckRange)
                 {
                     // Check if the door interaction cooldown has passed
                     if (!doorInteractionTimes.ContainsKey(doorController))
                     {
                         doorInteractionTimes[doorController] = Time.time;
-                        // Debug.Log($"Interacting with door {doorController.name}.");
                         StartCoroutine(WaitAndInteractWithDoor(doorController));
                     }
-                    else
-                    {
-                        //  Debug.Log($"Cooldown active for door {doorController.name}, skipping interaction.");
-                    }
-                }
-                else
-                {
-                    // Debug.Log($"Door {doorController.name} is not in path, skipping interaction.");
                 }
             }
         }
     }
+
 
     private bool IsDoorInPath(DoorController doorController)
     {
         NavMeshPath path = new NavMeshPath();
         agent.CalculatePath(agent.destination, path);
 
-        foreach (Vector3 corner in path.corners)
+        // Loop through the path corners to check if the door is in the direct path
+        for (int i = 0; i < path.corners.Length - 1; i++)
         {
-            if (Vector3.Distance(corner, doorController.transform.position) < agent.radius)
+            Vector3 start = path.corners[i];
+            Vector3 end = path.corners[i + 1];
+
+            // Check if the door is near this path segment
+            float distanceToPath = Vector3.Distance(doorController.transform.position, NearestPointOnLineSegment(start, end, doorController.transform.position));
+            if (distanceToPath < agent.radius)
             {
-               // Debug.Log($"Door {doorController.name} is in path.");
                 return true;
             }
         }
 
-       // Debug.Log($"Door {doorController.name} is not in path.");
         return false;
     }
+
+    private Vector3 NearestPointOnLineSegment(Vector3 start, Vector3 end, Vector3 point)
+    {
+        Vector3 line = end - start;
+        float lineLengthSquared = line.sqrMagnitude;
+        float t = Mathf.Clamp01(Vector3.Dot(point - start, line) / lineLengthSquared);
+        return start + t * line;
+    }
+
 
     private IEnumerator WaitAndInteractWithDoor(DoorController doorController)
     {
