@@ -7,11 +7,11 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Sources")]
     [SerializeField] public AudioSource sfxSource;
-    [SerializeField] private AudioSource musicSource;
+    [SerializeField] public AudioSource musicSource;
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip[] sfxClips;
-    [SerializeField] private AudioClip[] musicClips;
+    [SerializeField] public AudioClip[] musicClips;
 
     private void Awake()
     {

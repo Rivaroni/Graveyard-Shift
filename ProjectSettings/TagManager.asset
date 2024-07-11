@@ -19,6 +19,8 @@ TagManager:
   - Jumpscare
   - PlayerHUD
   - PP
+  - End
+  - Done
   layers:
   - Default
   - TransparentFX
