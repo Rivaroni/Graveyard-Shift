@@ -27,19 +27,17 @@ public class BubbleFloat : MonoBehaviour
         for (int i = 0; i < 4; i++)
         {
             float duration = Random.Range(floatDurationMin, floatDurationMax);
-            floatSequence.Append(transform.DOLocalMove(originalLocalPosition + RandomCirclePosition(), duration).SetEase(Ease.InOutSine));
+            Vector3 randomPosition = originalLocalPosition + RandomCirclePosition();
+            floatSequence.Append(transform.DOLocalMove(randomPosition, duration).SetEase(Ease.InOutSine));
         }
 
-        // Ease back to the original position before starting the next loop
-        floatSequence.Append(transform.DOLocalMove(originalLocalPosition, Random.Range(floatDurationMin, floatDurationMax)).SetEase(Ease.InOutSine));
-
         // Loop the sequence indefinitely
-        floatSequence.SetLoops(-1, LoopType.Restart);
+        floatSequence.SetLoops(-1, LoopType.Yoyo);
     }
 
     Vector3 RandomCirclePosition()
     {
         float angle = Random.Range(0f, Mathf.PI * 2);
-        return new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * Random.Range(0f, floatRadius);
+        return new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * floatRadius;
     }
 }
