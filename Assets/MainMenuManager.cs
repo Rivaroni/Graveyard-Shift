@@ -5,6 +5,17 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
+    private GameObject delayedGameObject;
+    public GameObject optionsGameObject;
+    public GameObject controlsGameObject;
+    private float delayTime = 0.2f;
+
+    private void Start()
+    {
+        optionsGameObject.SetActive(false);
+        controlsGameObject.SetActive(false);
+    }
+
     public void PlayGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
@@ -12,7 +23,48 @@ public class MainMenuManager : MonoBehaviour
 
     public void QuitGame()
     {
+        StartCoroutine(QuitGameAfterDelay());
+    }
+
+    private IEnumerator QuitGameAfterDelay()
+    {
+        yield return new WaitForSeconds(0.5f);
         Debug.Log("QUIT!");
         Application.Quit();
+    }
+
+    public void PlayBubblePop()
+    {
+        AudioManager.Instance.PlaySFXPitch("sfx_bubblepop", 0.2f);
+    }
+
+    public void EnableOptionsGameObjectAfterDelay()
+    {
+        delayedGameObject = optionsGameObject;
+        StartCoroutine(EnableAfterDelayCoroutine());
+    }
+
+    public void DisableOptionsGameObjectAfterDelay()
+    {
+        delayedGameObject = optionsGameObject;
+        StartCoroutine(DisableAfterDelayCoroutine());
+    }
+
+    public void EnableControlsGameObjectAfterDelay()
+    {
+        delayedGameObject = controlsGameObject;
+        StartCoroutine(EnableAfterDelayCoroutine());
+    }
+
+    private IEnumerator EnableAfterDelayCoroutine()
+    {
+        yield return new WaitForSeconds(delayTime);
+        delayedGameObject.SetActive(true);
+    }
+
+    private IEnumerator DisableAfterDelayCoroutine()
+    {
+        yield return new WaitForSeconds(0.9f);
+        delayedGameObject.SetActive(false);
     }
 }
