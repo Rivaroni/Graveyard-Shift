@@ -35,7 +35,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void PlayBubblePop()
     {
-        AudioManager.Instance.PlaySFXPitch("sfx_bubblepop", 0.2f);
+        AudioManager.Instance.PlaySFXPitch("sfx_bubblepop", 0.05f);
     }
 
     public void EnableOptionsGameObjectAfterDelay()

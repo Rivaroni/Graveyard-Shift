@@ -13103,6 +13103,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 666971492}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: StopMusic
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 579057805}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: PlayGame
@@ -14189,6 +14201,7 @@ GameObject:
   m_Component:
   - component: {fileID: 380728386}
   - component: {fileID: 380728387}
+  - component: {fileID: 380728388}
   m_Layer: 5
   m_Name: ControlsMenu
   m_TagString: Untagged
@@ -14238,6 +14251,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &380728388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 380728385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f67d8c4862a1c4e94b7c27dfe9da219b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &384427879
 GameObject:
   m_ObjectHideFlags: 0
@@ -27784,7 +27809,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -291, y: -24.1}
+  m_AnchoredPosition: {x: -291, y: -31}
   m_SizeDelta: {x: 32.7687, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &669191431
@@ -46243,6 +46268,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1170931119}
   - component: {fileID: 1170931120}
+  - component: {fileID: 1170931121}
   m_Layer: 5
   m_Name: OptionsMenu
   m_TagString: Untagged
@@ -46292,6 +46318,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1170931121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1170931118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f67d8c4862a1c4e94b7c27dfe9da219b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1171275686
 GameObject:
   m_ObjectHideFlags: 0
@@ -50362,7 +50400,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -154.2, y: -0.9}
+  m_AnchoredPosition: {x: -147, y: -0.9}
   m_SizeDelta: {x: 31.6732, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1300571606
