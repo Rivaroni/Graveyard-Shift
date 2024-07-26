@@ -17,12 +17,12 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
     // When the mouse pointer enters the button area
     public void OnPointerEnter(PointerEventData eventData)
     {
-        transform.DOScale(normalScale * scaleFactor, duration).SetEase(Ease.OutQuad); // Smoothly enlarge the button
+        transform.DOScale(normalScale * scaleFactor, duration).SetEase(Ease.OutQuad).SetUpdate(true); // Smoothly enlarge the button using real-time
     }
 
     // When the mouse pointer exits the button area
     public void OnPointerExit(PointerEventData eventData)
     {
-        transform.DOScale(normalScale, duration).SetEase(Ease.OutQuad); // Smoothly reset to the original scale
+        transform.DOScale(normalScale, duration).SetEase(Ease.OutQuad).SetUpdate(true); // Smoothly reset to the original scale using real-time
     }
 }
