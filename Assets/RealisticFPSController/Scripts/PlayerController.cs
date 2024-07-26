@@ -103,6 +103,17 @@ namespace EvolveGames
             installGravity = gravity;
             WalkingValue = walkingSpeed;
             lastPosition = transform.position;
+
+            if (SettingsManager.Instance != null)
+            {
+                lookSensitivityX = SettingsManager.Instance.GetMouseSensitivityX();
+                lookSensitivityY = SettingsManager.Instance.GetMouseSensitivityY();
+            }
+            else
+            {
+                lookSensitivityX = 1.0f;
+                lookSensitivityY = 1.0f;
+            }    
         }
 
         void Update()
