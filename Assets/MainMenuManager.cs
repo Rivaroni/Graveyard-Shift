@@ -56,6 +56,12 @@ public class MainMenuManager : MonoBehaviour
         StartCoroutine(EnableAfterDelayCoroutine());
     }
 
+    public void DisableControlsGameObjectAfterDelay()
+    {
+        delayedGameObject = controlsGameObject;
+        StartCoroutine(DisableAfterDelayCoroutine());
+    }
+
     private IEnumerator EnableAfterDelayCoroutine()
     {
         yield return new WaitForSeconds(delayTime);
