@@ -56,6 +56,8 @@ namespace EvolveGames
         [HideInInspector] public bool Moving;
         [HideInInspector] public float vertical;
         [HideInInspector] public float horizontal;
+        public float lookSensitivityX;
+        public float lookSensitivityY;
         [HideInInspector] public float Lookvertical;
         [HideInInspector] public float Lookhorizontal;
         float RunningValue;
@@ -150,8 +152,9 @@ namespace EvolveGames
 
             if (Cursor.lockState == CursorLockMode.Locked && canMove)
             {
-                Lookvertical = -Input.GetAxis("Mouse Y");
-                Lookhorizontal = Input.GetAxis("Mouse X");
+                // Apply sensitivity to camera movement
+                Lookvertical = -Input.GetAxis("Mouse Y") * lookSensitivityY;
+                Lookhorizontal = Input.GetAxis("Mouse X") * lookSensitivityX;
 
                 rotationX += Lookvertical * lookSpeed;
                 rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit);
