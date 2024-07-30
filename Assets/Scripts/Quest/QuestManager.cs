@@ -5,7 +5,7 @@ public class QuestManager : MonoBehaviour
 {
     public List<Quest> quests = new List<Quest>();
     public QuestUIManager questUIManager; // Reference to the QuestUIManager
-    private float audioVolume = 0.3f;
+    private float audioVolume = 0.5f;
 
     private void Start()
     {
@@ -57,7 +57,7 @@ public class QuestManager : MonoBehaviour
             else if (!quest.IsCompleted)
             {
                 float pitch = CalculatePitch(quest.CurrentCount, quest.TargetCount);
-                AudioManager.Instance.PlaySFXPitch("sfx_incgoal", 0.1f, pitch);
+                AudioManager.Instance.PlaySFXPitch("sfx_incgoal", 0.4f, pitch);
             }
 
             UpdateQuestList();
@@ -70,7 +70,7 @@ public class QuestManager : MonoBehaviour
         if (quest != null)
         {
             quest.DecrementCount();
-            AudioManager.Instance.PlaySFX("sfx_decgoal", 0.05f);
+            AudioManager.Instance.PlaySFX("sfx_decgoal", 0.2f);
             UpdateQuestList();
         }
     }

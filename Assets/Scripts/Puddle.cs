@@ -25,6 +25,7 @@ public class Puddle : MonoBehaviour
     private QuestManager questManager; // Reference to the QuestManager
     public string questDescription = "Mop Quest"; // Description of the quest
     private AudioSource audioSource;
+    float audioVolume = 1f;
 
     void Start()
     {
@@ -70,7 +71,7 @@ public class Puddle : MonoBehaviour
             {
                 if (audioSource != null && !audioSource.isPlaying)
                 {
-                    AudioManager.Instance.PlaySFXFromSource("sfx_mop", audioSource, 0.6f, 1f, true);
+                    AudioManager.Instance.PlaySFXFromSource("sfx_mop", audioSource, audioVolume, 1f, true);
                 }
 
                 currentClicks++;
@@ -179,7 +180,7 @@ public class Puddle : MonoBehaviour
         radialProgressBar.DOValue(1f, 0.3f).SetEase(Ease.OutCubic);
 
 
-        AudioManager.Instance.PlaySFXFromSource("sfx_mopdone", audioSource, 0.1f);
+        AudioManager.Instance.PlaySFXFromSource("sfx_mopdone", audioSource, 0.3f);
         // Animate the slider to disappear
         radialProgressBar.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).OnComplete(() =>
         {

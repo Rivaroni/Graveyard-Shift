@@ -276,7 +276,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_bathclean
   doneAudioClipName: sfx_bathdone
   audioSource: {fileID: 583311217}
-  holdAudioVolume: 0.1
+  holdAudioVolume: 0.4
   doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!1 &6861666
@@ -4326,7 +4326,7 @@ MonoBehaviour:
   doneAudioClipName: sfx_sinkdone
   audioSource: {fileID: 1917144238}
   holdAudioVolume: 0.7
-  doneAudioVolume: 0.1
+  doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &159534370
 GameObject:
@@ -4550,7 +4550,7 @@ MonoBehaviour:
   doneAudioClipName: sfx_sinkdone
   audioSource: {fileID: 836915698}
   holdAudioVolume: 0.7
-  doneAudioVolume: 0.1
+  doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &170982502
 GameObject:
@@ -5075,7 +5075,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_soapclean
   doneAudioClipName: sfx_soapdone
   audioSource: {fileID: 1914694492}
-  holdAudioVolume: 0.05
+  holdAudioVolume: 0.1
   doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!1 &183098497
@@ -7128,7 +7128,7 @@ MonoBehaviour:
   doneAudioClipName: sfx_urinaldone
   audioSource: {fileID: 93077640}
   holdAudioVolume: 0.7
-  doneAudioVolume: 0.2
+  doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &237565458
 GameObject:
@@ -12131,7 +12131,7 @@ MonoBehaviour:
   - Description: Tables
     IsCompleted: 0
     CurrentCount: 0
-    TargetCount: 15
+    TargetCount: 10
   - Description: Mop
     IsCompleted: 0
     CurrentCount: 0
@@ -15315,7 +15315,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 8300000, guid: 71417933cde704ee2811145d5912bdb3, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.15
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -17936,7 +17936,7 @@ MonoBehaviour:
   doneAudioClipName: sfx_sinkdone
   audioSource: {fileID: 1212478899}
   holdAudioVolume: 0.7
-  doneAudioVolume: 0.1
+  doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &595082538
 GameObject:
@@ -18851,7 +18851,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_soapclean
   doneAudioClipName: sfx_soapdone
   audioSource: {fileID: 1435643040}
-  holdAudioVolume: 0.05
+  holdAudioVolume: 0.1
   doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!1 &647279838
@@ -22583,7 +22583,7 @@ MonoBehaviour:
   doneAudioClipName: sfx_urinaldone
   audioSource: {fileID: 574127829}
   holdAudioVolume: 0.7
-  doneAudioVolume: 0.2
+  doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &814034149
 GameObject:
@@ -27947,7 +27947,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_bathclean
   doneAudioClipName: sfx_bathdone
   audioSource: {fileID: 610553210}
-  holdAudioVolume: 0.1
+  holdAudioVolume: 0.4
   doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!65 &987809235
@@ -29380,7 +29380,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 8300000, guid: 6bce40c2ad02b48aca646213a82b5199, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.03
+  m_Volume: 0.15
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -30488,7 +30488,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_towelclean
   doneAudioClipName: sfx_toweldone
   audioSource: {fileID: 0}
-  holdAudioVolume: 0.05
+  holdAudioVolume: 0.25
   doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!4 &1087370333
@@ -31393,7 +31393,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_soapclean
   doneAudioClipName: sfx_soapdone
   audioSource: {fileID: 343498877}
-  holdAudioVolume: 0.05
+  holdAudioVolume: 0.1
   doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!4 &1135565246
@@ -60323,8 +60323,8 @@ MonoBehaviour:
   holdAudioClipName: 
   doneAudioClipName: 
   audioSource: {fileID: 0}
-  holdAudioVolume: 0.4
-  doneAudioVolume: 0.5
+  holdAudioVolume: 1
+  doneAudioVolume: 0.7
   objectToDeactivate: {fileID: 0}
 --- !u!65 &919132148163483133
 BoxCollider:
@@ -60359,7 +60359,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.4
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -60489,7 +60489,7 @@ MonoBehaviour:
   doneAudioClipName: sfx_sinkdone
   audioSource: {fileID: 937367417}
   holdAudioVolume: 0.7
-  doneAudioVolume: 0.1
+  doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!65 &919132148274270872
 BoxCollider:
@@ -60595,7 +60595,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_towelclean
   doneAudioClipName: sfx_toweldone
   audioSource: {fileID: 0}
-  holdAudioVolume: 0.05
+  holdAudioVolume: 0.25
   doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!82 &919132148541593991
@@ -60836,7 +60836,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_soapclean
   doneAudioClipName: sfx_soapdone
   audioSource: {fileID: 1219639661}
-  holdAudioVolume: 0.05
+  holdAudioVolume: 0.1
   doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!1 &919132149229146077
@@ -70476,7 +70476,7 @@ MonoBehaviour:
   delay: 2.5
   lerpRate: 1
   targetLight: {fileID: 303352082}
-  audioVolume: 0.0025
+  audioVolume: 0.02
   minPitch: 0.95
   maxPitch: 1.2
   openLightRange: 23.5
@@ -80235,7 +80235,7 @@ MonoBehaviour:
   doneAudioClipName: sfx_urinaldone
   audioSource: {fileID: 417563472}
   holdAudioVolume: 0.7
-  doneAudioVolume: 0.2
+  doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &6393490551204763816
 GameObject:
@@ -91428,16 +91428,16 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 200
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 50
+  MaxDistance: 200
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0

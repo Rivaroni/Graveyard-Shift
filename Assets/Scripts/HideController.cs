@@ -40,7 +40,7 @@ public class HideController : MonoBehaviour
             if (opening)
             {
                 // Unhide logic
-                AudioManager.Instance.PlaySFX("sfx_pmovehide", 0.05f);
+                AudioManager.Instance.PlaySFX("sfx_pmovehide", 0.1f);
                 Sequence unhideSequence = DOTween.Sequence();
                 unhideSequence.Append(door.transform.DOLocalRotate(new Vector3(originalRotationX, originalRotationY, openRot), rotationDuration))
                               .AppendCallback(() => playerHide.Hide(exitSpot.position)) // Move to exitSpot on unhide
@@ -51,7 +51,7 @@ public class HideController : MonoBehaviour
             else
             {
                 // Hide logic
-                AudioManager.Instance.PlaySFX("sfx_pmovehide", 0.05f);
+                AudioManager.Instance.PlaySFX("sfx_pmovehide", 0.1f);
                 Sequence hideSequence = DOTween.Sequence();
                 hideSequence.Append(door.transform.DOLocalRotate(new Vector3(originalRotationX, originalRotationY, openRot), rotationDuration))
                             .AppendCallback(() => playerHide.Hide(hidePosition.position)) // Move to hidePosition on hide

@@ -17,7 +17,6 @@ public class PauseManager : MonoBehaviour
 
     private float defaultMusicVolume;
     private float defaultSFXVolume;
-    private float currentSFXVolume;
 
     [SerializeField] private Animator animator;
     [SerializeField] private string openAnimationName;
@@ -76,20 +75,21 @@ public class PauseManager : MonoBehaviour
         AudioManager.Instance.PlaySFXPitch("select");
 
         // Retrieve the user's saved preferences for SFX and Music volumes
+        float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", defaultSFXVolume);
         float musicVolume = PlayerPrefs.GetFloat("MusicVolume", defaultMusicVolume);
-        audioMixer.GetFloat(sfxVolumeParameter, out currentSFXVolume); // Get the current SFX volume
 
         // Apply a muffled effect to the music volume
         float muffledVolume = musicVolume - 15f; // You can adjust this value to get the desired muffled effect
 
-        // Set the mixer volumes based on these calculations
-        audioMixer.SetFloat(sfxVolumeParameter, Mathf.Clamp(currentSFXVolume - 10f, -80f, 0f)); // Subtract 10 from the current SFX volume
+        // Now set the mixer volumes based on these calculations
+        audioMixer.SetFloat(sfxVolumeParameter, Mathf.Clamp(sfxVolume - 10f, -80f, 0f)); // Muffle SFX by subtracting 10 from the stored SFX volume
         audioMixer.SetFloat(musicVolumeParameter, Mathf.Max(muffledVolume, -80f)); // Apply muffled effect but ensure it's not below the minimum
 
         // Show the cursor and unlock it
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
     }
+
 
 
     public void Resume()
@@ -105,17 +105,17 @@ public class PauseManager : MonoBehaviour
         AudioManager.Instance.PlaySFXPitch("select");
 
         // Retrieve the user's saved preferences for SFX and Music volumes
+        float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", defaultSFXVolume);
         float musicVolume = PlayerPrefs.GetFloat("MusicVolume", defaultMusicVolume);
 
         // Reset the mixer volumes to the user's saved preferences
-        audioMixer.SetFloat(sfxVolumeParameter, currentSFXVolume); // Restore the original SFX volume
+        audioMixer.SetFloat(sfxVolumeParameter, sfxVolume);
         audioMixer.SetFloat(musicVolumeParameter, musicVolume);
 
         // Hide the cursor and lock it
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
-
 
 
     public void QuitGame()
@@ -173,16 +173,14 @@ public class PauseManager : MonoBehaviour
 
     public void PauseSFX()
     {
-        audioMixer.GetFloat(sfxVolumeParameter, out currentSFXVolume); // Save the current SFX volume
-        audioMixer.SetFloat(sfxVolumeParameter, Mathf.Clamp(currentSFXVolume - 10f, -80f, 0f)); // Subtract 10 from the current SFX volume
+        audioMixer.SetFloat(sfxVolumeParameter, -80f); // This effectively mutes the SFX
     }
-
 
     public void ResumeSFX()
     {
-        audioMixer.SetFloat(sfxVolumeParameter, currentSFXVolume); // Restore the original SFX volume
+        float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", defaultSFXVolume);
+        audioMixer.SetFloat(sfxVolumeParameter, sfxVolume);
     }
-
 
 
 }

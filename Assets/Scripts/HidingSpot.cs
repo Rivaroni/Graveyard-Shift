@@ -33,7 +33,7 @@ public class HidingSpot : MonoBehaviour
                 playerHide.Hide(originalPosition);
             }
             isHidden = false;
-            AudioManager.Instance.PlaySFX("sfx_pmovehide", 0.05f);
+            AudioManager.Instance.PlaySFX("sfx_pmovehide", 0.1f);
         }
         else
         {
@@ -42,7 +42,7 @@ public class HidingSpot : MonoBehaviour
             playerHide.Hide(hidePosition.position);
             isHidden = true;
 
-            AudioManager.Instance.PlaySFX("sfx_pmovehide", 0.05f);
+            AudioManager.Instance.PlaySFX("sfx_pmovehide", 0.1f);
         }
     }
 

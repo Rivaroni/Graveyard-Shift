@@ -158,7 +158,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: tray
-  audioVolume: 0.2
+  audioVolume: 0.6
 --- !u!114 &2472328235805096647
 MonoBehaviour:
   m_ObjectHideFlags: 0

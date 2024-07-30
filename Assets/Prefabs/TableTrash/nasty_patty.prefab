@@ -735,7 +735,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: nasty
-  audioVolume: 0.05
+  audioVolume: 0.3
 --- !u!54 &8644650339373951455
 Rigidbody:
   m_ObjectHideFlags: 0

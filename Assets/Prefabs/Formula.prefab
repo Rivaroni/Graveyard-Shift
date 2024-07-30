@@ -194,7 +194,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: formula
-  audioVolume: 0.2
+  audioVolume: 0.4
 --- !u!114 &-8481134152762837052
 MonoBehaviour:
   m_ObjectHideFlags: 0

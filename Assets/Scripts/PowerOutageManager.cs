@@ -72,7 +72,7 @@ public class PowerOutageEventManager : MonoBehaviour
 
         if (generatorAudioSource != null)
         {
-            AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.1f, loop: true);
+            AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.8f, loop: true);
         }
 
         // Store the original emissive intensities
@@ -163,7 +163,7 @@ public class PowerOutageEventManager : MonoBehaviour
 
         if (generatorAudioSource != null)
         {
-            AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.1f, loop: true);
+            AudioManager.Instance.PlaySFXFromSource("sfx_generatoron", generatorAudioSource, 0.8f, loop: true);
         }
 
         // Activate lightswitch collider for interaction

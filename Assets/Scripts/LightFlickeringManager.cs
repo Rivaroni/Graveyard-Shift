@@ -63,7 +63,7 @@ public class LightFlickeringManager : MonoBehaviour
         Debug.Log("Starting dimming phase");
 
         // Play the dimming buzz sound
-        AudioManager.Instance.PlaySFXFromSource("sfx_dimmingbuzz", dimmingAudioSource,0.5f, loop: true);
+        AudioManager.Instance.PlaySFXFromSource("sfx_dimmingbuzz", dimmingAudioSource,1f, loop: true);
 
         float dimmingTimer = Random.Range(minDimmingTime, maxDimmingTime);
         bool isDimmingUp = false; // start with dimming down
