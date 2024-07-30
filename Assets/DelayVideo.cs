@@ -27,7 +27,7 @@ public class DelayVideo : MonoBehaviour
         Vector3 currentLocalPosition = gameObject.transform.localPosition;
 
         // Move the GameObject only on the local Z axis
-        gameObject.transform.localPosition = new Vector3(currentLocalPosition.x, currentLocalPosition.y, 0.2f);
+        gameObject.transform.localPosition = new Vector3(currentLocalPosition.x, currentLocalPosition.y, 0.4f);
 
         if (videoPlayer != null)
         {
