@@ -792,12 +792,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39c99ad7478054b19aabc1102d314b83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSearchDuration: 2
-  maxSearchDuration: 5
+  minSearchDuration: 5
+  maxSearchDuration: 8
   chaseRange: 3
   patrolSpeed: 1.5
   coneAngle: 70
-  coneRange: 8
+  coneRange: 9
   conePosition: {x: 0, y: 2, z: 0}
   coneRotation: {x: 0, y: 0, z: 0}
   agent: {fileID: 0}
@@ -910,14 +910,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 459547b165c714918a8dc23fc66881b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialSoundResponseCooldown: 5
+  initialSoundResponseCooldown: 8
   cooldownIncreaseFactor: 6
-  minInvestigationDuration: 15
-  maxInvestigationDuration: 25
+  minInvestigationDuration: 30
+  maxInvestigationDuration: 45
   wanderRadius: 7
-  minLookAroundDuration: 3
-  maxLookAroundDuration: 5
-  lookTowardsSoundCooldown: 10
+  minLookAroundDuration: 6
+  maxLookAroundDuration: 9
+  lookTowardsSoundCooldown: 12
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485
 MonoBehaviour:
@@ -931,11 +931,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2e4706b3d2114e0fbb22bbe87d60e74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minWanderDuration: 3
-  maxWanderDuration: 5
-  minTimeBetweenWanderPoints: 0.5
-  maxTimeBetweenWanderPoints: 1.5
-  edgeOffset: 5
+  minWanderDuration: 6
+  maxWanderDuration: 9
+  minTimeBetweenWanderPoints: 3
+  maxTimeBetweenWanderPoints: 5
+  edgeOffset: 10
 --- !u!114 &6720253908191291144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -950,7 +950,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chaseSpeed: 6.7
   loseSightRange: 13
-  hideCheckRadius: 2.5
+  hideCheckRadius: 2
 --- !u!82 &-816091586470359259
 AudioSource:
   m_ObjectHideFlags: 0

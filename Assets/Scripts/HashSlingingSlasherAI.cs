@@ -35,6 +35,8 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private bool hasPlayedChaseAudio = false;
     private bool hasPlayedGotAwayAudio = false;
 
+    private float offset = 10f;
+
     public bool IsChasing
     {
         get { return CurrentState == AIState.Chasing; }
@@ -107,10 +109,15 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
         CurrentState = newState;
         Debug.Log($"NEW STATE: {newState}");
+
+        agent.Warp(FindValidNavMeshPosition(transform.position, offset));
     }
+
 
     private void EnterState(AIState newState)
     {
+        StopAllCoroutines();
+
         switch (newState)
         {
             case AIState.Idle:
@@ -131,21 +138,11 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 }
                 break;
             case AIState.Investigating:
-                if (currentRoutine != null)
-                {
-                    StopCoroutine(currentRoutine);
-                    currentRoutine = null;
-                }
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isRunning", false);
                 break;
             case AIState.Event:
                 // Handle event-specific initialization
-                if (currentRoutine != null)
-                {
-                    StopCoroutine(currentRoutine);
-                    currentRoutine = null;
-                }
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isRunning", false);
                 break;
@@ -168,11 +165,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 break;
             case AIState.Searching:
             case AIState.Event:
-                if (currentRoutine != null)
-                {
-                    StopCoroutine(currentRoutine);
-                    currentRoutine = null;
-                }
                 break;
         }
 
@@ -186,26 +178,14 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private void StartSearch()
     {
-        if (currentRoutine != null)
-        {
-            StopCoroutine(currentRoutine);
-        }
         currentRoutine = StartCoroutine(SearchRoutine());
     }
 
     private IEnumerator SearchRoutine()
     {
         // Warp the slasher to the closest NavMesh point before starting the search routine
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
-        {
-            agent.Warp(hit.position);
-            Debug.Log("SearchRoutine: Warped agent to valid NavMesh position.");
-        }
-        else
-        {
-            Debug.LogError("SearchRoutine: No NavMesh point found near the AI to warp.");
-        }
+        agent.Warp(FindValidNavMeshPosition(transform.position, offset));
+        Debug.Log("SearchRoutine: Warped agent to valid NavMesh position.");
 
         while (true)
         {
@@ -256,7 +236,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
-
     public bool IsPlayerInCone()
     {
         if (playerHide.IsHidden)
@@ -282,7 +261,6 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
         return false;
     }
-
 
     public bool IsPlayerInChaseRange()
     {
@@ -350,19 +328,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
         StopAllCoroutines();
         Debug.Log("Resetting behavior.");
 
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
-        {
-            agent.Warp(hit.position);
-            Debug.Log("ResetBehavior: Warped agent to valid NavMesh position.");
-        }
-        else
-        {
-            Debug.LogError("No NavMesh point found near the AI to warp.");
-        }
+        agent.Warp(FindValidNavMeshPosition(transform.position, offset));
+        Debug.Log("ResetBehavior: Warped agent to valid NavMesh position.");
 
         TransitionToState(AIState.Searching);
     }
+
 
     void OnDrawGizmos()
     {
@@ -389,4 +360,23 @@ public class HashSlingingSlasherAI : MonoBehaviour
         Vector3 endPointLeft = coneOrigin + leftBoundary * coneRange;
         Gizmos.DrawLine(endPointRight, endPointLeft);
     }
+
+    private Vector3 FindValidNavMeshPosition(Vector3 position, float offset)
+    {
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(position, out hit, 1.0f, NavMesh.AllAreas))
+        {
+            RaycastHit wallHit;
+            if (Physics.Raycast(hit.position, -hit.normal, out wallHit, offset, LayerMask.GetMask("Wall")))
+            {
+                return hit.position + hit.normal * offset;
+            }
+            else
+            {
+                return hit.position;
+            }
+        }
+        return position;
+    }
+
 }

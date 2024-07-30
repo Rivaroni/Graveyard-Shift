@@ -34,10 +34,10 @@ public class WanderBehavior : MonoBehaviour
 
         while (Time.time < wanderEndTime && agent.isOnNavMesh)
         {
-            if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+            if (slasherAI.CurrentState != HashSlingingSlasherAI.AIState.Searching)
             {
-                Debug.Log("Stopping wander due to investigation starting.");
-                yield break; // Check if investigating
+                Debug.Log("Stopping wander due to state change.");
+                yield break; // Check if still searching
             }
 
             Vector3 wanderTarget = GetRandomPointAround(centerPoint, slasherAI.coneRange, lastWanderPoint);
@@ -55,42 +55,51 @@ public class WanderBehavior : MonoBehaviour
             float wanderDuration = Random.Range(minWanderDuration, maxWanderDuration);
             float waitTimeBetweenPoints = Random.Range(minTimeBetweenWanderPoints, maxTimeBetweenWanderPoints);
 
-            while (agent.isOnNavMesh && (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f)))
+            while (agent.isOnNavMesh && (agent.pathPending || agent.remainingDistance > 0.5f))
             {
-                if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+                if (slasherAI.CurrentState != HashSlingingSlasherAI.AIState.Searching)
                 {
-                    Debug.Log("Stopping wander due to investigation starting.");
-                    yield break; // Check if investigating
+                    Debug.Log("Stopping wander due to state change.");
+                    yield break; // Check if still searching
                 }
                 yield return null;
             }
 
+            // Ensure the agent has completely stopped before switching to the "looking around" animation
             agent.isStopped = true;
+            agent.velocity = Vector3.zero;
             animator.SetBool("isWalking", false);
+
+            // Wait for a frame to ensure the agent is fully stopped
+            yield return new WaitForEndOfFrame();
+
             animator.SetBool("isLookingAround", true);
-            if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+            if (slasherAI.CurrentState != HashSlingingSlasherAI.AIState.Searching)
             {
-                Debug.Log("Stopping wander due to investigation starting.");
-                yield break; // Check if investigating
+                Debug.Log("Stopping wander due to state change.");
+                yield break; // Check if still searching
             }
             Debug.Log($"Reached wander point. Looking around for {wanderDuration} seconds.");
             yield return new WaitForSeconds(wanderDuration);
 
             animator.SetBool("isLookingAround", false);
             agent.isStopped = false;
-            if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+            if (slasherAI.CurrentState != HashSlingingSlasherAI.AIState.Searching)
             {
-                Debug.Log("Stopping wander due to investigation starting.");
-                yield break; // Check if investigating
+                Debug.Log("Stopping wander due to state change.");
+                yield break; // Check if still searching
             }
             Debug.Log($"Waiting {waitTimeBetweenPoints} seconds before moving to next point.");
             yield return new WaitForSeconds(waitTimeBetweenPoints);
         }
+
         if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
             yield break;
+
         slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Idle); // Transition back to Idle or appropriate state
         Debug.Log("Completed wander behavior.");
     }
+
 
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {
@@ -135,6 +144,7 @@ public class WanderBehavior : MonoBehaviour
         animator.SetBool("isWalking", false);
         animator.SetBool("isLookingAround", false);
     }
+
 
     public void StartWandering(Vector3 centerPoint, float searchDuration)
     {

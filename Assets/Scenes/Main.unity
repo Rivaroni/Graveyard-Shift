@@ -22633,9 +22633,9 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 45
   maxSlasherPresenceTime: 75
-  minSpawnCooldown: 0
-  maxSpawnCooldown: 0
-  initialSpawnCooldown: 1e+13
+  minSpawnCooldown: 5
+  maxSpawnCooldown: 5
+  initialSpawnCooldown: 0
   finalSpawnCooldown: 10
   initialPresenceTime: 30
   finalPresenceTime: 75
