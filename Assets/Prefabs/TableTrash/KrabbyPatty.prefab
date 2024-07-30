@@ -780,6 +780,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: burger
+  audioVolume: 0.2
 --- !u!114 &5422652837877651924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -792,7 +793,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed798e9cf377646ea8e25b6565504e65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dropSoundRadius: 20
   dropAlertLevel: 1.5
 --- !u!82 &-3301594282638438654
 AudioSource:
@@ -803,7 +803,7 @@ AudioSource:
   m_GameObject: {fileID: 4631431795328885822}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
