@@ -958,21 +958,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initialDelay: 0
-  minCooldown: 15
-  maxCooldown: 30
+  minCooldown: 5
+  maxCooldown: 15
   audioClipVolumePairs:
   - clip: {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
-    volume: 0.4
+    volume: 0.7
   - clip: {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
-    volume: 0.5
+    volume: 0.7
   - clip: {fileID: 8300000, guid: df204f887d7f248d291e1a12affbe16c, type: 3}
-    volume: 0.01
+    volume: 0.2
   - clip: {fileID: 8300000, guid: 89d2227e3d1034aedb5bb9fbc11fc178, type: 3}
-    volume: 0.5
+    volume: 0.7
   - clip: {fileID: 8300000, guid: 643e0654bb0134f5cb38466035309db1, type: 3}
-    volume: 0.5
+    volume: 0.7
   - clip: {fileID: 8300000, guid: 874efd1d64bc14884a351432cf6f920b, type: 3}
-    volume: 0.5
+    volume: 0.7
 --- !u!1 &37317820
 GameObject:
   m_ObjectHideFlags: 0
@@ -85085,7 +85085,7 @@ VideoPlayer:
   m_TargetAudioSources:
   - {fileID: 0}
   m_DirectAudioVolumes:
-  - 0.5
+  - 0.3
   m_Url: 
   m_EnabledAudioTracks: 01
   m_DirectAudioMutes: 01
@@ -100859,7 +100859,7 @@ MonoBehaviour:
   delay: 2.5
   lerpRate: 1
   targetLight: {fileID: 303352082}
-  audioVolume: 0.0025
+  audioVolume: 0.15
   minPitch: 0.95
   maxPitch: 1.2
   openLightRange: 23.5
@@ -100873,7 +100873,7 @@ AudioSource:
   m_GameObject: {fileID: 1039902040424572215}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
+  OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -100887,7 +100887,7 @@ AudioSource:
   MinDistance: 1
   MaxDistance: 20.5
   Pan2D: 0
-  rolloffMode: 1
+  rolloffMode: 0
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0

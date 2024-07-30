@@ -9,11 +9,13 @@ public class BubbleLoad : MonoBehaviour
 
     public void PlayBubbleVideo()
     {
-        bubbleVideo.PlayBubbleVideo();
+        if(bubbleVideo != null)
+            bubbleVideo.PlayBubbleVideo();
     }
 
     public void PlayGame()
     {
-        menuManager.PlayGame();
+        if(menuManager != null)
+            menuManager.PlayGame();
     }
 }
