@@ -8,7 +8,7 @@ public class DoorInteractionAI : MonoBehaviour
     public float doorInteractionCooldown = 2f; // Cooldown duration for door interactions
     public float doorCloseDelay = 2f; // Time to wait before closing the door
     public float doorOpenWait = 0.5f; // Time to wait before opening the door
-    public float raycastDistance = 1f; // Distance for the raycast to detect doors
+    public float raycastDistance = 1.5f; // Distance for the raycast to detect doors
 
     private NavMeshAgent agent;
     private Dictionary<DoorController, float> doorInteractionTimes; // Track interaction times for each door
@@ -24,7 +24,7 @@ public class DoorInteractionAI : MonoBehaviour
         slasherAI = GetComponent<HashSlingingSlasherAI>();
         doorInteractionTimes = new Dictionary<DoorController, float>();
 
-        Debug.Log("DoorInteractionAI initialized.");
+      //  Debug.Log("DoorInteractionAI initialized.");
 
         // Verify Collider and Rigidbody setup
         if (GetComponent<Collider>() == null)
@@ -53,7 +53,7 @@ public class DoorInteractionAI : MonoBehaviour
             if (Time.time - doorInteractionTimes[door] > doorInteractionCooldown)
             {
                 doorInteractionTimes.Remove(door);
-                Debug.Log($"Door interaction cooldown expired for {door.name}.");
+//                Debug.Log($"Door interaction cooldown expired for {door.name}.");
             }
         }
     }
@@ -63,21 +63,21 @@ public class DoorInteractionAI : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(transform.position + Vector3.up * 0.5f, transform.forward, out hit, raycastDistance))
         {
-            Debug.Log($"Raycast hit detected with {hit.collider.name}.");
+         //   Debug.Log($"Raycast hit detected with {hit.collider.name}.");
 
             if (hit.collider.CompareTag("Door") && hit.collider.TryGetComponent(out DoorController doorController))
             {
-                Debug.Log($"Raycast detected door: {doorController.name}.");
+              //  Debug.Log($"Raycast detected door: {doorController.name}.");
 
                 if (!doorInteractionTimes.ContainsKey(doorController))
                 {
-                    Debug.Log($"Starting door interaction with {doorController.name}.");
+                  //  Debug.Log($"Starting door interaction with {doorController.name}.");
                     doorInteractionTimes[doorController] = Time.time;
                     StartCoroutine(WaitAndInteractWithDoor(doorController));
                 }
                 else
                 {
-                    Debug.Log($"Interaction with door {doorController.name} is on cooldown.");
+                   // Debug.Log($"Interaction with door {doorController.name} is on cooldown.");
                 }
             }
         }
@@ -85,7 +85,7 @@ public class DoorInteractionAI : MonoBehaviour
 
     private IEnumerator WaitAndInteractWithDoor(DoorController doorController)
     {
-        Debug.Log($"Started interacting with door {doorController.name}.");
+       // Debug.Log($"Started interacting with door {doorController.name}.");
 
         // Stop the agent and wait before interacting with the door
         agent.isStopped = true;
@@ -97,7 +97,7 @@ public class DoorInteractionAI : MonoBehaviour
 
         // Interact with the door
         doorController.AIInteract(transform.position, transform.forward);
-        Debug.Log($"Interacted with door {doorController.name}.");
+//        Debug.Log($"Interacted with door {doorController.name}.");
 
         // Set the flag to indicate a door was opened
         WasDoorOpened = true;
@@ -118,12 +118,12 @@ public class DoorInteractionAI : MonoBehaviour
     {
         yield return new WaitForSeconds(doorCloseDelay);
         doorController.Interact(); // Close the door
-        Debug.Log($"Auto-closed door {doorController.name}.");
+       // Debug.Log($"Auto-closed door {doorController.name}.");
     }
 
     public void ResetDoorOpenedFlag()
     {
         WasDoorOpened = false;
-        Debug.Log("Door opened flag reset.");
+       // Debug.Log("Door opened flag reset.");
     }
 }

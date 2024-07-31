@@ -8,7 +8,8 @@ public class WanderBehavior : MonoBehaviour
     public float maxWanderDuration = 3.0f;
     public float minTimeBetweenWanderPoints = 0.5f;
     public float maxTimeBetweenWanderPoints = 1.5f;
-    private float edgeOffset = 15.0f;
+    public float edgeOffset = 15.0f;
+    public float minDistanceFromEdge = 5.0f; // Minimum distance from the edges of the NavMesh
 
     private NavMeshAgent agent;
     private Animator animator;
@@ -119,7 +120,7 @@ public class WanderBehavior : MonoBehaviour
             if (NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas))
             {
                 // Ensure the point is within the bounds with the edge offset
-                if (IsPointWithinNavMeshBounds(hit.position))
+                if (IsPointWithinNavMeshBounds(hit.position) && IsPointFarFromEdges(hit.position))
                 {
                     return hit.position;
                 }
@@ -136,10 +137,20 @@ public class WanderBehavior : MonoBehaviour
         return hit.position == point;
     }
 
+    private bool IsPointFarFromEdges(Vector3 point)
+    {
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(point, out hit, minDistanceFromEdge, NavMesh.AllAreas))
+        {
+            return hit.position == point;
+        }
+        return false;
+    }
+
     public void SetCurrentWanderArea(WanderArea wanderArea)
     {
         currentWanderArea = wanderArea;
-        Debug.Log($"Current wander area set to {wanderArea}");
+//        Debug.Log($"Current wander area set to {wanderArea}");
     }
 
     public void StopWandering()
