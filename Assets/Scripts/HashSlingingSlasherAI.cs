@@ -19,7 +19,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public Vector3 coneRotation;
 
     public NavMeshAgent agent;
-    private Transform player;
+    public Transform player;
     private WanderArea currentWanderArea;
     public DoorInteractionAI doorInteraction { get; private set; }
     private WanderAreaManager wanderAreaManager;
