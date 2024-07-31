@@ -198,6 +198,12 @@ public class AudioManager : MonoBehaviour
         sfxSource.volume = volume;
     }
 
+    public bool IsSFXPlaying(string name)
+    {
+        AudioClip clip = GetSFXClipByName(name);
+        return clip != null && sfxSource.isPlaying && sfxSource.clip == clip;
+    }
+
     // Call this function with the scene name to change the music
     public void PlayMusicForScene(string sceneName)
     {

@@ -65,13 +65,18 @@ public class SoundDetectionAI : MonoBehaviour
 
     void Update()
     {
+        // Check if the player is in the cone or chase range
+        if (slasherAI.IsPlayerInCone() || slasherAI.IsPlayerInChaseRange())
+        {
+            slasherAI.IsChasing = true;
+            agent.SetDestination(slasherAI.player.position);
+        }
+
         if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating && investigationStarted)
         {
             float timeLeft = investigationEndTime - Time.time;
-        //    Debug.Log($"Investigation time left: {timeLeft} seconds."); // Debug log for countdown
             if (timeLeft <= 0)
             {
-                Debug.Log("Investigation time is up, stopping investigation.");
                 StopInvestigation();
             }
         }
@@ -79,7 +84,6 @@ public class SoundDetectionAI : MonoBehaviour
         if (isCooldownActive)
         {
             float cooldownTimeLeft = cooldownEndTime - Time.time;
-
             if (cooldownTimeLeft <= 0)
             {
                 isCooldownActive = false;
@@ -90,7 +94,6 @@ public class SoundDetectionAI : MonoBehaviour
         if (isLookTowardsSoundCooldownActive && slasherAI.CurrentState != HashSlingingSlasherAI.AIState.Investigating)
         {
             float lookCooldownTimeLeft = lookTowardsSoundCooldownEndTime - Time.time;
-
             if (lookCooldownTimeLeft <= 0)
             {
                 isLookTowardsSoundCooldownActive = false;
@@ -103,7 +106,10 @@ public class SoundDetectionAI : MonoBehaviour
         if (agent.velocity != Vector3.zero)
         {
             animator.SetBool("isLookingAround", false);
-            animator.SetBool("isWalking", true);
+            if(!slasherAI.IsChasing)
+                animator.SetBool("isWalking", true);
+            else
+                animator.SetBool("isWalking", false);
         }
         else if (agent.velocity == Vector3.zero && slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
         {
@@ -111,6 +117,7 @@ public class SoundDetectionAI : MonoBehaviour
             animator.SetBool("isLookingAround", true);
         }
     }
+
 
 
     public void OnSoundHeard(Vector3 soundPosition, float radius, float alertLevel)
@@ -282,7 +289,6 @@ public class SoundDetectionAI : MonoBehaviour
             Debug.LogError("Could not find a valid position on the NavMesh close to the sound position.");
         }
     }
-
 
 
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)

@@ -798,7 +798,7 @@ MonoBehaviour:
   chaseRange: 3
   patrolSpeed: 1.5
   coneAngle: 70
-  coneRange: 9
+  coneRange: 8
   conePosition: {x: 0, y: 2, z: 0}
   coneRotation: {x: 0, y: 0, z: 0}
   agent: {fileID: 0}
@@ -951,9 +951,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa4fde074ceb4414887570e9cad635f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chaseSpeed: 6.7
+  chaseSpeed: 6.5
   loseSightRange: 13
   hideCheckRadius: 2
+  accelerationTime: 20
 --- !u!82 &-816091586470359259
 AudioSource:
   m_ObjectHideFlags: 0
