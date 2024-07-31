@@ -34,6 +34,7 @@ public class SoundDetectionAI : MonoBehaviour
     private Coroutine currentInvestigationCoroutine;
     private bool investigationStarted = false;
     private WanderBehavior wanderBehavior; // Reference to the WanderBehavior
+    private bool investigationStopped = false;
 
     void Start()
     {
@@ -67,7 +68,7 @@ public class SoundDetectionAI : MonoBehaviour
         if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating && investigationStarted)
         {
             float timeLeft = investigationEndTime - Time.time;
-            Debug.Log($"Investigation time left: {timeLeft} seconds."); // Debug log for countdown
+        //    Debug.Log($"Investigation time left: {timeLeft} seconds."); // Debug log for countdown
             if (timeLeft <= 0)
             {
                 Debug.Log("Investigation time is up, stopping investigation.");
@@ -284,7 +285,6 @@ public class SoundDetectionAI : MonoBehaviour
 
 
 
-
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {
         Vector3 randomPoint;
@@ -327,7 +327,7 @@ public class SoundDetectionAI : MonoBehaviour
             yield break;
         }
 
-        agent.speed = 2.0f;
+        agent.speed = 2.5f;
         slasherAI.SetAnimatorState("isWalking", true);
         slasherAI.SetAnimatorState("isRunning", false);
 
@@ -380,6 +380,7 @@ public class SoundDetectionAI : MonoBehaviour
         float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
         investigationEndTime = Time.time + investigationDuration;
         investigationStarted = true;
+        investigationStopped = false; // Reset the flag when a new investigation starts
 
         Debug.Log($"Starting investigation for {investigationDuration} seconds.");
 
@@ -546,9 +547,11 @@ public class SoundDetectionAI : MonoBehaviour
         }
     }
 
-
-    public void StopInvestigation()
+    private void StopInvestigation()
     {
+        if (investigationStopped) return; // If already stopped, exit
+
+        investigationStopped = true; // Set the flag to true
         slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Searching);
         StopCurrentInvestigationCoroutine();
         agent.isStopped = true;

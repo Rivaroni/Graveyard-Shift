@@ -150,6 +150,15 @@ public class AudioManager : MonoBehaviour
                 source.Stop();
     }
 }
+    public float GetClipLength(string clipName)
+    {
+        AudioClip clip = GetSFXClipByName(clipName);
+        if (clip != null)
+        {
+            return clip.length;
+        }
+        return 0f;
+    }
 
 
     private AudioClip GetSFXClipByName(string name)

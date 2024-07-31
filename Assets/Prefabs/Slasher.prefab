@@ -793,8 +793,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39c99ad7478054b19aabc1102d314b83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSearchDuration: 5
-  maxSearchDuration: 8
+  minSearchDuration: 2
+  maxSearchDuration: 6
   chaseRange: 3
   patrolSpeed: 1.5
   coneAngle: 70
@@ -914,11 +914,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   initialSoundResponseCooldown: 8
   cooldownIncreaseFactor: 6
-  minInvestigationDuration: 10
-  maxInvestigationDuration: 15
-  wanderRadius: 5
-  minLookAroundDuration: 4
-  maxLookAroundDuration: 6
+  minInvestigationDuration: 8
+  maxInvestigationDuration: 12
+  wanderRadius: 7
+  minLookAroundDuration: 2
+  maxLookAroundDuration: 5
   lookTowardsSoundCooldown: 12
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485
