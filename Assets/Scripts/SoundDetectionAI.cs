@@ -61,7 +61,6 @@ public class SoundDetectionAI : MonoBehaviour
             SoundEventSystem.Instance.OnSoundGenerated -= OnSoundHeard;
         }
     }
-
     void Update()
     {
         if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating && investigationStarted)
@@ -82,7 +81,6 @@ public class SoundDetectionAI : MonoBehaviour
             {
                 isCooldownActive = false;
                 currentCooldown = initialSoundResponseCooldown;
-               // Debug.Log("Cooldown period is over. Ready to respond to new sounds.");
             }
         }
 
@@ -93,12 +91,24 @@ public class SoundDetectionAI : MonoBehaviour
             if (lookCooldownTimeLeft <= 0)
             {
                 isLookTowardsSoundCooldownActive = false;
-               // Debug.Log("Look towards sound cooldown period is over.");
             }
 
             lookCooldownTimer = lookCooldownTimeLeft; // Update the timer in the inspector
         }
+
+        // Ensure the AI stops looking around when moving
+        if (agent.velocity != Vector3.zero)
+        {
+            animator.SetBool("isLookingAround", false);
+            animator.SetBool("isWalking", true);
+        }
+        else if (agent.velocity == Vector3.zero && slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+        {
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isLookingAround", true);
+        }
     }
+
 
     public void OnSoundHeard(Vector3 soundPosition, float radius, float alertLevel)
     {
@@ -116,6 +126,17 @@ public class SoundDetectionAI : MonoBehaviour
         float distanceToSound = Vector3.Distance(transform.position, soundPosition);
         if (distanceToSound > radius)
         {
+            return;
+        }
+
+        NavMeshHit navMeshHit;
+        if (NavMesh.SamplePosition(soundPosition, out navMeshHit, radius, NavMesh.AllAreas))
+        {
+            soundPosition = navMeshHit.position; // Use the closest NavMesh point to the sound position
+        }
+        else
+        {
+            Debug.LogError("Could not find a valid position on the NavMesh close to the sound position.");
             return;
         }
 
@@ -176,6 +197,7 @@ public class SoundDetectionAI : MonoBehaviour
             }
         }
     }
+
 
     private IEnumerator LookTowardsSoundAndMove(Vector3 soundPosition)
     {
@@ -307,7 +329,6 @@ public class SoundDetectionAI : MonoBehaviour
         slasherAI.SetAnimatorState("isWalking", true);
         slasherAI.SetAnimatorState("isRunning", false);
 
-        // Find the closest point on the NavMesh to the current position and warp the agent there
         NavMeshHit hit;
         if (NavMesh.SamplePosition(transform.position, out hit, 2.0f, NavMesh.AllAreas))
         {
@@ -341,7 +362,6 @@ public class SoundDetectionAI : MonoBehaviour
             yield return null;
         }
 
-        // Ensure the AI has stopped moving before playing the animation
         while (agent.velocity != Vector3.zero)
         {
             yield return null;
@@ -349,11 +369,18 @@ public class SoundDetectionAI : MonoBehaviour
 
         Debug.Log("Reached the sound position.");
 
-        yield return new WaitForSeconds(0.1f);
+        float initialLookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
+        slasherAI.SetAnimatorState("isLookingAround", true);
+        slasherAI.SetAnimatorState("isWalking", false);
+        Debug.Log($"Initial look around for {initialLookAroundDuration} seconds.");
+        yield return new WaitForSeconds(initialLookAroundDuration);
+        slasherAI.SetAnimatorState("isLookingAround", false);
 
         float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
         investigationEndTime = Time.time + investigationDuration;
         investigationStarted = true;
+
+        Debug.Log($"Starting investigation for {investigationDuration} seconds.");
 
         while (Time.time < investigationEndTime && agent.isOnNavMesh && slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
         {
@@ -406,7 +433,6 @@ public class SoundDetectionAI : MonoBehaviour
                 yield return null;
             }
 
-            // Ensure the AI has stopped moving before playing the animation
             while (agent.velocity != Vector3.zero)
             {
                 yield return null;
