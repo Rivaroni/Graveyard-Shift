@@ -8,7 +8,7 @@ public class WanderBehavior : MonoBehaviour
     public float maxWanderDuration = 3.0f;
     public float minTimeBetweenWanderPoints = 0.5f;
     public float maxTimeBetweenWanderPoints = 1.5f;
-    public float edgeOffset = 5.0f;
+    private float edgeOffset = 15.0f;
 
     private NavMeshAgent agent;
     private Animator animator;
@@ -62,6 +62,14 @@ public class WanderBehavior : MonoBehaviour
                     Debug.Log("Stopping wander due to state change.");
                     yield break; // Check if still searching
                 }
+
+                // Only check for doors while moving towards the wander target
+                if (slasherAI.doorInteraction.CheckAndHandleDoors())
+                {
+                    Debug.Log("Door in path during wandering.");
+                    yield return new WaitForSeconds(0.1f); // Small delay to allow door interaction
+                }
+
                 yield return null;
             }
 
@@ -100,31 +108,39 @@ public class WanderBehavior : MonoBehaviour
         Debug.Log("Completed wander behavior.");
     }
 
-
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {
         Vector3 randomPoint;
-        float edgeOffset = 1.0f;
-
+        NavMeshHit hit;
         for (int i = 0; i < 30; i++)
         {
             randomPoint = new Vector3(
-                Random.Range(origin.x - radius + edgeOffset, origin.x + radius - edgeOffset),
+                Random.Range(origin.x - radius, origin.x + radius),
                 origin.y,
-                Random.Range(origin.z - radius + edgeOffset, origin.z + radius - edgeOffset)
+                Random.Range(origin.z - radius, origin.z + radius)
             );
 
             if (randomPoint == lastPoint)
                 continue;
 
-            NavMeshHit hit;
             if (NavMesh.SamplePosition(randomPoint, out hit, radius, NavMesh.AllAreas))
             {
-                return hit.position;
+                // Ensure the point is within the bounds with the edge offset
+                if (IsPointWithinNavMeshBounds(hit.position))
+                {
+                    return hit.position;
+                }
             }
         }
 
         return origin;
+    }
+
+    private bool IsPointWithinNavMeshBounds(Vector3 point)
+    {
+        NavMeshHit hit;
+        NavMesh.SamplePosition(point, out hit, edgeOffset, NavMesh.AllAreas);
+        return hit.position == point;
     }
 
     public void SetCurrentWanderArea(WanderArea wanderArea)
@@ -144,7 +160,6 @@ public class WanderBehavior : MonoBehaviour
         animator.SetBool("isWalking", false);
         animator.SetBool("isLookingAround", false);
     }
-
 
     public void StartWandering(Vector3 centerPoint, float searchDuration)
     {

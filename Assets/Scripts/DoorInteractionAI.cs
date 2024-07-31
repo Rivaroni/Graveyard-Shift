@@ -47,7 +47,7 @@ public class DoorInteractionAI : MonoBehaviour
 
     public void CheckForDoors()
     {
-        if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Chasing)
+        if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Chasing || slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Searching)
         {
             Ray ray = new Ray(transform.position + Vector3.up * 0.5f, transform.forward);
             RaycastHit hit;
@@ -55,10 +55,10 @@ public class DoorInteractionAI : MonoBehaviour
             {
                 if (hit.collider.TryGetComponent(out DoorController doorController))
                 {
-                    // Check if the door is in the path to the destination
-                    if (IsDoorInPath(doorController))
+                    // Check if the door is blocking the direct path to the destination
+                    if (IsDoorBlockingDirectPath(doorController))
                     {
-                        Debug.Log($"Door {doorController.name} is in the path.");
+                        Debug.Log($"Door {doorController.name} is blocking the direct path.");
                         // Check if the door interaction cooldown has passed
                         if (!doorInteractionTimes.ContainsKey(doorController))
                         {
@@ -68,33 +68,24 @@ public class DoorInteractionAI : MonoBehaviour
                     }
                     else
                     {
-                        Debug.Log($"Door {doorController.name} is not in the path.");
+                        Debug.Log($"Door {doorController.name} is not blocking the direct path.");
                     }
                 }
             }
         }
     }
 
-    private bool IsDoorInPath(DoorController doorController)
+    private bool IsDoorBlockingDirectPath(DoorController doorController)
     {
-        NavMeshPath path = new NavMeshPath();
-        agent.CalculatePath(agent.destination, path);
-
-        // Check each segment of the path
-        for (int i = 0; i < path.corners.Length - 1; i++)
+        Ray ray = new Ray(transform.position, transform.forward);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit, doorCheckRange))
         {
-            Vector3 start = path.corners[i];
-            Vector3 end = path.corners[i + 1];
-
-            // Check if the door is near this path segment
-            float distanceToPath = Vector3.Distance(doorController.transform.position, NearestPointOnLineSegment(start, end, doorController.transform.position));
-            if (distanceToPath < agent.radius)
+            if (hit.collider.gameObject == doorController.gameObject)
             {
-                Debug.Log($"Door {doorController.name} is close to the path segment between {start} and {end}.");
                 return true;
             }
         }
-
         return false;
     }
 
@@ -146,8 +137,9 @@ public class DoorInteractionAI : MonoBehaviour
         // Set the flag to indicate a door was opened
         WasDoorOpened = true;
 
-        // Resume the agent
+        // Resume the agent's path
         agent.isStopped = false;
+        agent.SetDestination(agent.destination); // Set the destination to continue along the same path
         slasherAI.SetAnimatorState("isWalking", true); // Set the walking animation to true
 
         // Start the auto-close coroutine
@@ -168,5 +160,30 @@ public class DoorInteractionAI : MonoBehaviour
     {
         WasDoorOpened = false;
         Debug.Log("Door opened flag reset.");
+    }
+
+    public bool CheckAndHandleDoors()
+    {
+        Ray ray = new Ray(transform.position, transform.forward);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit, doorCheckRange))
+        {
+            if (hit.collider.TryGetComponent(out DoorController doorController))
+            {
+                // Check if the door is in the path to the destination
+                if (IsDoorBlockingDirectPath(doorController))
+                {
+                    Debug.Log($"Door {doorController.name} is blocking the direct path.");
+                    // Check if the door interaction cooldown has passed
+                    if (!doorInteractionTimes.ContainsKey(doorController))
+                    {
+                        doorInteractionTimes[doorController] = Time.time;
+                        StartCoroutine(WaitAndInteractWithDoor(doorController));
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

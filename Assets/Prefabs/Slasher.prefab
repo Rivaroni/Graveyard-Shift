@@ -912,11 +912,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   initialSoundResponseCooldown: 8
   cooldownIncreaseFactor: 6
-  minInvestigationDuration: 30
-  maxInvestigationDuration: 45
+  minInvestigationDuration: 45
+  maxInvestigationDuration: 60
   wanderRadius: 7
-  minLookAroundDuration: 6
-  maxLookAroundDuration: 9
+  minLookAroundDuration: 3
+  maxLookAroundDuration: 5
   lookTowardsSoundCooldown: 12
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485
@@ -931,11 +931,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2e4706b3d2114e0fbb22bbe87d60e74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minWanderDuration: 6
-  maxWanderDuration: 9
-  minTimeBetweenWanderPoints: 3
-  maxTimeBetweenWanderPoints: 5
-  edgeOffset: 10
+  minWanderDuration: 3
+  maxWanderDuration: 5
+  minTimeBetweenWanderPoints: 0.2
+  maxTimeBetweenWanderPoints: 0.5
 --- !u!114 &6720253908191291144
 MonoBehaviour:
   m_ObjectHideFlags: 0

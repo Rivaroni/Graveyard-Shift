@@ -201,7 +201,7 @@ public class SoundDetectionAI : MonoBehaviour
         if (NavMesh.SamplePosition(soundPosition, out hit, 2.0f, NavMesh.AllAreas))
         {
             Vector3 targetPosition = hit.position;
-            agent.speed = 3.0f;
+            agent.speed = 2.0f;
             agent.SetDestination(targetPosition);
             animator.SetBool("isWalking", true);
             Debug.Log($"Moving towards sound position at {targetPosition}.");
@@ -294,7 +294,7 @@ public class SoundDetectionAI : MonoBehaviour
             yield break;
         }
 
-        agent.speed = 3.0f;
+        agent.speed = 2.0f;
         slasherAI.SetAnimatorState("isWalking", true);
         slasherAI.SetAnimatorState("isRunning", false);
 
