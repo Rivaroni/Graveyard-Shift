@@ -736,7 +736,8 @@ GameObject:
   - component: {fileID: 925909617576526485}
   - component: {fileID: 6720253908191291144}
   - component: {fileID: -816091586470359259}
-  m_Layer: 0
+  - component: {fileID: -5808486516370999297}
+  m_Layer: 12
   m_Name: Slasher
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -814,7 +815,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa8d312dff6fd47b8b34a3dcf321d9ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  doorCheckRange: 3
   doorInteractionCooldown: 5
   doorCloseDelay: 3.5
   doorOpenWait: 0.4
@@ -1046,6 +1046,33 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!54 &-5808486516370999297
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4681148006017958697}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
 --- !u!1 &4698622165478458707
 GameObject:
   m_ObjectHideFlags: 0

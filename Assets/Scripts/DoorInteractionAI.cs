@@ -5,10 +5,10 @@ using UnityEngine.AI;
 
 public class DoorInteractionAI : MonoBehaviour
 {
-    public float doorCheckRange = 2f; // Range for checking doors
     public float doorInteractionCooldown = 2f; // Cooldown duration for door interactions
     public float doorCloseDelay = 2f; // Time to wait before closing the door
     public float doorOpenWait = 0.5f; // Time to wait before opening the door
+    public float raycastDistance = 1f; // Distance for the raycast to detect doors
 
     private NavMeshAgent agent;
     private Dictionary<DoorController, float> doorInteractionTimes; // Track interaction times for each door
@@ -23,12 +23,25 @@ public class DoorInteractionAI : MonoBehaviour
         animator = GetComponent<Animator>();
         slasherAI = GetComponent<HashSlingingSlasherAI>();
         doorInteractionTimes = new Dictionary<DoorController, float>();
+
+        Debug.Log("DoorInteractionAI initialized.");
+
+        // Verify Collider and Rigidbody setup
+        if (GetComponent<Collider>() == null)
+        {
+            Debug.LogError("Slasher AI does not have a Collider component.");
+        }
+
+        if (GetComponent<Rigidbody>() == null || !GetComponent<Rigidbody>().isKinematic)
+        {
+            Debug.LogError("Slasher AI does not have a kinematic Rigidbody component.");
+        }
     }
 
     void Update()
     {
-        CheckForDoors();
         UpdateDoorInteractionTimes();
+        CheckForDoors();
     }
 
     private void UpdateDoorInteractionTimes()
@@ -45,82 +58,34 @@ public class DoorInteractionAI : MonoBehaviour
         }
     }
 
-    public void CheckForDoors()
+    private void CheckForDoors()
     {
-        if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Chasing || slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Searching)
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, transform.forward, out hit, raycastDistance))
         {
-            Ray ray = new Ray(transform.position + Vector3.up * 0.5f, transform.forward);
-            RaycastHit hit;
-            if (Physics.Raycast(ray, out hit, doorCheckRange))
+            Debug.Log($"Raycast hit detected with {hit.collider.name}.");
+
+            if (hit.collider.CompareTag("Door") && hit.collider.TryGetComponent(out DoorController doorController))
             {
-                if (hit.collider.TryGetComponent(out DoorController doorController))
+                Debug.Log($"Raycast detected door: {doorController.name}.");
+
+                if (!doorInteractionTimes.ContainsKey(doorController))
                 {
-                    // Check if the door is blocking the direct path to the destination
-                    if (IsDoorBlockingDirectPath(doorController))
-                    {
-                        Debug.Log($"Door {doorController.name} is blocking the direct path.");
-                        // Check if the door interaction cooldown has passed
-                        if (!doorInteractionTimes.ContainsKey(doorController))
-                        {
-                            doorInteractionTimes[doorController] = Time.time;
-                            StartCoroutine(WaitAndInteractWithDoor(doorController));
-                        }
-                    }
-                    else
-                    {
-                        Debug.Log($"Door {doorController.name} is not blocking the direct path.");
-                    }
+                    Debug.Log($"Starting door interaction with {doorController.name}.");
+                    doorInteractionTimes[doorController] = Time.time;
+                    StartCoroutine(WaitAndInteractWithDoor(doorController));
+                }
+                else
+                {
+                    Debug.Log($"Interaction with door {doorController.name} is on cooldown.");
                 }
             }
         }
     }
 
-    private bool IsDoorBlockingDirectPath(DoorController doorController)
-    {
-        Ray ray = new Ray(transform.position, transform.forward);
-        RaycastHit hit;
-        if (Physics.Raycast(ray, out hit, doorCheckRange))
-        {
-            if (hit.collider.gameObject == doorController.gameObject)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private Vector3 NearestPointOnLineSegment(Vector3 start, Vector3 end, Vector3 point)
-    {
-        Vector3 line = end - start;
-        float lineLengthSquared = line.sqrMagnitude;
-        float t = Mathf.Clamp01(Vector3.Dot(point - start, line) / lineLengthSquared);
-        return start + t * line;
-    }
-
     private IEnumerator WaitAndInteractWithDoor(DoorController doorController)
     {
         Debug.Log($"Started interacting with door {doorController.name}.");
-
-        // Calculate a point in front of the door with an added offset
-        Vector3 directionToDoor = (doorController.transform.position - transform.position).normalized;
-        float offsetDistance = agent.radius + 0.5f; // Increase the offset distance to set the desired offset
-        Vector3 stopPoint = doorController.transform.position - directionToDoor * offsetDistance;
-
-        // Move the AI to the stopping point
-        agent.SetDestination(stopPoint);
-        agent.isStopped = false;
-
-        // Wait until the AI reaches the stopping point
-        while (agent.pathPending || agent.remainingDistance > 0.5f)
-        {
-            Debug.Log($"Moving towards door {doorController.name}. Remaining distance: {agent.remainingDistance}");
-            yield return null;
-        }
-
-        // Ensure the AI faces the door
-        Vector3 lookDirection = (doorController.transform.position - transform.position).normalized;
-        Quaternion lookRotation = Quaternion.LookRotation(lookDirection);
-        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 10f);
 
         // Stop the agent and wait before interacting with the door
         agent.isStopped = true;
@@ -160,30 +125,5 @@ public class DoorInteractionAI : MonoBehaviour
     {
         WasDoorOpened = false;
         Debug.Log("Door opened flag reset.");
-    }
-
-    public bool CheckAndHandleDoors()
-    {
-        Ray ray = new Ray(transform.position, transform.forward);
-        RaycastHit hit;
-        if (Physics.Raycast(ray, out hit, doorCheckRange))
-        {
-            if (hit.collider.TryGetComponent(out DoorController doorController))
-            {
-                // Check if the door is in the path to the destination
-                if (IsDoorBlockingDirectPath(doorController))
-                {
-                    Debug.Log($"Door {doorController.name} is blocking the direct path.");
-                    // Check if the door interaction cooldown has passed
-                    if (!doorInteractionTimes.ContainsKey(doorController))
-                    {
-                        doorInteractionTimes[doorController] = Time.time;
-                        StartCoroutine(WaitAndInteractWithDoor(doorController));
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
     }
 }

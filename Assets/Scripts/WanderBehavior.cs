@@ -63,13 +63,6 @@ public class WanderBehavior : MonoBehaviour
                     yield break; // Check if still searching
                 }
 
-                // Only check for doors while moving towards the wander target
-                if (slasherAI.doorInteraction.CheckAndHandleDoors())
-                {
-                    Debug.Log("Door in path during wandering.");
-                    yield return new WaitForSeconds(0.1f); // Small delay to allow door interaction
-                }
-
                 yield return null;
             }
 

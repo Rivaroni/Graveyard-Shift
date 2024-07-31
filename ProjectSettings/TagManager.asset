@@ -21,6 +21,7 @@ TagManager:
   - PP
   - End
   - Done
+  - Door
   layers:
   - Default
   - TransparentFX
@@ -34,7 +35,7 @@ TagManager:
   - Obstacle
   - Spawnable
   - IgnoreColl
-  - 
+  - Slasher
   - 
   - 
   - 

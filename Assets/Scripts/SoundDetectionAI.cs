@@ -233,6 +233,12 @@ public class SoundDetectionAI : MonoBehaviour
                 yield return null;
             }
 
+            // Ensure the AI has stopped moving before playing the animation
+            while (agent.velocity != Vector3.zero)
+            {
+                yield return null;
+            }
+
             animator.SetBool("isWalking", false);
             Debug.Log("Reached target position in LookTowardsSoundAndMove coroutine.");
 
@@ -312,13 +318,7 @@ public class SoundDetectionAI : MonoBehaviour
 
         agent.SetDestination(lastHeardSoundPosition);
 
-        bool reachedDestination = false;
-        Vector3 lastPosition = transform.position;
-        float stuckCheckInterval = 3f;
-        float stuckDistanceThreshold = 0.05f;
-        float nextStuckCheckTime = Time.time + stuckCheckInterval;
-
-        while (!reachedDestination)
+        while (!agent.pathPending && Vector3.Distance(agent.transform.position, lastHeardSoundPosition) > 0.5f)
         {
             slasherAI.CheckForPlayer();
 
@@ -334,131 +334,92 @@ public class SoundDetectionAI : MonoBehaviour
                 Debug.Log("Door opened, recalculating path.");
             }
 
-            if (!agent.pathPending && Vector3.Distance(agent.transform.position, lastHeardSoundPosition) <= 5.0f && agent.hasPath && agent.velocity.sqrMagnitude != 0f)
-            {
-                Debug.Log($"Turning reachDestination to true AI is close to sound pos at {lastHeardSoundPosition}, current position: {agent.transform.position}");
-                reachedDestination = true;
-            }
-
-            if (Time.time >= nextStuckCheckTime)
-            {
-                if (Vector3.Distance(transform.position, lastPosition) < stuckDistanceThreshold)
-                {
-                    if (NavMesh.SamplePosition(transform.position, out hit, 2.0f, NavMesh.AllAreas))
-                    {
-                        agent.Warp(hit.position);
-                    }
-                    else
-                    {
-                        Debug.LogError("Could not find a valid position on the NavMesh close to the current position.");
-                        yield break;
-                    }
-                    Debug.Log("AI is stuck, recalculating path.");
-                    RecalculatePath(lastHeardSoundPosition);
-                    lastPosition = transform.position;
-                }
-                nextStuckCheckTime = Time.time + stuckCheckInterval;
-            }
-
-            lastPosition = transform.position;
             yield return null;
         }
 
-        if (reachedDestination)
+        // Ensure the AI has stopped moving before playing the animation
+        while (agent.velocity != Vector3.zero)
         {
-            Debug.Log("Reached the sound position.");
+            yield return null;
+        }
 
-            yield return new WaitForSeconds(0.1f);
+        Debug.Log("Reached the sound position.");
 
-            float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
-            investigationEndTime = Time.time + investigationDuration;
-            investigationStarted = true;
+        yield return new WaitForSeconds(0.1f);
 
-            float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
-            slasherAI.SetAnimatorState("isLookingAround", true);
-            slasherAI.SetAnimatorState("isWalking", false);
-            Debug.Log($"Looking around for {lookAroundDuration} seconds.");
-            yield return new WaitForSeconds(lookAroundDuration);
-            slasherAI.SetAnimatorState("isLookingAround", false);
-            slasherAI.SetAnimatorState("isWalking", true);
+        float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
+        investigationEndTime = Time.time + investigationDuration;
+        investigationStarted = true;
 
-            Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
+        float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
+        slasherAI.SetAnimatorState("isLookingAround", true);
+        slasherAI.SetAnimatorState("isWalking", false);
+        Debug.Log($"Looking around for {lookAroundDuration} seconds.");
+        yield return new WaitForSeconds(lookAroundDuration);
+        slasherAI.SetAnimatorState("isLookingAround", false);
+        slasherAI.SetAnimatorState("isWalking", true);
 
-            while (Time.time < investigationEndTime && agent.isOnNavMesh && slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+        Debug.Log("Investigation started. Duration: " + investigationDuration + " seconds.");
+
+        while (Time.time < investigationEndTime && agent.isOnNavMesh && slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
+        {
+            if (!gameObject.activeInHierarchy)
             {
-                if (!gameObject.activeInHierarchy)
-                {
-                    Debug.Log("Slasher despawned during investigation, stopping investigation.");
-                    StopInvestigation();
-                    yield break;
-                }
-
-                Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
-
-                Vector3 wanderTarget = GetRandomPointAround(lastHeardSoundPosition, wanderRadius, lastHeardSoundPosition);
-
-                agent.SetDestination(wanderTarget);
-                Debug.Log($"Set new wander target to {wanderTarget}");
-
-                float pathCalculationTimeout = 2.0f;
-                float pathCalculationStartTime = Time.time;
-
-                while (agent.pathPending || agent.remainingDistance > 0.5f)
-                {
-                    slasherAI.CheckForPlayer();
-
-                    if (slasherAI.IsChasing)
-                    {
-                        Debug.Log("Player spotted during move, starting chase.");
-                        yield break;
-                    }
-
-                    if (Time.time - pathCalculationStartTime > pathCalculationTimeout)
-                    {
-                        agent.SetDestination(wanderTarget);
-                        pathCalculationStartTime = Time.time;
-                    }
-
-                    if (slasherAI.doorInteraction.WasDoorOpened)
-                    {
-                        RecalculatePath(wanderTarget);
-                        slasherAI.doorInteraction.ResetDoorOpenedFlag();
-                        Debug.Log("Door opened, recalculating path.");
-                    }
-
-                    if (Time.time >= nextStuckCheckTime)
-                    {
-                        if (Vector3.Distance(transform.position, lastPosition) < stuckDistanceThreshold)
-                        {
-                            Debug.Log("AI is stuck, recalculating path.");
-                            RecalculatePath(wanderTarget);
-                            lastPosition = transform.position;
-                        }
-                        nextStuckCheckTime = Time.time + stuckCheckInterval;
-                    }
-
-                    lastPosition = transform.position;
-                    yield return null;
-                }
-
-                yield return StartCoroutine(WanderAroundPoint(lastHeardSoundPosition, wanderRadius));
-
-                slasherAI.CheckForPlayer();
-
-                if (slasherAI.IsChasing || slasherAI.CurrentState != HashSlingingSlasherAI.AIState.Investigating)
-                {
-                    Debug.Log("Investigation interrupted. Ending investigation.");
-                    yield break;
-                }
+                Debug.Log("Slasher despawned during investigation, stopping investigation.");
+                StopInvestigation();
+                yield break;
             }
 
-            StopInvestigation();
+            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
+
+            Vector3 wanderTarget = GetRandomPointAround(lastHeardSoundPosition, wanderRadius, lastHeardSoundPosition);
+
+            agent.SetDestination(wanderTarget);
+            Debug.Log($"Set new wander target to {wanderTarget}");
+
+            float pathCalculationTimeout = 2.0f;
+            float pathCalculationStartTime = Time.time;
+
+            while (agent.pathPending || agent.remainingDistance > 0.5f)
+            {
+                slasherAI.CheckForPlayer();
+
+                if (slasherAI.IsChasing)
+                {
+                    Debug.Log("Player spotted during move, starting chase.");
+                    yield break;
+                }
+
+                if (Time.time - pathCalculationStartTime > pathCalculationTimeout)
+                {
+                    agent.SetDestination(wanderTarget);
+                    pathCalculationStartTime = Time.time;
+                }
+
+                if (slasherAI.doorInteraction.WasDoorOpened)
+                {
+                    RecalculatePath(wanderTarget);
+                    slasherAI.doorInteraction.ResetDoorOpenedFlag();
+                    Debug.Log("Door opened, recalculating path.");
+                }
+
+                yield return null;
+            }
+
+            yield return StartCoroutine(WanderAroundPoint(lastHeardSoundPosition, wanderRadius));
+
+            slasherAI.CheckForPlayer();
+
+            if (slasherAI.IsChasing || slasherAI.CurrentState != HashSlingingSlasherAI.AIState.Investigating)
+            {
+                Debug.Log("Investigation interrupted. Ending investigation.");
+                yield break;
+            }
         }
-        else
-        {
-            Debug.Log("Did not reach the sound position due to interruption.");
-        }
+
+        StopInvestigation();
     }
+
 
 
     private IEnumerator WanderAroundPoint(Vector3 centerPoint, float radius)
@@ -496,7 +457,7 @@ public class SoundDetectionAI : MonoBehaviour
             while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > closeEnoughDistance))
             {
                 slasherAI.CheckForPlayer();
-                slasherAI.doorInteraction.CheckForDoors();
+//                slasherAI.doorInteraction.CheckForDoors();
 
                 if (slasherAI.doorInteraction.WasDoorOpened)
                 {

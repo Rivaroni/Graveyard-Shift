@@ -91,7 +91,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     break;
             }
 
-            doorInteraction.CheckForDoors();
+//            doorInteraction.CheckForDoors();
         }
         else
         {
@@ -189,23 +189,13 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
         while (true)
         {
-            if (!IsChasing && CurrentState != AIState.Investigating && agent.isOnNavMesh)
+            if (!IsChasing && CurrentState == AIState.Searching && agent.isOnNavMesh)
             {
                 currentWanderArea = wanderAreaManager.GetRandomWanderArea();
                 agent.speed = patrolSpeed;
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isLookingAround", false);
                 Debug.Log("Started searching. Moving to a new wander area.");
-                NavMeshHit hit2;
-                if (NavMesh.SamplePosition(transform.position, out hit2, 1.0f, NavMesh.AllAreas))
-                {
-                    agent.Warp(hit2.position);
-                    Debug.Log("SearchRoutine: Warped agent to valid NavMesh position.");
-                }
-                else
-                {
-                    Debug.LogError("SearchRoutine: No NavMesh point found near the AI to warp.");
-                }
 
                 if (agent.isOnNavMesh)
                 {
@@ -214,7 +204,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     while (agent.pathPending || (agent.isOnNavMesh && agent.remainingDistance > 0.5f))
                     {
                         CheckForPlayer();
-                        if (IsChasing || CurrentState == AIState.Investigating)
+                        if (IsChasing || CurrentState != AIState.Searching)
                         {
                             yield break;
                         }
@@ -230,11 +220,18 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 wanderBehavior.SetCurrentWanderArea(currentWanderArea);
                 Debug.Log($"Wandering around point for {searchDuration} seconds.");
                 yield return StartCoroutine(wanderBehavior.WanderAroundPoint(currentWanderArea.searchPoint.position, searchDuration));
+
+                // Only transition to Idle state if the AI is not in the middle of an investigation or chasing
+                if (!IsChasing && CurrentState == AIState.Searching)
+                {
+                    TransitionToState(AIState.Idle);
+                }
             }
 
             yield return null;
         }
     }
+
 
     public bool IsPlayerInCone()
     {
