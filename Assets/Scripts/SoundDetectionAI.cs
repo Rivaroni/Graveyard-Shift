@@ -127,6 +127,12 @@ public class SoundDetectionAI : MonoBehaviour
             return;
         }
 
+        if (slasherAI.playerHide.IsHidden)
+        {
+            Debug.Log("Player is hiding, ignoring sound.");
+            return;
+        }
+
         if (slasherAI.IsChasing)
         {
             StopCurrentInvestigationCoroutine(); // Stop any ongoing investigation coroutine

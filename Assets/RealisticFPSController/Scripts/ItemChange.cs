@@ -20,12 +20,11 @@ namespace EvolveGames
 
         [Header("Audio")]
         [SerializeField] private string showSoundName = "sfx_papershow";
-//        [SerializeField] private string hideSoundName = "sfx_paperaway";
-        private string[] screamSoundNames; // Array to hold scream sound effect names
+        private string[] screamSoundNames;
         private float audioVolume = 0.4f;
         private float screamAudioVolume = 0.2f;
-        [SerializeField] private float screamDelay = 0.3f; // Delay before playing scream sound
-        private string lastScreamSoundName = ""; // To keep track of the last scream sound
+        [SerializeField] private float screamDelay = 0.3f;
+        private string lastScreamSoundName = "";
 
         private void Start()
         {
@@ -36,7 +35,6 @@ namespace EvolveGames
             MaxItems = Items.Length - 1;
             StartCoroutine(ItemChangeObject());
 
-            // Initialize the scream sound names array dynamically
             screamSoundNames = new string[5];
             for (int i = 1; i <= 4; i++)
             {
@@ -55,6 +53,7 @@ namespace EvolveGames
                 }
 
                 AudioManager.Instance.PlaySFX(showSoundName, audioVolume);
+                StartCoroutine(ItemChangeObject());
             }
 
             if (Input.GetKeyDown(KeyCode.H))
@@ -63,7 +62,6 @@ namespace EvolveGames
                 if (ani.GetBool("Hide"))
                 {
                     Hide(false);
-
                 }
                 else
                 {
@@ -75,18 +73,17 @@ namespace EvolveGames
             {
                 InspectItem();
             }
-
-            if (ItemIdInt != ChangeItemInt)
-            {
-                ChangeItemInt = ItemIdInt;
-                StartCoroutine(ItemChangeObject());
-            }
         }
 
-        public void Hide(bool Hide)
+        public void Hide(bool hide)
         {
-            DefiniteHide = Hide;
-            ani.SetBool("Hide", Hide);
+            DefiniteHide = hide;
+            ani.SetBool("Hide", hide);
+
+            if (!hide)
+            {
+                StartCoroutine(ItemChangeObject());
+            }
         }
 
         private void InspectItem()
@@ -96,7 +93,6 @@ namespace EvolveGames
                 itemAnimators[1].SetTrigger("Inspect");
             }
 
-            // Play a random scream sound effect after a delay
             StartCoroutine(PlayScreamSoundWithDelay());
         }
 

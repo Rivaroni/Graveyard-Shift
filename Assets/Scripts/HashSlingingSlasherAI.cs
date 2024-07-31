@@ -25,7 +25,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     private WanderAreaManager wanderAreaManager;
     public Animator animator;
 
-    private PlayerHide playerHide;
+    public PlayerHide playerHide;
     private JumpscareHandler jumpscareHandler;
 
     private SoundDetectionAI soundDetection;

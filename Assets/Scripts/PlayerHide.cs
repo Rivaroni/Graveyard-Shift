@@ -8,13 +8,15 @@ public class PlayerHide : MonoBehaviour
     private MovementEffects movementEffects;
     public bool IsHidden { get; private set; } = false;
     private Vector3 originalPosition;
+    private ItemChange itemChange;
 
-    [SerializeField] private float movementDuration = 1.0f; // Duration for player movement
+    [SerializeField] private float movementDuration = 1.0f;
 
     void Start()
     {
         characterController = GetComponent<CharacterController>();
-        movementEffects = GetComponentInChildren<MovementEffects>(); // Assuming MovementEffects is on a child object
+        movementEffects = GetComponentInChildren<MovementEffects>();
+        itemChange = GetComponent<ItemChange>();
     }
 
     private void Update()
@@ -26,27 +28,26 @@ public class PlayerHide : MonoBehaviour
     {
         if (IsHidden)
         {
-            // Unhide with smooth movement
-            if (movementEffects != null) movementEffects.SetMovementFX(false); // Disable MovementEffects
+            if (movementEffects != null) movementEffects.SetMovementFX(false);
             transform.DOMove(originalPosition, movementDuration).OnStart(() =>
             {
-                characterController.enabled = false; // Disable during the movement
+                characterController.enabled = false;
             }).OnComplete(() =>
             {
                 characterController.enabled = true;
                 IsHidden = false;
-                if (movementEffects != null) movementEffects.SetMovementFX(true); // Enable MovementEffects
+                if (movementEffects != null) movementEffects.SetMovementFX(true);
+                itemChange.Hide(false); // Call to change item visibility
             });
         }
         else
         {
-            // Hide with smooth movement
-            originalPosition = transform.position; // Store the original position
-            if (movementEffects != null) movementEffects.SetMovementFX(false); // Disable MovementEffects
+            originalPosition = transform.position;
+            if (movementEffects != null) movementEffects.SetMovementFX(false);
             transform.DOMove(targetPosition, movementDuration).OnComplete(() =>
             {
                 IsHidden = true;
-                characterController.enabled = false; // Disable after reaching the hiding spot
+                characterController.enabled = false;
             });
         }
     }

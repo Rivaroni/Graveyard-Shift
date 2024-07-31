@@ -1136,17 +1136,17 @@ MonoBehaviour:
   maxCooldown: 45
   audioClipVolumePairs:
   - clip: {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
-    volume: 0.65
+    volume: 0.4
   - clip: {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
-    volume: 0.65
+    volume: 0.4
   - clip: {fileID: 8300000, guid: df204f887d7f248d291e1a12affbe16c, type: 3}
     volume: 0.15
   - clip: {fileID: 8300000, guid: 89d2227e3d1034aedb5bb9fbc11fc178, type: 3}
-    volume: 0.65
+    volume: 0.4
   - clip: {fileID: 8300000, guid: 643e0654bb0134f5cb38466035309db1, type: 3}
-    volume: 0.65
+    volume: 0.4
   - clip: {fileID: 8300000, guid: 874efd1d64bc14884a351432cf6f920b, type: 3}
-    volume: 0.65
+    volume: 0.4
 --- !u!1 &37317820
 GameObject:
   m_ObjectHideFlags: 0
@@ -4325,8 +4325,8 @@ MonoBehaviour:
   holdAudioClipName: sfx_clean
   doneAudioClipName: sfx_sinkdone
   audioSource: {fileID: 1917144238}
-  holdAudioVolume: 0.7
-  doneAudioVolume: 0.4
+  holdAudioVolume: 1
+  doneAudioVolume: 0.6
   objectToDeactivate: {fileID: 0}
 --- !u!1 &159534370
 GameObject:
@@ -4549,8 +4549,8 @@ MonoBehaviour:
   holdAudioClipName: sfx_clean
   doneAudioClipName: sfx_sinkdone
   audioSource: {fileID: 836915698}
-  holdAudioVolume: 0.7
-  doneAudioVolume: 0.4
+  holdAudioVolume: 1
+  doneAudioVolume: 0.6
   objectToDeactivate: {fileID: 0}
 --- !u!1 &170982502
 GameObject:
@@ -7127,7 +7127,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_clean
   doneAudioClipName: sfx_urinaldone
   audioSource: {fileID: 93077640}
-  holdAudioVolume: 0.7
+  holdAudioVolume: 1
   doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &237565458
@@ -18250,8 +18250,8 @@ MonoBehaviour:
   holdAudioClipName: sfx_clean
   doneAudioClipName: sfx_sinkdone
   audioSource: {fileID: 1212478899}
-  holdAudioVolume: 0.7
-  doneAudioVolume: 0.4
+  holdAudioVolume: 1
+  doneAudioVolume: 0.6
   objectToDeactivate: {fileID: 0}
 --- !u!1 &595082538
 GameObject:
@@ -22571,8 +22571,8 @@ MonoBehaviour:
   holdAudioClipName: sfx_choplettuce
   doneAudioClipName: sfx_lettucedone
   audioSource: {fileID: 1700558565}
-  holdAudioVolume: 0.2
-  doneAudioVolume: 0.5
+  holdAudioVolume: 1
+  doneAudioVolume: 0.6
   objectToDeactivate: {fileID: 5887081172572603426}
 --- !u!1 &788906325
 GameObject:
@@ -23002,7 +23002,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_clean
   doneAudioClipName: sfx_urinaldone
   audioSource: {fileID: 574127829}
-  holdAudioVolume: 0.7
+  holdAudioVolume: 1
   doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &814034149
@@ -61203,8 +61203,8 @@ MonoBehaviour:
   holdAudioClipName: sfx_clean
   doneAudioClipName: sfx_sinkdone
   audioSource: {fileID: 937367417}
-  holdAudioVolume: 0.7
-  doneAudioVolume: 0.4
+  holdAudioVolume: 1
+  doneAudioVolume: 0.6
   objectToDeactivate: {fileID: 0}
 --- !u!65 &919132148274270872
 BoxCollider:
@@ -61615,7 +61615,8 @@ MonoBehaviour:
   maxRingDuration: 30
   minTimeBetweenRings: 60
   maxTimeBetweenRings: 240
-  convoPercentChance: 0.3
+  convoPercentChancePickup: 0.5
+  convoPercentChanceRing: 0.8
 --- !u!82 &919132149229146080
 AudioSource:
   m_ObjectHideFlags: 0
@@ -81010,7 +81011,7 @@ MonoBehaviour:
   holdAudioClipName: sfx_clean
   doneAudioClipName: sfx_urinaldone
   audioSource: {fileID: 417563472}
-  holdAudioVolume: 0.7
+  holdAudioVolume: 1
   doneAudioVolume: 0.4
   objectToDeactivate: {fileID: 0}
 --- !u!1 &6393490551204763816

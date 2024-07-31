@@ -8,7 +8,8 @@ public class PhoneManager : MonoBehaviour
     public float maxRingDuration = 15f;
     public float minTimeBetweenRings = 20f;
     public float maxTimeBetweenRings = 60f;
-    public float convoPercentChance = 0.5f;
+    public float convoPercentChancePickup = 0.5f; // Chance for a conversation when picked up
+    public float convoPercentChanceRing = 0.5f; // Chance for a conversation when ringing
 
     private AudioSource audioSource;
     private AudioDistortionFilter distortionFilter;
@@ -124,7 +125,7 @@ public class PhoneManager : MonoBehaviour
 
             if (isRinging)
             {
-                PlayPhonePickupSound(false);
+                PlayPhonePickupSound(false, convoPercentChanceRing);
                 break;
             }
         }
@@ -150,7 +151,7 @@ public class PhoneManager : MonoBehaviour
         {
             StopRinging();
             isPickedUp = true;
-            PlayPhonePickupSound(true);
+            PlayPhonePickupSound(true, convoPercentChancePickup);
         }
         else if (isPickedUp)
         {
@@ -159,7 +160,7 @@ public class PhoneManager : MonoBehaviour
         }
     }
 
-    private void PlayPhonePickupSound(bool playConversationImmediately)
+    private void PlayPhonePickupSound(bool playConversationImmediately, float chance)
     {
         audioSource.Stop();
 
@@ -172,14 +173,14 @@ public class PhoneManager : MonoBehaviour
         {
             DisableAudioEffects();
             AudioManager.Instance.PlaySFXFromSource("sfx_phonepickup", audioSource);
-            currentCoroutine = StartCoroutine(PlayRandomConversationWithDelay());
+            currentCoroutine = StartCoroutine(PlayRandomConversationWithDelay(chance));
         }
     }
 
-    private IEnumerator PlayRandomConversationWithDelay()
+    private IEnumerator PlayRandomConversationWithDelay(float chance)
     {
         yield return new WaitForSeconds(0.1f);
-        if (Random.value < convoPercentChance)
+        if (Random.value < chance)
         {
             phoneCollider.enabled = false;
             PlayConversationAudio();
