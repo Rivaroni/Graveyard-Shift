@@ -914,11 +914,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   initialSoundResponseCooldown: 8
   cooldownIncreaseFactor: 6
-  minInvestigationDuration: 45
-  maxInvestigationDuration: 60
+  minInvestigationDuration: 10
+  maxInvestigationDuration: 15
   wanderRadius: 5
-  minLookAroundDuration: 3
-  maxLookAroundDuration: 5
+  minLookAroundDuration: 4
+  maxLookAroundDuration: 6
   lookTowardsSoundCooldown: 12
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485

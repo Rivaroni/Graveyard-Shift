@@ -61,11 +61,13 @@ public class SoundDetectionAI : MonoBehaviour
             SoundEventSystem.Instance.OnSoundGenerated -= OnSoundHeard;
         }
     }
+
     void Update()
     {
         if (slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating && investigationStarted)
         {
             float timeLeft = investigationEndTime - Time.time;
+            Debug.Log($"Investigation time left: {timeLeft} seconds."); // Debug log for countdown
             if (timeLeft <= 0)
             {
                 Debug.Log("Investigation time is up, stopping investigation.");
@@ -333,7 +335,6 @@ public class SoundDetectionAI : MonoBehaviour
         if (NavMesh.SamplePosition(transform.position, out hit, 2.0f, NavMesh.AllAreas))
         {
             agent.Warp(hit.position);
-            Debug.Log("Agent warped to closest NavMesh point: " + hit.position);
         }
         else
         {
@@ -342,9 +343,10 @@ public class SoundDetectionAI : MonoBehaviour
         }
 
         agent.SetDestination(lastHeardSoundPosition);
-        Debug.Log("Set destination to lastHeardSoundPosition: " + lastHeardSoundPosition);
 
-        while (agent.pathPending || Vector3.Distance(agent.transform.position, lastHeardSoundPosition) > 0.5f)
+        // Consider being "very close" to the sound position instead of the exact point
+        float closeEnoughDistance = 1.5f;
+        while (agent.pathPending || Vector3.Distance(agent.transform.position, lastHeardSoundPosition) > closeEnoughDistance)
         {
             if (slasherAI.IsChasing || slasherAI.IsPlayerInCone() || slasherAI.IsPlayerInChaseRange())
             {
@@ -356,7 +358,6 @@ public class SoundDetectionAI : MonoBehaviour
             if (slasherAI.doorInteraction.WasDoorOpened)
             {
                 slasherAI.doorInteraction.ResetDoorOpenedFlag();
-                Debug.Log("Door opened, recalculating path.");
             }
 
             yield return null;
@@ -408,7 +409,7 @@ public class SoundDetectionAI : MonoBehaviour
             float pathCalculationTimeout = 2.0f;
             float pathCalculationStartTime = Time.time;
 
-            while (agent.pathPending || agent.remainingDistance > 0.5f)
+            while (agent.pathPending || agent.remainingDistance > closeEnoughDistance)
             {
                 if (slasherAI.IsChasing || slasherAI.IsPlayerInCone() || slasherAI.IsPlayerInChaseRange())
                 {

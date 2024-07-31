@@ -24,8 +24,6 @@ public class DoorInteractionAI : MonoBehaviour
         slasherAI = GetComponent<HashSlingingSlasherAI>();
         doorInteractionTimes = new Dictionary<DoorController, float>();
 
-      //  Debug.Log("DoorInteractionAI initialized.");
-
         // Verify Collider and Rigidbody setup
         if (GetComponent<Collider>() == null)
         {
@@ -53,7 +51,6 @@ public class DoorInteractionAI : MonoBehaviour
             if (Time.time - doorInteractionTimes[door] > doorInteractionCooldown)
             {
                 doorInteractionTimes.Remove(door);
-//                Debug.Log($"Door interaction cooldown expired for {door.name}.");
             }
         }
     }
@@ -63,21 +60,12 @@ public class DoorInteractionAI : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(transform.position + Vector3.up * 0.5f, transform.forward, out hit, raycastDistance))
         {
-         //   Debug.Log($"Raycast hit detected with {hit.collider.name}.");
-
             if (hit.collider.CompareTag("Door") && hit.collider.TryGetComponent(out DoorController doorController))
             {
-              //  Debug.Log($"Raycast detected door: {doorController.name}.");
-
                 if (!doorInteractionTimes.ContainsKey(doorController))
                 {
-                  //  Debug.Log($"Starting door interaction with {doorController.name}.");
                     doorInteractionTimes[doorController] = Time.time;
                     StartCoroutine(WaitAndInteractWithDoor(doorController));
-                }
-                else
-                {
-                   // Debug.Log($"Interaction with door {doorController.name} is on cooldown.");
                 }
             }
         }
@@ -85,19 +73,21 @@ public class DoorInteractionAI : MonoBehaviour
 
     private IEnumerator WaitAndInteractWithDoor(DoorController doorController)
     {
-       // Debug.Log($"Started interacting with door {doorController.name}.");
-
         // Stop the agent and wait before interacting with the door
         agent.isStopped = true;
         slasherAI.SetAnimatorState("isWalking", false); // Set the walking animation to false
-        yield return new WaitForSeconds(doorOpenWait);
+
+        // Determine the wait time and animation speed based on whether the AI is chasing
+        float waitTime = slasherAI.IsChasing ? doorOpenWait / 2 : doorOpenWait;
+        animator.SetFloat("openDoorSpeed", slasherAI.IsChasing ? 3.0f : 1.0f); // Increase the animation speed more if chasing
+
+        yield return new WaitForSeconds(waitTime);
 
         // Trigger the door opening animation
         slasherAI.SetAnimatorState("openDoor", true); // Use the slasherAI's method to set the animation state
 
         // Interact with the door
         doorController.AIInteract(transform.position, transform.forward);
-//        Debug.Log($"Interacted with door {doorController.name}.");
 
         // Set the flag to indicate a door was opened
         WasDoorOpened = true;
@@ -112,18 +102,19 @@ public class DoorInteractionAI : MonoBehaviour
 
         // Ensure the AI resumes its normal animation state after opening the door
         yield return new WaitForSeconds(doorCloseDelay);
+
+        // Reset the animation speed
+        animator.SetFloat("openDoorSpeed", 1.0f); // Reset to normal speed
     }
 
     private IEnumerator AutoCloseDoor(DoorController doorController)
     {
         yield return new WaitForSeconds(doorCloseDelay);
         doorController.Interact(); // Close the door
-       // Debug.Log($"Auto-closed door {doorController.name}.");
     }
 
     public void ResetDoorOpenedFlag()
     {
         WasDoorOpened = false;
-       // Debug.Log("Door opened flag reset.");
     }
 }

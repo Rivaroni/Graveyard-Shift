@@ -102,12 +102,16 @@ public class ChaseBehavior : MonoBehaviour
         NavMeshHit hit;
         if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
         {
-            agent.Warp(hit.position);
-            agent.isStopped = false;
+            if (Vector3.Distance(transform.position, hit.position) > 0.1f)
+            {
+                agent.Warp(hit.position);
+                agent.isStopped = false;
+            }
         }
         else
         {
             Debug.LogError("No valid NavMesh point found near the AI to warp.");
         }
     }
+
 }

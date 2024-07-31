@@ -47,7 +47,7 @@ public class SlasherManager : MonoBehaviour
             if (spawnPoint.name.Contains(kvp.Key))
             {
 //                Debug.Log("playing : " + kvp.Value);
-                AudioManager.Instance.PlaySFXFromSource(kvp.Value, currentSlasher.GetComponent<AudioSource>(),0.3f);
+                AudioManager.Instance.PlaySFXFromSource(kvp.Value, currentSlasher.GetComponent<AudioSource>(),1f);
                 break;
             }
         }
