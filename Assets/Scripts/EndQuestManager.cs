@@ -49,6 +49,9 @@ public class EndQuestManager : MonoBehaviour
         // Close the specified doors
         CloseSpecifiedDoors();
         lockNChains.SetActive(true);
+
+        // Start coroutine to disable DoorController components after a delay
+        StartCoroutine(DisableDoorControllersAfterDelay(0.3f));
     }
 
     private void CloseSpecifiedDoors()
@@ -60,6 +63,20 @@ public class EndQuestManager : MonoBehaviour
         if (door2 != null)
         {
             door2.CloseDoor();
+        }
+    }
+
+    private IEnumerator DisableDoorControllersAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        if (door1 != null)
+        {
+            door1.enabled = false;
+        }
+        if (door2 != null)
+        {
+            door2.enabled = false;
         }
     }
 }

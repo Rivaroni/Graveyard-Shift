@@ -48,7 +48,7 @@ public class PlayerInteractUI : MonoBehaviour
         }
     }
 
-    private void Show(MonoBehaviour interactableObject)
+    public void Show(MonoBehaviour interactableObject)
     {
         if (!containerGameObject.activeSelf)
         {
@@ -76,7 +76,7 @@ public class PlayerInteractUI : MonoBehaviour
 
     private void UpdateInteractUI(MonoBehaviour interactableObject)
     {
-        if (interactableObject is DoorController doorController)
+        if (interactableObject is DoorController doorController && doorController.enabled)
         {
             interactText.text = doorController.GetInteractText();
             interactImage.sprite = eSprite; // Set to E sprite
@@ -96,9 +96,14 @@ public class PlayerInteractUI : MonoBehaviour
             interactText.text = phoneManager.GetInteractText();
             interactImage.sprite = eSprite; // Set to E sprite
         }
+        else if (interactableObject is EscapeManager escapeManager)
+        {
+            interactText.text = escapeManager.GetInteractText();
+            interactImage.sprite = eSprite; // Set to E sprite
+        }
     }
 
-    private void Hide()
+    public void Hide()
     {
         if (containerGameObject.activeSelf)
         {

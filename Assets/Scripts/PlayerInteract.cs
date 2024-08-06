@@ -37,11 +37,18 @@ public class PlayerInteract : MonoBehaviour
             {
                 if (collider.TryGetComponent(out DoorController doorController))
                 {
-                    doorController.Interact();
+                    if (doorController.enabled) // Ensure the DoorController is enabled
+                    {
+                        doorController.Interact();
+                    }
                 }
                 else if (collider.TryGetComponent(out PhoneManager phoneManager))
                 {
                     phoneManager.Interact();
+                }
+                else if (collider.TryGetComponent(out EscapeManager escapeManager))
+                {
+                    escapeManager.Interact(); // Ensure this method exists in EscapeManager
                 }
             }
         }
@@ -62,7 +69,10 @@ public class PlayerInteract : MonoBehaviour
         {
             if (collider.TryGetComponent(out DoorController doorController))
             {
-                interactableList.Add(doorController);
+                if (doorController.enabled) // Ensure the DoorController is enabled
+                {
+                    interactableList.Add(doorController);
+                }
             }
             if (collider.TryGetComponent(out HideController hideController))
             {
@@ -75,6 +85,10 @@ public class PlayerInteract : MonoBehaviour
             if (collider.TryGetComponent(out PhoneManager phoneManager))
             {
                 interactableList.Add(phoneManager);
+            }
+            if (collider.TryGetComponent(out EscapeManager escapeManager))
+            {
+                interactableList.Add(escapeManager);
             }
         }
 
