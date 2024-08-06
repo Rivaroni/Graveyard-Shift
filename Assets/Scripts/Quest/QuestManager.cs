@@ -12,6 +12,14 @@ public class QuestManager : MonoBehaviour
         UpdateQuestList();
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            CompleteAllQuestsDebug();
+        }
+    }
+
     public void CompleteQuest(string description)
     {
         Quest quest = quests.Find(q => q.Description == description);
@@ -93,5 +101,16 @@ public class QuestManager : MonoBehaviour
     {
         Debug.Log("All quests completed! Game over.");
         AudioManager.Instance.PlaySFX("sfx_questscomplete", audioVolume);
+    }
+
+    private void CompleteAllQuestsDebug()
+    {
+        foreach (Quest quest in quests)
+        {
+            quest.CurrentCount = quest.TargetCount;
+            quest.CheckCompletionStatus();
+        }
+        UpdateQuestList();
+        EndGame();
     }
 }

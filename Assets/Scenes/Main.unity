@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0.20305268, g: 0.3679245, b: 0.24136618, a: 1}
   m_FogMode: 2
-  m_FogDensity: 0.06
+  m_FogDensity: 0.055
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -4105,7 +4105,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 0.6
+  raycastHeightOffset: 0.4
   maxAttempts: 50
   minDistanceBetweenSpawns: 1
   spawnYOffset: 0.7
@@ -13152,7 +13152,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 0.6
+  raycastHeightOffset: 0.4
   maxAttempts: 50
   minDistanceBetweenSpawns: 1.1
   spawnYOffset: 0.7
@@ -23053,9 +23053,9 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 45
   maxSlasherPresenceTime: 75
-  minSpawnCooldown: 5
-  maxSpawnCooldown: 5
-  initialSpawnCooldown: 0
+  minSpawnCooldown: 10
+  maxSpawnCooldown: 20
+  initialSpawnCooldown: 30
   finalSpawnCooldown: 10
   initialPresenceTime: 30
   finalPresenceTime: 75
@@ -26383,7 +26383,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 0.6
+  raycastHeightOffset: 0.4
   maxAttempts: 50
   minDistanceBetweenSpawns: 0.4
   spawnYOffset: 0.7
@@ -29808,7 +29808,7 @@ Transform:
   m_GameObject: {fileID: 1049530113}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 4.25, y: 5.84, z: 0.1}
+  m_LocalPosition: {x: 6.38, y: 5.74, z: 0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -41197,7 +41197,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 0.6
+  raycastHeightOffset: 0.4
   maxAttempts: 50
   minDistanceBetweenSpawns: 1.1
   spawnYOffset: 0.8
@@ -42763,7 +42763,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.5
-  raycastHeightOffset: 0.6
+  raycastHeightOffset: 0.4
   maxAttempts: 50
   minDistanceBetweenSpawns: 0.6
   spawnYOffset: 0.7
@@ -48925,8 +48925,8 @@ Transform:
   m_GameObject: {fileID: 1773831656}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -96.62, y: 9.16, z: 0}
-  m_LocalScale: {x: 17.546, y: 18.965, z: 21.238}
+  m_LocalPosition: {x: -46.05, y: 4.77, z: -23.53}
+  m_LocalScale: {x: 11.440743, y: 8.907291, z: 14.60817}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 737368846}
@@ -53313,7 +53313,7 @@ GameObject:
   - component: {fileID: 1990015897}
   - component: {fileID: 1990015896}
   m_Layer: 0
-  m_Name: EndTrigger
+  m_Name: LockDoorTrigger
   m_TagString: End
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55815,7 +55815,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   spawnRadius: 0.4
-  raycastHeightOffset: 0.6
+  raycastHeightOffset: 0.4
   maxAttempts: 50
   minDistanceBetweenSpawns: 1.1
   spawnYOffset: 0.5
@@ -58364,6 +58364,14 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
+--- !u!33 &243210652088411726
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4576789673152443217}
+  m_Mesh: {fileID: -2721331549007201028, guid: b55d66547f14b4be0926913feb1c6907, type: 3}
 --- !u!1 &247297715926012888
 GameObject:
   m_ObjectHideFlags: 0
@@ -67603,6 +67611,48 @@ Transform:
   - {fileID: 408417023}
   m_Father: {fileID: 1812570804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &2631502433012077188
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4576789673152443217}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 97c6e29891cbd4445a2c2e38bc84839b, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &2643084939277665369
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -71700,6 +71750,21 @@ Transform:
   - {fileID: 6825418604304216470}
   m_Father: {fileID: 3742602758913779345}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &3805494792362469867
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4576789673152443217}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -28.5096, y: 6.51, z: -21.66}
+  m_LocalScale: {x: 2.8234248, y: 2.8234248, z: 2.8234248}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3809291812491019878
 GameObject:
   m_ObjectHideFlags: 0
@@ -74129,6 +74194,24 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!1 &4576789673152443217
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3805494792362469867}
+  - component: {fileID: 243210652088411726}
+  - component: {fileID: 2631502433012077188}
+  m_Layer: 0
+  m_Name: Boatmobile_fbx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &4585286808873391600
 Transform:
@@ -93407,3 +93490,4 @@ SceneRoots:
   - {fileID: 5256422298149215167}
   - {fileID: 7820720362652200793}
   - {fileID: 346920568}
+  - {fileID: 3805494792362469867}
