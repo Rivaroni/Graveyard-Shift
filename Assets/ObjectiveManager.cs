@@ -82,7 +82,7 @@ public class ObjectiveManager : MonoBehaviour
             Instance.objectiveDescText.text = newText;
             if (forceShow)
             {
-                AudioManager.Instance.PlaySFX("sfx_questscomplete", 0.5f);
+                AudioManager.Instance.PlaySFX("sfx_questscomplete", 0.4f);
                 ShowObjectiveText();
             }
         }

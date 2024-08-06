@@ -936,6 +936,7 @@ MonoBehaviour:
   lightFlickeringManager: {fileID: 427328474}
   gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
+  questManager: {fileID: 0}
   canvasGroup: {fileID: 1081040950}
   minTimeBetweenEvents: 999
   maxTimeBetweenEvents: 999
@@ -20728,6 +20729,8 @@ MonoBehaviour:
     CurrentCount: 0
     TargetCount: 99
   questUIManager: {fileID: 422135731}
+  endQuestManager: {fileID: 0}
+  allQuestsCompletedButEnd: 0
 --- !u!4 &422135730
 Transform:
   m_ObjectHideFlags: 0
@@ -27759,6 +27762,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 265302fcb44e64568852123e661925c2, type: 3}
   - {fileID: 8300000, guid: 801f7a38c47a743e49c03bec1d0158fd, type: 3}
   - {fileID: 8300000, guid: 3d2df4a168b524b85a2bade736ba530d, type: 3}
+  - {fileID: 8300000, guid: e9e63365e94804460ba2c9f24a7f04bb, type: 3}
+  - {fileID: 8300000, guid: 7177a463d39524fa28b814a31cbdd7df, type: 3}
+  - {fileID: 8300000, guid: 5dcc7dadd13964e6b8a74f77f3ed849e, type: 3}
   musicClips:
   - {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
   - {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
@@ -29311,6 +29317,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   endTrigger: {fileID: 1990015894}
   escapedTrigger: {fileID: 1773831656}
+  door1: {fileID: 0}
+  door2: {fileID: 0}
+  lockNChains: {fileID: 0}
+  slasherEscapeSpawnPoint: {fileID: 0}
 --- !u!1 &739427062
 GameObject:
   m_ObjectHideFlags: 0
@@ -30318,8 +30328,11 @@ MonoBehaviour:
   lerpSpeed: 3
   emissionToggle: {fileID: 3641848991165624361}
   generatorAudioSource: {fileID: 8939542336704439154}
+  mainAreaAudioSource: {fileID: 0}
   switchAudioSource: {fileID: 919132148163483134}
   switchRotator: {fileID: 913375530}
+  questManager: {fileID: 0}
+  endTrigger: {fileID: 0}
 --- !u!1 &778859848
 GameObject:
   m_ObjectHideFlags: 0
@@ -38012,6 +38025,7 @@ MonoBehaviour:
   - {fileID: 919132148634726942}
   showSoundName: sfx_papershow
   screamDelay: 0.4
+  screamCooldown: 0.8
 --- !u!114 &1049530116
 MonoBehaviour:
   m_ObjectHideFlags: 0

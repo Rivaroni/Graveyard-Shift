@@ -280,7 +280,7 @@ public class TaskInteraction : MonoBehaviour
                 animator.SetTrigger("Complete");
             }
 
-            Debug.Log("Task completed.");
+//            Debug.Log("Task completed.");
 
             if (!string.IsNullOrEmpty(doneAudioClipName) && audioSource != null)
             {
