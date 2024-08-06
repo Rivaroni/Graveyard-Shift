@@ -126,7 +126,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         EnterState(newState);
 
         CurrentState = newState;
-        Debug.Log($"NEW STATE: {newState}");
+        //Debug.Log($"NEW STATE: {newState}");
 
         agent.Warp(FindValidNavMeshPosition(transform.position, offset));
     }
@@ -172,7 +172,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 break;
         }
 
-        Debug.Log($"EXIT STATE: {oldState}");
+//        Debug.Log($"EXIT STATE: {oldState}");
     }
 
 
@@ -184,7 +184,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         isCaughtAudioPlaying = false;
         hasPlayedGotAwayAudio = false;
         hasPlayedChaseAudio = false;
-        Debug.Log("Resetting got away audio flag");
+     //   Debug.Log("Resetting got away audio flag");
     }
 
 
@@ -202,13 +202,13 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private IEnumerator SearchRoutine()
     {
-        Debug.Log("Entering SearchRoutine...");
+//        Debug.Log("Entering SearchRoutine...");
         
         if (!agent.isOnNavMesh)
         {
             agent.Warp(FindValidNavMeshPosition(transform.position, offset));
         }
-        Debug.Log("SearchRoutine: Warped agent to valid NavMesh position.");
+      //  Debug.Log("SearchRoutine: Warped agent to valid NavMesh position.");
 
         while (true)
         {
@@ -218,7 +218,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 agent.speed = patrolSpeed;
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isLookingAround", false);
-                Debug.Log("Started searching. Moving to a new wander area.");
+                //Debug.Log("Started searching. Moving to a new wander area.");
 
                 if (agent.isOnNavMesh)
                 {
@@ -241,7 +241,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
                 float searchDuration = Random.Range(minSearchDuration, maxSearchDuration);
                 wanderBehavior.SetCurrentWanderArea(currentWanderArea);
-                Debug.Log($"Wandering around point for {searchDuration} seconds.");
+               // Debug.Log($"Wandering around point for {searchDuration} seconds.");
                 yield return StartCoroutine(wanderBehavior.WanderAroundPoint(currentWanderArea.searchPoint.position, searchDuration));
 
                 if (!IsChasing && CurrentState == AIState.Searching)
@@ -317,7 +317,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     public void ResumeSearch()
     {
-        Debug.Log("Resuming search after delay.");
+       // Debug.Log("Resuming search after delay.");
         StartCoroutine(ResumeSearchAfterDelay(0.1f));
     }
 
@@ -351,10 +351,10 @@ public class HashSlingingSlasherAI : MonoBehaviour
         TransitionToState(AIState.Idle);
         hasPlayedChaseAudio = false;
         StopAllCoroutines();
-        Debug.Log("Resetting behavior.");
+//        Debug.Log("Resetting behavior.");
 
         agent.Warp(FindValidNavMeshPosition(transform.position, offset));
-        Debug.Log("ResetBehavior: Warped agent to valid NavMesh position.");
+     //   Debug.Log("ResetBehavior: Warped agent to valid NavMesh position.");
 
         TransitionToState(AIState.Searching);
     }

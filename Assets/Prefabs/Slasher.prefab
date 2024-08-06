@@ -804,6 +804,11 @@ MonoBehaviour:
   agent: {fileID: 0}
   player: {fileID: 0}
   animator: {fileID: 0}
+  playerHide: {fileID: 0}
+  hasPlayedChaseAudio: 0
+  hasPlayedGotAwayAudio: 0
+  isGotAwayAudioPlaying: 0
+  isCaughtAudioPlaying: 0
 --- !u!114 &2641841033590454703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -953,8 +958,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chaseSpeed: 6.5
   loseSightRange: 13
-  hideCheckRadius: 2
+  hideCheckRadius: 0
   accelerationTime: 20
+  stuckDuration: 1
 --- !u!82 &-816091586470359259
 AudioSource:
   m_ObjectHideFlags: 0
