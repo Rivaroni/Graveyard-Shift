@@ -88,6 +88,22 @@ public class PowerOutageEventManager : MonoBehaviour
                 originalEmissiveColors[renderer] = renderer.material.GetColor("_EmissionColor");
             }
         }
+
+        CheckEndTriggerState();
+    }
+
+    private void Update()
+    {
+        CheckEndTriggerState();
+    }
+
+    private void CheckEndTriggerState()
+    {
+        if (isPowerOutageActive && endTrigger != null && endTrigger.activeSelf)
+        {
+            endTrigger.SetActive(false);
+            Debug.Log("endTrigger hidden because power outage event is active.");
+        }
     }
 
     public void StartPowerOutageEvent()
@@ -142,6 +158,7 @@ public class PowerOutageEventManager : MonoBehaviour
             Debug.Log("endTrigger hidden because power outage event started.");
         }
     }
+
 
     private void TurnOffLightsAndDimEmissiveObjects()
     {
@@ -241,6 +258,7 @@ public class PowerOutageEventManager : MonoBehaviour
             gameManager.OnPowerOutageEventComplete();
         }
     }
+
 
     private void PlayRandomFlickSound()
     {
