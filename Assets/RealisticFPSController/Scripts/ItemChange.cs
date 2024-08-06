@@ -25,6 +25,9 @@ namespace EvolveGames
         private float screamAudioVolume = 0.2f;
         [SerializeField] private float screamDelay = 0.3f;
         private string lastScreamSoundName = "";
+        [SerializeField] private float screamCooldown = .8f; // Cooldown duration for scream sound
+        private bool canPlayScream = true;
+        private bool isScreamPlaying = false;
 
         private void Start()
         {
@@ -93,11 +96,20 @@ namespace EvolveGames
                 itemAnimators[1].SetTrigger("Inspect");
             }
 
-            StartCoroutine(PlayScreamSoundWithDelay());
+            PlayScreamSound();
+        }
+
+        public void PlayScreamSound()
+        {
+            if (canPlayScream && !isScreamPlaying)
+            {
+                StartCoroutine(PlayScreamSoundWithDelay());
+            }
         }
 
         private IEnumerator PlayScreamSoundWithDelay()
         {
+            isScreamPlaying = true;
             yield return new WaitForSeconds(screamDelay);
 
             string screamSoundName;
@@ -109,6 +121,11 @@ namespace EvolveGames
             lastScreamSoundName = screamSoundName;
             Debug.Log($"Playing scream sound: {screamSoundName}");
             AudioManager.Instance.PlaySFX(screamSoundName, screamAudioVolume);
+
+            canPlayScream = false;
+            yield return new WaitForSeconds(screamCooldown);
+            canPlayScream = true;
+            isScreamPlaying = false;
         }
 
         IEnumerator ItemChangeObject()

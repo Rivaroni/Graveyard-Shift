@@ -15,10 +15,10 @@ public class QuestManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            CompleteAllQuestsDebug();
-        }
+        //if (Input.GetKeyDown(KeyCode.P))
+        //{
+        //    CompleteAllQuestsDebug();
+        //}
     }
 
     public void CompleteQuest(string description)
