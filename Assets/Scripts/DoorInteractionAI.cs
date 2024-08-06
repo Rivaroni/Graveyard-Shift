@@ -14,6 +14,7 @@ public class DoorInteractionAI : MonoBehaviour
     private Dictionary<DoorController, float> doorInteractionTimes; // Track interaction times for each door
     private Animator animator;
     private HashSlingingSlasherAI slasherAI; // Reference to the AI controller
+    private bool canInteractWithDoors = true; // Flag to control door interactions
 
     public bool WasDoorOpened { get; private set; } // Flag to indicate if a door was opened
 
@@ -39,7 +40,10 @@ public class DoorInteractionAI : MonoBehaviour
     void Update()
     {
         UpdateDoorInteractionTimes();
-        CheckForDoors();
+        if (canInteractWithDoors)
+        {
+            CheckForDoors();
+        }
     }
 
     private void UpdateDoorInteractionTimes()
@@ -117,4 +121,10 @@ public class DoorInteractionAI : MonoBehaviour
     {
         WasDoorOpened = false;
     }
+
+    public void SetCanInteractWithDoors(bool value)
+    {
+        canInteractWithDoors = value;
+    }
 }
+

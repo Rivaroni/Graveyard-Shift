@@ -25,12 +25,14 @@ public class ScaryEventManager : MonoBehaviour
 
     private HashSlingingSlasherAI slasherAI;
     private SlasherManager slasherManager;
+    private DoorInteractionAI doorInteractionAI;
     private Transform player; // Reference to the player transform
 
     private float cooldownTimer;
     private bool triggerScaryEventOnNextSpawn = false;
     private bool playerCaughtDuringEvent = false;
     private bool isEndGameChaseActive = false; // Flag to indicate if the slasher is in the end game chase state
+    private bool isSlasherDespawnScheduled = false;
 
     private Dictionary<string, string> eventStartSFXMap = new Dictionary<string, string>
     {
@@ -69,6 +71,12 @@ public class ScaryEventManager : MonoBehaviour
         {
             triggerScaryEventOnNextSpawn = true;
         }
+
+        if (isSlasherDespawnScheduled && !slasherAI.IsPlayerInChaseRange())
+        {
+            slasherManager.DespawnSlasherAfterDelayPublic();
+            isSlasherDespawnScheduled = false;
+        }
     }
 
     public bool ShouldTriggerScaryEvent()
@@ -79,6 +87,7 @@ public class ScaryEventManager : MonoBehaviour
     public void InitializeSlasher(GameObject slasher, SlasherManager manager)
     {
         slasherAI = slasher.GetComponent<HashSlingingSlasherAI>();
+        doorInteractionAI = slasher.GetComponent<DoorInteractionAI>();
         slasherManager = manager;
 
         // Immediately check if a scary event should be triggered
@@ -147,6 +156,12 @@ public class ScaryEventManager : MonoBehaviour
         // Play the spawn sound effect
         PlaySpawnSFX(selectedEvent.startTransform);
 
+        // Disable door interaction if the slasher spawns at the door
+        if (selectedEvent.startTransform.name.Contains("Door"))
+        {
+            doorInteractionAI.SetCanInteractWithDoors(false);
+        }
+
         // Start a coroutine to handle the scary event
         StartCoroutine(HandleScaryEvent(selectedEvent));
     }
@@ -172,6 +187,12 @@ public class ScaryEventManager : MonoBehaviour
         {
             slasherAI.SetAnimatorState("isWalking", false);
             slasherAI.SetAnimatorState("isRunning", false);
+        }
+
+        // Play IdleKnock animation when the slasher spawns at the door
+        if (scaryEvent.startTransform.name.Contains("Door"))
+        {
+            slasherAI.animator.SetTrigger("playIdleKnock");
         }
 
         while (elapsedTime < maxWaitTime)
@@ -208,7 +229,8 @@ public class ScaryEventManager : MonoBehaviour
             Debug.Log("Player caught during scary event. Skipping deactivation and cooldown reset.");
             slasherAI.gameObject.SetActive(true);
             slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Chasing); // Transition to chasing state
-
+                                                                                // Re-enable door interaction after the event
+            doorInteractionAI.SetCanInteractWithDoors(true);
             // Reset sound detection cooldown
             SoundDetectionAI soundDetectionAI = slasherAI.GetComponent<SoundDetectionAI>();
             if (soundDetectionAI != null)
@@ -223,6 +245,7 @@ public class ScaryEventManager : MonoBehaviour
             }
 
             playerCaughtDuringEvent = false;
+            isSlasherDespawnScheduled = true;
             return;
         }
 
@@ -230,6 +253,9 @@ public class ScaryEventManager : MonoBehaviour
         slasherAI.SetAnimatorState("isRunning", false);
 
         slasherAI.gameObject.SetActive(false); // Deactivate the slasher
+
+        // Re-enable door interaction after the event
+        doorInteractionAI.SetCanInteractWithDoors(true);
 
         // Notify the slasher manager to resume normal behavior
         if (slasherManager != null)

@@ -170,12 +170,20 @@ public class SlasherManager : MonoBehaviour
         }
     }
 
+    public void DespawnSlasherAfterDelayPublic()
+    {
+        Debug.Log("DespawnSlasherAfterDelayPublic called");
+        StartCoroutine(DespawnSlasherAfterDelay());
+    }
+
     private IEnumerator DespawnSlasherAfterDelay()
     {
         if (!ScaryEventManager.isScaryEventActive)
         {
             float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
+            Debug.Log($"Presence time: {presenceTime} seconds");
             yield return new WaitForSeconds(presenceTime);
+
             HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
             if (slasherAI != null)
             {
@@ -185,6 +193,7 @@ public class SlasherManager : MonoBehaviour
             currentSlasher.SetActive(false);
 
             float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
+            Debug.Log($"Spawn cooldown: {spawnCooldown} seconds");
             yield return new WaitForSeconds(spawnCooldown);
             MoveSlasherToClosestSpawnPoint();
         }
@@ -261,6 +270,4 @@ public class SlasherManager : MonoBehaviour
         scaryEvent.InitializeSlasher(currentSlasher, this);
         PlaySpawnSFX(spawnPoint);
     }
-
-
 }
