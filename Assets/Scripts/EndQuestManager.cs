@@ -7,8 +7,12 @@ public class EndQuestManager : MonoBehaviour
     public GameObject endTrigger;
     public GameObject escapedTrigger;
 
+    public DoorController door1; // Reference to the first door
+    public DoorController door2; // Reference to the second door
+
+    public GameObject lockNChains;
+
     private TaskInteraction endTaskInteraction;
-    private Canvas endTriggerCanvas;
 
     void Start()
     {
@@ -22,23 +26,11 @@ public class EndQuestManager : MonoBehaviour
             // Set the onComplete action for the task interaction
             endTaskInteraction.SetOnCompleteAction(OnEndTaskComplete);
         }
-
-        // Get the Canvas component from the endTrigger
-        endTriggerCanvas = endTrigger.GetComponentInChildren<Canvas>();
-        if (endTriggerCanvas != null)
-        {
-            endTriggerCanvas.gameObject.SetActive(false);
-        }
     }
 
     public void EndQuestTriggers()
     {
         endTrigger.SetActive(true);
-
-        if (endTriggerCanvas != null)
-        {
-            endTriggerCanvas.gameObject.SetActive(true);
-        }
 
         if (endTaskInteraction != null)
         {
@@ -48,14 +40,24 @@ public class EndQuestManager : MonoBehaviour
 
     private void OnEndTaskComplete()
     {
-        // Deactivate the endTrigger canvas
-        if (endTriggerCanvas != null)
-        {
-            endTriggerCanvas.gameObject.SetActive(false);
-        }
-
         // Activate the escapedTrigger after the "End" task is completed
         escapedTrigger.SetActive(true);
         Debug.Log("End task completed. Escaped trigger activated.");
+
+        // Close the specified doors
+        CloseSpecifiedDoors();
+        lockNChains.SetActive(true);
+    }
+
+    private void CloseSpecifiedDoors()
+    {
+        if (door1 != null)
+        {
+            door1.CloseDoor();
+        }
+        if (door2 != null)
+        {
+            door2.CloseDoor();
+        }
     }
 }

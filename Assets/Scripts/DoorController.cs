@@ -259,5 +259,22 @@ public class DoorController : MonoBehaviour
         AudioManager.Instance.PlaySFXOneShotFromSource(nextSoundName, audioSource, volume);
     }
 
+    public void CloseDoor()
+    {
+        if (opening)
+        {
+            opening = false;
+            PlayRandomDoorSound("close");
+
+            // Disable all colliders attached to the door GameObject
+            Collider[] colliders = door.GetComponents<Collider>();
+            foreach (Collider collider in colliders)
+            {
+                collider.enabled = false;
+            }
+        }
+    }
+
+
 
 }
