@@ -272,9 +272,23 @@ public class DoorController : MonoBehaviour
             {
                 collider.enabled = false;
             }
+
+            // Start coroutine to re-enable colliders after 2 seconds
+            StartCoroutine(ReenableColliders());
         }
     }
 
 
+    private IEnumerator ReenableColliders()
+    {
+        yield return new WaitForSeconds(1f);
+
+        // Re-enable all colliders attached to the door GameObject
+        Collider[] colliders = door.GetComponents<Collider>();
+        foreach (Collider collider in colliders)
+        {
+            collider.enabled = true;
+        }
+    }
 
 }

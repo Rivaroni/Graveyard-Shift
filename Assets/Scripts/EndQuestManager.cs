@@ -25,6 +25,8 @@ public class EndQuestManager : MonoBehaviour
         {
             // Set the onComplete action for the task interaction
             endTaskInteraction.SetOnCompleteAction(OnEndTaskComplete);
+            // Subscribe to the interaction start event
+            endTaskInteraction.OnInteractionStart += CloseSpecifiedDoors;
         }
     }
 

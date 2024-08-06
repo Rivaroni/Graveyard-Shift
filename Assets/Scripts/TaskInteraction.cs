@@ -1,7 +1,7 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-using System;
 
 public class TaskInteraction : MonoBehaviour
 {
@@ -43,17 +43,17 @@ public class TaskInteraction : MonoBehaviour
 
     public GameObject objectToDeactivate; // GameObject to deactivate once the task is completed
 
-
-
     public bool IsInteracting
     {
         get { return isInteracting; }
         private set { isInteracting = value; }
     }
 
+    public event Action OnInteractionStart; // Event to notify interaction start
+
     private void Start()
     {
-        if(audioSource == null)
+        if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
     }
 
@@ -110,12 +110,16 @@ public class TaskInteraction : MonoBehaviour
 
     void HandleHoldMode()
     {
-        if (Input.GetKeyDown(interactKey) && !isAudioPlaying)
+        if (Input.GetKeyDown(interactKey))
         {
-            if (!string.IsNullOrEmpty(holdAudioClipName) && audioSource != null)
+            OnInteractionStart?.Invoke(); // Notify interaction start
+            if (!isAudioPlaying)
             {
-                AudioManager.Instance.PlaySFXFromSource(holdAudioClipName, audioSource, holdAudioVolume, 1f, true);
-                isAudioPlaying = true;
+                if (!string.IsNullOrEmpty(holdAudioClipName) && audioSource != null)
+                {
+                    AudioManager.Instance.PlaySFXFromSource(holdAudioClipName, audioSource, holdAudioVolume, 1f, true);
+                    isAudioPlaying = true;
+                }
             }
         }
 
@@ -144,12 +148,16 @@ public class TaskInteraction : MonoBehaviour
 
     void HandleRapidClickMode()
     {
-        if (Input.GetKeyDown(interactKey) && !isAudioPlaying)
+        if (Input.GetKeyDown(interactKey))
         {
-            if (!string.IsNullOrEmpty(holdAudioClipName) && audioSource != null)
+            OnInteractionStart?.Invoke(); // Notify interaction start
+            if (!isAudioPlaying)
             {
-                AudioManager.Instance.PlaySFXFromSource(holdAudioClipName, audioSource, holdAudioVolume, 1f, true);
-                isAudioPlaying = true;
+                if (!string.IsNullOrEmpty(holdAudioClipName) && audioSource != null)
+                {
+                    AudioManager.Instance.PlaySFXFromSource(holdAudioClipName, audioSource, holdAudioVolume, 1f, true);
+                    isAudioPlaying = true;
+                }
             }
         }
 
@@ -234,12 +242,11 @@ public class TaskInteraction : MonoBehaviour
 
             if (progress == 0 && audioSource != null && audioSource.isPlaying)
             {
-                AudioManager.Instance.StopSFXLoop(audioSource,false);
+                AudioManager.Instance.StopSFXLoop(audioSource, false);
                 isAudioPlaying = false;
             }
         }
     }
-
 
     void CompleteTask()
     {
@@ -291,9 +298,6 @@ public class TaskInteraction : MonoBehaviour
             }
         });
     }
-
-
-
 
     void StartPulsingInteractionImage()
     {
