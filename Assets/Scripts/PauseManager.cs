@@ -9,6 +9,7 @@ public class PauseManager : MonoBehaviour
 
     public GameObject pauseMenuUI;
     public GameObject optionMenuUI;
+    public GameObject controlsMenuUI;
     public GameObject quitConfirmationUI;
 
     public AudioMixer audioMixer;
@@ -96,6 +97,7 @@ public class PauseManager : MonoBehaviour
     {
         pauseMenuUI.SetActive(false);
         optionMenuUI.SetActive(false);
+        controlsMenuUI.SetActive(false);
         Time.timeScale = 1f;
         GameIsPaused = false;
 

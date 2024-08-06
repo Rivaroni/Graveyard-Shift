@@ -3376,7 +3376,7 @@ GameObject:
   - component: {fileID: 126372888}
   - component: {fileID: 126372887}
   m_Layer: 0
-  m_Name: GreenPanSpawn
+  m_Name: BluePanSpawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3410,8 +3410,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefabs:
-  - {fileID: 8165341851402669058, guid: 72d256c1c61cb44f39cdc30f4c1ddfbf, type: 3}
-  center: {x: 16.9, y: 5.58, z: -11}
+  - {fileID: 3541455560923537837, guid: bcafa9d53c61640ffaa23c0ef603d798, type: 3}
+  center: {x: 16.9, y: 6.06, z: -11}
   size: {x: 11.11, y: 0.77, z: 0.25}
   groundLayer:
     serializedVersion: 2
@@ -8210,6 +8210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pauseMenuUI: {fileID: 177666034}
   optionMenuUI: {fileID: 23172127}
+  controlsMenuUI: {fileID: 597799973}
   quitConfirmationUI: {fileID: 0}
   audioMixer: {fileID: 24100000, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   sfxVolumeParameter: SFXVolume
@@ -13342,7 +13343,7 @@ MonoBehaviour:
     m_Bits: 0
   spawnRadius: 0.4
   raycastHeightOffset: 0.4
-  maxAttempts: 150
+  maxAttempts: 50
   minDistanceBetweenSpawns: 1.1
   spawnYOffset: 0.7
   spawnRotation: {x: 0, y: 0, z: 0}
@@ -24968,7 +24969,7 @@ Light:
   serializedVersion: 10
   m_Type: 0
   m_Shape: 0
-  m_Color: {r: 1, g: 1, b: 0.29411766, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 0.86
   m_Range: 98.8
   m_SpotAngle: 113.4
@@ -28912,7 +28913,7 @@ GameObject:
   - component: {fileID: 950846814}
   - component: {fileID: 950846813}
   m_Layer: 0
-  m_Name: BluePanSpawn
+  m_Name: RedPanSpawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28946,9 +28947,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefabs:
-  - {fileID: 3541455560923537837, guid: bcafa9d53c61640ffaa23c0ef603d798, type: 3}
-  center: {x: -53.3, y: 5.83, z: 15.8}
-  size: {x: 5.29, y: 0.77, z: 5.87}
+  - {fileID: 8339256021504150592, guid: 871efc4ca776c4d398c55602b34be92f, type: 3}
+  center: {x: -52.2, y: 5.73, z: 15.1}
+  size: {x: 0.84, y: 0.77, z: 0.64}
   groundLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -30040,7 +30041,7 @@ GameObject:
   - component: {fileID: 1010020371}
   - component: {fileID: 1010020370}
   m_Layer: 0
-  m_Name: RedPanSpawn
+  m_Name: GreenPanSpawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30074,7 +30075,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefabs:
-  - {fileID: 8339256021504150592, guid: 871efc4ca776c4d398c55602b34be92f, type: 3}
+  - {fileID: 8165341851402669058, guid: 72d256c1c61cb44f39cdc30f4c1ddfbf, type: 3}
   center: {x: 18.9, y: 5.58, z: 7.91}
   size: {x: 1.06, y: 0.77, z: 2.38}
   groundLayer:
@@ -60497,7 +60498,7 @@ Transform:
   m_GameObject: {fileID: 2137275424}
   serializedVersion: 2
   m_LocalRotation: {x: -0.08468488, y: -0.51409936, z: 0.111812264, w: 0.8461846}
-  m_LocalPosition: {x: -0.15275377, y: 1.0433334, z: -0.12685111}
+  m_LocalPosition: {x: 0.941, y: 1.008, z: -0.256}
   m_LocalScale: {x: 0.011233418, y: 0.011233415, z: 0.011233418}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -80607,6 +80608,7 @@ GameObject:
   - component: {fileID: 7554210206696823775}
   - component: {fileID: 6344889177970763451}
   - component: {fileID: 1922713979304055269}
+  - component: {fileID: 7554210206696823776}
   m_Layer: 0
   m_Name: KK_sign_2_1
   m_TagString: Untagged
@@ -89041,6 +89043,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 157918832421570933}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &7554210206696823776
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5571561777244039812}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3160621614520005930, guid: eeca407a6dcc84767b3fce691d352361, type: 3}
 --- !u!23 &7556293431366112645
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -90368,6 +90392,7 @@ GameObject:
   - component: {fileID: 2542663014184159700}
   - component: {fileID: 5974423701413850873}
   - component: {fileID: 6028194854844246134}
+  - component: {fileID: 7813888435721430387}
   m_Layer: 0
   m_Name: KK_sign_2
   m_TagString: Untagged
@@ -90375,6 +90400,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!64 &7813888435721430387
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7813888435721430386}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 955791381793051061, guid: eeca407a6dcc84767b3fce691d352361, type: 3}
 --- !u!4 &7815557419945986651
 Transform:
   m_ObjectHideFlags: 0
