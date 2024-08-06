@@ -12,6 +12,7 @@ public class ScaryEvent
     public Vector3 slasherEulerAngles; // Rotation for the slasher
     public float minEventDuration = 5f; // Minimum duration of the event
     public float maxEventDuration = 10f; // Maximum duration of the event
+    public float speed = 3.5f;
 }
 
 public class ScaryEventManager : MonoBehaviour
@@ -152,6 +153,9 @@ public class ScaryEventManager : MonoBehaviour
         // Set the slasher's rotation manually using the specified Euler angles
         slasherAI.transform.rotation = Quaternion.Euler(selectedEvent.slasherEulerAngles);
 
+        // Set the slasher's speed for this event
+        slasherAI.agent.speed = selectedEvent.speed;
+
         Debug.Log(selectedEvent.startTransform);
         // Play the spawn sound effect
         PlaySpawnSFX(selectedEvent.startTransform);
@@ -160,6 +164,12 @@ public class ScaryEventManager : MonoBehaviour
         if (selectedEvent.startTransform.name.Contains("Door"))
         {
             doorInteractionAI.SetCanInteractWithDoors(false);
+        }
+
+        // Play LeftWindowWalk animation when the slasher spawns at the window
+        if (selectedEvent.startTransform.name.Contains("WindowBeginTransform") || selectedEvent.startTransform.name.Contains("LeftWindowBeginTransform"))
+        {
+            slasherAI.animator.SetTrigger("playLeftWalk");
         }
 
         // Start a coroutine to handle the scary event
@@ -229,8 +239,10 @@ public class ScaryEventManager : MonoBehaviour
             Debug.Log("Player caught during scary event. Skipping deactivation and cooldown reset.");
             slasherAI.gameObject.SetActive(true);
             slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Chasing); // Transition to chasing state
-                                                                                // Re-enable door interaction after the event
+
+            // Re-enable door interaction after the event
             doorInteractionAI.SetCanInteractWithDoors(true);
+
             // Reset sound detection cooldown
             SoundDetectionAI soundDetectionAI = slasherAI.GetComponent<SoundDetectionAI>();
             if (soundDetectionAI != null)
