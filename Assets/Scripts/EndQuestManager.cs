@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
 
 public class EndQuestManager : MonoBehaviour
 {
@@ -15,6 +14,7 @@ public class EndQuestManager : MonoBehaviour
 
     private TaskInteraction endTaskInteraction;
     private SlasherManager slasherManager; // Reference to the SlasherManager
+    private PhoneManager phoneManager; // Reference to the PhoneManager
 
     void Start()
     {
@@ -29,6 +29,7 @@ public class EndQuestManager : MonoBehaviour
         }
 
         slasherManager = FindObjectOfType<SlasherManager>();
+        phoneManager = FindObjectOfType<PhoneManager>(); // Initialize phoneManager reference
     }
 
     public void EndQuestTriggers()
@@ -56,6 +57,12 @@ public class EndQuestManager : MonoBehaviour
         if (slasherManager != null && slasherEscapeSpawnPoint != null)
         {
             slasherManager.SpawnSlasherForEscape(slasherEscapeSpawnPoint);
+        }
+
+        // Stop the phone manager
+        if (phoneManager != null)
+        {
+            phoneManager.StopPhone();
         }
 
         ObjectiveManager.UpdateObjectiveText("Find the boat mobile and escape.", true);

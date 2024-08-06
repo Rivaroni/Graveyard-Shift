@@ -153,7 +153,7 @@ public class GameManager : MonoBehaviour
 
         if (questManager.allQuestsCompletedButEnd)
         {
-            ObjectiveManager.UpdateObjectiveText("Lock the entrance.", true);
+            ObjectiveManager.UpdateObjectiveText("Lock the main entrance.", true);
         }
         else
         {

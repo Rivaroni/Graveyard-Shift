@@ -30,6 +30,7 @@ public class ScaryEventManager : MonoBehaviour
     private float cooldownTimer;
     private bool triggerScaryEventOnNextSpawn = false;
     private bool playerCaughtDuringEvent = false;
+    private bool isEndGameChaseActive = false; // Flag to indicate if the slasher is in the end game chase state
 
     private Dictionary<string, string> eventStartSFXMap = new Dictionary<string, string>
     {
@@ -72,7 +73,7 @@ public class ScaryEventManager : MonoBehaviour
 
     public bool ShouldTriggerScaryEvent()
     {
-        return triggerScaryEventOnNextSpawn && !isScaryEventActive;
+        return triggerScaryEventOnNextSpawn && !isScaryEventActive && !isEndGameChaseActive; // Check the end game chase flag
     }
 
     public void InitializeSlasher(GameObject slasher, SlasherManager manager)
@@ -100,9 +101,9 @@ public class ScaryEventManager : MonoBehaviour
             return;
         }
 
-        if (isScaryEventActive)
+        if (isScaryEventActive || isEndGameChaseActive) // Check the end game chase flag
         {
-            Debug.LogWarning("A scary event is already active. Cannot trigger another one.");
+            Debug.LogWarning("A scary event is already active or end game chase is active. Cannot trigger another one.");
             return;
         }
 
@@ -240,7 +241,11 @@ public class ScaryEventManager : MonoBehaviour
         ResetCooldown();
     }
 
-
+    public void TriggerEndGameChase()
+    {
+        isEndGameChaseActive = true;
+        // Other logic to start the end game chase
+    }
 
     public void ResetScaryEventFlag()
     {

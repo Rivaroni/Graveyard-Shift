@@ -164,7 +164,7 @@ public class ChaseBehavior : MonoBehaviour
         {
             AudioManager.Instance.PlaySFX("sfx_gotaway", 0.3f);
             isGotAwayAudioPlaying = true;
-            Debug.Log("Playing got away audio: sfx_gotaway");
+//            Debug.Log("Playing got away audio: sfx_gotaway");
         }
     }
 }

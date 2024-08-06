@@ -1110,10 +1110,10 @@ MonoBehaviour:
   lightFlickeringManager: {fileID: 427328474}
   gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
-  questManager: {fileID: 0}
+  questManager: {fileID: 422135729}
   canvasGroup: {fileID: 1081040950}
-  minTimeBetweenEvents: 9999
-  maxTimeBetweenEvents: 9999
+  minTimeBetweenEvents: 60
+  maxTimeBetweenEvents: 240
   minEventCount: 1
   maxEventCount: 1
   fadeDuration: 0.2
@@ -4775,8 +4775,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13
-  m_fontSizeBase: 13
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -22915,6 +22915,7 @@ MonoBehaviour:
   mainAreaAudioSource: {fileID: 1458412977}
   switchAudioSource: {fileID: 919132148163483134}
   switchRotator: {fileID: 913375530}
+  questManager: {fileID: 422135729}
   endTrigger: {fileID: 1990015894}
 --- !u!1 &778859848
 GameObject:
@@ -63658,7 +63659,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 22f954dff63f04297a1fb4f0e40a4eb1, type: 3}
   minRingDuration: 10
   maxRingDuration: 30
-  minTimeBetweenRings: 60
+  minTimeBetweenRings: 30
   maxTimeBetweenRings: 240
   convoPercentChancePickup: 0.5
   convoPercentChanceRing: 0.8

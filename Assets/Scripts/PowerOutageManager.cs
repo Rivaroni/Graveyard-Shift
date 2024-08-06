@@ -34,6 +34,7 @@ public class PowerOutageEventManager : MonoBehaviour
     public AudioSource mainAreaAudioSource;
     public AudioSource switchAudioSource;
     public SwitchRotator switchRotator;
+    public QuestManager questManager;
 
     // Add a reference to the endTrigger
     public GameObject endTrigger;
@@ -122,7 +123,7 @@ public class PowerOutageEventManager : MonoBehaviour
         AudioManager.Instance.StopSFXLoop(generatorAudioSource);
         AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown", mainAreaAudioSource, 1.0f);
 
-        ObjectiveManager.UpdateObjectiveText("Find and activate the generator.", true);
+        ObjectiveManager.UpdateObjectiveText("Find and restart the generator.", true);
 
         // Notify listeners that the power outage has started
         OnPowerOutage?.Invoke(true);
@@ -160,7 +161,6 @@ public class PowerOutageEventManager : MonoBehaviour
             Debug.Log("endTrigger hidden because power outage event started.");
         }
     }
-
 
     private void TurnOffLightsAndDimEmissiveObjects()
     {
@@ -249,11 +249,11 @@ public class PowerOutageEventManager : MonoBehaviour
             emissionToggle.StartEmissionLoop();
         }
 
-        // Show the endTrigger again if it was hidden
-        if (endTrigger != null && !endTrigger.activeSelf)
+        // Show the endTrigger again if it was hidden and all quests are completed
+        if (endTrigger != null && !endTrigger.activeSelf && questManager.allQuestsCompletedButEnd)
         {
             endTrigger.SetActive(true);
-            Debug.Log("endTrigger shown because power outage event ended.");
+            Debug.Log("endTrigger shown because power outage event ended and all quests are completed.");
         }
 
         // Notify the GameManager that the event is complete
@@ -262,7 +262,6 @@ public class PowerOutageEventManager : MonoBehaviour
             gameManager.OnPowerOutageEventComplete();
         }
     }
-
 
     private void PlayRandomFlickSound()
     {

@@ -46,6 +46,7 @@ public class EscapeManager : MonoBehaviour
         if (playerInTrigger)
         {
             Debug.Log("Player has escaped! Load cutscene here.");
+            AudioManager.Instance.StopMusic();
             // Trigger the canvas fade in
             if (gameManager != null)
             {

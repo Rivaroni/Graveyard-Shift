@@ -45,6 +45,18 @@ public class PhoneManager : MonoBehaviour
         PowerOutageEventManager.OnPowerOutage -= HandlePowerOutage;
     }
 
+    public void StopPhone()
+    {
+        StopRinging();
+        StopRingPhoneCoroutine();
+        audioSource.Stop();
+        isCoroutineRunning = false;
+        isRinging = false;
+        isPickedUp = false;
+        phoneCollider.enabled = false;
+    }
+
+
     private void HandlePowerOutage(bool isOutage)
     {
         isPowerOutageActive = isOutage;
