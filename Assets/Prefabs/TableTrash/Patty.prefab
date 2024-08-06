@@ -364,6 +364,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: burger
   audioVolume: 0.6
+  questId: Tables
 --- !u!114 &1969677448775624022
 MonoBehaviour:
   m_ObjectHideFlags: 0

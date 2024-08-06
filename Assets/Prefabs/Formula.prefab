@@ -195,6 +195,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: formula
   audioVolume: 0.4
+  questId: Safe
 --- !u!114 &-8481134152762837052
 MonoBehaviour:
   m_ObjectHideFlags: 0

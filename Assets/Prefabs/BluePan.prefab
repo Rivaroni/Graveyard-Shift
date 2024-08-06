@@ -110,6 +110,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: pan
   audioVolume: 0.6
+  questId: Kitchen
 --- !u!54 &5743339682475987746
 Rigidbody:
   m_ObjectHideFlags: 0

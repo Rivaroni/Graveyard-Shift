@@ -109,6 +109,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: condiment
   audioVolume: 0.6
+  questId: Kitchen
 --- !u!82 &-6871460941098497001
 AudioSource:
   m_ObjectHideFlags: 0

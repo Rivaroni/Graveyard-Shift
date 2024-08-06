@@ -242,6 +242,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: tray
   audioVolume: 0.6
+  questId: Tables
 --- !u!114 &7939588428043760698
 MonoBehaviour:
   m_ObjectHideFlags: 0

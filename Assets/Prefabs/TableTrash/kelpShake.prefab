@@ -114,6 +114,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: cup
   audioVolume: 0.6
+  questId: Tables
 --- !u!114 &-5154495758774327931
 MonoBehaviour:
   m_ObjectHideFlags: 0

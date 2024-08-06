@@ -25,6 +25,7 @@ public class ObjectGrabbable : MonoBehaviour
     [SerializeField] private string soundBaseName = "default"; // Base name for the sound effects
 
     public float audioVolume = 0.2f;
+    public string questId; // Optional quest ID
 
     private void Awake()
     {
@@ -45,7 +46,7 @@ public class ObjectGrabbable : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
         {
-           // Debug.LogError("No AudioSource component found on the GameObject.");
+            Debug.LogWarning("No AudioSource component found on the GameObject.");
         }
     }
 

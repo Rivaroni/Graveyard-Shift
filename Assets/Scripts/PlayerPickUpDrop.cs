@@ -8,6 +8,7 @@ public class PlayerPickUpDrop : MonoBehaviour
     [SerializeField] private LayerMask pickUpLayerMask;
     [SerializeField] private Transform objectGrabPointTransform;
     [SerializeField] private CrosshairAnimator crosshairAnimator; // Reference to the CrosshairAnimator component
+    [SerializeField] private QuestHelperManager questHelperManager; // Reference to the QuestHelperManager
 
     private ObjectGrabbable objectGrabbable;
 
@@ -27,6 +28,13 @@ public class PlayerPickUpDrop : MonoBehaviour
                     {
                         objectGrabbable.Grab(objectGrabPointTransform);
                         crosshairAnimator.OnObjectGrabbed(); // Call the OnObjectGrabbed method
+
+                        // Show the quest helper arrow if the object has a quest ID
+                        if (!string.IsNullOrEmpty(objectGrabbable.questId))
+                        {
+//                            Debug.Log(objectGrabbable.questId);
+                            questHelperManager.ShowQuestHelper(objectGrabbable.questId);
+                        }
                     }
                 }
             }
@@ -34,6 +42,13 @@ public class PlayerPickUpDrop : MonoBehaviour
             {
                 // Currently carrying something, drop
                 objectGrabbable.Drop();
+
+                // Hide the quest helper arrow if the object has a quest ID
+                if (!string.IsNullOrEmpty(objectGrabbable.questId))
+                {
+                    questHelperManager.HideQuestHelper(objectGrabbable.questId);
+                }
+
                 objectGrabbable = null;
                 crosshairAnimator.OnObjectReleased(); // Call the OnObjectReleased method
             }

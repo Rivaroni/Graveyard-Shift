@@ -158,6 +158,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: cardboard
   audioVolume: 0.6
+  questId: Tables
 --- !u!114 &928627403919422618
 MonoBehaviour:
   m_ObjectHideFlags: 0

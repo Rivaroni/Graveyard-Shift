@@ -142,6 +142,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: trash
   audioVolume: 0.6
+  questId: Trash
 --- !u!54 &1899557888563832563
 Rigidbody:
   m_ObjectHideFlags: 0
