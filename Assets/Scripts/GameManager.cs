@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     public LightFlickeringManager lightFlickeringManager;
     public GameTimer gameTimer;
     public SlasherManager slasherManager;
+    public QuestManager questManager; // Reference to the QuestManager
     public CanvasGroup canvasGroup; // Reference to the CanvasGroup you want to fade in
 
     public float minTimeBetweenEvents = 120f; // 2 minutes in seconds
@@ -39,7 +40,6 @@ public class GameManager : MonoBehaviour
         targetRandomFlickerCount = Random.Range(minRandomFlickerCount, maxRandomFlickerCount + 1);
         manageEventsCoroutine = StartCoroutine(ManageEvents());
         randomFlickerCoroutine = StartCoroutine(ManageRandomFlickers());
-//        Debug.Log("Started managing events and random flickers.");
     }
 
     private void Update()
@@ -54,8 +54,6 @@ public class GameManager : MonoBehaviour
         {
             timeToNextEvent = Random.Range(minTimeBetweenEvents, maxTimeBetweenEvents);
             elapsedTime = 0f;
-
-//            Debug.Log($"Time to next event: {timeToNextEvent} seconds");
 
             while (elapsedTime < timeToNextEvent)
             {
@@ -132,8 +130,6 @@ public class GameManager : MonoBehaviour
         {
             nextRandomFlickerTime = Random.Range(minTimeBetweenRandomFlickers, gameTimer.GetTimeRemaining() / (targetRandomFlickerCount - currentRandomFlickerCount));
 
-//            Debug.Log($"Next random flicker in: {nextRandomFlickerTime} seconds");
-
             yield return new WaitForSeconds(nextRandomFlickerTime);
 
             if (!isEventRunning)
@@ -154,6 +150,16 @@ public class GameManager : MonoBehaviour
     {
         currentEventCount++;
         isEventRunning = false;
+
+        if (questManager.allQuestsCompletedButEnd)
+        {
+            ObjectiveManager.UpdateObjectiveText("Lock the entrance.", true);
+        }
+        else
+        {
+            ObjectiveManager.UpdateObjectiveText(ObjectiveManager.Instance.defaultObjText, true);
+        }
+
         Debug.Log("Power outage event completed.");
     }
 

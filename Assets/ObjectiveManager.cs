@@ -11,11 +11,16 @@ public class ObjectiveManager : MonoBehaviour
     public TMP_Text objectiveDescText; // Assign this from the inspector
     public RectTransform objectiveRectTransform; // Assign this from the inspector
     public CanvasGroup objectiveCanvasGroup; // Assign this from the inspector
+    public GameObject controls; // Reference to the Controls GameObject
+    public GameObject hideText; // Reference to the HideText GameObject
 
     private Vector2 originalPosition; // Store the original position of the RectTransform
     private Vector2 offScreenPosition; // Store the off-screen position
     private float maxAlpha; // Maximum alpha value of the CanvasGroup
-    private string defaultObjText = "Complete all tasks on TO-DOLIST.";
+    public string defaultObjText = "Complete all tasks on TO-DOLIST.";
+    private bool isFirstHide = true; // Flag to check if this is the first time hiding the text
+
+    public float initialDelay = 1.0f; // Delay before showing the first objective text
 
     private void Awake()
     {
@@ -39,8 +44,26 @@ public class ObjectiveManager : MonoBehaviour
             objectiveRectTransform.anchoredPosition = offScreenPosition; // Start with the text off-screen
             maxAlpha = objectiveCanvasGroup.alpha; // Store the initial alpha value as the maximum
             objectiveCanvasGroup.alpha = 0; // Start with the text hidden
-            ShowObjectiveText(); // Slide and fade in on start
+            StartCoroutine(StartObjectiveTextWithDelay()); // Start coroutine to show text with delay
         }
+
+        // Ensure Controls and HideText are initially correctly set
+        if (controls != null)
+        {
+            controls.SetActive(true);
+        }
+
+        if (hideText != null)
+        {
+            hideText.SetActive(false);
+        }
+    }
+
+    private IEnumerator StartObjectiveTextWithDelay()
+    {
+        yield return new WaitForSeconds(initialDelay);
+        AudioManager.Instance.PlaySFX("sfx_questscomplete", 0.5f);
+        ShowObjectiveText(); // Slide and fade in after delay
     }
 
     // Update is called once per frame
@@ -59,6 +82,7 @@ public class ObjectiveManager : MonoBehaviour
             Instance.objectiveDescText.text = newText;
             if (forceShow)
             {
+                AudioManager.Instance.PlaySFX("sfx_questscomplete", 0.5f);
                 ShowObjectiveText();
             }
         }
@@ -68,9 +92,15 @@ public class ObjectiveManager : MonoBehaviour
     {
         if (Instance != null && Instance.objectiveRectTransform != null && Instance.objectiveCanvasGroup != null)
         {
+            // Ensure HideText is shown if Controls is hidden
+            if (Instance.hideText != null && Instance.controls != null && !Instance.controls.activeSelf)
+            {
+                Instance.hideText.SetActive(true);
+            }
+
             Sequence showSequence = DOTween.Sequence();
-            showSequence.Append(Instance.objectiveCanvasGroup.DOFade(Instance.maxAlpha, 1.0f).SetEase(Ease.InOutSine)); // Fade in to maxAlpha over 1.2 seconds
-            showSequence.Join(Instance.objectiveRectTransform.DOAnchorPos(Instance.originalPosition, 0.7f).SetEase(Ease.OutQuad)); // Slide in over 1 second with a subtle ease
+            showSequence.Append(Instance.objectiveCanvasGroup.DOFade(Instance.maxAlpha, 1.0f).SetEase(Ease.InOutSine)); // Fade in to maxAlpha over 1.0 seconds
+            showSequence.Join(Instance.objectiveRectTransform.DOAnchorPos(Instance.originalPosition, 0.7f).SetEase(Ease.OutQuad)); // Slide in over 0.7 seconds with a subtle ease
         }
     }
 
@@ -79,8 +109,19 @@ public class ObjectiveManager : MonoBehaviour
         if (Instance != null && Instance.objectiveRectTransform != null && Instance.objectiveCanvasGroup != null)
         {
             Sequence hideSequence = DOTween.Sequence();
-            hideSequence.Append(Instance.objectiveCanvasGroup.DOFade(0, 0.8f).SetEase(Ease.InOutSine)); // Fade out to 0 over 1.5 seconds
-            hideSequence.Join(Instance.objectiveRectTransform.DOAnchorPos(Instance.offScreenPosition, 0.7f).SetEase(Ease.InQuad)); // Slide out over 1.3 seconds with a subtle ease
+            hideSequence.Append(Instance.objectiveCanvasGroup.DOFade(0, 0.8f).SetEase(Ease.InOutSine)); // Fade out to 0 over 0.8 seconds
+            hideSequence.Join(Instance.objectiveRectTransform.DOAnchorPos(Instance.offScreenPosition, 0.7f).SetEase(Ease.InQuad)) // Slide out over 0.7 seconds with a subtle ease
+                        .OnComplete(() => {
+                            // Hide Controls after the animation completes
+                            if (Instance.isFirstHide)
+                            {
+                                if (Instance.controls != null)
+                                {
+                                    Instance.controls.SetActive(false);
+                                }
+                                Instance.isFirstHide = false;
+                            }
+                        });
         }
     }
 

@@ -33,7 +33,9 @@ public class EndQuestManager : MonoBehaviour
 
     public void EndQuestTriggers()
     {
+        if (endTrigger.activeSelf) return;
         endTrigger.SetActive(true);
+        ObjectiveManager.UpdateObjectiveText("Lock the entrance.", true);
 
         if (endTaskInteraction != null)
         {
@@ -44,7 +46,6 @@ public class EndQuestManager : MonoBehaviour
     private void OnEndTaskComplete()
     {
         escapedTrigger.SetActive(true);
-        Debug.Log("End task completed. Escaped trigger activated.");
 
         CloseSpecifiedDoors();
         lockNChains.SetActive(true);
@@ -56,6 +57,8 @@ public class EndQuestManager : MonoBehaviour
         {
             slasherManager.SpawnSlasherForEscape(slasherEscapeSpawnPoint);
         }
+
+        ObjectiveManager.UpdateObjectiveText("Find the boat mobile and escape.", true);
     }
 
     private void CloseSpecifiedDoors()

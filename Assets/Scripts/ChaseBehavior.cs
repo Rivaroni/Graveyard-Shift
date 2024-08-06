@@ -148,7 +148,7 @@ public class ChaseBehavior : MonoBehaviour
         {
             AudioManager.Instance.PlaySFX("sfx_caught", 0.4f);
             isChaseAudioPlaying = true;
-            Debug.Log("Playing chase audio: sfx_caught");
+//            Debug.Log("Playing chase audio: sfx_caught");
         }
     }
 

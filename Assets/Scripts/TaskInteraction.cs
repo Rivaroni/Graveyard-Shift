@@ -285,7 +285,7 @@ public class TaskInteraction : MonoBehaviour
             if (!string.IsNullOrEmpty(doneAudioClipName) && audioSource != null)
             {
                 AudioManager.Instance.PlaySFXOneShotFromSource(doneAudioClipName, audioSource, doneAudioVolume, 1f);
-                Debug.Log("playing done clip : " + doneAudioClipName);
+//                Debug.Log("playing done clip : " + doneAudioClipName);
             }
 
             // Deactivate the optional GameObject if it's set

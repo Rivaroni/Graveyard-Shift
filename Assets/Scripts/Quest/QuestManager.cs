@@ -8,6 +8,8 @@ public class QuestManager : MonoBehaviour
     public EndQuestManager endQuestManager; // Reference to the EndQuestManager
     private float audioVolume = 0.5f;
 
+    public bool allQuestsCompletedButEnd = false; // Flag to indicate if all quests except "End" are completed
+
     private void Start()
     {
         UpdateQuestList();
@@ -15,10 +17,10 @@ public class QuestManager : MonoBehaviour
 
     private void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.P))
-        //{
-        //    CompleteAllQuestsDebug();
-        //}
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            CompleteAllQuestsDebug();
+        }
     }
 
     public void CompleteQuest(string description)
@@ -36,6 +38,7 @@ public class QuestManager : MonoBehaviour
 
                 if (AllQuestsCompletedExcept("End", "Light"))
                 {
+                    allQuestsCompletedButEnd = true;
                     EndGame();
                 }
             }
@@ -60,6 +63,7 @@ public class QuestManager : MonoBehaviour
 
                 if (AllQuestsCompletedExcept("End", "Light"))
                 {
+                    allQuestsCompletedButEnd = true;
                     EndGame();
                 }
             }
@@ -100,9 +104,8 @@ public class QuestManager : MonoBehaviour
 
     private void EndGame()
     {
-        Debug.Log("All quests completed except 'End' and 'Light'! Game over.");
-        AudioManager.Instance.PlaySFX("sfx_questscomplete", audioVolume);
-
+        //AudioManager.Instance.PlaySFX("sfx_questscomplete", 0.7f);
+        
         if (endQuestManager != null)
         {
             endQuestManager.EndQuestTriggers();
@@ -123,6 +126,7 @@ public class QuestManager : MonoBehaviour
 
         if (AllQuestsCompletedExcept("End", "Light"))
         {
+            allQuestsCompletedButEnd = true;
             EndGame();
         }
     }

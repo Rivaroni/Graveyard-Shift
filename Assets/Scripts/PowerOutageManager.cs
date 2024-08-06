@@ -122,6 +122,8 @@ public class PowerOutageEventManager : MonoBehaviour
         AudioManager.Instance.StopSFXLoop(generatorAudioSource);
         AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown", mainAreaAudioSource, 1.0f);
 
+        ObjectiveManager.UpdateObjectiveText("Find and activate the generator.", true);
+
         // Notify listeners that the power outage has started
         OnPowerOutage?.Invoke(true);
 
@@ -203,6 +205,8 @@ public class PowerOutageEventManager : MonoBehaviour
 
         // Activate lightswitch collider for interaction
         lightswitchCollider.enabled = true;
+
+        ObjectiveManager.UpdateObjectiveText("Find and flip the light switch.", true);
 
         // Deactivate generator canvas
         if (generatorCanvas != null) generatorCanvas.gameObject.SetActive(false);
