@@ -68,7 +68,7 @@ public class SpawnObject : MonoBehaviour
             }
         }
 
-        Debug.LogWarning($"Failed to find a valid spawn position after {maxAttempts} attempts.");
+        Debug.LogWarning($"Failed to find a valid spawn position after {maxAttempts} attempts for {gameObject.name}.");
         return null;
     }
 

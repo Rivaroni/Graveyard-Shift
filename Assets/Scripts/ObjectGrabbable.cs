@@ -46,8 +46,9 @@ public class ObjectGrabbable : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
         {
-            Debug.LogWarning("No AudioSource component found on the GameObject.");
+            Debug.LogWarning($"No AudioSource component found on the GameObject '{gameObject.name}'.");
         }
+
     }
 
     public void Grab(Transform objectGrabPointTransform)

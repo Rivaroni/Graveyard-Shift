@@ -6,6 +6,7 @@ public class QuestManager : MonoBehaviour
     public List<Quest> quests = new List<Quest>();
     public QuestUIManager questUIManager; // Reference to the QuestUIManager
     public EndQuestManager endQuestManager; // Reference to the EndQuestManager
+    public QuestHelperManager questHelperManager; // Reference to the QuestHelperManager
     private float audioVolume = 0.5f;
 
     public bool allQuestsCompletedButEnd = false; // Flag to indicate if all quests except "End" are completed
@@ -57,6 +58,12 @@ public class QuestManager : MonoBehaviour
             bool wasCompleted = quest.IsCompleted;
             quest.IncrementCount();
 
+            // Hide the quest helper arrow if the quest count is 1 or above
+            if (quest.CurrentCount >= 1 && !string.IsNullOrEmpty(quest.Description))
+            {
+                questHelperManager.HideQuestHelper(quest.Description);
+            }
+
             if (!wasCompleted && quest.IsCompleted)
             {
                 AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
@@ -88,6 +95,16 @@ public class QuestManager : MonoBehaviour
         }
     }
 
+    public int GetQuestCount(string description)
+    {
+        Quest quest = quests.Find(q => q.Description == description);
+        if (quest != null)
+        {
+            return quest.CurrentCount;
+        }
+        return 0;
+    }
+
     private float CalculatePitch(int currentCount, int targetCount)
     {
         float progress = (float)currentCount / targetCount;
@@ -105,7 +122,7 @@ public class QuestManager : MonoBehaviour
     private void EndGame()
     {
         //AudioManager.Instance.PlaySFX("sfx_questscomplete", 0.7f);
-        
+
         if (endQuestManager != null)
         {
             endQuestManager.EndQuestTriggers();

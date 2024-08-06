@@ -12554,6 +12554,7 @@ MonoBehaviour:
     TargetCount: 1
   questUIManager: {fileID: 422135731}
   endQuestManager: {fileID: 737368847}
+  questHelperManager: {fileID: 1207905587}
   allQuestsCompletedButEnd: 0
 --- !u!4 &422135730
 Transform:
@@ -13341,7 +13342,7 @@ MonoBehaviour:
     m_Bits: 0
   spawnRadius: 0.4
   raycastHeightOffset: 0.4
-  maxAttempts: 50
+  maxAttempts: 150
   minDistanceBetweenSpawns: 1.1
   spawnYOffset: 0.7
   spawnRotation: {x: 0, y: 0, z: 0}
@@ -31039,6 +31040,7 @@ MonoBehaviour:
   objectGrabPointTransform: {fileID: 411879456}
   crosshairAnimator: {fileID: 183098501}
   questHelperManager: {fileID: 1207905587}
+  questManager: {fileID: 422135729}
 --- !u!114 &1049530121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42835,7 +42837,7 @@ MonoBehaviour:
     m_Bits: 0
   spawnRadius: 0.4
   raycastHeightOffset: 0.4
-  maxAttempts: 50
+  maxAttempts: 150
   minDistanceBetweenSpawns: 1.1
   spawnYOffset: 0.8
   spawnRotation: {x: 0, y: 0, z: 0}
@@ -94006,8 +94008,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.0031530831, y: 0.0020050544, z: 0.0032312712}
-  m_Center: {x: -0.00005701338, y: 0.0015304649, z: -0.0000094612515}
+  m_Size: {x: 0.016549552, y: 0.005311879, z: 0.0059897536}
+  m_Center: {x: 0.0043451665, y: 0.0031838773, z: -0.0005123525}
 --- !u!114 &8552749125177594334
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -9,6 +9,7 @@ public class PlayerPickUpDrop : MonoBehaviour
     [SerializeField] private Transform objectGrabPointTransform;
     [SerializeField] private CrosshairAnimator crosshairAnimator; // Reference to the CrosshairAnimator component
     [SerializeField] private QuestHelperManager questHelperManager; // Reference to the QuestHelperManager
+    [SerializeField] private QuestManager questManager; // Reference to the QuestManager
 
     private ObjectGrabbable objectGrabbable;
 
@@ -29,10 +30,9 @@ public class PlayerPickUpDrop : MonoBehaviour
                         objectGrabbable.Grab(objectGrabPointTransform);
                         crosshairAnimator.OnObjectGrabbed(); // Call the OnObjectGrabbed method
 
-                        // Show the quest helper arrow if the object has a quest ID
-                        if (!string.IsNullOrEmpty(objectGrabbable.questId))
+                        // Show the quest helper arrow if the object has a quest ID and quest count is less than 1
+                        if (!string.IsNullOrEmpty(objectGrabbable.questId) && questManager.GetQuestCount(objectGrabbable.questId) < 1)
                         {
-//                            Debug.Log(objectGrabbable.questId);
                             questHelperManager.ShowQuestHelper(objectGrabbable.questId);
                         }
                     }
