@@ -126,6 +126,16 @@ public class ChaseBehavior : MonoBehaviour
         Debug.Log("Stopping chase and resetting audio flags");
     }
 
+    public void SetHighLoseSightRange()
+    {
+        loseSightRange = float.MaxValue;
+    }
+
+    public void ResetLoseSightRange()
+    {
+        loseSightRange = 15f; // Or any default value you want
+    }
+
     private void PlayChaseAudio()
     {
         if (isGotAwayAudioPlaying)

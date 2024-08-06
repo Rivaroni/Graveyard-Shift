@@ -73,6 +73,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
+    public void StartChasingPlayer()
+    {
+        IsChasing = true;
+        TransitionToState(AIState.Chasing);
+    }
+
     void Update()
     {
         if (agent.isOnNavMesh)

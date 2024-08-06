@@ -7,27 +7,28 @@ public class EndQuestManager : MonoBehaviour
     public GameObject endTrigger;
     public GameObject escapedTrigger;
 
-    public DoorController door1; // Reference to the first door
-    public DoorController door2; // Reference to the second door
+    public DoorController door1;
+    public DoorController door2;
 
     public GameObject lockNChains;
+    public Transform slasherEscapeSpawnPoint; // Reference to the slasher escape spawn point
 
     private TaskInteraction endTaskInteraction;
+    private SlasherManager slasherManager; // Reference to the SlasherManager
 
     void Start()
     {
         endTrigger.SetActive(false);
         escapedTrigger.SetActive(false);
 
-        // Get the TaskInteraction component from the endTrigger
         endTaskInteraction = endTrigger.GetComponent<TaskInteraction>();
         if (endTaskInteraction != null)
         {
-            // Set the onComplete action for the task interaction
             endTaskInteraction.SetOnCompleteAction(OnEndTaskComplete);
-            // Subscribe to the interaction start event
             endTaskInteraction.OnInteractionStart += CloseSpecifiedDoors;
         }
+
+        slasherManager = FindObjectOfType<SlasherManager>();
     }
 
     public void EndQuestTriggers()
@@ -42,16 +43,19 @@ public class EndQuestManager : MonoBehaviour
 
     private void OnEndTaskComplete()
     {
-        // Activate the escapedTrigger after the "End" task is completed
         escapedTrigger.SetActive(true);
         Debug.Log("End task completed. Escaped trigger activated.");
 
-        // Close the specified doors
         CloseSpecifiedDoors();
         lockNChains.SetActive(true);
 
-        // Start coroutine to disable DoorController components after a delay
         StartCoroutine(DisableDoorControllersAfterDelay(0.3f));
+
+        // Spawn the slasher to chase the player immediately
+        if (slasherManager != null && slasherEscapeSpawnPoint != null)
+        {
+            slasherManager.SpawnSlasherForEscape(slasherEscapeSpawnPoint);
+        }
     }
 
     private void CloseSpecifiedDoors()
