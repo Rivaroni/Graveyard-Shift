@@ -5,6 +5,7 @@ public class QuestManager : MonoBehaviour
 {
     public List<Quest> quests = new List<Quest>();
     public QuestUIManager questUIManager; // Reference to the QuestUIManager
+    public EndQuestManager endQuestManager; // Reference to the EndQuestManager
     private float audioVolume = 0.5f;
 
     private void Start()
@@ -33,7 +34,7 @@ public class QuestManager : MonoBehaviour
                 AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
                 UpdateQuestList();
 
-                if (quests.TrueForAll(q => q.IsCompleted))
+                if (AllQuestsCompletedExcept("End", "Light"))
                 {
                     EndGame();
                 }
@@ -57,7 +58,7 @@ public class QuestManager : MonoBehaviour
             {
                 AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
 
-                if (quests.TrueForAll(q => q.IsCompleted))
+                if (AllQuestsCompletedExcept("End", "Light"))
                 {
                     EndGame();
                 }
@@ -99,18 +100,42 @@ public class QuestManager : MonoBehaviour
 
     private void EndGame()
     {
-        Debug.Log("All quests completed! Game over.");
+        Debug.Log("All quests completed except 'End' and 'Light'! Game over.");
         AudioManager.Instance.PlaySFX("sfx_questscomplete", audioVolume);
+
+        if (endQuestManager != null)
+        {
+            endQuestManager.EndQuestTriggers();
+        }
     }
 
     private void CompleteAllQuestsDebug()
     {
         foreach (Quest quest in quests)
         {
-            quest.CurrentCount = quest.TargetCount;
-            quest.CheckCompletionStatus();
+            if (quest.Description != "End" && quest.Description != "Light")
+            {
+                quest.CurrentCount = quest.TargetCount;
+                quest.CheckCompletionStatus();
+            }
         }
         UpdateQuestList();
-        EndGame();
+
+        if (AllQuestsCompletedExcept("End", "Light"))
+        {
+            EndGame();
+        }
+    }
+
+    private bool AllQuestsCompletedExcept(params string[] exceptions)
+    {
+        foreach (Quest quest in quests)
+        {
+            if (!quest.IsCompleted && !System.Array.Exists(exceptions, desc => desc == quest.Description))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 }
