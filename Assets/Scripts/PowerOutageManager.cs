@@ -31,8 +31,12 @@ public class PowerOutageEventManager : MonoBehaviour
     public EmissionToggle emissionToggle;
     private float originalPlayerLightIntensity;
     public AudioSource generatorAudioSource;
+    public AudioSource mainAreaAudioSource;
     public AudioSource switchAudioSource;
     public SwitchRotator switchRotator;
+
+    // Add a reference to the endTrigger
+    public GameObject endTrigger;
 
     private void Start()
     {
@@ -88,12 +92,19 @@ public class PowerOutageEventManager : MonoBehaviour
 
     public void StartPowerOutageEvent()
     {
+        // Prevent starting the power outage event if the endTrigger is active
+        if (endTrigger != null && endTrigger.activeSelf)
+        {
+            Debug.Log("Cannot start power outage event because endTrigger is active.");
+            return;
+        }
+
         if (isPowerOutageActive) return;
 
         isPowerOutageActive = true;
         TurnOffLightsAndDimEmissiveObjects();
         AudioManager.Instance.StopSFXLoop(generatorAudioSource);
-        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown", generatorAudioSource, 1.0f);
+        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown", mainAreaAudioSource, 1.0f);
 
         // Notify listeners that the power outage has started
         OnPowerOutage?.Invoke(true);
@@ -122,6 +133,13 @@ public class PowerOutageEventManager : MonoBehaviour
         if (emissionToggle != null)
         {
             emissionToggle.StopEmissionLoop();
+        }
+
+        // Hide the endTrigger if it is active
+        if (endTrigger != null && endTrigger.activeSelf)
+        {
+            endTrigger.SetActive(false);
+            Debug.Log("endTrigger hidden because power outage event started.");
         }
     }
 
@@ -210,12 +228,18 @@ public class PowerOutageEventManager : MonoBehaviour
             emissionToggle.StartEmissionLoop();
         }
 
+        // Show the endTrigger again if it was hidden
+        if (endTrigger != null && !endTrigger.activeSelf)
+        {
+            endTrigger.SetActive(true);
+            Debug.Log("endTrigger shown because power outage event ended.");
+        }
+
         // Notify the GameManager that the event is complete
         if (gameManager != null)
         {
             gameManager.OnPowerOutageEventComplete();
         }
-
     }
 
     private void PlayRandomFlickSound()

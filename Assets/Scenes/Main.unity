@@ -1111,8 +1111,8 @@ MonoBehaviour:
   gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
   canvasGroup: {fileID: 1081040950}
-  minTimeBetweenEvents: 999
-  maxTimeBetweenEvents: 999
+  minTimeBetweenEvents: 15
+  maxTimeBetweenEvents: 15
   minEventCount: 1
   maxEventCount: 1
   fadeDuration: 0.2
@@ -19725,7 +19725,7 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.49
+  m_Intensity: 1.15
   m_Range: 25
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -22392,8 +22392,10 @@ MonoBehaviour:
   lerpSpeed: 3
   emissionToggle: {fileID: 3641848991165624361}
   generatorAudioSource: {fileID: 8939542336704439154}
+  mainAreaAudioSource: {fileID: 1458412977}
   switchAudioSource: {fileID: 919132148163483134}
   switchRotator: {fileID: 913375530}
+  endTrigger: {fileID: 1990015894}
 --- !u!1 &778859848
 GameObject:
   m_ObjectHideFlags: 0
@@ -40838,7 +40840,7 @@ AudioSource:
   MinDistance: 1
   MaxDistance: 50
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -90898,8 +90900,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minHoldDuration: 3
   maxHoldDuration: 7
-  minClicksToComplete: 50
-  maxClicksToComplete: 60
+  minClicksToComplete: 35
+  maxClicksToComplete: 40
   minTimeToDecrease: 0.25
   maxTimeToDecrease: 0.35
   useRapidClickMode: 1
@@ -90911,8 +90913,8 @@ MonoBehaviour:
   holdAudioClipName: sfx_genstall
   doneAudioClipName: sfx_genstart
   audioSource: {fileID: 8394593528958177835}
-  holdAudioVolume: 0.4
-  doneAudioVolume: 0.5
+  holdAudioVolume: 1
+  doneAudioVolume: 1
   objectToDeactivate: {fileID: 0}
 --- !u!65 &8394593528958177834
 BoxCollider:
