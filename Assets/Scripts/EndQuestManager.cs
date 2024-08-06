@@ -36,7 +36,7 @@ public class EndQuestManager : MonoBehaviour
     {
         if (endTrigger.activeSelf) return;
         endTrigger.SetActive(true);
-        ObjectiveManager.UpdateObjectiveText("Lock the entrance.", true);
+        ObjectiveManager.UpdateObjectiveText("Lock the main entrance.", true);
 
         if (endTaskInteraction != null)
         {
@@ -50,6 +50,7 @@ public class EndQuestManager : MonoBehaviour
 
         CloseSpecifiedDoors();
         lockNChains.SetActive(true);
+        AudioManager.Instance.PlayMusic("mus_endchase", 0.3f, false);
 
         StartCoroutine(DisableDoorControllersAfterDelay(0.3f));
 

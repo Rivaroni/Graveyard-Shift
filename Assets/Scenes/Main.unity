@@ -1112,10 +1112,10 @@ MonoBehaviour:
   slasherManager: {fileID: 814034150}
   questManager: {fileID: 422135729}
   canvasGroup: {fileID: 1081040950}
-  minTimeBetweenEvents: 60
-  maxTimeBetweenEvents: 240
+  minTimeBetweenEvents: 120
+  maxTimeBetweenEvents: 360
   minEventCount: 1
-  maxEventCount: 1
+  maxEventCount: 2
   fadeDuration: 0.2
   minRandomFlickerCount: 1
   maxRandomFlickerCount: 3
@@ -1133,21 +1133,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initialDelay: 30
-  minCooldown: 15
-  maxCooldown: 45
+  minCooldown: 45
+  maxCooldown: 120
   audioClipVolumePairs:
-  - clip: {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
-    volume: 0.3
-  - clip: {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
-    volume: 0.3
   - clip: {fileID: 8300000, guid: df204f887d7f248d291e1a12affbe16c, type: 3}
     volume: 0.15
   - clip: {fileID: 8300000, guid: 89d2227e3d1034aedb5bb9fbc11fc178, type: 3}
-    volume: 0.3
-  - clip: {fileID: 8300000, guid: 643e0654bb0134f5cb38466035309db1, type: 3}
-    volume: 0.3
+    volume: 0.8
   - clip: {fileID: 8300000, guid: 874efd1d64bc14884a351432cf6f920b, type: 3}
-    volume: 0.3
+    volume: 1
 --- !u!1 &37317820
 GameObject:
   m_ObjectHideFlags: 0
@@ -20076,8 +20070,8 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.15
-  m_Range: 25
+  m_Intensity: 1.5
+  m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -20292,6 +20286,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 89d2227e3d1034aedb5bb9fbc11fc178, type: 3}
   - {fileID: 8300000, guid: 643e0654bb0134f5cb38466035309db1, type: 3}
   - {fileID: 8300000, guid: 874efd1d64bc14884a351432cf6f920b, type: 3}
+  - {fileID: 8300000, guid: 85f72ef13f5f64021ba9e30658a07d53, type: 3}
 --- !u!4 &666971493
 Transform:
   m_ObjectHideFlags: 0
@@ -51207,7 +51202,7 @@ Transform:
   m_GameObject: {fileID: 1773831656}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.5154114, z: -0, w: 0.85694283}
-  m_LocalPosition: {x: -11.18, y: 4.77, z: -29.98}
+  m_LocalPosition: {x: -3.16, y: 4.77, z: -30.9}
   m_LocalScale: {x: 11.440743, y: 8.907291, z: 14.60817}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -74998,7 +74993,7 @@ Transform:
   m_GameObject: {fileID: 4576789673152443217}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.51541144, z: -0, w: 0.8569429}
-  m_LocalPosition: {x: -11.961133, y: 1.0099998, z: -28.990004}
+  m_LocalPosition: {x: -3.9411325, y: 1.0099998, z: -29.910004}
   m_LocalScale: {x: 1.6519859, y: 1.6519862, z: 1.6519859}
   m_ConstrainProportionsScale: 0
   m_Children:
