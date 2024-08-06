@@ -39,7 +39,8 @@ public class ScaryEventManager : MonoBehaviour
     {
         { "DoorTransform", "sfx_doorspawn" },
         { "WindowBeginTransform", "sfx_windowspawn" },
-        { "LeftWindowBeginTransform", "sfx_windowspawn" }
+        { "LeftWindowBeginTransform", "sfx_windowspawn" },
+        { "RightWindowBeginTransform", "sfx_windowspawn" } // Add sound effect for right window if necessary
     };
 
     private void PlaySpawnSFX(Transform eventStartTransform)
@@ -166,10 +167,16 @@ public class ScaryEventManager : MonoBehaviour
             doorInteractionAI.SetCanInteractWithDoors(false);
         }
 
-        // Play LeftWindowWalk animation when the slasher spawns at the window
+        // Play LeftWindowWalk animation when the slasher spawns at the left window
         if (selectedEvent.startTransform.name.Contains("WindowBeginTransform") || selectedEvent.startTransform.name.Contains("LeftWindowBeginTransform"))
         {
             slasherAI.animator.SetTrigger("playLeftWalk");
+        }
+
+        // Play RightWindowWalk animation when the slasher spawns at the right window
+        if (selectedEvent.startTransform.name.Contains("LeftWindowBeginTransform"))
+        {
+            slasherAI.animator.SetTrigger("playRightWalk");
         }
 
         // Start a coroutine to handle the scary event
