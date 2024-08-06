@@ -46,7 +46,7 @@ public class ScaryEventManager : MonoBehaviour
             if (eventStartTransform.name.Contains(kvp.Key))
             {
                 Debug.Log("Playing: " + kvp.Value);
-                AudioManager.Instance.PlaySFXFromSource(kvp.Value, slasherAI.GetComponent<AudioSource>(), 0.5f, loop: true);
+                AudioManager.Instance.PlaySFXFromSource(kvp.Value, slasherAI.GetComponent<AudioSource>(), 1f, loop: true);
                 break;
             }
         }
