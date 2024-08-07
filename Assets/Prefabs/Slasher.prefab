@@ -1086,11 +1086,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   initialSoundResponseCooldown: 8
   cooldownIncreaseFactor: 6
-  minInvestigationDuration: 8
-  maxInvestigationDuration: 12
+  minInvestigationDuration: 3
+  maxInvestigationDuration: 6
   wanderRadius: 7
   minLookAroundDuration: 2
-  maxLookAroundDuration: 5
+  maxLookAroundDuration: 3
   lookTowardsSoundCooldown: 12
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485
@@ -1105,7 +1105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2e4706b3d2114e0fbb22bbe87d60e74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minWanderDuration: 3
+  minWanderDuration: 2
   maxWanderDuration: 5
   minTimeBetweenWanderPoints: 0.2
   maxTimeBetweenWanderPoints: 0.5
@@ -1125,7 +1125,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chaseSpeed: 6.5
   loseSightRange: 13
-  hideCheckRadius: 0
+  hideCheckRadius: 1.5
   accelerationTime: 20
   stuckDuration: 1
 --- !u!82 &-816091586470359259

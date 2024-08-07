@@ -204,7 +204,7 @@ public class Puddle : MonoBehaviour
                     AudioSource particleAudioSource = popInstance.GetComponent<AudioSource>();
                     if (particleAudioSource != null)
                     {
-                        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_bubblepop", particleAudioSource, 0.1f);
+                        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_bubblepop", particleAudioSource, 0.2f);
                        // Debug.Log("Bubble pop sound played");
                     }
                     else

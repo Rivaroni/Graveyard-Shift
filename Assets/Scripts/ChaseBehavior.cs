@@ -69,7 +69,7 @@ public class ChaseBehavior : MonoBehaviour
                 }
                 else
                 {
-                    // jumpscareHandler.TriggerJumpscare(transform.position);
+                     jumpscareHandler.TriggerJumpscare(transform.position);
                 }
                 return;
             }

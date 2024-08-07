@@ -357,7 +357,7 @@ public class SoundDetectionAI : MonoBehaviour
         agent.SetDestination(lastHeardSoundPosition);
 
         // Consider being "very close" to the sound position instead of the exact point
-        float closeEnoughDistance = 1.5f;
+        float closeEnoughDistance = 10.0f; // Adjust this distance as needed
         while (agent.pathPending || Vector3.Distance(agent.transform.position, lastHeardSoundPosition) > closeEnoughDistance)
         {
             if (slasherAI.IsChasing || slasherAI.IsPlayerInCone() || slasherAI.IsPlayerInChaseRange())
@@ -601,7 +601,7 @@ public class SoundDetectionAI : MonoBehaviour
             }
         }
 
-        Debug.LogError("Failed to recalculate path to any nearby point.");
+//        Debug.LogError("Failed to recalculate path to any nearby point.");
     }
 
 

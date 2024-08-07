@@ -12506,7 +12506,7 @@ MonoBehaviour:
   - Description: Tables
     IsCompleted: 0
     CurrentCount: 0
-    TargetCount: 10
+    TargetCount: 15
   - Description: Mop
     IsCompleted: 0
     CurrentCount: 0
@@ -24019,12 +24019,12 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 45
   maxSlasherPresenceTime: 75
-  minSpawnCooldown: 15
-  maxSpawnCooldown: 25
-  initialSpawnCooldown: 60
-  finalSpawnCooldown: 10
+  minSpawnCooldown: 5
+  maxSpawnCooldown: 8
+  initialSpawnCooldown: 15
+  finalSpawnCooldown: 1
   initialPresenceTime: 30
-  finalPresenceTime: 75
+  finalPresenceTime: 100
 --- !u!4 &814034151
 Transform:
   m_ObjectHideFlags: 0
@@ -31211,9 +31211,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41fd42554b02c4a00ab774a3595f311f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSoundRadius: 9
+  walkSoundRadius: 11
   walkAlertLevel: 1
-  runSoundRadius: 11
+  runSoundRadius: 13
   runAlertLevel: 2
   crouchSoundRadius: 7
   crouchAlertLevel: 1
@@ -48690,8 +48690,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 20
-  maxCooldown: 160
+  minCooldown: 120
+  maxCooldown: 240
   scaryEvents:
   - startTransform: {fileID: 1160263764}
     endTransform: {fileID: 0}
@@ -48704,13 +48704,13 @@ MonoBehaviour:
     slasherEulerAngles: {x: 0, y: -90, z: 0}
     minEventDuration: 45
     maxEventDuration: 45
-    speed: 1.5
+    speed: 2
   - startTransform: {fileID: 1866634087}
     endTransform: {fileID: 736361533}
     slasherEulerAngles: {x: 0, y: -90, z: 0}
     minEventDuration: 45
     maxEventDuration: 45
-    speed: 1.5
+    speed: 2
   playerAvoidanceRadius: 7
 --- !u!4 &1680811883
 Transform:
