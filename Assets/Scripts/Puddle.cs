@@ -188,24 +188,24 @@ public class Puddle : MonoBehaviour
             // Play bubble pop particle system
             if (bubblePopParticle != null)
             {
-                Debug.Log("Attempting to play bubble pop effect");
+//                Debug.Log("Attempting to play bubble pop effect");
 
                 // Instantiate the particle system without a parent
                 ParticleSystem popInstance = Instantiate(bubblePopParticle, radialProgressBar.transform.position, Quaternion.identity);
 
                 if (popInstance != null)
                 {
-                    Debug.Log("Bubble pop instance created successfully");
-                    Debug.Log("Bubble pop instance position: " + popInstance.transform.position);
+                //    Debug.Log("Bubble pop instance created successfully");
+                //    Debug.Log("Bubble pop instance position: " + popInstance.transform.position);
                     popInstance.Play();
-                    Debug.Log("Bubble pop instance play called");
+                //    Debug.Log("Bubble pop instance play called");
 
                     // Play the sound from the AudioSource on the particle system
                     AudioSource particleAudioSource = popInstance.GetComponent<AudioSource>();
                     if (particleAudioSource != null)
                     {
-                        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_bubblepop", particleAudioSource, 0.07f);
-                        Debug.Log("Bubble pop sound played");
+                        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_bubblepop", particleAudioSource, 0.1f);
+                       // Debug.Log("Bubble pop sound played");
                     }
                     else
                     {

@@ -240,7 +240,7 @@ MonoBehaviour:
     value: {x: 73.21168, y: 93.68612}
   minLuminance:
     overrideState: 1
-    value: 1.58
+    value: 1.45
   maxLuminance:
     overrideState: 1
     value: 9

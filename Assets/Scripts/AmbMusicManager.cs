@@ -25,14 +25,6 @@ public class AmbMusicManager : MonoBehaviour
         musicCoroutine = StartCoroutine(PlayAmbientMusicWithDelay(initialDelay));
     }
 
-    private void Update()
-    {
-       // if (Input.GetKeyDown(KeyCode.P))
-      //  {
-      ////      SkipToNextSong();
-       // }
-    }
-
     private IEnumerator PlayAmbientMusicWithDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
@@ -45,7 +37,19 @@ public class AmbMusicManager : MonoBehaviour
 
         if (audioClipVolumePairs.Count == 0)
         {
-            Debug.LogError("No ambient music clips available.");
+           // Debug.LogError("No ambient music clips available.");
+            return;
+        }
+
+        // If music is already playing, reset the cooldown and return
+        if (audioManager.musicSource.isPlaying)
+        {
+            Debug.Log("Music is already playing. Resetting cooldown.");
+            if (musicCoroutine != null)
+            {
+                StopCoroutine(musicCoroutine);
+            }
+            musicCoroutine = StartCoroutine(CooldownBeforeNextTrack());
             return;
         }
 
@@ -67,6 +71,8 @@ public class AmbMusicManager : MonoBehaviour
         audioManager.musicSource.volume = pairToPlay.volume;
         audioManager.musicSource.Play();
 
+     //   Debug.Log("Playing new music track: " + pairToPlay.clip.name);
+
         musicCoroutine = StartCoroutine(CooldownBeforeNextTrack());
     }
 
@@ -74,9 +80,12 @@ public class AmbMusicManager : MonoBehaviour
     {
         AudioManager audioManager = AudioManager.Instance;
 
+        // Wait until the current music stops playing
         yield return new WaitUntil(() => !audioManager.musicSource.isPlaying);
 
+        // Reset cooldown timer
         float cooldown = Random.Range(minCooldown, maxCooldown);
+        //Debug.Log("Cooldown before next track: " + cooldown + " seconds.");
         yield return new WaitForSeconds(cooldown);
 
         PlayRandomAmbientMusic();
@@ -89,6 +98,7 @@ public class AmbMusicManager : MonoBehaviour
         if (audioManager.musicSource.isPlaying)
         {
             audioManager.musicSource.Stop();
+            Debug.Log("Stopping all music.");
         }
     }
 

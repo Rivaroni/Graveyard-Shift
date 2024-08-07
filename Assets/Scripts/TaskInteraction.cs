@@ -300,7 +300,7 @@ public class TaskInteraction : MonoBehaviour
                     AudioSource particleAudioSource = popInstance.GetComponent<AudioSource>();
                     if (particleAudioSource != null)
                     {
-                        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_bubblepop", particleAudioSource, 0.07f);
+                        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_bubblepop", particleAudioSource, 0.1f);
                         Debug.Log("Bubble pop sound played");
                     }
                     else
