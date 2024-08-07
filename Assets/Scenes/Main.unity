@@ -271,6 +271,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 748459706}
   interactionImage: {fileID: 1303289274}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_bathclean
@@ -4315,6 +4316,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 842174903}
   interactionImage: {fileID: 247543021}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -4539,6 +4541,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 1608885773}
   interactionImage: {fileID: 354228498}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -5201,6 +5204,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1208729747}
   interactionImage: {fileID: 1208729746}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -7332,10 +7336,11 @@ MonoBehaviour:
   maxClicksToComplete: 35
   minTimeToDecrease: 0.2
   maxTimeToDecrease: 0.6
-  useRapidClickMode: 1
-  interactKey: 101
+  useRapidClickMode: 0
+  interactKey: 323
   progressBar: {fileID: 604723840}
-  interactionImage: {fileID: 604723839}
+  interactionImage: {fileID: 1331693573}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -18762,6 +18767,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 1714863746}
   interactionImage: {fileID: 153474901}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -19040,6 +19046,10 @@ PrefabInstance:
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
       objectReference: {fileID: 0}
+    - target: {fileID: 1246632132329878068, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2293844693073776454, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_Layer
       value: 9
@@ -19067,6 +19077,30 @@ PrefabInstance:
     - target: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007746770193538448, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 513bfdf09ac7b41f88adaeeaef3b310d, type: 3}
+    - target: {fileID: 3007746770193538448, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007746770193538448, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_Color.b
+      value: 0.754717
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007746770193538448, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_Color.g
+      value: 0.754717
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007746770193538448, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_Color.r
+      value: 0.754717
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007746770193538448, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3226168416765117565, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_Layer
@@ -19098,12 +19132,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4710779296648990956, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4710779296648990956, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 6431498420879188611, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7104334513928205304, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_Layer
       value: 9
@@ -19127,6 +19165,10 @@ PrefabInstance:
     - target: {fileID: 7883217850250475794, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8757267209748894937, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19146,17 +19188,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1615585598489718766, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
   m_PrefabInstance: {fileID: 604723836}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &604723839 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6662056916165588598, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
-  m_PrefabInstance: {fileID: 604723836}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &604723840 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6176992621543885729, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
@@ -19783,6 +19814,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 125771850}
   interactionImage: {fileID: 125771849}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -21774,7 +21806,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &724930826
 RectTransform:
   m_ObjectHideFlags: 0
@@ -23520,6 +23552,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 243638826}
   interactionImage: {fileID: 707759117}
+  bubblePopParticle: {fileID: 0}
   questDescription: Chop
   animator: {fileID: 0}
   holdAudioClipName: sfx_choplettuce
@@ -23996,6 +24029,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 2003411314}
   interactionImage: {fileID: 413980926}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -24052,9 +24086,9 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 45
   maxSlasherPresenceTime: 75
-  minSpawnCooldown: 5
-  maxSpawnCooldown: 5
-  initialSpawnCooldown: 0
+  minSpawnCooldown: 15
+  maxSpawnCooldown: 25
+  initialSpawnCooldown: 1e+9
   finalSpawnCooldown: 10
   initialPresenceTime: 30
   finalPresenceTime: 75
@@ -24791,7 +24825,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &829771242
 RectTransform:
   m_ObjectHideFlags: 0
@@ -29661,6 +29695,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 1009139573}
   interactionImage: {fileID: 571538123}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_bathclean
@@ -32327,6 +32362,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1619979832}
   interactionImage: {fileID: 1619979829}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_towelclean
@@ -33229,9 +33265,10 @@ MonoBehaviour:
   minTimeToDecrease: 0.2
   maxTimeToDecrease: 0.6
   useRapidClickMode: 1
-  interactKey: 101
+  interactKey: 323
   progressBar: {fileID: 1681964763}
-  interactionImage: {fileID: 1681964760}
+  interactionImage: {fileID: 724930827}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -39527,7 +39564,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1331693572
 RectTransform:
   m_ObjectHideFlags: 0
@@ -48587,8 +48624,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 0
-  maxCooldown: 0
+  minCooldown: 20
+  maxCooldown: 160
   scaryEvents:
   - startTransform: {fileID: 1160263764}
     endTransform: {fileID: 0}
@@ -48789,7 +48826,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4710779296648990956, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4710779296648990956, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -48827,17 +48864,6 @@ PrefabInstance:
       addedObject: {fileID: 724930826}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
---- !u!114 &1681964760 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6662056916165588598, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
-  m_PrefabInstance: {fileID: 1681964759}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &1681964761 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1615585598489718766, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
@@ -54020,6 +54046,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6431498420879188611, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -56669,6 +56699,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 1938755648}
   interactionImage: {fileID: 1193758485}
+  bubblePopParticle: {fileID: 0}
   questDescription: End
   animator: {fileID: 0}
   holdAudioClipName: sfx_chain
@@ -64806,6 +64837,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 844597888}
   interactionImage: {fileID: 133258461}
+  bubblePopParticle: {fileID: 0}
   questDescription: Light
   animator: {fileID: 0}
   holdAudioClipName: 
@@ -64971,6 +65003,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 392813078}
   interactionImage: {fileID: 1547872853}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -65078,6 +65111,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1360768442}
   interactionImage: {fileID: 1360768441}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_towelclean
@@ -65319,6 +65353,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 586743097}
   interactionImage: {fileID: 586743096}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -84943,6 +84978,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 544131399}
   interactionImage: {fileID: 544131398}
+  bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -93985,6 +94021,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1090784648}
   interactionImage: {fileID: 1090784647}
+  bubblePopParticle: {fileID: 0}
   questDescription: Light
   animator: {fileID: 0}
   holdAudioClipName: sfx_genstall

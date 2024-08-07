@@ -17,6 +17,7 @@ public class TaskInteraction : MonoBehaviour
 
     public Slider progressBar;
     public Image interactionImage;
+    public ParticleSystem bubblePopParticle; // Reference to the bubble pop particle system
 
     private float holdDuration;
     private float currentHoldTime = 0f;
@@ -280,12 +281,48 @@ public class TaskInteraction : MonoBehaviour
                 animator.SetTrigger("Complete");
             }
 
-//            Debug.Log("Task completed.");
+            // Play bubble pop particle system
+            if (bubblePopParticle != null)
+            {
+                Debug.Log("Attempting to play bubble pop effect");
+
+                // Instantiate the particle system without a parent
+                ParticleSystem popInstance = Instantiate(bubblePopParticle, progressBar.transform.position, Quaternion.identity);
+
+                if (popInstance != null)
+                {
+                    Debug.Log("Bubble pop instance created successfully");
+                    Debug.Log("Bubble pop instance position: " + popInstance.transform.position);
+                    popInstance.Play();
+                    Debug.Log("Bubble pop instance play called");
+
+                    // Play the sound from the AudioSource on the particle system
+                    AudioSource particleAudioSource = popInstance.GetComponent<AudioSource>();
+                    if (particleAudioSource != null)
+                    {
+                        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_bubblepop", particleAudioSource, 0.07f);
+                        Debug.Log("Bubble pop sound played");
+                    }
+                    else
+                    {
+                        Debug.Log("No AudioSource found on bubble pop particle system");
+                    }
+                }
+                else
+                {
+                    Debug.Log("Failed to create bubble pop instance");
+                }
+                // Remove the Destroy for now to observe the particle system
+                 Destroy(popInstance.gameObject, popInstance.main.duration);
+            }
+            else
+            {
+                Debug.Log("Bubble pop particle reference is null");
+            }
 
             if (!string.IsNullOrEmpty(doneAudioClipName) && audioSource != null)
             {
                 AudioManager.Instance.PlaySFXOneShotFromSource(doneAudioClipName, audioSource, doneAudioVolume, 1f);
-//                Debug.Log("playing done clip : " + doneAudioClipName);
             }
 
             // Deactivate the optional GameObject if it's set
@@ -298,6 +335,9 @@ public class TaskInteraction : MonoBehaviour
             }
         });
     }
+
+
+
 
     void StartPulsingInteractionImage()
     {
