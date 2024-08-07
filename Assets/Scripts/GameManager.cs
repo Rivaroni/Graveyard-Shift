@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -181,5 +182,6 @@ public class GameManager : MonoBehaviour
         }
 
         canvasGroup.alpha = targetAlpha;
+        SceneManager.LoadScene("Gameover");
     }
 }

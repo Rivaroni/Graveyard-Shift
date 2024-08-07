@@ -25,23 +25,6 @@ public class PauseManager : MonoBehaviour
 
     private void Awake()
     {
-        // Check if another instance of PauseManager already exists
-        if (FindObjectsOfType<PauseManager>().Length > 1)
-        {
-            Destroy(gameObject); // Destroy this instance because another one already exists
-        }
-        else
-        {
-            DontDestroyOnLoad(gameObject); // Make this PauseManager persistent across scenes
-        }
-
-        // Find the PauseMenuCanvas and make it persistent too
-        GameObject pauseMenuCanvas = GameObject.Find("PauseMenuCanvas");
-        if (pauseMenuCanvas != null)
-        {
-            DontDestroyOnLoad(pauseMenuCanvas);
-        }
-
         // Store the default volumes
         audioMixer.GetFloat(sfxVolumeParameter, out defaultSFXVolume);
         audioMixer.GetFloat(musicVolumeParameter, out defaultMusicVolume);

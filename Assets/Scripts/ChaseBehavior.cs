@@ -146,7 +146,7 @@ public class ChaseBehavior : MonoBehaviour
 
         if (!isChaseAudioPlaying)
         {
-            AudioManager.Instance.PlaySFX("sfx_caught", 0.4f);
+            AudioManager.Instance.PlaySFX("sfx_caught", 0.7f);
             isChaseAudioPlaying = true;
 //            Debug.Log("Playing chase audio: sfx_caught");
         }
@@ -162,7 +162,7 @@ public class ChaseBehavior : MonoBehaviour
 
         if (!isGotAwayAudioPlaying)
         {
-            AudioManager.Instance.PlaySFX("sfx_gotaway", 0.3f);
+            AudioManager.Instance.PlaySFX("sfx_gotaway", 0.5f);
             isGotAwayAudioPlaying = true;
 //            Debug.Log("Playing got away audio: sfx_gotaway");
         }

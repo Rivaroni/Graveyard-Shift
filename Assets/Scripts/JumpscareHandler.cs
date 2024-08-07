@@ -194,7 +194,7 @@ public class JumpscareHandler : MonoBehaviour
             AudioManager.Instance.StopMusic();
 
             // Play jumpscare sound effect
-            AudioManager.Instance.PlaySFX("sfx_jumpscare", 1f);
+            AudioManager.Instance.PlaySFX("sfx_jumpscare", 0.4f);
 
             // Disable the DoorInteractionAI script
             if (doorInteractionAI != null)
