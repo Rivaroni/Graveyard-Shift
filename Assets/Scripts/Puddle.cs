@@ -73,7 +73,7 @@ public class Puddle : MonoBehaviour
             {
                 if (audioSource != null && !audioSource.isPlaying)
                 {
-                    AudioManager.Instance.PlaySFXFromSource("sfx_mop", audioSource, audioVolume, 1f, true);
+                    AudioManager.Instance.PlaySFXFromSource("sfx_mop", audioSource, 0.3f, 1f, true);
                 }
 
                 currentClicks++;

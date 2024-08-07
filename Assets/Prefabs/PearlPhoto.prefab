@@ -158,7 +158,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: frame
-  audioVolume: 0.5
+  audioVolume: 0.8
   questId: Safe
 --- !u!114 &7394108314883614465
 MonoBehaviour:

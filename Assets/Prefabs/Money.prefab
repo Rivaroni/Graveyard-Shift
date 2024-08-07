@@ -241,7 +241,7 @@ MonoBehaviour:
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: money
-  audioVolume: 0.5
+  audioVolume: 0.8
   questId: Safe
 --- !u!114 &530302397203260292
 MonoBehaviour:
