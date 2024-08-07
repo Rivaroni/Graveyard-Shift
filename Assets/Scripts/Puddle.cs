@@ -27,6 +27,8 @@ public class Puddle : MonoBehaviour
     private AudioSource audioSource;
     float audioVolume = 1f;
 
+    public ParticleSystem bubblePopParticle; // Reference to the bubble pop particle system
+
     void Start()
     {
         // Find QuestManager in the scene
@@ -136,7 +138,6 @@ public class Puddle : MonoBehaviour
                     });
                 });
             }
-           
         }
     }
 
@@ -150,7 +151,6 @@ public class Puddle : MonoBehaviour
         }
     }
 
-
     void UpdateProgressBar()
     {
         if (radialProgressBar != null)
@@ -163,7 +163,6 @@ public class Puddle : MonoBehaviour
             }
         }
     }
-
 
     void CleanPuddle()
     {
@@ -179,12 +178,51 @@ public class Puddle : MonoBehaviour
         // Animate the slider fill to stay full
         radialProgressBar.DOValue(1f, 0.3f).SetEase(Ease.OutCubic);
 
-
         AudioManager.Instance.PlaySFXFromSource("sfx_mopdone", audioSource, 0.3f);
+
         // Animate the slider to disappear
         radialProgressBar.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack).OnComplete(() =>
         {
             radialProgressBar.gameObject.SetActive(false); // Disable the radial progress bar to prevent further access
+
+            // Play bubble pop particle system
+            if (bubblePopParticle != null)
+            {
+                Debug.Log("Attempting to play bubble pop effect");
+
+                // Instantiate the particle system without a parent
+                ParticleSystem popInstance = Instantiate(bubblePopParticle, radialProgressBar.transform.position, Quaternion.identity);
+
+                if (popInstance != null)
+                {
+                    Debug.Log("Bubble pop instance created successfully");
+                    Debug.Log("Bubble pop instance position: " + popInstance.transform.position);
+                    popInstance.Play();
+                    Debug.Log("Bubble pop instance play called");
+
+                    // Play the sound from the AudioSource on the particle system
+                    AudioSource particleAudioSource = popInstance.GetComponent<AudioSource>();
+                    if (particleAudioSource != null)
+                    {
+                        AudioManager.Instance.PlaySFXFromSourcePitch("sfx_bubblepop", particleAudioSource, 0.07f);
+                        Debug.Log("Bubble pop sound played");
+                    }
+                    else
+                    {
+                        Debug.Log("No AudioSource found on bubble pop particle system");
+                    }
+                }
+                else
+                {
+                    Debug.Log("Failed to create bubble pop instance");
+                }
+                // Remove the Destroy for now to observe the particle system
+                Destroy(popInstance.gameObject, popInstance.main.duration + 1);
+            }
+            else
+            {
+                Debug.Log("Bubble pop particle reference is null");
+            }
 
             // Animate the GameObject to shrink and disappear
             transform.DOScale(Vector3.zero, 1.0f).SetEase(Ease.InBack).OnComplete(() =>

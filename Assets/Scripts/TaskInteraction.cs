@@ -313,7 +313,7 @@ public class TaskInteraction : MonoBehaviour
                     Debug.Log("Failed to create bubble pop instance");
                 }
                 // Remove the Destroy for now to observe the particle system
-                 Destroy(popInstance.gameObject, popInstance.main.duration);
+                 Destroy(popInstance.gameObject, popInstance.main.duration + 1);
             }
             else
             {
