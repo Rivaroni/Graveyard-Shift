@@ -10,6 +10,7 @@ public class ObjectManager : MonoBehaviour
         public GameObject prefab; // The prefab to spawn
         public float minSpeed = 1f; // Minimum speed for the object
         public float maxSpeed = 5f; // Maximum speed for the object
+        public float spawnChance = 1f; // Probability of spawning this object (higher is more common, lower is rarer)
     }
 
     public List<SpawnableObject> objectsToSpawn; // List of objects to spawn
@@ -33,8 +34,8 @@ public class ObjectManager : MonoBehaviour
     {
         while (true)
         {
-            // Select a random object from the list
-            SpawnableObject selectedObject = objectsToSpawn[Random.Range(0, objectsToSpawn.Count)];
+            // Select an object based on its spawn chance
+            SpawnableObject selectedObject = GetRandomObjectByChance();
 
             // Select a random spawn point, making sure it's not the same as the last one used
             int spawnPointIndex;
@@ -56,9 +57,35 @@ public class ObjectManager : MonoBehaviour
             newObject.GetComponent<MoveObject>().Initialize(randomSpeed, targetPoint, true);
 
             // Wait for a random amount of time before spawning the next object
-            float spawnInterval = Random.Range(1f, 4f); // Adjust these values as needed
-            //Debug.Log($"Next spawn in {spawnInterval} seconds");
+            float spawnInterval = Random.Range(1f, 3f); // Adjust these values as needed
             yield return new WaitForSeconds(spawnInterval);
         }
+    }
+
+    private SpawnableObject GetRandomObjectByChance()
+    {
+        // Calculate the total weight (sum of all spawn chances)
+        float totalChance = 0f;
+        foreach (var obj in objectsToSpawn)
+        {
+            totalChance += obj.spawnChance;
+        }
+
+        // Get a random value between 0 and the total chance
+        float randomValue = Random.Range(0f, totalChance);
+
+        // Find the object that corresponds to this random value
+        float cumulativeChance = 0f;
+        foreach (var obj in objectsToSpawn)
+        {
+            cumulativeChance += obj.spawnChance;
+            if (randomValue <= cumulativeChance)
+            {
+                return obj;
+            }
+        }
+
+        // Fallback, return the first object (this should never happen)
+        return objectsToSpawn[0];
     }
 }

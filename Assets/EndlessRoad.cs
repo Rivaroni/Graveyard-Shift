@@ -25,6 +25,6 @@ public class EndlessRoad : MonoBehaviour
         float offset = pivot.position.x - transform.position.x;
 
         // Set the road's position to be at the end of the other road segment
-        transform.position = otherRoad.pivot.position + new Vector3(offset, 0, 0);
+        transform.position = otherRoad.pivot.position + new Vector3(offset + 5, 0, 0);
     }
 }
