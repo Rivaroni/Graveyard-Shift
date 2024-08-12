@@ -17,11 +17,16 @@ public class ObjectManager : MonoBehaviour
     public Transform targetPoint; // The point that objects will move toward
 
     private List<GameObject> activeObjects = new List<GameObject>(); // List to keep track of active objects
+    private Coroutine spawnCoroutine;
+    private int lastSpawnPointIndex = -1; // To track the last used spawn point index
 
     void Start()
     {
         // Start spawning objects at random intervals
-        StartCoroutine(SpawnObjects());
+        if (spawnCoroutine == null)
+        {
+            spawnCoroutine = StartCoroutine(SpawnObjects());
+        }
     }
 
     private IEnumerator SpawnObjects()
@@ -31,8 +36,16 @@ public class ObjectManager : MonoBehaviour
             // Select a random object from the list
             SpawnableObject selectedObject = objectsToSpawn[Random.Range(0, objectsToSpawn.Count)];
 
-            // Select a random spawn point from the list
-            Transform selectedSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Count)];
+            // Select a random spawn point, making sure it's not the same as the last one used
+            int spawnPointIndex;
+            do
+            {
+                spawnPointIndex = Random.Range(0, spawnPoints.Count);
+            }
+            while (spawnPointIndex == lastSpawnPointIndex);
+
+            lastSpawnPointIndex = spawnPointIndex;
+            Transform selectedSpawnPoint = spawnPoints[spawnPointIndex];
 
             // Instantiate the object at the chosen spawn point
             GameObject newObject = Instantiate(selectedObject.prefab, selectedSpawnPoint.position, Quaternion.identity);
@@ -40,10 +53,11 @@ public class ObjectManager : MonoBehaviour
 
             // Set a random speed for the object within the specified range
             float randomSpeed = Random.Range(selectedObject.minSpeed, selectedObject.maxSpeed);
-            newObject.GetComponent<MoveObject>().Initialize(randomSpeed, targetPoint);
+            newObject.GetComponent<MoveObject>().Initialize(randomSpeed, targetPoint, true);
 
             // Wait for a random amount of time before spawning the next object
-            float spawnInterval = Random.Range(3f, 6f); // Adjust these values as needed
+            float spawnInterval = Random.Range(1f, 4f); // Adjust these values as needed
+            //Debug.Log($"Next spawn in {spawnInterval} seconds");
             yield return new WaitForSeconds(spawnInterval);
         }
     }

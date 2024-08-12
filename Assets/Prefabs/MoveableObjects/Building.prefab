@@ -45,6 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aefa7eea4d3224bf88538952472847ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speed: 0
+  target: {fileID: 0}
+  destroyOnReach: 0
+  objectToRotate: {fileID: 9124029456738309913}
 --- !u!1 &9124029456738309913
 GameObject:
   m_ObjectHideFlags: 0
