@@ -6,16 +6,34 @@ public class BubbleLoad : MonoBehaviour
 {
     public DelayVideo bubbleVideo;
     public MainMenuManager menuManager;
+    public GameOverManager gameOverManager;
+
+    private void Awake()
+    {
+        bubbleVideo = FindObjectOfType<DelayVideo>();
+    }
 
     public void PlayBubbleVideoStart()
     {
         if(bubbleVideo != null)
-            bubbleVideo.PlayBubbleVideo();
+            bubbleVideo.PlayBubbleVideoAfterDelay(0.3f);
     }
 
-    public void PlayGame()
+    public void PlayGameStart()
     {
         if(menuManager != null)
             menuManager.PlayGame();
+    }
+
+    public void MainMenuStart()
+    {
+        if (gameOverManager != null)
+            gameOverManager.LoadMenuScene();
+    }
+
+    public void QuitGameStart()
+    {
+        if (menuManager != null)
+            menuManager.QuitGame();
     }
 }

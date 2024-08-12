@@ -17,7 +17,7 @@ public class DelayVideo : MonoBehaviour
         StartCoroutine(MoveCoroutine(delay));
     }
 
-    // Coroutine that handles the delay and deactivation
+    // Coroutine that handles the delay and movement
     private IEnumerator MoveCoroutine(float delay)
     {
         yield return new WaitForSecondsRealtime(delay);
@@ -31,13 +31,31 @@ public class DelayVideo : MonoBehaviour
 
         if (videoPlayer != null)
         {
-            // Assuming you want to mute the first audio track (0)
+            // Assuming you want to unmute the first audio track (0)
             videoPlayer.SetDirectAudioMute(0, false);
         }
     }
 
+    // Function to play the bubble video from the beginning
     public void PlayBubbleVideo()
     {
-        videoPlayer.Play();
+        if (videoPlayer != null)
+        {
+            videoPlayer.frame = 0; // Restart the video from the first frame
+            videoPlayer.Play(); // Plays the video
+        }
+    }
+
+    // Function to play the bubble video after a delay
+    public void PlayBubbleVideoAfterDelay(float delay)
+    {
+        StartCoroutine(PlayVideoAfterDelayCoroutine(delay));
+    }
+
+    // Coroutine that handles the delay before playing the video
+    private IEnumerator PlayVideoAfterDelayCoroutine(float delay)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+        PlayBubbleVideo();
     }
 }

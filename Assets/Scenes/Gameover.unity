@@ -20187,7 +20187,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &579057801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30489,6 +30489,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bubbleVideo: {fileID: 2079500408}
   menuManager: {fileID: 579057805}
+  gameOverManager: {fileID: 255637743}
 --- !u!95 &872663543
 Animator:
   serializedVersion: 5
@@ -35975,7 +35976,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1053203581
 RectTransform:
   m_ObjectHideFlags: 0
@@ -41826,8 +41827,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1295356078}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 255637743}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
         m_MethodName: PlayBubblePop
         m_Mode: 1
         m_Arguments:
@@ -41838,7 +41839,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1454935590}
         m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
         m_MethodName: Play
         m_Mode: 1
@@ -41874,9 +41875,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1295356078}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: EnableOptionsGameObjectAfterDelay
+      - m_Target: {fileID: 255637743}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: StopMusic
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -41884,6 +41885,30 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 872663543}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: BubbleFadeOutMenu
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 861029500}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: CameraFadeOut 1
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!222 &1213986902
@@ -50165,6 +50190,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 452992, guid: caf388c7338cc0c4b9187283f10a304a, type: 3}
   m_PrefabInstance: {fileID: 1454935587}
   m_PrefabAsset: {fileID: 0}
+--- !u!198 &1454935590 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 19875188, guid: caf388c7338cc0c4b9187283f10a304a, type: 3}
+  m_PrefabInstance: {fileID: 1454935587}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1455570657
 GameObject:
   m_ObjectHideFlags: 0
@@ -53998,7 +54028,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1585394811
 RectTransform:
   m_ObjectHideFlags: 0
@@ -62146,6 +62176,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1830749461}
   m_Mesh: {fileID: 4791919758574076890, guid: 7119cb037694d4089a0cd8387b04b896, type: 3}
+--- !u!198 &1831049178 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 19875188, guid: caf388c7338cc0c4b9187283f10a304a, type: 3}
+  m_PrefabInstance: {fileID: 690545480}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1843139693
 GameObject:
   m_ObjectHideFlags: 0
@@ -62815,8 +62850,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1295356078}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 255637743}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
         m_MethodName: PlayBubblePop
         m_Mode: 1
         m_Arguments:
@@ -62827,7 +62862,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1831049178}
         m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
         m_MethodName: Play
         m_Mode: 1
@@ -62863,9 +62898,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1295356078}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: QuitGame
+      - m_Target: {fileID: 255637743}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: StopMusic
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -62873,6 +62908,30 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 872663543}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: BubbleFadeOutQuit
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 861029500}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: CameraFadeOut 1
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1852868898
