@@ -65,7 +65,7 @@ public class SlasherManager : MonoBehaviour
 
     private IEnumerator InitialSpawnCooldown()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
         currentSlasher.SetActive(false);
 
         yield return new WaitForSeconds(initialSpawnCooldown);

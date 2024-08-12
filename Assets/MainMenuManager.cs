@@ -26,6 +26,16 @@ public class MainMenuManager : MonoBehaviour
         StartCoroutine(QuitGameAfterDelay());
     }
 
+    public void StopAllAudio()
+    {
+        AudioManager.Instance.StopAllAudio();
+    }
+
+    public void StopMusic()
+    {
+        AudioManager.Instance.StopMusic();
+    }
+
     private IEnumerator QuitGameAfterDelay()
     {
         yield return new WaitForSeconds(0.5f);
