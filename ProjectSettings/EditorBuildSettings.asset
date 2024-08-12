@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Gameover.unity
     guid: dfec480f57de54530b46d71115f0a67e
+  - enabled: 1
+    path: Assets/Scenes/Restart.unity
+    guid: a4e25767502d34dacb8cefabdf08d224
   m_configObjects: {}
