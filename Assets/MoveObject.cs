@@ -2,41 +2,43 @@ using UnityEngine;
 
 public class MoveObject : MonoBehaviour
 {
-    public float speed = 5f;  // Speed at which the road moves
-    public Transform target;  // The target GameObject's transform to check against
-    private Vector3 initialPosition;  // To store the initial position of the road
+    public float speed;  // Speed at which the object moves
+    public Transform target;  // The target point that the object moves toward
+    private Vector3 initialPosition;  // To store the initial position of the object
 
-    void Start()
+    public void Initialize(float moveSpeed, Transform moveTarget)
     {
-        // Store the initial position of the road
+        speed = moveSpeed;
+        target = moveTarget;
         initialPosition = transform.position;
-       // Debug.Log("Initial Position: " + initialPosition);
+    }
+
+    private void Start()
+    {
+        initialPosition = transform.position;
     }
 
     void Update()
     {
-        // Move the road towards the left (along the X-axis)
+        if (target == null)
+        {
+            Debug.LogError("Target is not set for " + gameObject.name);
+            return;
+        }
+
+        // Move the object toward the target
         transform.Translate(-Vector3.left * speed * Time.deltaTime);
 
-        // Check if the road has reached or passed the target's position
+        // Check if the object has reached or passed the target's position
         if (transform.position.x >= target.position.x)
         {
-            ResetRoadPosition();
+            ResetPosition();
         }
     }
 
-    void ResetRoadPosition()
+    void ResetPosition()
     {
-        // Safeguard to ensure that the position is valid
-        if (initialPosition != Vector3.zero)
-        {
-            // Reset the road back to its initial position
-            transform.position = initialPosition;
-//            Debug.Log("Road position reset to: " + initialPosition);
-        }
-        else
-        {
-          //  Debug.LogError("Initial position is not set correctly.");
-        }
+        // Reset the object back to its initial position
+        transform.position = initialPosition;
     }
 }
