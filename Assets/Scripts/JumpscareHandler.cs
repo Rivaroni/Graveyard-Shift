@@ -287,7 +287,7 @@ public class JumpscareHandler : MonoBehaviour
         // Trigger the canvas fade in
         if (gameManager != null)
         {
-            gameManager.TriggerCanvasFadeIn();
+            gameManager.TriggerCanvasFadeIn(true);
         }
     }
 

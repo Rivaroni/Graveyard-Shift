@@ -20,7 +20,7 @@ public class QuestManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.P))
         {
-           // CompleteAllQuestsDebug();
+            CompleteAllQuestsDebug();
         }
     }
 

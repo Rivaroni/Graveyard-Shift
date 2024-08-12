@@ -30966,7 +30966,7 @@ MonoBehaviour:
   Camera: {fileID: 507611370}
   Items: {fileID: 1049530115}
   walkingSpeed: 4
-  CroughSpeed: 1
+  CroughSpeed: 2
   RuningSpeed: 7
   jumpSpeed: 7.5
   lookSpeed: 2
@@ -45596,6 +45596,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bubbleVideo: {fileID: 0}
   menuManager: {fileID: 0}
+  gameOverManager: {fileID: 0}
 --- !u!95 &1555674368
 Animator:
   serializedVersion: 5
@@ -51561,6 +51562,7 @@ MonoBehaviour:
   escapeText: Escape
   eSprite: {fileID: 21300000, guid: c3429bd0a43e4468d9e14b644d5c407e, type: 3}
   audioSource: {fileID: 936200091}
+  slasherManager: {fileID: 814034150}
 --- !u!1 &1775316382
 GameObject:
   m_ObjectHideFlags: 0

@@ -176,6 +176,14 @@ public class SlasherManager : MonoBehaviour
         StartCoroutine(DespawnSlasherAfterDelay());
     }
 
+    public void DespawnCurrentSlasher()
+    {
+        if(currentSlasher != null)
+        {
+            currentSlasher.SetActive(false);
+        }
+    }
+
     private IEnumerator DespawnSlasherAfterDelay()
     {
         if (!ScaryEventManager.isScaryEventActive)

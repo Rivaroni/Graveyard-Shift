@@ -164,12 +164,12 @@ public class GameManager : MonoBehaviour
         Debug.Log("Power outage event completed.");
     }
 
-    public void TriggerCanvasFadeIn()
+    public void TriggerCanvasFadeIn(bool loadRestart)
     {
-        StartCoroutine(FadeCanvasGroupAlpha(1));
+        StartCoroutine(FadeCanvasGroupAlpha(1, loadRestart));
     }
 
-    private IEnumerator FadeCanvasGroupAlpha(float targetAlpha)
+    private IEnumerator FadeCanvasGroupAlpha(float targetAlpha, bool loadRestart = true)
     {
         float startAlpha = canvasGroup.alpha;
         float elapsedTime = 0f;
@@ -182,6 +182,7 @@ public class GameManager : MonoBehaviour
         }
 
         canvasGroup.alpha = targetAlpha;
-        SceneManager.LoadScene("Restart");
+        if(loadRestart)
+            SceneManager.LoadScene("Restart");
     }
 }
