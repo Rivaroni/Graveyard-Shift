@@ -271,6 +271,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 748459706}
   interactionImage: {fileID: 1303289274}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_bathclean
@@ -3761,6 +3762,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 842174903}
   interactionImage: {fileID: 247543021}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -3851,6 +3853,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 1608885773}
   interactionImage: {fileID: 354228498}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -9229,6 +9232,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1208729747}
   interactionImage: {fileID: 1208729746}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -10883,6 +10887,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 604723840}
   interactionImage: {fileID: 604723839}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -20730,6 +20735,7 @@ MonoBehaviour:
     TargetCount: 99
   questUIManager: {fileID: 422135731}
   endQuestManager: {fileID: 0}
+  questHelperManager: {fileID: 0}
   allQuestsCompletedButEnd: 0
 --- !u!4 &422135730
 Transform:
@@ -26258,6 +26264,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 1714863746}
   interactionImage: {fileID: 153474901}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -27102,6 +27109,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 125771850}
   interactionImage: {fileID: 125771849}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -30003,6 +30011,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!54 &756637241
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -30519,6 +30528,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 243638826}
   interactionImage: {fileID: 707759117}
+  bubblePopParticle: {fileID: 0}
   questDescription: Chop
   animator: {fileID: 0}
   holdAudioClipName: sfx_choplettuce
@@ -31025,6 +31035,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 2003411314}
   interactionImage: {fileID: 413980926}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -34139,6 +34150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bubbleVideo: {fileID: 2079500408}
   menuManager: {fileID: 579057805}
+  gameOverManager: {fileID: 0}
 --- !u!95 &872663543
 Animator:
   serializedVersion: 5
@@ -36860,6 +36872,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 1009139573}
   interactionImage: {fileID: 571538123}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_bathclean
@@ -38245,6 +38258,8 @@ MonoBehaviour:
     m_Bits: 247
   objectGrabPointTransform: {fileID: 411879456}
   crosshairAnimator: {fileID: 183098501}
+  questHelperManager: {fileID: 0}
+  questManager: {fileID: 0}
 --- !u!114 &1049530121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39426,6 +39441,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1619979832}
   interactionImage: {fileID: 1619979829}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_towelclean
@@ -40181,6 +40197,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1681964763}
   interactionImage: {fileID: 1681964760}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -59142,9 +59159,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 579057805}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: QuitGame
+      - m_Target: {fileID: 666971492}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: StopAllAudio
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -59152,6 +59169,30 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 872663543}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: BubbleFadeOutQuit
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 861029500}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: CameraFadeOut
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1421447293
@@ -70151,16 +70192,19 @@ MonoBehaviour:
     slasherEulerAngles: {x: 0, y: 90, z: 0}
     minEventDuration: 10
     maxEventDuration: 15
+    speed: 3.5
   - startTransform: {fileID: 1374498271}
     endTransform: {fileID: 1825514265}
     slasherEulerAngles: {x: 0, y: -90, z: 0}
     minEventDuration: 45
     maxEventDuration: 45
+    speed: 3.5
   - startTransform: {fileID: 1866634087}
     endTransform: {fileID: 736361533}
     slasherEulerAngles: {x: 0, y: -90, z: 0}
     minEventDuration: 45
     maxEventDuration: 45
+    speed: 3.5
   playerAvoidanceRadius: 7
 --- !u!4 &1680811883
 Transform:
@@ -73550,6 +73594,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!54 &1794584618
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -86924,6 +86969,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!54 &2137275426
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -90715,6 +90761,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 844597888}
   interactionImage: {fileID: 133258461}
+  bubblePopParticle: {fileID: 0}
   questDescription: Light
   animator: {fileID: 0}
   holdAudioClipName: 
@@ -90880,6 +90927,7 @@ MonoBehaviour:
   interactKey: 323
   progressBar: {fileID: 392813078}
   interactionImage: {fileID: 1547872853}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -90987,6 +91035,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1360768442}
   interactionImage: {fileID: 1360768441}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_towelclean
@@ -91228,6 +91277,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 586743097}
   interactionImage: {fileID: 586743096}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -97827,6 +97877,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!54 &2777248177669448581
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -110662,6 +110713,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 544131399}
   interactionImage: {fileID: 544131398}
+  bubblePopParticle: {fileID: 0}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -114233,6 +114285,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!54 &7249909262858641293
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -115207,6 +115260,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!54 &7545034361193431070
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -115414,6 +115468,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!4 &7560241696320343566
 Transform:
   m_ObjectHideFlags: 0
@@ -119326,6 +119381,7 @@ MonoBehaviour:
   interactKey: 101
   progressBar: {fileID: 1090784648}
   interactionImage: {fileID: 1090784647}
+  bubblePopParticle: {fileID: 0}
   questDescription: Light
   animator: {fileID: 0}
   holdAudioClipName: sfx_genstall
@@ -125804,6 +125860,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!54 &8701377909996744062
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -127243,6 +127300,7 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  questId: 
 --- !u!54 &9035655752007314972
 Rigidbody:
   m_ObjectHideFlags: 0
