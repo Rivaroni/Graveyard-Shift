@@ -1,15 +1,26 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
-   // public DelayVideo delayVideo;
+    public void PlayBubblePop()
+    {
+        AudioManager.Instance.PlaySFXPitch("sfx_bubblepop", 0.05f);
+    }
+
+    // public DelayVideo delayVideo;
     private void Start()
     {
         // Unlock the mouse cursor
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         //delayVideo.PlayBubbleVideo();
+    }
+
+    public void StopMusic()
+    {
+        AudioManager.Instance.StopMusic();
     }
 
     // Function to load the Main scene
@@ -24,12 +35,17 @@ public class GameOverManager : MonoBehaviour
         SceneManager.LoadScene("Menu");
     }
 
-    // Function to quit the application
     public void QuitGame()
     {
+        StartCoroutine(QuitGameAfterDelay());
+    }
+
+    private IEnumerator QuitGameAfterDelay()
+    {
+        yield return new WaitForSeconds(0.5f);
+        Debug.Log("QUIT!");
         Application.Quit();
 
-        // If you are running this in the Unity editor, you might want to stop playing in the editor as well
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #endif

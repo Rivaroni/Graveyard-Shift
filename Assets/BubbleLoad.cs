@@ -7,7 +7,7 @@ public class BubbleLoad : MonoBehaviour
     public DelayVideo bubbleVideo;
     public MainMenuManager menuManager;
 
-    public void PlayBubbleVideo()
+    public void PlayBubbleVideoStart()
     {
         if(bubbleVideo != null)
             bubbleVideo.PlayBubbleVideo();
