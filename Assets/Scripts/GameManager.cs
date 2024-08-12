@@ -182,6 +182,6 @@ public class GameManager : MonoBehaviour
         }
 
         canvasGroup.alpha = targetAlpha;
-        SceneManager.LoadScene("Gameover");
+        SceneManager.LoadScene("Restart");
     }
 }

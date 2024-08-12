@@ -19,6 +19,7 @@ Shader "Custom/UIFadedEdgesShader"
         struct Input
         {
             float2 uv_MainTex;
+            float4 color : COLOR; // This will get the vertex color including the alpha
         };
 
         void surf (Input IN, inout SurfaceOutput o)
@@ -26,7 +27,7 @@ Shader "Custom/UIFadedEdgesShader"
             half4 c = tex2D(_MainTex, IN.uv_MainTex);
             float alpha = 1.0 - smoothstep(0.0, _FadeAmount, length(IN.uv_MainTex - 0.5));
             o.Albedo = c.rgb;
-            o.Alpha = c.a * alpha;
+            o.Alpha = c.a * alpha * IN.color.a; // Multiply with vertex alpha
         }
         ENDCG
     }

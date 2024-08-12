@@ -3486,15 +3486,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 121676208}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2476782, y: 1.2476782, z: 1.2476782}
+  m_LocalPosition: {x: 0, y: 0, z: 0.0004089704}
+  m_LocalScale: {x: 1.247678, y: 1.2476783, z: 1.2476783}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 255637742}
+  m_Father: {fileID: 657429600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -187}
+  m_AnchoredPosition: {x: -0.0070962813, y: -214.54103}
   m_SizeDelta: {x: 625.5, y: 118.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &121676210
@@ -3526,8 +3526,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278255729
-  m_fontColor: {r: 0.44313726, g: 0, b: 0.0036352794, a: 1}
+    rgba: 637599487
+  m_fontColor: {r: 1, g: 0.9957261, b: 0, a: 0.14901961}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6898,17 +6898,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 211753852}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 255637742}
+  m_Father: {fileID: 657429600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -0.007080078, y: -29.541016}
+  m_SizeDelta: {x: -2358.0747, y: -27.575317}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &211753854
 CanvasGroup:
@@ -8797,8 +8797,6 @@ RectTransform:
   m_Children:
   - {fileID: 1124475883}
   - {fileID: 657429600}
-  - {fileID: 121676209}
-  - {fileID: 211753853}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -22682,6 +22680,7 @@ GameObject:
   m_Component:
   - component: {fileID: 657429600}
   - component: {fileID: 657429601}
+  - component: {fileID: 657429602}
   m_Layer: 0
   m_Name: CanvasGroup
   m_TagString: Untagged
@@ -22704,6 +22703,8 @@ RectTransform:
   - {fileID: 1391622183}
   - {fileID: 1211097168}
   - {fileID: 1166204750}
+  - {fileID: 121676209}
+  - {fileID: 211753853}
   m_Father: {fileID: 255637742}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -22723,6 +22724,27 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!95 &657429602
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 657429599}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6e534ccced48646838a774fd5125e77d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &658177649
 GameObject:
   m_ObjectHideFlags: 0
@@ -38512,11 +38534,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 452992, guid: caf388c7338cc0c4b9187283f10a304a, type: 3}
   m_PrefabInstance: {fileID: 1137646913}
   m_PrefabAsset: {fileID: 0}
---- !u!198 &1137646915 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 19875188, guid: caf388c7338cc0c4b9187283f10a304a, type: 3}
-  m_PrefabInstance: {fileID: 1137646913}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1140783751
 GameObject:
   m_ObjectHideFlags: 0
@@ -41628,7 +41645,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1213986897}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13b93d6d77ba74ce38d549d1f8f2f223, type: 3}
   m_Name: 
@@ -41697,54 +41714,6 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 255637743}
         m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
-        m_MethodName: PlayBubblePop
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 1454935590}
-        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 1213986898}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 571061612}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 255637743}
-        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
         m_MethodName: StopMusic
         m_Mode: 1
         m_Arguments:
@@ -41767,7 +41736,7 @@ MonoBehaviour:
           m_StringArgument: BubbleFadeOutMenu
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 861029500}
+      - m_Target: {fileID: 657429602}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: Play
         m_Mode: 5
@@ -41776,7 +41745,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: CameraFadeOut 1
+          m_StringArgument: RestartFadeOut
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!222 &1213986902
@@ -41804,7 +41773,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0, y: -15}
+  m_AnchoredPosition: {x: 0, y: -25}
   m_SizeDelta: {x: 31.6732, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1214318532
@@ -48262,6 +48231,7 @@ GameObject:
   - component: {fileID: 1391622183}
   - component: {fileID: 1391622185}
   - component: {fileID: 1391622184}
+  - component: {fileID: 1391622186}
   m_Layer: 0
   m_Name: ScaryImage
   m_TagString: Untagged
@@ -48277,15 +48247,15 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1391622182}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.8699636, y: 3.4477618, z: 3.4477618}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalScale: {x: 4.396457, y: 3.112536, z: 3.112536}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 657429600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0070689507, y: -2.5413227}
+  m_AnchoredPosition: {x: 0, y: 22}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1391622184
@@ -48326,6 +48296,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1391622182}
   m_CullTransparentMesh: 1
+--- !u!225 &1391622186
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391622182}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1392792252
 GameObject:
   m_ObjectHideFlags: 0
@@ -50131,11 +50113,6 @@ PrefabInstance:
 --- !u!4 &1454935588 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 452992, guid: caf388c7338cc0c4b9187283f10a304a, type: 3}
-  m_PrefabInstance: {fileID: 1454935587}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &1454935590 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 19875188, guid: caf388c7338cc0c4b9187283f10a304a, type: 3}
   m_PrefabInstance: {fileID: 1454935587}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1455570657
@@ -58650,7 +58627,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 30}
+  m_AnchoredPosition: {x: 0, y: 10}
   m_SizeDelta: {x: 30.6588, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1728942168
@@ -58729,54 +58706,6 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 255637743}
         m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
-        m_MethodName: PlayBubblePop
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1137646915}
-        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1728942171}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 130135990}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 255637743}
-        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
         m_MethodName: StopMusic
         m_Mode: 1
         m_Arguments:
@@ -58799,7 +58728,7 @@ MonoBehaviour:
           m_StringArgument: BubbleFadeOut
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 861029500}
+      - m_Target: {fileID: 657429602}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: Play
         m_Mode: 5
@@ -58808,7 +58737,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: CameraFadeOut 1
+          m_StringArgument: RestartFadeOut
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1728942171
@@ -61985,11 +61914,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1830749461}
   m_Mesh: {fileID: 4791919758574076890, guid: 7119cb037694d4089a0cd8387b04b896, type: 3}
---- !u!198 &1831049178 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 19875188, guid: caf388c7338cc0c4b9187283f10a304a, type: 3}
-  m_PrefabInstance: {fileID: 690545480}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1843139693
 GameObject:
   m_ObjectHideFlags: 0
@@ -62592,7 +62516,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1852868893}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13b93d6d77ba74ce38d549d1f8f2f223, type: 3}
   m_Name: 
@@ -62661,54 +62585,6 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 255637743}
         m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
-        m_MethodName: PlayBubblePop
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1831049178}
-        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1852868898}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 231626889}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 255637743}
-        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
         m_MethodName: StopMusic
         m_Mode: 1
         m_Arguments:
@@ -62731,7 +62607,7 @@ MonoBehaviour:
           m_StringArgument: BubbleFadeOutQuit
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 861029500}
+      - m_Target: {fileID: 657429602}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: Play
         m_Mode: 5
@@ -62740,7 +62616,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: CameraFadeOut 1
+          m_StringArgument: RestartFadeOut
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1852868898
@@ -70062,7 +69938,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2102545287
 Transform:
   m_ObjectHideFlags: 0
