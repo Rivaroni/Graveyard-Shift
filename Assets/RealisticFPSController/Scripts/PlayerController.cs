@@ -113,7 +113,7 @@ namespace EvolveGames
             {
                 lookSensitivityX = 1.0f;
                 lookSensitivityY = 1.0f;
-            }    
+            }
         }
 
         void Update()
@@ -159,7 +159,7 @@ namespace EvolveGames
             }
             // Calculate player velocity
             PlayerVelocity = (transform.position - lastPosition) / Time.deltaTime;
-            lastPosition = transform.position;
+            // lastPosition = transform.position;
 
             if (Cursor.lockState == CursorLockMode.Locked && canMove)
             {
@@ -176,7 +176,6 @@ namespace EvolveGames
                 else cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, InstallFOV, SpeedToFOV * Time.deltaTime);
             }
 
-            // Toggle crouch with the crouch key
             if (Input.GetKeyDown(CroughKey))
             {
                 isCrough = !isCrough;
@@ -210,7 +209,6 @@ namespace EvolveGames
             float speed = new Vector3(characterController.velocity.x, 0, characterController.velocity.z).magnitude;
             spongeBodyAnimator.SetFloat("Speed", speed);
         }
-
 
         void HandleFootsteps()
         {
