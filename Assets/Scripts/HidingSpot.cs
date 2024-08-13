@@ -15,8 +15,33 @@ public class HidingSpot : MonoBehaviour
 
     private void Start()
     {
-        playerCollider = GameObject.FindWithTag("Player").GetComponent<Collider>();
+        // Initialize playerCollider
+        playerCollider = GameObject.FindWithTag("Player")?.GetComponent<Collider>();
+        if (playerCollider == null)
+        {
+            Debug.LogError("Player collider not found. Please ensure there is a GameObject with the 'Player' tag and a Collider component in the scene.");
+            return; // Exit Start method if the playerCollider is not found
+        }
+
+        // Initialize playerHide
         playerHide = playerCollider.GetComponent<PlayerHide>();
+        if (playerHide == null)
+        {
+            Debug.LogError("PlayerHide component not found on the Player object. Please ensure the Player object has a PlayerHide component attached.");
+            return; // Exit Start method if the PlayerHide component is not found
+        }
+
+        isHidden = false;
+
+        // Additional checks for hide and exit positions
+        if (hidePosition == null)
+        {
+            Debug.LogWarning("Hide position is not assigned. Please assign a hide position in the inspector.");
+        }
+        if (useExitSpot && exitPosition == null)
+        {
+            Debug.LogWarning("Exit position is not assigned, but useExitSpot is enabled. Please assign an exit position in the inspector or disable useExitSpot.");
+        }
     }
 
     public void Interact()

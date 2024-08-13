@@ -1,6 +1,6 @@
 using UnityEngine;
-using DG.Tweening;
 using EvolveGames;
+using System.Collections;
 
 public class PlayerHide : MonoBehaviour
 {
@@ -23,11 +23,6 @@ public class PlayerHide : MonoBehaviour
         IsHidden = false;
     }
 
-    private void Update()
-    {
-        // Debug.Log(IsHidden);
-    }
-
     public void Hide(Vector3 targetPosition)
     {
         if (this == null || characterController == null || transform == null)
@@ -36,38 +31,46 @@ public class PlayerHide : MonoBehaviour
             return;
         }
 
+        StopAllCoroutines(); // Stop any ongoing hide or unhide movement
+
         if (IsHidden)
         {
+            IsHidden = false;
             if (movementEffects != null) movementEffects.SetMovementFX(false);
-            transform.DOMove(originalPosition, movementDuration).OnStart(() =>
+            StartCoroutine(MoveToPosition(originalPosition, () =>
             {
-                if (characterController != null)
-                    characterController.enabled = false;
-            }).OnComplete(() =>
-            {
-                if (characterController != null)
-                {
-                    characterController.enabled = true;
-                    IsHidden = false;
-                    if (movementEffects != null) movementEffects.SetMovementFX(true);
-                    itemChange.Hide(false); // Call to change item visibility
-                }
-            });
+                characterController.enabled = true;
+                
+                if (movementEffects != null) movementEffects.SetMovementFX(true);
+                itemChange.Hide(false); // Call to change item visibility
+            }));
         }
         else
         {
+            IsHidden = true;
             originalPosition = transform.position;
             if (movementEffects != null) movementEffects.SetMovementFX(false);
-            transform.DOMove(targetPosition, movementDuration).OnComplete(() =>
+            StartCoroutine(MoveToPosition(targetPosition, () =>
             {
-                if (characterController != null)
-                {
-                    IsHidden = true;
-                    characterController.enabled = false;
-                }
-            });
+                
+                characterController.enabled = false;
+            }));
         }
     }
 
-}
+    private IEnumerator MoveToPosition(Vector3 targetPosition, System.Action onComplete)
+    {
+        float elapsedTime = 0f;
+        Vector3 startingPosition = transform.position;
 
+        while (elapsedTime < movementDuration)
+        {
+            transform.position = Vector3.Lerp(startingPosition, targetPosition, elapsedTime / movementDuration);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        transform.position = targetPosition;
+        onComplete?.Invoke();
+    }
+}

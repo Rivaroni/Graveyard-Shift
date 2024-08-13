@@ -1401,10 +1401,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa4fde074ceb4414887570e9cad635f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chaseSpeed: 6.7
+  chaseSpeed: 7
   loseSightRange: 13
   hideCheckRadius: 3
-  accelerationTime: 20
+  accelerationTime: 3
   stuckDuration: 1
   loseSightTime: 3
   audioSource: {fileID: 1266808692438383359}

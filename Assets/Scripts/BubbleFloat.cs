@@ -9,6 +9,7 @@ public class BubbleFloat : MonoBehaviour
     public float startDelay = 0f; // Optional delay before starting the animation
 
     private Vector3 originalLocalPosition; // Original local position of the GameObject
+    private Sequence floatSequence; // Reference to the DOTween sequence
 
     void Start()
     {
@@ -20,8 +21,15 @@ public class BubbleFloat : MonoBehaviour
 
     void FloatAround()
     {
+        // Check if the object is still valid before starting the tween
+        if (transform == null)
+        {
+            Debug.LogWarning("Transform is null, aborting tween.");
+            return;
+        }
+
         // Create a sequence for the floating motion
-        Sequence floatSequence = DOTween.Sequence();
+        floatSequence = DOTween.Sequence();
 
         // Add random floating motions to the sequence
         for (int i = 0; i < 4; i++)
@@ -39,5 +47,23 @@ public class BubbleFloat : MonoBehaviour
     {
         float angle = Random.Range(0f, Mathf.PI * 2);
         return new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * floatRadius;
+    }
+
+    void OnDestroy()
+    {
+        // Kill the DOTween sequence if the object is destroyed
+        if (floatSequence != null && floatSequence.IsActive())
+        {
+            floatSequence.Kill();
+        }
+    }
+
+    void OnDisable()
+    {
+        // Also kill the sequence if the object is disabled (e.g., during scene transitions)
+        if (floatSequence != null && floatSequence.IsActive())
+        {
+            floatSequence.Kill();
+        }
     }
 }

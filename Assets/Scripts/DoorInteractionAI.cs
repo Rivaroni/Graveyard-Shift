@@ -84,11 +84,11 @@ public class DoorInteractionAI : MonoBehaviour
         // Determine the wait time and animation speed based on whether the AI is chasing
         float waitTime = slasherAI.IsChasing ? doorOpenWait / 2 : doorOpenWait;
         animator.SetFloat("openDoorSpeed", slasherAI.IsChasing ? 3.0f : 1.0f); // Increase the animation speed more if chasing
+                                                                               // Trigger the door opening animation
+        slasherAI.SetAnimatorState("openDoor", true); // Use the slasherAI's method to set the animation state
 
         yield return new WaitForSeconds(waitTime);
 
-        // Trigger the door opening animation
-        slasherAI.SetAnimatorState("openDoor", true); // Use the slasherAI's method to set the animation state
 
         // Interact with the door
         doorController.AIInteract(transform.position, transform.forward);
@@ -99,7 +99,17 @@ public class DoorInteractionAI : MonoBehaviour
         // Resume the agent's path
         agent.isStopped = false;
         agent.SetDestination(agent.destination); // Set the destination to continue along the same path
-        slasherAI.SetAnimatorState("isWalking", true); // Set the walking animation to true
+
+        if (slasherAI.IsChasing)
+        {
+            slasherAI.SetAnimatorState("isWalking", false);
+            slasherAI.SetAnimatorState("isRunning", true);
+        }
+        else
+        {
+            slasherAI.SetAnimatorState("isWalking", true); // Set the walking animation to true
+        }
+       
 
         // Start the auto-close coroutine
         StartCoroutine(AutoCloseDoor(doorController));
