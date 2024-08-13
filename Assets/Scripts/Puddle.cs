@@ -25,7 +25,7 @@ public class Puddle : MonoBehaviour
     private QuestManager questManager; // Reference to the QuestManager
     public string questDescription = "Mop Quest"; // Description of the quest
     private AudioSource audioSource;
-    float audioVolume = 1f;
+//    float audioVolume = 1f;
 
     public ParticleSystem bubblePopParticle; // Reference to the bubble pop particle system
 

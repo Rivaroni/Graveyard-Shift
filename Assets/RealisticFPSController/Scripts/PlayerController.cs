@@ -118,6 +118,9 @@ namespace EvolveGames
 
         void Update()
         {
+            if (GameManager.gameover)
+                return;
+
             RaycastHit CroughCheck;
             RaycastHit ObjectCheck;
 

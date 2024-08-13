@@ -34,6 +34,9 @@ public class PauseManager : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.gameover)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (GameIsPaused)

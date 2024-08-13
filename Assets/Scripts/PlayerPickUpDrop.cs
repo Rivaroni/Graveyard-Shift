@@ -15,6 +15,9 @@ public class PlayerPickUpDrop : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.gameover)
+            return;
+
         if (Input.GetKeyDown(KeyCode.F))
         {
             if (objectGrabbable == null)

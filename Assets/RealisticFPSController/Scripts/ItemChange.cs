@@ -47,6 +47,9 @@ namespace EvolveGames
 
         private void Update()
         {
+            if (GameManager.gameover)
+                return;
+
             if (!playerHide.IsHidden && Input.GetKeyDown(KeyCode.Q))
             {
                 ItemIdInt++;

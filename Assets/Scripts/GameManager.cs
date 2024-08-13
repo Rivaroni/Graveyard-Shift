@@ -4,6 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    // Static variable to track if the game is over
+    public static bool gameover = false;
+
     public PowerOutageEventManager powerOutageEventManager;
     public LightFlickeringManager lightFlickeringManager;
     public SlasherManager slasherManager;
@@ -40,6 +43,7 @@ public class GameManager : MonoBehaviour
         targetRandomFlickerCount = Random.Range(minRandomFlickerCount, maxRandomFlickerCount + 1);
         manageEventsCoroutine = StartCoroutine(ManageEvents());
         randomFlickerCoroutine = StartCoroutine(ManageRandomFlickers());
+        gameover = false;
     }
 
     private void Update()

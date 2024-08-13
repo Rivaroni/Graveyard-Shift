@@ -30541,6 +30541,7 @@ GameObject:
   - component: {fileID: 963867799}
   - component: {fileID: 963867798}
   - component: {fileID: 963867797}
+  - component: {fileID: 963867800}
   m_Layer: 9
   m_Name: Plane
   m_TagString: Untagged
@@ -30636,6 +30637,25 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963867795}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &963867800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963867795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &965353494
 GameObject:
   m_ObjectHideFlags: 0
@@ -79777,6 +79797,7 @@ GameObject:
   - component: {fileID: 243210652088411726}
   - component: {fileID: 2631502433012077188}
   - component: {fileID: 4576789673152443218}
+  - component: {fileID: 4576789673152443219}
   m_Layer: 0
   m_Name: BoatMobile
   m_TagString: Untagged
@@ -79806,6 +79827,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2721331549007201028, guid: b55d66547f14b4be0926913feb1c6907, type: 3}
+--- !u!114 &4576789673152443219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4576789673152443217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!4 &4585286808873391600
 Transform:
   m_ObjectHideFlags: 0
@@ -84910,6 +84950,7 @@ GameObject:
   - component: {fileID: 7612105869581498232}
   - component: {fileID: 5640572427097523122}
   - component: {fileID: 7612105869581498233}
+  - component: {fileID: 7612105869581498234}
   m_Layer: 9
   m_Name: ground-pile
   m_TagString: Untagged
@@ -87477,6 +87518,7 @@ GameObject:
   - component: {fileID: 3722256704680561220}
   - component: {fileID: 494171216837761365}
   - component: {fileID: 7575034933614355247}
+  - component: {fileID: 7575034933614355248}
   m_Layer: 9
   m_Name: Pole
   m_TagString: Untagged
@@ -90663,6 +90705,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3944073510091631902, guid: 61e1bdc7bce51433db2cc99d72974f42, type: 3}
+--- !u!114 &7575034933614355248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6805976279073474440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!4 &7580364303373028700
 Transform:
   m_ObjectHideFlags: 0
@@ -90776,6 +90837,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -9032557090061056480, guid: 3ebb67c0c67a841d28f07dd6679502df, type: 3}
+--- !u!114 &7612105869581498234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145068013775053415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &7619090274723743170
 GameObject:
   m_ObjectHideFlags: 0

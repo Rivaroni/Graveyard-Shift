@@ -153,6 +153,9 @@ public class JumpscareHandler : MonoBehaviour
         if (isJumpscareActive) return; // Ensure the jumpscare can only run once at a time
         isJumpscareActive = true;
 
+        // Set gameover to true
+        GameManager.gameover = true;
+
         if (slasherManager != null)
         {
             slasherManager.OnJumpscareStart();

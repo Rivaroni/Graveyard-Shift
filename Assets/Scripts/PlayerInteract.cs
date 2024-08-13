@@ -10,6 +10,9 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.gameover)
+            return;
+
         if (Input.GetKeyDown(KeyCode.H) && canInteract)
         {
             Collider[] colliderArray = Physics.OverlapSphere(transform.position, interactRange);
