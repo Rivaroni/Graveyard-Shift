@@ -69,7 +69,7 @@ public class ChaseBehavior : MonoBehaviour
                 }
                 else
                 {
-                     jumpscareHandler.TriggerJumpscare(transform.position);
+                    jumpscareHandler.TriggerJumpscare(transform.position);
                 }
                 return;
             }
@@ -148,7 +148,7 @@ public class ChaseBehavior : MonoBehaviour
         {
             AudioManager.Instance.PlaySFX("sfx_caught", 0.7f);
             isChaseAudioPlaying = true;
-//            Debug.Log("Playing chase audio: sfx_caught");
+            //            Debug.Log("Playing chase audio: sfx_caught");
         }
     }
 
@@ -164,7 +164,7 @@ public class ChaseBehavior : MonoBehaviour
         {
             AudioManager.Instance.PlaySFX("sfx_gotaway", 0.5f);
             isGotAwayAudioPlaying = true;
-//            Debug.Log("Playing got away audio: sfx_gotaway");
+            //            Debug.Log("Playing got away audio: sfx_gotaway");
         }
     }
 }

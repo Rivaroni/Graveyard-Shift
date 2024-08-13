@@ -34,7 +34,7 @@ public class SlasherFootsteps : MonoBehaviour
         // Adjust pitch based on the AI's state
         footstepSource.pitch = slasherAI.IsChasing ? chaseFootstepPitch : normalFootstepPitch;
 
-        Debug.Log($"Playing footstep with pitch: {footstepSource.pitch}");
+   //     Debug.Log($"Playing footstep with pitch: {footstepSource.pitch}");
 
         // Alternate between "Footsteps_Tile_Walk_07" and "Footsteps_Tile_Walk_08"
         int randomFootstepIndex = (lastFootstepIndex == 7) ? 8 : 7;
@@ -45,6 +45,6 @@ public class SlasherFootsteps : MonoBehaviour
         // Use the AudioManager to play the sound effect from the specified AudioSource
         AudioManager.Instance.PlaySFXOneShotFromSource(footstepName, footstepSource);
 
-        Debug.Log($"Played footstep sound: {footstepName}");
+//        Debug.Log($"Played footstep sound: {footstepName}");
     }
 }

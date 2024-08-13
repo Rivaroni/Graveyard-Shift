@@ -159,7 +159,7 @@ namespace EvolveGames
             }
             // Calculate player velocity
             PlayerVelocity = (transform.position - lastPosition) / Time.deltaTime;
-            // lastPosition = transform.position;
+            lastPosition = transform.position;
 
             if (Cursor.lockState == CursorLockMode.Locked && canMove)
             {
@@ -176,19 +176,22 @@ namespace EvolveGames
                 else cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, InstallFOV, SpeedToFOV * Time.deltaTime);
             }
 
-            if (Input.GetKey(CroughKey))
+            // Toggle crouch with the crouch key
+            if (Input.GetKeyDown(CroughKey))
             {
-                isCrough = true;
+                isCrough = !isCrough;
+            }
+
+            if (isCrough)
+            {
                 float Height = Mathf.Lerp(characterController.height, CroughHeight, 5 * Time.deltaTime);
                 characterController.height = Height;
                 WalkingValue = Mathf.Lerp(WalkingValue, CroughSpeed, 6 * Time.deltaTime);
-
             }
             else if (!Physics.Raycast(GetComponentInChildren<Camera>().transform.position, transform.TransformDirection(Vector3.up), out CroughCheck, 0.8f, 1))
             {
                 if (characterController.height != InstallCroughHeight)
                 {
-                    isCrough = false;
                     float Height = Mathf.Lerp(characterController.height, InstallCroughHeight, 6 * Time.deltaTime);
                     characterController.height = Height;
                     WalkingValue = Mathf.Lerp(WalkingValue, walkingSpeed, 4 * Time.deltaTime);
@@ -207,6 +210,7 @@ namespace EvolveGames
             float speed = new Vector3(characterController.velocity.x, 0, characterController.velocity.z).magnitude;
             spongeBodyAnimator.SetFloat("Speed", speed);
         }
+
 
         void HandleFootsteps()
         {

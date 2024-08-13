@@ -41376,7 +41376,7 @@ GameObject:
   - component: {fileID: 1211097170}
   - component: {fileID: 1211097169}
   m_Layer: 5
-  m_Name: GAMEOVER
+  m_Name: DIED
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -41421,7 +41421,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 283ba63832c564c4fa4cbc5a9ea822c4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bfc7b693ccb8548e285ed1288f242df5, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
