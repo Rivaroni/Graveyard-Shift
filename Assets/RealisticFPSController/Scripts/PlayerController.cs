@@ -288,9 +288,9 @@ namespace EvolveGames
 
         private void OnControllerColliderHit(ControllerColliderHit hit)
         {
+            // Check if the hit object has a Rigidbody and is not kinematic
             Rigidbody body = hit.collider.attachedRigidbody;
 
-            // Check if the object has a Rigidbody and is not kinematic
             if (body != null && !body.isKinematic)
             {
                 // Calculate push direction from the player to the hit object
@@ -299,7 +299,19 @@ namespace EvolveGames
                 // Apply the push force
                 body.AddForce(pushDirection * pushForce, ForceMode.Impulse);
             }
+
+            // Prevent the player from getting stuck by modifying the movement direction to slide along the surface
+            if (characterController.isGrounded)
+            {
+                // Calculate the sliding direction
+                Vector3 slideDirection = Vector3.ProjectOnPlane(moveDirection, hit.normal);
+
+                // Update moveDirection to slide along the surface
+                moveDirection.x = slideDirection.x;
+                moveDirection.z = slideDirection.z;
+            }
         }
+
 
         public void DisableMovement()
         {

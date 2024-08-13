@@ -25128,8 +25128,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0277278, y: 1.2426859, z: 1}
-  m_Center: {x: 0.013864185, y: -0.037564192, z: 0.0000000038791033}
+  m_Size: {x: 1.2758107, y: 1.3056258, z: 1}
+  m_Center: {x: -0.1101776, y: -0.006094245, z: -0.0000000015993952}
 --- !u!23 &818738361
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32335,7 +32335,7 @@ CharacterController:
   m_Radius: 0.36
   m_SlopeLimit: 45
   m_StepOffset: 0.1
-  m_SkinWidth: 0.0001
+  m_SkinWidth: 0.05
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &1049530118
@@ -47123,8 +47123,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.3549037, z: 1}
-  m_Center: {x: 5.598343e-10, y: -0.010016375, z: 9.610654e-10}
+  m_Size: {x: 1.2255678, y: 1.3549037, z: 1}
+  m_Center: {x: 0.1127842, y: -0.010016354, z: 0.0000000031968703}
 --- !u!23 &1546363949
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -53299,8 +53299,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0082836, y: 1.1244221, z: 1}
-  m_Center: {x: -0.0034422455, y: 0.02544002, z: 4.5322086e-17}
+  m_Size: {x: 1.0082836, y: 1.3464352, z: 1}
+  m_Center: {x: -0.0034422455, y: -0.08556597, z: 7.0769603e-19}
 --- !u!23 &1752987360
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -54254,8 +54254,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0114111, y: 1.3485482, z: 1}
-  m_Center: {x: 0.0057054968, y: 0.03864253, z: 1.9369727e-16}
+  m_Size: {x: 1.0195469, y: 1.3485482, z: 1}
+  m_Center: {x: 0.0016375352, y: 0.03864253, z: 1.9369727e-16}
 --- !u!23 &1777833280
 MeshRenderer:
   m_ObjectHideFlags: 0
