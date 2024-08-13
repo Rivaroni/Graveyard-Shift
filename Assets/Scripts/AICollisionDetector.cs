@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class AICollisionDetector : MonoBehaviour
@@ -8,10 +9,16 @@ public class AICollisionDetector : MonoBehaviour
     public JumpscareHandler jumpscareHandler; // Reference to the JumpscareHandler
     private GameTimer gameTimer;
     public LayerMask obstacleLayer; // LayerMask to specify which layers count as obstacles
+    public float unhideDelay = 0.45f; // Delay after un-hiding the player before triggering the jumpscare
+
+    private PlayerHide playerHide;
+    private bool isUnhiding = false; // Track if the unhide process is ongoing
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        playerHide = player.GetComponent<PlayerHide>();
+
         gameTimer = FindObjectOfType<GameTimer>();
         if (gameTimer == null)
         {
@@ -21,11 +28,22 @@ public class AICollisionDetector : MonoBehaviour
 
     void Update()
     {
-        if (!jumpscareTriggered && Vector3.Distance(transform.position, player.position) <= jumpscareRange)
+        // Skip update if already unhiding or jumpscare has been triggered
+        if (jumpscareTriggered || isUnhiding)
+            return;
+
+        if (Vector3.Distance(transform.position, player.position) <= jumpscareRange)
         {
             if (IsClearLineOfSight())
             {
-                TriggerJumpscare();
+                if (playerHide != null && playerHide.IsHidden)
+                {
+                    StartCoroutine(UnhideAndTriggerJumpscare()); // Handle unhide and jumpscare with coroutine
+                }
+                else
+                {
+                    TriggerJumpscare();
+                }
             }
         }
     }
@@ -44,9 +62,23 @@ public class AICollisionDetector : MonoBehaviour
         return true; // No obstacle in the way
     }
 
+    IEnumerator UnhideAndTriggerJumpscare()
+    {
+        isUnhiding = true;
+        playerHide.Hide(playerHide.transform.position); // Unhide the player
+
+        yield return new WaitForSeconds(unhideDelay); // Wait for the specified delay
+
+        if (!jumpscareTriggered) // Check if the jumpscare hasn't already been triggered
+        {
+            TriggerJumpscare();
+        }
+
+        isUnhiding = false; // Reset the unhide flag after jumpscare
+    }
+
     void TriggerJumpscare()
     {
-        
         jumpscareTriggered = true;
         jumpscareHandler.TriggerJumpscare(transform.position); // Pass the AI's current position
     }

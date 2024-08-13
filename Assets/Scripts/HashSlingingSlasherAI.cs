@@ -81,6 +81,9 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.gameover)
+            chaseBehavior.audioSource.Stop();
+
         if (agent.isOnNavMesh)
         {
             switch (CurrentState)
@@ -122,14 +125,20 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (CurrentState == newState)
             return;
 
+        // Reset flags if transitioning back to Chasing
+        if (newState == AIState.Chasing)
+        {
+            isCaughtAudioPlaying = false;
+            hasPlayedChaseAudio = false;
+        }
+
         ExitState(CurrentState);
         EnterState(newState);
 
         CurrentState = newState;
-        //Debug.Log($"NEW STATE: {newState}");
-
         agent.Warp(FindValidNavMeshPosition(transform.position, offset));
     }
+
 
     private void EnterState(AIState newState)
     {
@@ -147,7 +156,20 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 agent.speed = chaseBehavior.chaseSpeed;
                 SetAnimatorState("isRunning", true);
                 SetAnimatorState("isWalking", false);
+
+                if (!isCaughtAudioPlaying)
+                {
+                    isCaughtAudioPlaying = true;
+                    hasPlayedChaseAudio = true;
+                    AudioManager.Instance.PlaySFXFromSource("sfx_caught", chaseBehavior.audioSource, 0.7f);
+                    Debug.Log("Playing chase audio: sfx_caught");
+                }
+
+                // Reset the got away audio flag when the chase begins again
+                isGotAwayAudioPlaying = false;
+
                 break;
+
             case AIState.Investigating:
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isRunning", false);
@@ -166,27 +188,39 @@ public class HashSlingingSlasherAI : MonoBehaviour
             case AIState.Chasing:
                 chaseBehavior.StopChase();
                 SetAnimatorState("isRunning", false);
+
+                if (!isGotAwayAudioPlaying && hasPlayedChaseAudio)
+                {
+                    isGotAwayAudioPlaying = true;
+                    hasPlayedGotAwayAudio = true;
+                    AudioManager.Instance.PlaySFXFromSource("sfx_gotaway", chaseBehavior.audioSource, 0.5f);
+                    Debug.Log("Playing got away audio: sfx_gotaway");
+
+                    StartCoroutine(ResetGotAwayAudioFlag());
+                }
                 break;
+
             case AIState.Searching:
             case AIState.Event:
                 break;
         }
-
-//        Debug.Log($"EXIT STATE: {oldState}");
     }
-
-
 
     private IEnumerator ResetGotAwayAudioFlag()
     {
         yield return new WaitForSeconds(AudioManager.Instance.GetClipLength("sfx_gotaway"));
         isGotAwayAudioPlaying = false;
-        isCaughtAudioPlaying = false;
         hasPlayedGotAwayAudio = false;
-        hasPlayedChaseAudio = false;
-     //   Debug.Log("Resetting got away audio flag");
-    }
 
+        // Reset the chase audio flag only if we're not currently chasing
+        if (CurrentState != AIState.Chasing)
+        {
+            isCaughtAudioPlaying = false;
+            hasPlayedChaseAudio = false;
+        }
+
+        Debug.Log("Resetting got away audio flag");
+    }
 
     public void SetAnimatorState(string parameter, bool state)
     {
@@ -298,12 +332,21 @@ public class HashSlingingSlasherAI : MonoBehaviour
         {
             float distanceToPlayer = Vector3.Distance(player.position, transform.position);
 
-            if (distanceToPlayer <= chaseRange)
+            // Check if player is hidden and within hideCheckRadius
+            if (playerHide.IsHidden && distanceToPlayer <= chaseBehavior.hideCheckRadius)
+            {
+                // Unhide the player by calling the Hide method
+                playerHide.Hide(playerHide.transform.position);
+
+                return; // Exit early as the jumpscare has been triggered
+            }
+
+            if (distanceToPlayer <= chaseRange && !playerHide.IsHidden)
             {
                 IsChasing = true;
                 Debug.Log("Player detected in chase range, starting chase.");
             }
-            else if (IsPlayerInCone())
+            else if (IsPlayerInCone() && !playerHide.IsHidden) 
             {
                 IsChasing = true;
                 Debug.Log("Player detected in cone range, starting chase.");
@@ -314,6 +357,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
             Debug.LogError("NavMeshAgent is not on a NavMesh while checking for player.");
         }
     }
+
 
     public void ResumeSearch()
     {

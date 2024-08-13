@@ -17,6 +17,10 @@ public class PlayerHide : MonoBehaviour
         characterController = GetComponent<CharacterController>();
         movementEffects = GetComponentInChildren<MovementEffects>();
         itemChange = GetComponent<ItemChange>();
+
+        movementEffects.SetMovementFX(true);
+        characterController.enabled = true;
+        IsHidden = false;
     }
 
     private void Update()
@@ -26,18 +30,28 @@ public class PlayerHide : MonoBehaviour
 
     public void Hide(Vector3 targetPosition)
     {
+        if (this == null || characterController == null || transform == null)
+        {
+            Debug.LogWarning("One or more components are missing. Aborting Hide.");
+            return;
+        }
+
         if (IsHidden)
         {
             if (movementEffects != null) movementEffects.SetMovementFX(false);
             transform.DOMove(originalPosition, movementDuration).OnStart(() =>
             {
-                characterController.enabled = false;
+                if (characterController != null)
+                    characterController.enabled = false;
             }).OnComplete(() =>
             {
-                characterController.enabled = true;
-                IsHidden = false;
-                if (movementEffects != null) movementEffects.SetMovementFX(true);
-                itemChange.Hide(false); // Call to change item visibility
+                if (characterController != null)
+                {
+                    characterController.enabled = true;
+                    IsHidden = false;
+                    if (movementEffects != null) movementEffects.SetMovementFX(true);
+                    itemChange.Hide(false); // Call to change item visibility
+                }
             });
         }
         else
@@ -46,9 +60,14 @@ public class PlayerHide : MonoBehaviour
             if (movementEffects != null) movementEffects.SetMovementFX(false);
             transform.DOMove(targetPosition, movementDuration).OnComplete(() =>
             {
-                IsHidden = true;
-                characterController.enabled = false;
+                if (characterController != null)
+                {
+                    IsHidden = true;
+                    characterController.enabled = false;
+                }
             });
         }
     }
+
 }
+

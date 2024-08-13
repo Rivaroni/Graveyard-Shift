@@ -20,10 +20,6 @@ public class ChaseBehavior : MonoBehaviour
     private Vector3 lastPosition;
     private float stuckTimer = 0f;
     public float stuckDuration = 1f; // Time to detect stuck AI
-
-    private bool isChaseAudioPlaying = false;
-    private bool isGotAwayAudioPlaying = false;
-
     // Variables for lose sight timer
     public float loseSightTime = 3f;
     private float loseSightTimer = 0f;
@@ -45,7 +41,9 @@ public class ChaseBehavior : MonoBehaviour
     void Update()
     {
         if (GameManager.gameover)
-            audioSource.Stop();
+        {
+            return; // Exit if the game is over
+        }
 
         if (aiController.CurrentState == HashSlingingSlasherAI.AIState.Chasing)
         {
@@ -67,17 +65,20 @@ public class ChaseBehavior : MonoBehaviour
             }
             lastPosition = transform.position;
 
+            // Check if the player is hiding
             if (playerHide.IsHidden)
             {
                 float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-                if (distanceToPlayer > hideCheckRadius)
+
+                if (distanceToPlayer <= hideCheckRadius)
                 {
-                    StopChase();
-                    aiController.ResumeSearch();
+                    // Unhide the player by calling the Hide method with the original position
+                    playerHide.Hide(playerHide.transform.position);
                 }
                 else
                 {
-                    jumpscareHandler.TriggerJumpscare(transform.position);
+                    StopChase();
+                    aiController.ResumeSearch();
                 }
                 return;
             }
@@ -87,6 +88,7 @@ public class ChaseBehavior : MonoBehaviour
                 agent.SetDestination(player.position);
 
                 float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+
                 if (distanceToPlayer > loseSightRange)
                 {
                     loseSightTimer += Time.deltaTime;
@@ -100,7 +102,7 @@ public class ChaseBehavior : MonoBehaviour
                 }
                 else
                 {
-                    loseSightTimer = 0f; // Reset the timer if player comes back within sight
+                    loseSightTimer = 0f; // Reset the timer if the player comes back within sight
                 }
             }
         }
@@ -129,7 +131,6 @@ public class ChaseBehavior : MonoBehaviour
         aiController.SetAnimatorState("isRunning", true);
         aiController.SetAnimatorState("isWalking", false);
         aiController.IsChasing = true;
-        PlayChaseAudio();
     }
 
     public void StopChase()
@@ -138,9 +139,6 @@ public class ChaseBehavior : MonoBehaviour
         aiController.SetAnimatorState("isWalking", false);
         aiController.IsChasing = false;
         agent.speed = 0f; // Stop the AI immediately
-
-        PlayGotAwayAudio();
-        Debug.Log("Stopping chase and resetting audio flags");
     }
 
     public void SetHighLoseSightRange()
@@ -151,41 +149,5 @@ public class ChaseBehavior : MonoBehaviour
     public void ResetLoseSightRange()
     {
         loseSightRange = 15f; // Or any default value you want
-    }
-
-    private void PlayChaseAudio()
-    {
-        if (isGotAwayAudioPlaying)
-        {
-            isGotAwayAudioPlaying = false;
-            AudioManager.Instance.StopSFX();
-            
-        }
-
-        if (!isChaseAudioPlaying)
-        {
-            isChaseAudioPlaying = true;
-            AudioManager.Instance.PlaySFXFromSource("sfx_caught",audioSource, 0.7f);
-            
-            //            Debug.Log("Playing chase audio: sfx_caught");
-        }
-    }
-
-    private void PlayGotAwayAudio()
-    {
-        if (isChaseAudioPlaying)
-        {
-            isChaseAudioPlaying = false;
-            AudioManager.Instance.StopSFX();
-            
-        }
-
-        if (!isGotAwayAudioPlaying)
-        {
-            isGotAwayAudioPlaying = true;
-            AudioManager.Instance.PlaySFXFromSource("sfx_gotaway",audioSource, 0.5f);
-            
-            //            Debug.Log("Playing got away audio: sfx_gotaway");
-        }
     }
 }
