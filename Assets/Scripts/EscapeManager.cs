@@ -14,6 +14,7 @@ public class EscapeManager : MonoBehaviour
     private bool hasPlayedEscapeSFX = false; // Flag to ensure the escape SFX is played only once
     private GameManager gameManager;
     public SlasherManager slasherManager;
+    public GameTimer gameTimer;
 
     private void Start()
     {
@@ -21,6 +22,12 @@ public class EscapeManager : MonoBehaviour
         if (gameManager == null)
         {
             Debug.LogError("GameManager not found in the scene.");
+        }
+
+        gameTimer = FindObjectOfType<GameTimer>();
+        if (gameTimer == null)
+        {
+            Debug.LogError("GameTimer not found in the scene.");
         }
 
         if (audioSource == null)
@@ -59,7 +66,7 @@ public class EscapeManager : MonoBehaviour
             }
             // Play escape sound effect
             PlayEscapeSFX();
-
+            gameTimer.StopTimerAndSave();
             StartCoroutine(LoadGameoverAfterDelay());
         }
     }

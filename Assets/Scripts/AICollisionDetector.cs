@@ -46,7 +46,7 @@ public class AICollisionDetector : MonoBehaviour
 
     void TriggerJumpscare()
     {
-        gameTimer.StopTimer();
+        
         jumpscareTriggered = true;
         jumpscareHandler.TriggerJumpscare(transform.position); // Pass the AI's current position
     }

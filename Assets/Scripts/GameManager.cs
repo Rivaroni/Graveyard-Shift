@@ -6,7 +6,6 @@ public class GameManager : MonoBehaviour
 {
     public PowerOutageEventManager powerOutageEventManager;
     public LightFlickeringManager lightFlickeringManager;
-    public GameTimer gameTimer;
     public SlasherManager slasherManager;
     public QuestManager questManager; // Reference to the QuestManager
     public CanvasGroup canvasGroup; // Reference to the CanvasGroup you want to fade in
@@ -20,7 +19,7 @@ public class GameManager : MonoBehaviour
     public int minRandomFlickerCount = 1;
     public int maxRandomFlickerCount = 3;
     public float minTimeBetweenRandomFlickers = 90f; // 1.5 minutes in seconds
-    private float nextRandomFlickerTime;
+    public float maxTimeBetweenRandomFlickers = 180f; // 3 minutes in seconds (you can adjust this as needed)
 
     private int currentEventCount = 0;
     private int targetEventCount;
@@ -45,8 +44,8 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        float timeRemaining = gameTimer.GetTimeRemaining();
-        slasherManager.UpdateDifficulty(timeRemaining);
+        // The code related to gameTimer.GetTimeRemaining() has been removed
+        // Make sure to handle difficulty updates through another mechanism if necessary
     }
 
     private IEnumerator ManageEvents()
@@ -129,9 +128,9 @@ public class GameManager : MonoBehaviour
     {
         while (currentRandomFlickerCount < targetRandomFlickerCount)
         {
-            nextRandomFlickerTime = Random.Range(minTimeBetweenRandomFlickers, gameTimer.GetTimeRemaining() / (targetRandomFlickerCount - currentRandomFlickerCount));
+            float randomInterval = Random.Range(minTimeBetweenRandomFlickers, maxTimeBetweenRandomFlickers);
 
-            yield return new WaitForSeconds(nextRandomFlickerTime);
+            yield return new WaitForSeconds(randomInterval);
 
             if (!isEventRunning)
             {
@@ -174,15 +173,19 @@ public class GameManager : MonoBehaviour
         float startAlpha = canvasGroup.alpha;
         float elapsedTime = 0f;
 
+        // This will allow the fade to happen even if time scale is set to 0 (like during a pause)
         while (elapsedTime < fadeDuration)
         {
-            elapsedTime += Time.deltaTime;
+            elapsedTime += Time.unscaledDeltaTime;
             canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsedTime / fadeDuration);
             yield return null;
         }
 
         canvasGroup.alpha = targetAlpha;
-        if(loadRestart)
+        if (loadRestart)
+        {
+            Time.timeScale = 1f; // Ensure time scale is reset before loading a new scene
             SceneManager.LoadScene("Restart");
+        }
     }
 }

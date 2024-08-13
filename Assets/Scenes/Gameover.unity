@@ -1226,7 +1226,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ec7fd4a536748649acc317890152ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeRemaining: 600
   timerIsRunning: 0
   timeText: {fileID: 1782762928}
   clockAnimator: {fileID: 7144888972664963838}
@@ -1259,7 +1258,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   powerOutageEventManager: {fileID: 774560917}
   lightFlickeringManager: {fileID: 427328474}
-  gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
   questManager: {fileID: 0}
   canvasGroup: {fileID: 1081040950}
@@ -1271,6 +1269,7 @@ MonoBehaviour:
   minRandomFlickerCount: 1
   maxRandomFlickerCount: 3
   minTimeBetweenRandomFlickers: 90
+  maxTimeBetweenRandomFlickers: 180
 --- !u!114 &35234360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8598,6 +8597,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameOverScene: 1
+  currentTimeText: {fileID: 574672189}
+  bestTimeText: {fileID: 1761150024}
 --- !u!1 &260361767
 GameObject:
   m_ObjectHideFlags: 0
