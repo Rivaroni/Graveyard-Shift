@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
+    public bool gameOverScene = false;
+
     public void PlayBubblePop()
     {
         AudioManager.Instance.PlaySFXPitch("sfx_bubblepop", 0.05f);
@@ -15,6 +17,14 @@ public class GameOverManager : MonoBehaviour
         // Unlock the mouse cursor
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        if(gameOverScene)
+            AudioManager.Instance.PlayMusic("mus_gameover", 0.2f, false);
+        else
+        {
+            int num = Random.Range(0, 3);
+            AudioManager.Instance.PlayMusic($"mus_restart0{num}",0.2f, false);
+        }
+            
         //delayVideo.PlayBubbleVideo();
     }
 

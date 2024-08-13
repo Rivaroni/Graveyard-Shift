@@ -23103,6 +23103,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7058abc6922244961a81ceb572488c02, type: 3}
   - {fileID: 8300000, guid: a8ac04cd33a4a4b9782ca570468748cf, type: 3}
   - {fileID: 8300000, guid: d934c153952984f13b8aa8fab22cda86, type: 3}
+  - {fileID: 8300000, guid: 2507f472b632e4598833392a4d5043b7, type: 3}
+  - {fileID: 8300000, guid: d0543dc6bca7048249835465e6bbb9cd, type: 3}
   musicClips:
   - {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
   - {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
@@ -23110,6 +23112,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 89d2227e3d1034aedb5bb9fbc11fc178, type: 3}
   - {fileID: 8300000, guid: 643e0654bb0134f5cb38466035309db1, type: 3}
   - {fileID: 8300000, guid: 874efd1d64bc14884a351432cf6f920b, type: 3}
+  - {fileID: 8300000, guid: 85f72ef13f5f64021ba9e30658a07d53, type: 3}
+  - {fileID: 8300000, guid: 6babaf996cb194598abc7991b76861b6, type: 3}
+  - {fileID: 8300000, guid: afa57865c93014383a7810c9e1629df3, type: 3}
+  - {fileID: 8300000, guid: 4e41dcf77305c40dc9ad8eea49a1dc1f, type: 3}
+  - {fileID: 8300000, guid: b0c61a674e7fc4119b0defe9d82d22eb, type: 3}
 --- !u!4 &666971493
 Transform:
   m_ObjectHideFlags: 0
