@@ -92,6 +92,11 @@ public class SettingsManager : MonoBehaviour
         fullscreenToggleImage.sprite = isFullscreen ? fullscreenOnSprite : fullscreenOffSprite;
     }
 
+    public void PlayClickSFX()
+    {
+        AudioManager.Instance.PlaySFXPitch("sfx_click", 0.4f);
+    }
+
     public float GetMouseSensitivityX()
     {
         return PlayerPrefs.GetFloat("MouseSensitivityX", defaultMouseSensitivityX);

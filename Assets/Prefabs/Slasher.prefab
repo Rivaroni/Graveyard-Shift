@@ -44,7 +44,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.2
+  m_Volume: 0.35
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -74,11 +74,11 @@ AudioSource:
     - serializedVersion: 3
       time: 0.5471026
       value: 0.5840603
-      inSlope: -3.1237452
-      outSlope: -3.1237452
+      inSlope: -2.202517
+      outSlope: -2.202517
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.14948271
+      inWeight: 0.16284297
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1

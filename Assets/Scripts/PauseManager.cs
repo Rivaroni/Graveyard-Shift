@@ -56,7 +56,7 @@ public class PauseManager : MonoBehaviour
         // Pause all SFX
         PauseSFX();
 
-        AudioManager.Instance.PlaySFXPitch("select");
+        AudioManager.Instance.PlaySFXPitch("sfx_click", 0.8f);
 
         // Retrieve the user's saved preferences for SFX and Music volumes
         float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", defaultSFXVolume);
@@ -74,7 +74,15 @@ public class PauseManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
     }
 
+    public void PlayClickSFX()
+    {
+        AudioManager.Instance.PlaySFXPitch("sfx_click", 0.8f);
+    }
 
+    public void PlayExitSFX()
+    {
+        AudioManager.Instance.PlaySFXPitch("sfx_exit", 0.8f);
+    }
 
     public void Resume()
     {
@@ -87,7 +95,7 @@ public class PauseManager : MonoBehaviour
         // Resume all SFX
         ResumeSFX();
 
-        AudioManager.Instance.PlaySFXPitch("select");
+        AudioManager.Instance.PlaySFXPitch("sfx_exit", 0.8f);
 
         // Retrieve the user's saved preferences for SFX and Music volumes
         float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", defaultSFXVolume);
@@ -105,31 +113,21 @@ public class PauseManager : MonoBehaviour
 
     public void QuitGame()
     {
-        ShowQuitConfirmation();
+        StartCoroutine(QuitAfterDelay(0.7f));
     }
 
-    private void ShowQuitConfirmation()
+    private IEnumerator QuitAfterDelay(float delay)
     {
-        quitConfirmationUI.SetActive(true);
-        // It's a good idea to also make the cursor visible when showing any kind of confirmation dialog
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
-    }
+        yield return new WaitForSeconds(delay);
+        Debug.Log("Quitting the game..."); // Optional: Log to the console for debugging
 
-    public void ConfirmQuit()
-    {
+        // Quit the application
         Application.Quit();
-    }
 
-    public void CancelQuit()
-    {
-        quitConfirmationUI.SetActive(false);
-        // If the game is still paused, don't hide the cursor yet
-        if (!GameIsPaused)
-        {
-            Cursor.visible = false;
-            Cursor.lockState = CursorLockMode.Locked;
-        }
+        // If running in the Unity editor, stop playing the editor
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
 
     public void Restart()

@@ -57,6 +57,7 @@ public class MainMenuManager : MonoBehaviour
     public void DisableOptionsGameObjectAfterDelay()
     {
         delayedGameObject = optionsGameObject;
+        AudioManager.Instance.PlaySFXPitch("sfx_exit", 0.6f);
         StartCoroutine(DisableAfterDelayCoroutine());
     }
 
@@ -69,6 +70,7 @@ public class MainMenuManager : MonoBehaviour
     public void DisableControlsGameObjectAfterDelay()
     {
         delayedGameObject = controlsGameObject;
+        AudioManager.Instance.PlaySFXPitch("sfx_exit", 0.6f);
         StartCoroutine(DisableAfterDelayCoroutine());
     }
 

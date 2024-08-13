@@ -376,6 +376,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 369337319}
+        m_TargetAssemblyTypeName: SettingsManager, Assembly-CSharp
+        m_MethodName: PlayClickSFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
 --- !u!1 &6861666
 GameObject:
@@ -27785,6 +27797,16 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 66b764894925b4dfc96b00ca8ff8ce17, type: 3}
   - {fileID: 8300000, guid: 05d01c43f5155449b94f94b817634268, type: 3}
   - {fileID: 8300000, guid: 31b90c9bebf99455d86356eb3c274222, type: 3}
+  - {fileID: 8300000, guid: 5defea45193674065a186bf7e7bed048, type: 3}
+  - {fileID: 8300000, guid: dc46ee78a9c784a5ca9aea450f1e5d78, type: 3}
+  - {fileID: 8300000, guid: 027b2519303df42479b850c6b4a752e0, type: 3}
+  - {fileID: 8300000, guid: e8ab721398c0a4301bcfb097f7aeb72e, type: 3}
+  - {fileID: 8300000, guid: 23ffbd51b738243babe68f79ce988f02, type: 3}
+  - {fileID: 8300000, guid: 052090b4001bc4e1092df4679ca674b4, type: 3}
+  - {fileID: 8300000, guid: 02439fae4733c40c3926458e764e1bab, type: 3}
+  - {fileID: 8300000, guid: 7058abc6922244961a81ceb572488c02, type: 3}
+  - {fileID: 8300000, guid: a8ac04cd33a4a4b9782ca570468748cf, type: 3}
+  - {fileID: 8300000, guid: d934c153952984f13b8aa8fab22cda86, type: 3}
   musicClips:
   - {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
   - {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
@@ -59174,7 +59196,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 579057805}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: StopAllAudio
+        m_MethodName: StopMusic
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

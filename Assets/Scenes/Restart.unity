@@ -23081,6 +23081,28 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e9e63365e94804460ba2c9f24a7f04bb, type: 3}
   - {fileID: 8300000, guid: 7177a463d39524fa28b814a31cbdd7df, type: 3}
   - {fileID: 8300000, guid: 5dcc7dadd13964e6b8a74f77f3ed849e, type: 3}
+  - {fileID: 8300000, guid: 8a872261eca13423caa61e99a4790ea6, type: 3}
+  - {fileID: 8300000, guid: 7d38013eaf79f4a0dbf6fedd7b93492f, type: 3}
+  - {fileID: 8300000, guid: d9761829b8d4d48338ec91ab3623e6e3, type: 3}
+  - {fileID: 8300000, guid: 4ed6bc089a2c54f8a9e56b7532e66f29, type: 3}
+  - {fileID: 8300000, guid: 639e6ffdad6d84372be1225d26f5baa2, type: 3}
+  - {fileID: 8300000, guid: 3b538ada45c584284a6d5ff00a214f6a, type: 3}
+  - {fileID: 8300000, guid: 37f4c64d3153a431a842fa9859d93fd5, type: 3}
+  - {fileID: 8300000, guid: 2bd74524675b746998adef80a3b8ef23, type: 3}
+  - {fileID: 8300000, guid: d96f2c24b6989400f80a751810a4a744, type: 3}
+  - {fileID: 8300000, guid: 66b764894925b4dfc96b00ca8ff8ce17, type: 3}
+  - {fileID: 8300000, guid: 05d01c43f5155449b94f94b817634268, type: 3}
+  - {fileID: 8300000, guid: 31b90c9bebf99455d86356eb3c274222, type: 3}
+  - {fileID: 8300000, guid: 5defea45193674065a186bf7e7bed048, type: 3}
+  - {fileID: 8300000, guid: dc46ee78a9c784a5ca9aea450f1e5d78, type: 3}
+  - {fileID: 8300000, guid: 027b2519303df42479b850c6b4a752e0, type: 3}
+  - {fileID: 8300000, guid: e8ab721398c0a4301bcfb097f7aeb72e, type: 3}
+  - {fileID: 8300000, guid: 23ffbd51b738243babe68f79ce988f02, type: 3}
+  - {fileID: 8300000, guid: 052090b4001bc4e1092df4679ca674b4, type: 3}
+  - {fileID: 8300000, guid: 02439fae4733c40c3926458e764e1bab, type: 3}
+  - {fileID: 8300000, guid: 7058abc6922244961a81ceb572488c02, type: 3}
+  - {fileID: 8300000, guid: a8ac04cd33a4a4b9782ca570468748cf, type: 3}
+  - {fileID: 8300000, guid: d934c153952984f13b8aa8fab22cda86, type: 3}
   musicClips:
   - {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
   - {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
@@ -41748,6 +41770,18 @@ MonoBehaviour:
           m_StringArgument: RestartFadeOut
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 255637743}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: PlayClickSFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1213986902
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -58627,7 +58661,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 10}
+  m_AnchoredPosition: {x: 0, y: 15}
   m_SizeDelta: {x: 30.6588, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1728942168
@@ -58738,6 +58772,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: RestartFadeOut
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 255637743}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: PlayClickSFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1728942171
@@ -62617,6 +62663,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: RestartFadeOut
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 255637743}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: PlayExitSFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1852868898

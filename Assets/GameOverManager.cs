@@ -18,6 +18,16 @@ public class GameOverManager : MonoBehaviour
         //delayVideo.PlayBubbleVideo();
     }
 
+    public void PlayClickSFX()
+    {
+        AudioManager.Instance.PlaySFXPitch("sfx_click", 0.4f);
+    }
+
+    public void PlayExitSFX()
+    {
+        AudioManager.Instance.PlaySFXPitch("sfx_exit", 0.6f);
+    }
+
     public void StopMusic()
     {
         AudioManager.Instance.StopMusic();
