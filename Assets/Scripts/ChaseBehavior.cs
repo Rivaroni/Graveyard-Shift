@@ -34,6 +34,29 @@ public class ChaseBehavior : MonoBehaviour
         jumpscareHandler = GetComponent<JumpscareHandler>();
         aiController = GetComponent<HashSlingingSlasherAI>();
 
+        // Find the CaughtAudioSource on the child of the player
+        Transform caughtAudioTransform = player.Find("CaughtAudioSource");
+
+        // Check if the object was found
+        if (caughtAudioTransform != null)
+        {
+            // Get the AudioSource component from the found object
+            audioSource = caughtAudioTransform.GetComponent<AudioSource>();
+
+            if (audioSource != null)
+            {
+                Debug.Log("CaughtAudioSource found and AudioSource component retrieved.");
+            }
+            else
+            {
+                Debug.LogWarning("CaughtAudioSource found, but no AudioSource component attached.");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("CaughtAudioSource object not found in the player's hierarchy.");
+        }
+
         currentSpeed = agent.speed;
         accelerationRate = chaseSpeed / accelerationTime;
     }
@@ -120,6 +143,8 @@ public class ChaseBehavior : MonoBehaviour
             agent.speed = chaseSpeed;
         }
 
+        Debug.Log($"Chase Speed: {chaseSpeed}, Current Speed: {currentSpeed}, Agent Speed: {agent.speed}");
+
         aiController.SetAnimatorState("isRunning", true);
         aiController.SetAnimatorState("isWalking", false);
         aiController.IsChasing = true;
@@ -127,7 +152,12 @@ public class ChaseBehavior : MonoBehaviour
 
     public void StartChase()
     {
-        currentSpeed = agent.speed;
+        // Set the current speed to a value lower than the chase speed, such as the patrol speed
+        currentSpeed = agent.speed;  // This assumes the agent's speed is lower at the start, like patrol speed.
+        agent.speed = currentSpeed;  // Set the agent's speed to the starting speed.
+
+        Debug.Log($"Starting Chase. Initial Speed: {currentSpeed}");
+
         aiController.SetAnimatorState("isRunning", true);
         aiController.SetAnimatorState("isWalking", false);
         aiController.IsChasing = true;
@@ -139,6 +169,8 @@ public class ChaseBehavior : MonoBehaviour
         aiController.SetAnimatorState("isWalking", false);
         aiController.IsChasing = false;
         agent.speed = 0f; // Stop the AI immediately
+
+        Debug.Log("Chase Stopped. Agent Speed set to 0.");
     }
 
     public void SetHighLoseSightRange()
