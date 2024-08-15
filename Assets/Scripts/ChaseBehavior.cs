@@ -15,6 +15,7 @@ public class ChaseBehavior : MonoBehaviour
     private float currentSpeed;
     private float accelerationRate;
     private HashSlingingSlasherAI aiController;
+    private bool isChasing;  // Added variable to track whether chasing has started
 
     // Added variables for stuck detection
     private Vector3 lastPosition;
@@ -59,6 +60,7 @@ public class ChaseBehavior : MonoBehaviour
 
         currentSpeed = agent.speed;
         accelerationRate = chaseSpeed / accelerationTime;
+        isChasing = false;  // Initialize as not chasing
     }
 
     void Update()
@@ -70,6 +72,11 @@ public class ChaseBehavior : MonoBehaviour
 
         if (aiController.CurrentState == HashSlingingSlasherAI.AIState.Chasing)
         {
+            if (!isChasing)
+            {
+                StartChase();  // Only call StartChase once when the chase begins
+            }
+
             AccelerateToChaseSpeed();
 
             // Stuck detection logic
@@ -143,7 +150,7 @@ public class ChaseBehavior : MonoBehaviour
             agent.speed = chaseSpeed;
         }
 
-        Debug.Log($"Chase Speed: {chaseSpeed}, Current Speed: {currentSpeed}, Agent Speed: {agent.speed}");
+//        Debug.Log($"Chase Speed: {chaseSpeed}, Current Speed: {currentSpeed}, Agent Speed: {agent.speed}");
 
         aiController.SetAnimatorState("isRunning", true);
         aiController.SetAnimatorState("isWalking", false);
@@ -152,15 +159,19 @@ public class ChaseBehavior : MonoBehaviour
 
     public void StartChase()
     {
-        // Set the current speed to a value lower than the chase speed, such as the patrol speed
-        currentSpeed = agent.speed;  // This assumes the agent's speed is lower at the start, like patrol speed.
-        agent.speed = currentSpeed;  // Set the agent's speed to the starting speed.
+        if (isChasing) return;  // Prevent setting the speed again if already chasing
 
-        Debug.Log($"Starting Chase. Initial Speed: {currentSpeed}");
+        // Set the current speed to a value lower than the chase speed, such as the patrol speed
+        currentSpeed = aiController.patrolSpeed;  // This assumes the agent's speed is lower at the start, like patrol speed.
+        //agent.speed = currentSpeed;  // Set the agent's speed to the starting speed.
+
+      //  Debug.Log($"Starting Chase. Initial Speed: {currentSpeed}");
 
         aiController.SetAnimatorState("isRunning", true);
         aiController.SetAnimatorState("isWalking", false);
         aiController.IsChasing = true;
+
+        isChasing = true;  // Mark that the chase has started
     }
 
     public void StopChase()
@@ -170,7 +181,9 @@ public class ChaseBehavior : MonoBehaviour
         aiController.IsChasing = false;
         agent.speed = 0f; // Stop the AI immediately
 
-        Debug.Log("Chase Stopped. Agent Speed set to 0.");
+        //Debug.Log("Chase Stopped. Agent Speed set to 0.");
+
+        isChasing = false;  // Reset the chase state
     }
 
     public void SetHighLoseSightRange()

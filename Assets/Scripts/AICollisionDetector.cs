@@ -9,7 +9,7 @@ public class AICollisionDetector : MonoBehaviour
     public JumpscareHandler jumpscareHandler; // Reference to the JumpscareHandler
     private GameTimer gameTimer;
     public LayerMask obstacleLayer; // LayerMask to specify which layers count as obstacles
-    public float unhideDelay = 0.45f; // Delay after un-hiding the player before triggering the jumpscare
+    public float unhideDelay = 0.05f; // Delay after un-hiding the player before triggering the jumpscare
 
     private PlayerHide playerHide;
     private bool isUnhiding = false; // Track if the unhide process is ongoing

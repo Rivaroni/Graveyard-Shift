@@ -17,14 +17,19 @@ namespace EvolveGames
 
         [SerializeField] private float soundEmitInterval = 0.5f; // Interval between sound emissions
         private float nextSoundEmitTime = 0f;
+        private PlayerHide playerHide;
 
         void Start()
         {
             playerController = GetComponent<PlayerController>();
+            playerHide = GetComponent<PlayerHide>();
         }
 
         void Update()
         {
+            if (playerHide.IsHidden)
+                return;
+
             if (Time.time >= nextSoundEmitTime)
             {
                 GenerateMovementSound();

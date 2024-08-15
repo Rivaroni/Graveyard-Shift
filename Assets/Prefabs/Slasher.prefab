@@ -1349,7 +1349,7 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 512
-  unhideDelay: 1
+  unhideDelay: 0.48
 --- !u!114 &8254505182809527153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1369,7 +1369,7 @@ MonoBehaviour:
   wanderRadius: 7
   minLookAroundDuration: 2
   maxLookAroundDuration: 3
-  lookTowardsSoundCooldown: 12
+  lookTowardsSoundCooldown: 0
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485
 MonoBehaviour:
