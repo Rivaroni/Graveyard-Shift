@@ -155,11 +155,28 @@ public class HashSlingingSlasherAI : MonoBehaviour
         }
     }
 
-
     public void TransitionToState(AIState newState)
     {
         if (CurrentState == newState)
             return;
+
+        audioSource.clip = null;
+        // Stop wandering only if the current state is Searching
+        if (CurrentState == AIState.Searching && wanderBehavior != null)
+        {
+            wanderBehavior.StopWandering(); // Stop wandering immediately
+            Debug.Log("Stopped wandering to start investigating or chasing.");
+        }
+
+        // Ensure all animator states are reset before transitioning
+        ResetAnimatorStates();
+
+        // Reset flags if transitioning back to Chasing
+        if (newState == AIState.Chasing)
+        {
+            isCaughtAudioPlaying = false;
+            hasPlayedChaseAudio = false;
+        }
 
         // Exit the current state properly
         ExitState(CurrentState);
@@ -171,6 +188,16 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
         // Optionally warp agent to a valid position
         agent.Warp(FindValidNavMeshPosition(transform.position, offset));
+    }
+
+
+
+
+    private void ResetAnimatorStates()
+    {
+        SetAnimatorState("isWalking", false);
+        SetAnimatorState("isRunning", false);
+        SetAnimatorState("isLookingAround", false);
     }
 
 
@@ -206,14 +233,18 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
             case AIState.Investigating:
                 SetAnimatorState("isWalking", true);
+                SetAnimatorState("isLookingAround", false); // Ensure looking around is false
                 SetAnimatorState("isRunning", false);
+                Debug.Log("Started investigating.");
                 break;
             case AIState.Event:
                 SetAnimatorState("isWalking", true);
+                SetAnimatorState("isLookingAround", false); // Ensure looking around is false
                 SetAnimatorState("isRunning", false);
                 break;
         }
     }
+
 
     private void ExitState(AIState oldState)
     {

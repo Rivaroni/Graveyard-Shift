@@ -102,6 +102,7 @@ public class WanderBehavior : MonoBehaviour
         Debug.Log("Completed wander behavior.");
     }
 
+
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)
     {
         Vector3 randomPoint;
@@ -160,7 +161,7 @@ public class WanderBehavior : MonoBehaviour
             StopCoroutine(wanderCoroutine);
             wanderCoroutine = null;
         }
-        agent.isStopped = true; // Stop the agent immediately
+        agent.isStopped = false; // Stop the agent immediately
         animator.SetBool("isWalking", false);
         animator.SetBool("isLookingAround", false);
     }

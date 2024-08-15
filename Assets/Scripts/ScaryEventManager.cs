@@ -312,6 +312,9 @@ public class ScaryEventManager : MonoBehaviour
             return;
         }
 
+        // Play the poof particle effect at the slasher's current position
+        slasherManager.PlayPoofParticle(slasherAI.transform.position);
+
         slasherAI.SetAnimatorState("isWalking", false);
         slasherAI.SetAnimatorState("isRunning", false);
 

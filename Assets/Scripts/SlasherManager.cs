@@ -197,24 +197,7 @@ public class SlasherManager : MonoBehaviour
             yield return new WaitForSeconds(presenceTime);
 
             // Play poof particle and SFX
-            if (poofParticlePrefab != null)
-            {
-                Vector3 poofPosition = currentSlasher.transform.localPosition + new Vector3(0, 2f, 0);
-                GameObject poofInstance = Instantiate(poofParticlePrefab, poofPosition, Quaternion.identity);
-
-                // Get the ParticleSystem component and calculate the duration
-                ParticleSystem poofParticleSystem = poofInstance.GetComponent<ParticleSystem>();
-                if (poofParticleSystem != null)
-                {
-                    float particleDuration = poofParticleSystem.main.duration + poofParticleSystem.main.startLifetime.constantMax;
-                    Destroy(poofInstance, particleDuration + 0.5f);
-                }
-                else
-                {
-                    // If there's no ParticleSystem component, destroy the object after a default duration
-                    Destroy(poofInstance, 1f); // Adjust this value if needed
-                }
-            }
+            PlayPoofParticle(currentSlasher.transform.position);
 
             HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
             if (slasherAI != null)
@@ -231,6 +214,28 @@ public class SlasherManager : MonoBehaviour
         }
     }
 
+
+    public void PlayPoofParticle(Vector3 position)
+    {
+        if (poofParticlePrefab != null)
+        {
+            Vector3 poofPosition = position + new Vector3(0, 2f, 0);
+            GameObject poofInstance = Instantiate(poofParticlePrefab, poofPosition, Quaternion.identity);
+
+            // Get the ParticleSystem component and calculate the duration
+            ParticleSystem poofParticleSystem = poofInstance.GetComponent<ParticleSystem>();
+            if (poofParticleSystem != null)
+            {
+                float particleDuration = poofParticleSystem.main.duration + poofParticleSystem.main.startLifetime.constantMax;
+                Destroy(poofInstance, particleDuration + 0.5f);
+            }
+            else
+            {
+                // If there's no ParticleSystem component, destroy the object after a default duration
+                Destroy(poofInstance, 1f); // Adjust this value if needed
+            }
+        }
+    }
 
 
     public void OnJumpscareStart()
