@@ -248,7 +248,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         {
             if (!IsChasing && CurrentState == AIState.Searching && agent.isOnNavMesh)
             {
-                currentWanderArea = wanderAreaManager.GetRandomWanderArea();
+                currentWanderArea = wanderAreaManager.GetClosestWanderArea();
                 agent.speed = patrolSpeed;
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isLookingAround", false);

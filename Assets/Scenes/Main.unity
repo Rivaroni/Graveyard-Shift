@@ -62359,6 +62359,7 @@ MonoBehaviour:
     wanderCollider: {fileID: 6618839472845958445}
   - searchPoint: {fileID: 5664492176215477347}
     wanderCollider: {fileID: 4163375565807874431}
+  player: {fileID: 1049530118}
 --- !u!4 &2063396262
 Transform:
   m_ObjectHideFlags: 0
