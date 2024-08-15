@@ -325,7 +325,7 @@ public class SoundDetectionAI : MonoBehaviour
 
     private IEnumerator InvestigateSound()
     {
-        Debug.Log("Started InvestigateSound coroutine.");
+//        Debug.Log("Started InvestigateSound coroutine.");
 
         if (!gameObject.activeInHierarchy || !agent.isOnNavMesh)
         {

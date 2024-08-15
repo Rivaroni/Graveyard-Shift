@@ -47,7 +47,7 @@ namespace EvolveGames
 
         private void Update()
         {
-            if (GameManager.gameover)
+            if (GameManager.gameover || PauseManager.GameIsPaused)
                 return;
 
             if (!playerHide.IsHidden && Input.GetKeyDown(KeyCode.Q))

@@ -118,7 +118,7 @@ namespace EvolveGames
 
         void Update()
         {
-            if (GameManager.gameover)
+            if (GameManager.gameover || PauseManager.GameIsPaused)
                 return;
 
             RaycastHit CroughCheck;

@@ -46,7 +46,7 @@ public class ChaseBehavior : MonoBehaviour
 
             if (audioSource != null)
             {
-                Debug.Log("CaughtAudioSource found and AudioSource component retrieved.");
+//                Debug.Log("CaughtAudioSource found and AudioSource component retrieved.");
             }
             else
             {

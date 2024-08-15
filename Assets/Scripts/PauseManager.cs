@@ -32,6 +32,11 @@ public class PauseManager : MonoBehaviour
         audioMixer.GetFloat(musicVolumeParameter, out defaultMusicVolume);
     }
 
+    private void Start()
+    {
+        GameIsPaused = false;
+    }
+
     void Update()
     {
         if (GameManager.gameover)

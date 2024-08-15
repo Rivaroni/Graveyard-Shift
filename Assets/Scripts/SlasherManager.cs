@@ -62,6 +62,7 @@ public class SlasherManager : MonoBehaviour
         currentSlasher.SetActive(true);
         if(scaryEvent != null)
             scaryEvent.InitializeSlasher(currentSlasher, this);
+
         StartCoroutine(SlasherSetup());
 
         // Trigger a random scary event within the first 10 seconds

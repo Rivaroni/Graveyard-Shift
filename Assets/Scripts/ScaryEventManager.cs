@@ -50,7 +50,7 @@ public class ScaryEventManager : MonoBehaviour
         {
             if (eventStartTransform.name.Contains(kvp.Key))
             {
-                Debug.Log("Playing: " + kvp.Value);
+//                Debug.Log("Playing: " + kvp.Value);
                 AudioManager.Instance.PlaySFXFromSource(kvp.Value, slasherAI.GetComponent<AudioSource>(), 1f, loop: true);
                 break;
             }
@@ -200,7 +200,7 @@ public class ScaryEventManager : MonoBehaviour
         // Set the slasher's speed for this event
         slasherAI.agent.speed = selectedEvent.speed;
 
-        Debug.Log(selectedEvent.startTransform);
+//        Debug.Log(selectedEvent.startTransform);
         // Play the spawn sound effect
         PlaySpawnSFX(selectedEvent.startTransform);
 

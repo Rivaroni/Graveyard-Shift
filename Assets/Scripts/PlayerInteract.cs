@@ -10,7 +10,7 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.gameover)
+        if (GameManager.gameover || PauseManager.GameIsPaused)
             return;
 
         if (Input.GetKeyDown(KeyCode.H) && canInteract)

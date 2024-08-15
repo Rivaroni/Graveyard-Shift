@@ -37,6 +37,9 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public bool isGotAwayAudioPlaying = false;
     public bool isCaughtAudioPlaying = false;
 
+    private bool wasPaused = false;
+    private AudioSource audioSource;
+
     private float offset = 10f;
 
     public bool IsChasing
@@ -83,6 +86,39 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         if (GameManager.gameover)
             chaseBehavior.audioSource.Stop();
+
+        if (PauseManager.GameIsPaused)
+        {
+            // Check and pause audioSource if it's playing
+            if (audioSource != null && audioSource.isPlaying)
+            {
+                audioSource.Pause();
+                wasPaused = true; // Set the flag to true when the audio is paused
+            }
+
+            // Check and pause chaseBehavior.audioSource if it's playing
+            if (chaseBehavior != null && chaseBehavior.audioSource != null && chaseBehavior.audioSource.isPlaying)
+            {
+                chaseBehavior.audioSource.Pause();
+                wasPaused = true; // Set the flag to true when chase audio is paused
+            }
+        }
+        else
+        {
+            // Resume audioSource if it was paused
+            if (audioSource != null && wasPaused)
+            {
+                audioSource.Play();
+                wasPaused = false; // Reset the flag after resuming playback
+            }
+
+            // Resume chaseBehavior.audioSource if it was paused
+            if (chaseBehavior != null && chaseBehavior.audioSource != null && wasPaused)
+            {
+                chaseBehavior.audioSource.Play();
+                wasPaused = false; // Reset the flag after resuming playback
+            }
+        }
 
         if (agent.isOnNavMesh)
         {
@@ -383,6 +419,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (chaseBehavior == null) chaseBehavior = GetComponent<ChaseBehavior>();
         if (doorInteraction == null) doorInteraction = GetComponent<DoorInteractionAI>();
         if (wanderBehavior == null) wanderBehavior = GetComponent<WanderBehavior>();
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
 
         if (SoundEventSystem.Instance != null && soundDetection != null)
         {
