@@ -143,28 +143,22 @@ public class PauseManager : MonoBehaviour
 #endif
     }
 
-    public void Restart()
+    public void MainMenu()
     {
-        if (animator == null)
-        {
-            animator = GameObject.FindGameObjectWithTag("Circle").GetComponent<Animator>();
-        }
-
-        if (animator != null && !string.IsNullOrEmpty(openAnimationName))
-        {
-            animator.Play(openAnimationName);
-        }
-
-        Resume();
-
-        StartCoroutine(LoadSceneAfterDelay(1.7f));
+        StartCoroutine(LoadSceneAfterDelay(0.5f, "Menu"));
 
     }
 
-    private IEnumerator LoadSceneAfterDelay(float delay)
+    public void Restart()
+    {
+        StartCoroutine(LoadSceneAfterDelay(0.5f,"Main"));
+
+    }
+
+    private IEnumerator LoadSceneAfterDelay(float delay, string scene)
     {
         yield return new WaitForSeconds(delay); // Wait for the duration of the animation
-        SceneManager.LoadScene("Main");
+        SceneManager.LoadScene(scene);
     }
 
     public void PauseSFX()

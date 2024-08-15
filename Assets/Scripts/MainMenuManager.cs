@@ -12,6 +12,9 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         optionsGameObject.SetActive(false);
         controlsGameObject.SetActive(false);
     }
