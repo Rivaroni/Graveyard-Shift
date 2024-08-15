@@ -23,6 +23,7 @@ public class PhoneManager : MonoBehaviour
     private int lastConversationClipIndex = -1;
 
     private bool isPowerOutageActive = false;
+    private bool isAudioPaused = false;
 
     void Start()
     {
@@ -37,12 +38,14 @@ public class PhoneManager : MonoBehaviour
         ConfigureAudioFilters();
 
         PowerOutageEventManager.OnPowerOutage += HandlePowerOutage;
+        PauseManager.OnGamePaused += HandlePause; // Subscribe to pause event
         StartRingPhoneCoroutine();
     }
 
     private void OnDestroy()
     {
         PowerOutageEventManager.OnPowerOutage -= HandlePowerOutage;
+        PauseManager.OnGamePaused -= HandlePause; // Unsubscribe from pause event
     }
 
     public void StopPhone()
@@ -55,7 +58,6 @@ public class PhoneManager : MonoBehaviour
         isPickedUp = false;
         phoneCollider.enabled = false;
     }
-
 
     private void HandlePowerOutage(bool isOutage)
     {
@@ -72,6 +74,27 @@ public class PhoneManager : MonoBehaviour
             StartRingPhoneCoroutine();
         }
     }
+
+    private void HandlePause(bool isPaused)
+    {
+        if (isPaused)
+        {
+            if (audioSource.isPlaying)
+            {
+                audioSource.Pause(); // Pause the audio
+                isAudioPaused = true;
+            }
+        }
+        else
+        {
+            if (isAudioPaused)
+            {
+                audioSource.UnPause(); // Resume the audio
+                isAudioPaused = false;
+            }
+        }
+    }
+
 
     private void ConfigureAudioFilters()
     {
@@ -107,7 +130,7 @@ public class PhoneManager : MonoBehaviour
 
     private void StartRingPhoneCoroutine()
     {
-        if (!isCoroutineRunning && !isPowerOutageActive)
+        if (!isCoroutineRunning && !isPowerOutageActive && !PauseManager.GameIsPaused)
         {
             isCoroutineRunning = true;
             currentCoroutine = StartCoroutine(RingPhoneRandomly());
@@ -131,24 +154,30 @@ public class PhoneManager : MonoBehaviour
             float waitTime = Random.Range(minTimeBetweenRings, maxTimeBetweenRings);
             yield return new WaitForSeconds(waitTime);
 
-            RingPhone();
-            float ringTime = Random.Range(minRingDuration, maxRingDuration);
-            yield return new WaitForSeconds(ringTime);
-
-            if (isRinging)
+            if (!PauseManager.GameIsPaused)
             {
-                PlayPhonePickupSound(false, convoPercentChanceRing);
-                break;
+                RingPhone();
+                float ringTime = Random.Range(minRingDuration, maxRingDuration);
+                yield return new WaitForSeconds(ringTime);
+
+                if (isRinging && !PauseManager.GameIsPaused)
+                {
+                    PlayPhonePickupSound(false, convoPercentChanceRing);
+                    break;
+                }
             }
         }
     }
 
     private void RingPhone()
     {
-        isRinging = true;
-        isPickedUp = false;
-        phoneCollider.enabled = true;
-        AudioManager.Instance.PlaySFXFromSource("sfx_phonering", audioSource, 0.8f, 1f, loop: true);
+        if (!PauseManager.GameIsPaused)
+        {
+            isRinging = true;
+            isPickedUp = false;
+            phoneCollider.enabled = true;
+            AudioManager.Instance.PlaySFXFromSource("sfx_phonering", audioSource, 0.8f, 1f, loop: true);
+        }
     }
 
     public void StopRinging()
@@ -159,16 +188,19 @@ public class PhoneManager : MonoBehaviour
 
     public void Interact()
     {
-        if (isRinging)
+        if (!PauseManager.GameIsPaused)
         {
-            StopRinging();
-            isPickedUp = true;
-            PlayPhonePickupSound(true, convoPercentChancePickup);
-        }
-        else if (isPickedUp)
-        {
-            StopAllCoroutines();
-            StartCoroutine(HangUpPhoneRoutine());
+            if (isRinging)
+            {
+                StopRinging();
+                isPickedUp = true;
+                PlayPhonePickupSound(true, convoPercentChancePickup);
+            }
+            else if (isPickedUp)
+            {
+                StopAllCoroutines();
+                StartCoroutine(HangUpPhoneRoutine());
+            }
         }
     }
 

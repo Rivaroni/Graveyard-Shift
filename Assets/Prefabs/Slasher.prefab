@@ -1369,7 +1369,7 @@ MonoBehaviour:
   wanderRadius: 7
   minLookAroundDuration: 2
   maxLookAroundDuration: 3
-  lookTowardsSoundCooldown: 0
+  lookTowardsSoundCooldown: 8
   lookCooldownTimer: 0
 --- !u!114 &925909617576526485
 MonoBehaviour:
@@ -1401,7 +1401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa4fde074ceb4414887570e9cad635f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chaseSpeed: 9
+  chaseSpeed: 9.5
   loseSightRange: 13
   hideCheckRadius: 3
   accelerationTime: 3

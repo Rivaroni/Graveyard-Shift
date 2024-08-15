@@ -22,6 +22,8 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private string openAnimationName;
 
+    // Declare the OnGamePaused event
+    public static event System.Action<bool> OnGamePaused;
 
     private void Awake()
     {
@@ -29,8 +31,6 @@ public class PauseManager : MonoBehaviour
         audioMixer.GetFloat(sfxVolumeParameter, out defaultSFXVolume);
         audioMixer.GetFloat(musicVolumeParameter, out defaultMusicVolume);
     }
-
-
 
     void Update()
     {
@@ -55,6 +55,9 @@ public class PauseManager : MonoBehaviour
         pauseMenuUI.SetActive(true);
         Time.timeScale = 0f;
         GameIsPaused = true;
+
+        // Trigger the OnGamePaused event
+        OnGamePaused?.Invoke(true);
 
         // Pause all SFX
         PauseSFX();
@@ -95,6 +98,9 @@ public class PauseManager : MonoBehaviour
         Time.timeScale = 1f;
         GameIsPaused = false;
 
+        // Trigger the OnGamePaused event
+        OnGamePaused?.Invoke(false);
+
         // Resume all SFX
         ResumeSFX();
 
@@ -112,7 +118,6 @@ public class PauseManager : MonoBehaviour
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
-
 
     public void QuitGame()
     {
@@ -135,7 +140,7 @@ public class PauseManager : MonoBehaviour
 
     public void Restart()
     {
-        if(animator == null)
+        if (animator == null)
         {
             animator = GameObject.FindGameObjectWithTag("Circle").GetComponent<Animator>();
         }
@@ -148,7 +153,7 @@ public class PauseManager : MonoBehaviour
         Resume();
 
         StartCoroutine(LoadSceneAfterDelay(1.7f));
-        
+
     }
 
     private IEnumerator LoadSceneAfterDelay(float delay)
@@ -167,7 +172,4 @@ public class PauseManager : MonoBehaviour
         float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", defaultSFXVolume);
         audioMixer.SetFloat(sfxVolumeParameter, sfxVolume);
     }
-
-
 }
-
