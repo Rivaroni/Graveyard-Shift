@@ -62,6 +62,18 @@ public class ScaryEventManager : MonoBehaviour
         ResetCooldown();
     }
 
+    public void TriggerInitialScaryEvent()
+    {
+        StartCoroutine(TriggerInitialScaryEventCoroutine());
+    }
+
+    private IEnumerator TriggerInitialScaryEventCoroutine()
+    {
+        yield return new WaitForSeconds(Random.Range(5f, 10f)); // Wait for a random duration within the first 10 seconds
+        TriggerScaryEvent();
+    }
+
+
     void Update()
     {
         // Handle cooldown timer only if no scary event is active
@@ -137,6 +149,9 @@ public class ScaryEventManager : MonoBehaviour
         // Stop all coroutines in the slasher AI
         slasherAI.StopAllCoroutines();
 
+        // Ensure the slasher is active
+        slasherAI.gameObject.SetActive(true);  // <--- Activate the slasher here
+
         // Transition to a special state for the scary event
         slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Event);
 
@@ -182,6 +197,7 @@ public class ScaryEventManager : MonoBehaviour
         // Start a coroutine to handle the scary event
         StartCoroutine(HandleScaryEvent(selectedEvent));
     }
+
 
     public void ResetCooldown()
     {

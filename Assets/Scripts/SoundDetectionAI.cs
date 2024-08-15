@@ -250,6 +250,11 @@ public class SoundDetectionAI : MonoBehaviour
                     yield break;
                 }
 
+                if (Vector3.Distance(agent.transform.position, targetPosition) <= 2.5f) // Close enough to the target position
+                {
+                    break; // Continue with the next step
+                }
+
                 if (Time.time - pathCalculationStartTime > pathCalculationTimeout)
                 {
                     agent.SetDestination(targetPosition);
@@ -289,6 +294,7 @@ public class SoundDetectionAI : MonoBehaviour
             Debug.LogError("Could not find a valid position on the NavMesh close to the sound position.");
         }
     }
+
 
 
     private Vector3 GetRandomPointAround(Vector3 origin, float radius, Vector3 lastPoint)

@@ -18,7 +18,7 @@ public class SlasherManager : MonoBehaviour
     private GameObject currentSlasher;
     private bool isJumpscareActive = false;
 
-    public float initialSpawnCooldown = 60f;
+   // public float initialSpawnCooldown = 60f;
     public float finalSpawnCooldown = 20f;
     public float initialPresenceTime = 10f;
     public float finalPresenceTime = 30f;
@@ -60,17 +60,18 @@ public class SlasherManager : MonoBehaviour
 
         currentSlasher = Instantiate(slasherPrefab, spawnPoints[0].position, spawnPoints[0].rotation);
         currentSlasher.SetActive(true);
+        if(scaryEvent != null)
+            scaryEvent.InitializeSlasher(currentSlasher, this);
+        StartCoroutine(SlasherSetup());
 
-        StartCoroutine(InitialSpawnCooldown());
+        // Trigger a random scary event within the first 10 seconds
+        scaryEvent.TriggerInitialScaryEvent();
     }
 
-    private IEnumerator InitialSpawnCooldown()
+    private IEnumerator SlasherSetup()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.3f);
         currentSlasher.SetActive(false);
-
-        yield return new WaitForSeconds(initialSpawnCooldown);
-        MoveSlasherToClosestSpawnPoint();
     }
 
     public void UpdateDifficulty(float timeRemaining)
@@ -243,8 +244,21 @@ public class SlasherManager : MonoBehaviour
     public void OnScaryEventEnd()
     {
         StopAllCoroutines();
+
+        // Pick a random value between minSpawnCooldown and maxSpawnCooldown
+        float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
+        Debug.Log($"Next spawn cooldown: {spawnCooldown} seconds");
+
+        // Wait for the cooldown before moving the slasher
+        StartCoroutine(SpawnSlasherAfterCooldown(spawnCooldown));
+    }
+
+    private IEnumerator SpawnSlasherAfterCooldown(float cooldown)
+    {
+        yield return new WaitForSeconds(cooldown);
         MoveSlasherToClosestSpawnPoint();
     }
+
 
     private bool IsPointInView(Vector3 point)
     {

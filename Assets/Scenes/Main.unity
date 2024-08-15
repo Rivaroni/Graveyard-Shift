@@ -24984,7 +24984,7 @@ MonoBehaviour:
   maxSlasherPresenceTime: 75
   minSpawnCooldown: 5
   maxSpawnCooldown: 8
-  initialSpawnCooldown: 45
+  initialSpawnCooldown: 1
   finalSpawnCooldown: 1
   initialPresenceTime: 30
   finalPresenceTime: 100
