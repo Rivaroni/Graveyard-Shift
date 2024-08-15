@@ -1371,6 +1371,9 @@ MonoBehaviour:
   maxLookAroundDuration: 3
   lookTowardsSoundCooldown: 8
   lookCooldownTimer: 0
+  investigationSpeed: 3.5
+  lookTowardsSoundSpeed: 3.5
+  accelerationDuration: 3
 --- !u!114 &925909617576526485
 MonoBehaviour:
   m_ObjectHideFlags: 0

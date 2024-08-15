@@ -161,17 +161,15 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (CurrentState == newState)
             return;
 
-        // Reset flags if transitioning back to Chasing
-        if (newState == AIState.Chasing)
-        {
-            isCaughtAudioPlaying = false;
-            hasPlayedChaseAudio = false;
-        }
-
+        // Exit the current state properly
         ExitState(CurrentState);
+
+        // Enter the new state
         EnterState(newState);
 
         CurrentState = newState;
+
+        // Optionally warp agent to a valid position
         agent.Warp(FindValidNavMeshPosition(transform.position, offset));
     }
 
@@ -237,7 +235,19 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 break;
 
             case AIState.Searching:
+                if (currentRoutine != null)
+                {
+                    StopCoroutine(currentRoutine);
+                    currentRoutine = null;
+                    wanderBehavior.StopWandering(); // Ensure wandering behavior is stopped
+                    Debug.Log("Stopped wandering as part of exiting the Searching state.");
+                }
+                SetAnimatorState("isWalking", false);
+                SetAnimatorState("isLookingAround", false);
+                break;
+
             case AIState.Event:
+                // Handle event-specific exit logic here, if needed
                 break;
         }
     }

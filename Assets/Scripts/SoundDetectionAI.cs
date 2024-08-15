@@ -36,6 +36,11 @@ public class SoundDetectionAI : MonoBehaviour
     private WanderBehavior wanderBehavior; // Reference to the WanderBehavior
     private bool investigationStopped = false;
 
+    public float investigationSpeed = 2.5f; // Speed for investigating
+    public float lookTowardsSoundSpeed = 2.0f; // Speed for look towards sound and move
+    public float accelerationDuration = 3.0f; // Duration for speed acceleration
+
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -233,7 +238,8 @@ public class SoundDetectionAI : MonoBehaviour
         if (NavMesh.SamplePosition(soundPosition, out hit, 2.0f, NavMesh.AllAreas))
         {
             Vector3 targetPosition = hit.position;
-            agent.speed = 2.0f;
+            yield return StartCoroutine(AccelerateAgentSpeed(lookTowardsSoundSpeed, accelerationDuration));
+
             agent.SetDestination(targetPosition);
             animator.SetBool("isWalking", true);
             Debug.Log($"Moving towards sound position at {targetPosition}.");
@@ -325,7 +331,7 @@ public class SoundDetectionAI : MonoBehaviour
 
     private IEnumerator InvestigateSound()
     {
-//        Debug.Log("Started InvestigateSound coroutine.");
+        Debug.Log("Started InvestigateSound coroutine.");
 
         if (!gameObject.activeInHierarchy || !agent.isOnNavMesh)
         {
@@ -339,7 +345,8 @@ public class SoundDetectionAI : MonoBehaviour
             yield break;
         }
 
-        agent.speed = 2.5f;
+        yield return StartCoroutine(AccelerateAgentSpeed(investigationSpeed, accelerationDuration));
+
         slasherAI.SetAnimatorState("isWalking", true);
         slasherAI.SetAnimatorState("isRunning", false);
 
@@ -356,8 +363,7 @@ public class SoundDetectionAI : MonoBehaviour
 
         agent.SetDestination(lastHeardSoundPosition);
 
-        // Consider being "very close" to the sound position instead of the exact point
-        float closeEnoughDistance = 10.0f; // Adjust this distance as needed
+        float closeEnoughDistance = 2.0f;
         while (agent.pathPending || Vector3.Distance(agent.transform.position, lastHeardSoundPosition) > closeEnoughDistance)
         {
             if (slasherAI.IsChasing || slasherAI.IsPlayerInCone() || slasherAI.IsPlayerInChaseRange())
@@ -365,11 +371,6 @@ public class SoundDetectionAI : MonoBehaviour
                 slasherAI.IsChasing = true;
                 agent.SetDestination(slasherAI.player.position); // Set destination towards the player
                 yield break;
-            }
-
-            if (slasherAI.doorInteraction.WasDoorOpened)
-            {
-                slasherAI.doorInteraction.ResetDoorOpenedFlag();
             }
 
             yield return null;
@@ -382,92 +383,34 @@ public class SoundDetectionAI : MonoBehaviour
 
         Debug.Log("Reached the sound position.");
 
-        float initialLookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
+        float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
         slasherAI.SetAnimatorState("isLookingAround", true);
         slasherAI.SetAnimatorState("isWalking", false);
-        Debug.Log($"Initial look around for {initialLookAroundDuration} seconds.");
-        yield return new WaitForSeconds(initialLookAroundDuration);
+        Debug.Log($"Looking around for {lookAroundDuration} seconds.");
+        yield return new WaitForSeconds(lookAroundDuration);
         slasherAI.SetAnimatorState("isLookingAround", false);
 
-        float investigationDuration = Random.Range(minInvestigationDuration, maxInvestigationDuration);
-        investigationEndTime = Time.time + investigationDuration;
-        investigationStarted = true;
-        investigationStopped = false; // Reset the flag when a new investigation starts
+        Debug.Log("Finished investigating, returning to wandering.");
 
-        Debug.Log($"Starting investigation for {investigationDuration} seconds.");
-
-        while (Time.time < investigationEndTime && agent.isOnNavMesh && slasherAI.CurrentState == HashSlingingSlasherAI.AIState.Investigating)
-        {
-            if (!gameObject.activeInHierarchy)
-            {
-                Debug.Log("Slasher despawned during investigation, stopping investigation.");
-                StopInvestigation();
-                yield break;
-            }
-
-            if (slasherAI.IsChasing || slasherAI.IsPlayerInCone() || slasherAI.IsPlayerInChaseRange())
-            {
-                slasherAI.IsChasing = true;
-                agent.SetDestination(slasherAI.player.position); // Set destination towards the player
-                yield break;
-            }
-
-            Debug.Log("Investigating. Time left: " + (investigationEndTime - Time.time) + " seconds.");
-
-            Vector3 wanderTarget = GetRandomPointAround(lastHeardSoundPosition, wanderRadius, lastHeardSoundPosition);
-
-            agent.SetDestination(wanderTarget);
-            Debug.Log($"Set new wander target to {wanderTarget}");
-
-            float pathCalculationTimeout = 2.0f;
-            float pathCalculationStartTime = Time.time;
-
-            while (agent.pathPending || agent.remainingDistance > closeEnoughDistance)
-            {
-                if (slasherAI.IsChasing || slasherAI.IsPlayerInCone() || slasherAI.IsPlayerInChaseRange())
-                {
-                    slasherAI.IsChasing = true;
-                    agent.SetDestination(slasherAI.player.position); // Set destination towards the player
-                    yield break;
-                }
-
-                if (Time.time - pathCalculationStartTime > pathCalculationTimeout)
-                {
-                    agent.SetDestination(wanderTarget);
-                    pathCalculationStartTime = Time.time;
-                }
-
-                if (slasherAI.doorInteraction.WasDoorOpened)
-                {
-                    RecalculatePath(wanderTarget);
-                    slasherAI.doorInteraction.ResetDoorOpenedFlag();
-                    Debug.Log("Door opened, recalculating path.");
-                }
-
-                yield return null;
-            }
-
-            while (agent.velocity != Vector3.zero)
-            {
-                yield return null;
-            }
-
-            agent.isStopped = true;
-            slasherAI.SetAnimatorState("isWalking", false);
-            slasherAI.SetAnimatorState("isLookingAround", true);
-            Debug.Log("Reached wander point, looking around.");
-
-            float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
-            yield return new WaitForSeconds(lookAroundDuration);
-
-            slasherAI.SetAnimatorState("isLookingAround", false);
-            agent.isStopped = false;
-            slasherAI.SetAnimatorState("isWalking", true);
-        }
-
+        slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Searching);
         StopInvestigation();
     }
 
+
+    private IEnumerator AccelerateAgentSpeed(float targetSpeed, float duration)
+    {
+        float initialSpeed = agent.speed;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            agent.speed = Mathf.Lerp(initialSpeed, targetSpeed, elapsedTime / duration);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        agent.speed = targetSpeed;
+    }
 
 
     private IEnumerator WanderAroundPoint(Vector3 centerPoint, float radius)
@@ -566,7 +509,7 @@ public class SoundDetectionAI : MonoBehaviour
         investigationStopped = true; // Set the flag to true
         slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Searching);
         StopCurrentInvestigationCoroutine();
-        agent.isStopped = true;
+        agent.isStopped = false;
         animator.SetBool("isWalking", false);
         animator.SetBool("isLookingAround", false);
         investigationStarted = false;
