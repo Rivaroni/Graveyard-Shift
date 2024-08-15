@@ -34,6 +34,7 @@ public class ScaryEventManager : MonoBehaviour
     private bool playerCaughtDuringEvent = false;
     private bool isEndGameChaseActive = false; // Flag to indicate if the slasher is in the end game chase state
     private bool isSlasherDespawnScheduled = false;
+    public Camera mainCamera;
 
     private Dictionary<string, string> eventStartSFXMap = new Dictionary<string, string>
     {
@@ -98,6 +99,15 @@ public class ScaryEventManager : MonoBehaviour
         return triggerScaryEventOnNextSpawn && !isScaryEventActive && !isEndGameChaseActive; // Check the end game chase flag
     }
 
+    private bool IsVisibleToCamera(Vector3 position)
+    {
+        Vector3 viewportPoint = mainCamera.WorldToViewportPoint(position);
+        // Check if the point is within the viewport
+        return viewportPoint.z > 0 && viewportPoint.x >= 0 && viewportPoint.x <= 1 && viewportPoint.y >= 0 && viewportPoint.y <= 1;
+    }
+
+
+
     public void InitializeSlasher(GameObject slasher, SlasherManager manager)
     {
         slasherAI = slasher.GetComponent<HashSlingingSlasherAI>();
@@ -116,7 +126,7 @@ public class ScaryEventManager : MonoBehaviour
         }
     }
 
-    public void TriggerScaryEvent()
+    public void TriggerScaryEvent(int eventIndex = -1)
     {
         if (slasherAI == null || slasherManager == null)
         {
@@ -130,11 +140,29 @@ public class ScaryEventManager : MonoBehaviour
             return;
         }
 
-        // Find a random scary event that is clear from the avoidance radius
-        ScaryEvent selectedEvent = scaryEvents
-            .Where(e => Vector3.Distance(player.position, e.startTransform.position) > playerAvoidanceRadius)
-            .OrderBy(e => Random.value)
-            .FirstOrDefault();
+        ScaryEvent selectedEvent = null;
+
+        // If a valid index is provided, use it
+        if (eventIndex >= 0 && eventIndex < scaryEvents.Count)
+        {
+            selectedEvent = scaryEvents[eventIndex];
+
+            // Ensure the spawn point is not visible to the camera
+            if (IsVisibleToCamera(selectedEvent.startTransform.position))
+            {
+                Debug.Log("Selected event spawn point is visible to the camera. Cannot trigger this event.");
+                ResetCooldown();
+                return;
+            }
+        }
+        else
+        {
+            // Find a random scary event that is clear from the avoidance radius and not visible to the camera
+            selectedEvent = scaryEvents
+                .Where(e => Vector3.Distance(player.position, e.startTransform.position) > playerAvoidanceRadius && !IsVisibleToCamera(e.startTransform.position))
+                .OrderBy(e => Random.value)
+                .FirstOrDefault();
+        }
 
         if (selectedEvent == null)
         {
