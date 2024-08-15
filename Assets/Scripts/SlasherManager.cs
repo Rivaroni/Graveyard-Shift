@@ -190,7 +190,8 @@ public class SlasherManager : MonoBehaviour
     {
         if (!ScaryEventManager.isScaryEventActive)
         {
-            float presenceTime = GetScaledValue(minSlasherPresenceTime, maxSlasherPresenceTime);
+            // Get a random value between minSlasherPresenceTime and maxSlasherPresenceTime
+            float presenceTime = Random.Range(minSlasherPresenceTime, maxSlasherPresenceTime);
             Debug.Log($"Presence time: {presenceTime} seconds");
             yield return new WaitForSeconds(presenceTime);
 
@@ -214,7 +215,6 @@ public class SlasherManager : MonoBehaviour
                 }
             }
 
-
             HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
             if (slasherAI != null)
             {
@@ -229,6 +229,7 @@ public class SlasherManager : MonoBehaviour
             MoveSlasherToClosestSpawnPoint();
         }
     }
+
 
 
     public void OnJumpscareStart()

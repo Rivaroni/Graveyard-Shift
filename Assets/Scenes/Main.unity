@@ -1130,7 +1130,7 @@ MonoBehaviour:
   fadeDuration: 0.2
   minRandomFlickerCount: 1
   maxRandomFlickerCount: 3
-  minTimeBetweenRandomFlickers: 90
+  minTimeBetweenRandomFlickers: 60
   maxTimeBetweenRandomFlickers: 180
 --- !u!114 &35234360
 MonoBehaviour:
@@ -24981,10 +24981,9 @@ MonoBehaviour:
   - {fileID: 1499195342}
   spawnRadius: 13
   minSlasherPresenceTime: 45
-  maxSlasherPresenceTime: 75
-  minSpawnCooldown: 5
-  maxSpawnCooldown: 8
-  initialSpawnCooldown: 1
+  maxSlasherPresenceTime: 60
+  minSpawnCooldown: 10
+  maxSpawnCooldown: 15
   finalSpawnCooldown: 1
   initialPresenceTime: 30
   finalPresenceTime: 100
@@ -51116,7 +51115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 120
+  minCooldown: 180
   maxCooldown: 240
   scaryEvents:
   - startTransform: {fileID: 1160263764}
@@ -51138,6 +51137,7 @@ MonoBehaviour:
     maxEventDuration: 45
     speed: 2
   playerAvoidanceRadius: 7
+  mainCamera: {fileID: 861029498}
 --- !u!4 &1680811883
 Transform:
   m_ObjectHideFlags: 0
