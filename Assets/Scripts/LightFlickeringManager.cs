@@ -31,6 +31,11 @@ public class LightFlickeringManager : MonoBehaviour
     public float FlickerInterval => flickerInterval;
     public AudioSource dimmingAudioSource;
 
+    [SerializeField] private EEJumpscareManager jumpscareManager; // Reference to the EEJumpscareManager
+    [SerializeField] private float nosferatuSpawnChance = 0.5f; // Chance to spawn Nosferatu during flickering phase
+    private bool nosferatuSpawnedDuringFlicker = false;
+    private bool hasNosferatuEventOccurred = false; // Ensures the EE only happens once per game
+
     private void Start()
     {
         foreach (var light in lights)
@@ -149,6 +154,14 @@ public class LightFlickeringManager : MonoBehaviour
     {
         Debug.Log("Starting flickering phase");
 
+        if (!hasNosferatuEventOccurred && !nosferatuSpawnedDuringFlicker && Random.value < nosferatuSpawnChance)
+        {
+            jumpscareManager.SpawnNosferatu();
+            nosferatuSpawnedDuringFlicker = true;
+            hasNosferatuEventOccurred = true; // Mark that the event has occurred
+        }
+
+
         float flickeringTimer = Random.Range(minFlickeringTime, maxFlickeringTime);
 
         while (flickeringTimer > 0)
@@ -213,6 +226,12 @@ public class LightFlickeringManager : MonoBehaviour
             renderer.material.SetColor("_EmissionColor", originalEmissiveColors[renderer]);
             renderer.material.EnableKeyword("_EMISSION");
         }
+
+        if (nosferatuSpawnedDuringFlicker)
+        {
+            jumpscareManager.TriggerNosferatuFadeOut();
+        }
+
     }
 
     private void PlayRandomFlickSound()
