@@ -299,7 +299,7 @@ public class ScaryEventManager : MonoBehaviour
             SoundDetectionAI soundDetectionAI = slasherAI.GetComponent<SoundDetectionAI>();
             if (soundDetectionAI != null)
             {
-                soundDetectionAI.ResetSoundCooldown();
+                soundDetectionAI.StartCooldown();
             }
 
             ChaseBehavior chaseBehavior = slasherAI.GetComponent<ChaseBehavior>();

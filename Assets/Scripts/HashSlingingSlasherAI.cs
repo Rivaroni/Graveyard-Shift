@@ -167,7 +167,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (CurrentState == AIState.Searching && wanderBehavior != null)
         {
             wanderBehavior.StopWandering();
-            Debug.Log("[AI Transition] Stopped wandering to start investigating or chasing.");
+//            Debug.Log("[AI Transition] Stopped wandering to start investigating or chasing.");
         }
 
         ResetAnimatorStates();
@@ -219,7 +219,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isLookingAround", false);
                 SetAnimatorState("isRunning", false);
-                Debug.Log("[AI EnterState] Started investigating.");
+//                Debug.Log("[AI EnterState] Started investigating.");
                 break;
             case AIState.Event:
                 SetAnimatorState("isWalking", true);
@@ -231,7 +231,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private void ExitState(AIState oldState)
     {
-        Debug.Log($"[AI ExitState] Exiting {oldState} state.");
+                Debug.Log($"[AI ExitState] Exiting {oldState} state.");
 
         switch (oldState)
         {
@@ -244,7 +244,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     isGotAwayAudioPlaying = true;
                     hasPlayedGotAwayAudio = true;
                     AudioManager.Instance.PlaySFXFromSource("sfx_gotaway", chaseBehavior.audioSource, 0.5f);
-                    Debug.Log("[AI ExitState] Playing got away audio: sfx_gotaway.");
+               //     Debug.Log("[AI ExitState] Playing got away audio: sfx_gotaway.");
 
                     StartCoroutine(ResetGotAwayAudioFlag());
                 }
@@ -256,7 +256,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     StopCoroutine(currentRoutine);
                     currentRoutine = null;
                     wanderBehavior.StopWandering();
-                    Debug.Log("[AI ExitState] Stopped wandering as part of exiting the Searching state.");
+//                    Debug.Log("[AI ExitState] Stopped wandering as part of exiting the Searching state.");
                 }
                 SetAnimatorState("isWalking", false);
                 SetAnimatorState("isLookingAround", false);
