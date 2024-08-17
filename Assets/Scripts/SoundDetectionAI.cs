@@ -175,6 +175,7 @@ public class SoundDetectionAI : MonoBehaviour
         Debug.Log("Started InvestigateSound coroutine.");
 
         isInvestigationOrLookCoroutineRunning = true;
+        investigationStopped = false;
 
         if (!gameObject.activeInHierarchy || !agent.isOnNavMesh)
         {
@@ -188,11 +189,9 @@ public class SoundDetectionAI : MonoBehaviour
             yield break;
         }
 
-        investigationStopped = false;  // Reset the investigationStopped flag at the start
-
         // Immediately set the destination before starting the acceleration
         agent.SetDestination(lastHeardSoundPosition);
-        Debug.Log($"Agent is heading towards the sound position at {lastHeardSoundPosition}.");
+    //    Debug.Log($"Agent is heading towards the sound position at {lastHeardSoundPosition}.");
 
         // Start walking animation immediately
         slasherAI.SetAnimatorState("isWalking", true);
@@ -222,7 +221,7 @@ public class SoundDetectionAI : MonoBehaviour
             yield return null;
         }
 
-        Debug.Log("Reached or timed out trying to reach the sound position.");
+      //  Debug.Log("Reached or timed out trying to reach the sound position.");
 
         // Ensure the AI has completely stopped moving before looking around
         while (agent.velocity != Vector3.zero)
@@ -230,7 +229,7 @@ public class SoundDetectionAI : MonoBehaviour
             yield return null;
         }
 
-        Debug.Log("Agent stopped moving, starting to look around.");
+      //  Debug.Log("Agent stopped moving, starting to look around.");
 
         // Now play the looking around animation
         float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
@@ -240,7 +239,7 @@ public class SoundDetectionAI : MonoBehaviour
         yield return new WaitForSeconds(lookAroundDuration);
         slasherAI.SetAnimatorState("isLookingAround", false);
 
-        Debug.Log("Finished investigating, returning to wandering.");
+       // Debug.Log("Finished investigating, returning to wandering.");
 
         slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Searching);
         StopInvestigation(); // Cooldown will be triggered here
@@ -250,6 +249,7 @@ public class SoundDetectionAI : MonoBehaviour
     {
         Debug.Log("Started LookTowardsSoundAndMove coroutine.");
         isInvestigationOrLookCoroutineRunning = true;
+        investigationStopped = false;
 
         if (!agent.isOnNavMesh)
         {
@@ -272,7 +272,7 @@ public class SoundDetectionAI : MonoBehaviour
             agent.SetDestination(targetPosition);
             slasherAI.SetAnimatorState("isWalking", true);
             slasherAI.SetAnimatorState("isLookingAround", false); // Ensure looking around is false while moving
-            Debug.Log($"Moving towards sound position at {targetPosition}.");
+           // Debug.Log($"Moving towards sound position at {targetPosition}.");
 
             // Accelerate to move speed while already moving
             yield return StartCoroutine(AccelerateAgentSpeed(lookTowardsSoundSpeed, accelerationDuration));
@@ -310,7 +310,7 @@ public class SoundDetectionAI : MonoBehaviour
             }
 
             animator.SetBool("isWalking", false);
-            Debug.Log("Reached target position in LookTowardsSoundAndMove coroutine.");
+          //  Debug.Log("Reached target position in LookTowardsSoundAndMove coroutine.");
 
             // Now play the looking around animation
             float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);

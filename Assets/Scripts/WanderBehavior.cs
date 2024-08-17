@@ -81,7 +81,7 @@ public class WanderBehavior : MonoBehaviour
                 Debug.Log("Stopping wander due to state change.");
                 yield break; // Check if still searching
             }
-            Debug.Log($"Reached wander point. Looking around for {wanderDuration} seconds.");
+         //   Debug.Log($"Reached wander point. Looking around for {wanderDuration} seconds.");
             yield return new WaitForSeconds(wanderDuration);
 
             animator.SetBool("isLookingAround", false);
@@ -91,7 +91,7 @@ public class WanderBehavior : MonoBehaviour
                 Debug.Log("Stopping wander due to state change.");
                 yield break; // Check if still searching
             }
-            Debug.Log($"Waiting {waitTimeBetweenPoints} seconds before moving to next point.");
+          //  Debug.Log($"Waiting {waitTimeBetweenPoints} seconds before moving to next point.");
             yield return new WaitForSeconds(waitTimeBetweenPoints);
         }
 

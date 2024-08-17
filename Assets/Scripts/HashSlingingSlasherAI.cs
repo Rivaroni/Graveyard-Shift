@@ -160,7 +160,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (CurrentState == newState)
             return;
 
-        Debug.Log($"[AI Transition] Changing state from {CurrentState} to {newState}.");
+        //Debug.Log($"[AI Transition] Changing state from {CurrentState} to {newState}.");
 
         audioSource.clip = null;
 
@@ -209,7 +209,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     isCaughtAudioPlaying = true;
                     hasPlayedChaseAudio = true;
                     AudioManager.Instance.PlaySFXFromSource("sfx_caught", chaseBehavior.audioSource, 0.7f);
-                    Debug.Log("[AI EnterState] Playing chase audio: sfx_caught.");
+                 //   Debug.Log("[AI EnterState] Playing chase audio: sfx_caught.");
                 }
 
                 isGotAwayAudioPlaying = false;
@@ -292,7 +292,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
             hasPlayedChaseAudio = false;
         }
 
-        Debug.Log("Resetting got away audio flag");
+        //Debug.Log("Resetting got away audio flag");
     }
 
     public void SetAnimatorState(string parameter, bool state)
@@ -314,7 +314,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (!agent.isOnNavMesh)
         {
             agent.Warp(FindValidNavMeshPosition(transform.position, offset));
-            Debug.Log("[AI SearchRoutine] Warped agent to valid NavMesh position.");
+           // Debug.Log("[AI SearchRoutine] Warped agent to valid NavMesh position.");
         }
 
         while (true)
@@ -326,7 +326,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 agent.isStopped = false;
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isLookingAround", false);
-                Debug.Log("[AI SearchRoutine] Moving to a new wander area.");
+             //   Debug.Log("[AI SearchRoutine] Moving to a new wander area.");
 
                 if (agent.isOnNavMesh)
                 {
