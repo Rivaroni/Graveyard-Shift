@@ -231,7 +231,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private void ExitState(AIState oldState)
     {
-                Debug.Log($"[AI ExitState] Exiting {oldState} state.");
+        Debug.Log($"[AI ExitState] Exiting {oldState} state.");
 
         switch (oldState)
         {
@@ -244,7 +244,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     isGotAwayAudioPlaying = true;
                     hasPlayedGotAwayAudio = true;
                     AudioManager.Instance.PlaySFXFromSource("sfx_gotaway", chaseBehavior.audioSource, 0.5f);
-               //     Debug.Log("[AI ExitState] Playing got away audio: sfx_gotaway.");
+                    // Debug.Log("[AI ExitState] Playing got away audio: sfx_gotaway.");
 
                     StartCoroutine(ResetGotAwayAudioFlag());
                 }
@@ -256,10 +256,19 @@ public class HashSlingingSlasherAI : MonoBehaviour
                     StopCoroutine(currentRoutine);
                     currentRoutine = null;
                     wanderBehavior.StopWandering();
-//                    Debug.Log("[AI ExitState] Stopped wandering as part of exiting the Searching state.");
+                    // Debug.Log("[AI ExitState] Stopped wandering as part of exiting the Searching state.");
                 }
                 SetAnimatorState("isWalking", false);
                 SetAnimatorState("isLookingAround", false);
+                break;
+
+            case AIState.Investigating:
+                // Stop the investigation coroutine when exiting the Investigating state
+                SoundDetectionAI soundDetection = GetComponent<SoundDetectionAI>();
+                if (soundDetection != null)
+                {
+                    soundDetection.StopInvestigation();
+                }
                 break;
 
             case AIState.Event:
@@ -267,6 +276,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
                 break;
         }
     }
+
 
 
 

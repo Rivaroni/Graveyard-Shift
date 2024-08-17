@@ -84,9 +84,32 @@ public class SoundDetectionAI : MonoBehaviour
 
     public void OnSoundHeard(Vector3 soundPosition, float radius, float alertLevel)
     {
-        if (!gameObject.activeInHierarchy || !agent.isOnNavMesh || ScaryEventManager.isScaryEventActive || isCooldownActive || isInvestigationOrLookCoroutineRunning)
+        if (!gameObject.activeInHierarchy || !agent.isOnNavMesh || ScaryEventManager.isScaryEventActive)
         {
-            // Exit if the AI is in cooldown, an investigation/look-towards-sound is running, or other conditions are met
+            // Exit if the AI is inactive, not on NavMesh, or if a scary event is active
+            return;
+        }
+
+        // Handle alert level 2 immediately, bypassing cooldown
+        if (alertLevel >= 2f)
+        {
+            if (!slasherAI.IsChasing)
+            {
+                slasherAI.IsChasing = true;
+                agent.speed = chaseBehavior.chaseSpeed;
+                agent.SetDestination(soundPosition);
+                animator.SetBool("isRunning", true);
+                animator.SetBool("isWalking", false);
+                StopCurrentInvestigationCoroutine(); // Stop any ongoing investigation coroutine
+                Debug.Log("High alert level, starting chase.");
+            }
+            return; // Skip further checks for alert level 2
+        }
+
+        // For other alert levels, check cooldown and if other conditions are met
+        if (isCooldownActive || isInvestigationOrLookCoroutineRunning)
+        {
+            // Exit if the AI is in cooldown or another investigation/look-towards-sound is running
             return;
         }
 
@@ -113,21 +136,7 @@ public class SoundDetectionAI : MonoBehaviour
             return;
         }
 
-        if (alertLevel >= 2f)
-        {
-            if (!slasherAI.IsChasing)
-            {
-                slasherAI.IsChasing = true;
-                agent.speed = chaseBehavior.chaseSpeed;
-                agent.SetDestination(soundPosition);
-                animator.SetBool("isRunning", true);
-                animator.SetBool("isWalking", false);
-                StopCurrentInvestigationCoroutine(); // Stop any ongoing investigation coroutine
-                Debug.Log("High alert level, starting chase.");
-            }
-            return;
-        }
-
+        // Handle alert levels less than 2
         if (alertLevel >= 1.5f)
         {
             lastHeardSoundPosition = soundPosition;
@@ -161,7 +170,7 @@ public class SoundDetectionAI : MonoBehaviour
     {
         if (currentInvestigationCoroutine != null)
         {
-            Debug.LogWarning("Investigation already running. Exiting.");
+            Debug.LogWarning("investigation already running. exiting.");
             yield break;
         }
 
@@ -172,14 +181,14 @@ public class SoundDetectionAI : MonoBehaviour
 
     private IEnumerator InvestigateSoundCoroutine()
     {
-        Debug.Log("Started InvestigateSound coroutine.");
+        Debug.Log("started InvestigateSound coroutine.");
 
         isInvestigationOrLookCoroutineRunning = true;
         investigationStopped = false;
 
         if (!gameObject.activeInHierarchy || !agent.isOnNavMesh)
         {
-            Debug.Log("Agent is inactive or not on NavMesh, stopping investigation.");
+            Debug.Log("agent is inactive or not on NavMesh, stopping investigation.");
             yield break;
         }
 
@@ -353,7 +362,7 @@ public class SoundDetectionAI : MonoBehaviour
         }
     }
 
-    private void StopInvestigation()
+    public void StopInvestigation()
     {
         if (investigationStopped) return; // If already stopped, exit
 
