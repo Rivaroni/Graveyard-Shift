@@ -1332,6 +1332,7 @@ MonoBehaviour:
   slasherSpawnOffset: {x: 0, y: 0, z: -2.5}
   slasherSpawnRotation: {x: -13, y: 160.065, z: 0}
   yOffset: -0.6
+  jumpscareCameraShaker: {fileID: 0}
 --- !u!114 &-1233561139531774323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1407,7 +1408,7 @@ MonoBehaviour:
   chaseSpeed: 9.5
   loseSightRange: 13
   hideCheckRadius: 3
-  accelerationTime: 3
+  accelerationTime: 2
   stuckDuration: 1
   loseSightTime: 3
   audioSource: {fileID: 0}

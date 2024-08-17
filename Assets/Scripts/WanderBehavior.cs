@@ -156,6 +156,7 @@ public class WanderBehavior : MonoBehaviour
 
     public void StopWandering()
     {
+        Debug.Log("Stop wandering called");
         if (wanderCoroutine != null)
         {
             StopCoroutine(wanderCoroutine);

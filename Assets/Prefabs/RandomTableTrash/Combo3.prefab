@@ -199,6 +199,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1712801547122012258}
     m_Modifications:
+    - target: {fileID: 1422501152759497476, guid: 9f15f74d15bc24b87b3441ca08705f64, type: 3}
+      propertyPath: m_Drag
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1422501152759497476, guid: 9f15f74d15bc24b87b3441ca08705f64, type: 3}
+      propertyPath: m_AngularDrag
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4631431795328885822, guid: 9f15f74d15bc24b87b3441ca08705f64, type: 3}
       propertyPath: m_Name
       value: KrabbyPatty (2)

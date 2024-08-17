@@ -168,6 +168,7 @@ public class ScaryEventManager : MonoBehaviour
         {
             Debug.Log("No valid scary event found. Resetting cooldown.");
             ResetCooldown();
+            slasherManager.MoveSlasherToClosestSpawnPoint();
             return;
         }
 
