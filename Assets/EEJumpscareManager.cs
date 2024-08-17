@@ -29,20 +29,12 @@ public class EEJumpscareManager : MonoBehaviour
         // Reset the flag for each game session
         hasDutchmanBeenTriggered = false;
 
-        // Debug: Log whether the Dutchman has been triggered in previous sessions
-        if (hasTriggeredBefore)
-        {
-            Debug.Log("Dutchman has been triggered in a previous session. Chance for this session is 20%.");
-        }
-        else
-        {
-            Debug.Log("Dutchman has never been triggered before. Chance for this session is 100%.");
-        }
     }
 
     private void Update()
     {
-        /* Debug: Reset PlayerPrefs if "Y" is pressed
+        // Debug: Reset PlayerPrefs if "Y" is pressed
+        /*
         if (Input.GetKeyDown(KeyCode.Y))
         {
             ResetDutchmanTrigger();

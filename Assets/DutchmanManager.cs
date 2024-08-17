@@ -35,8 +35,18 @@ public class DutchmanManager : MonoBehaviour
      //   Debug.Log("ActivateDutchman started");
         hasDutchmanEventOccurred = true; // Ensure this event only happens once per game
         dutchman.SetActive(true);
-        anim.enabled = true;
         audioSource.enabled = true;
+
+        if (anim != null)
+        {
+            anim.enabled = true;
+            anim.Play("Flying"); // Play the animation explicitly
+            Debug.Log("Dutchman animation started.");
+        }
+        else
+        {
+            Debug.LogError("Animator is not assigned or found.");
+        }
 
         // Calculate the forward direction before moving towards the player
         Vector3 forwardDirection = (player.position - transform.position).normalized;
