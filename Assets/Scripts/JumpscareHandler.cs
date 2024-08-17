@@ -28,6 +28,7 @@ public class JumpscareHandler : MonoBehaviour
     private GameManager gameManager;
 
     private bool isJumpscareActive = false;
+    public CameraShaker jumpscareCameraShaker;
 
     void Start()
     {
@@ -74,6 +75,14 @@ public class JumpscareHandler : MonoBehaviour
             // Set the jumpscare camera to inactive initially
             SetCameraAndChildrenActive(jumpscareCamera.gameObject, false);
         }
+
+        // Assign the CameraShaker component for the jumpscare camera
+        jumpscareCameraShaker = jumpscareCamera.GetComponent<CameraShaker>();
+        if (jumpscareCameraShaker == null)
+        {
+            Debug.LogError("CameraShaker component not found on the jumpscare camera.");
+        }
+
 
         // Find the player's HUD by tag
         playerHUD = GameObject.FindGameObjectWithTag("PlayerHUD");
@@ -296,8 +305,16 @@ public class JumpscareHandler : MonoBehaviour
 
     private void StartContinuousShake()
     {
-        // Start a continuous shake from the original position
-        shakeInstance = CameraShaker.Instance.StartShakeFromOriginalPosition(1f, 1f, 0.05f, new Vector3(0.15f, 0.15f, 0.15f), new Vector3(1, 1, 1));
+        // Ensure the jumpscareCameraShaker is assigned
+        if (jumpscareCameraShaker != null)
+        {
+            // Start a continuous shake from the original position using the jumpscare camera shaker
+            shakeInstance = jumpscareCameraShaker.StartShakeFromOriginalPosition(1f, 1f, 0.05f, new Vector3(0.15f, 0.15f, 0.15f), new Vector3(1, 1, 1));
+        }
+        else
+        {
+            Debug.LogError("jumpscareCameraShaker is not assigned.");
+        }
     }
 
     public void StopContinuousShake()
@@ -308,6 +325,7 @@ public class JumpscareHandler : MonoBehaviour
             shakeInstance.StartFadeOut(1f); // Fade out over 1 second, adjust as needed
         }
     }
+
 
     private void SetCameraAndChildrenActive(GameObject cameraObject, bool isActive)
     {

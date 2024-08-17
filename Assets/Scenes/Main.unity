@@ -2031,6 +2031,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nosferatuEE: {fileID: 79602429}
   mainCam: {fileID: 861029498}
+  dutchmanManager: {fileID: 6572948162377258306}
 --- !u!1 &71267695
 GameObject:
   m_ObjectHideFlags: 0
@@ -4292,6 +4293,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!65 &135918468
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13248,6 +13251,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 1
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 1
 --- !u!82 &408417026
 AudioSource:
   m_ObjectHideFlags: 0
@@ -27387,6 +27392,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &826582168
 AudioSource:
   m_ObjectHideFlags: 0
@@ -31244,6 +31251,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!1 &932784002
 GameObject:
   m_ObjectHideFlags: 0
@@ -34598,6 +34607,8 @@ MonoBehaviour:
   isGlassDoor: 1
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &1050997902
 AudioSource:
   m_ObjectHideFlags: 0
@@ -43730,6 +43741,8 @@ MonoBehaviour:
   isGlassDoor: 1
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &1343703188
 AudioSource:
   m_ObjectHideFlags: 0
@@ -45135,6 +45148,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!65 &1392792255
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -46384,6 +46399,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!1001 &1449057858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59005,6 +59022,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 1
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 1
 --- !u!82 &1822825572
 AudioSource:
   m_ObjectHideFlags: 0
@@ -86471,6 +86490,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &5092708245960850366
 AudioSource:
   m_ObjectHideFlags: 0
@@ -89175,6 +89196,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &5837523471165603061
 AudioSource:
   m_ObjectHideFlags: 0
@@ -92381,7 +92404,7 @@ MonoBehaviour:
   shakeRoughness: 8
   shakeFadeInTime: 0.05
   shakeFadeOutTime: 0.1
-  initialShakeDuration: 0.5
+  hasDutchmanEventOccurred: 0
 --- !u!82 &6572948162377258307
 AudioSource:
   m_ObjectHideFlags: 0
@@ -99063,6 +99086,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 1
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!64 &8150836992431846031
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -100103,6 +100128,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 1
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!65 &8313153640374752378
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -103171,6 +103198,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &8918280150440747752
 AudioSource:
   m_ObjectHideFlags: 0

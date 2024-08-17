@@ -16,7 +16,7 @@ public class DutchmanManager : MonoBehaviour
     public float shakeFadeInTime = 0.05f; // Time to fade in the shake effect
     public float shakeFadeOutTime = 0.1f; // Time over which the shake fades out
 
-    private bool hasDutchmanEventOccurred = false; // Ensures the EE only happens once per game
+    public bool hasDutchmanEventOccurred = false; // Ensures the EE only happens once per game
     private Animator anim;
     private AudioSource audioSource;
     private CameraShakeInstance shakeInstance;
@@ -27,20 +27,12 @@ public class DutchmanManager : MonoBehaviour
         anim = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
         anim.enabled = false;
-    }
-
-    private void Update()
-    {
-        // Press "Y" to activate the Dutchman and start the jumpscare for debugging
-        if (Input.GetKeyDown(KeyCode.Y) && !hasDutchmanEventOccurred)
-        {
-            StartCoroutine(ActivateDutchman());
-        }
+        hasDutchmanEventOccurred = false;
     }
 
     public IEnumerator ActivateDutchman()
     {
-        Debug.Log("ActivateDutchman started");
+     //   Debug.Log("ActivateDutchman started");
         hasDutchmanEventOccurred = true; // Ensure this event only happens once per game
         dutchman.SetActive(true);
         anim.enabled = true;
@@ -51,11 +43,11 @@ public class DutchmanManager : MonoBehaviour
         forwardDirection.y = 0; // Ensure the movement stays on the XZ plane
 
         // Start the camera shake as the Dutchman starts moving towards the player
-        Debug.Log("Starting Camera Shake");
+//        Debug.Log("Starting Camera Shake");
         if (targetCameraShaker != null)
         {
             shakeInstance = targetCameraShaker.StartShake(shakeMagnitude, shakeRoughness, shakeFadeInTime);
-            Debug.Log("Shake Instance: " + shakeInstance);
+           // Debug.Log("Shake Instance: " + shakeInstance);
         }
         else
         {

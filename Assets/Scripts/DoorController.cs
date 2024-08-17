@@ -21,6 +21,8 @@ public class DoorController : MonoBehaviour
     private Collider playerCollider;
     private float currentOpenRot;
     private EvolveGames.PlayerController playerController; // Reference to the player controller to check sprinting state
+    public EEJumpscareManager eeJumpscareManager; // Reference to the EEJumpscareManager
+    public bool triggersDutchman = false; // Boolean to check if this door triggers the Dutchman
 
     public bool IsOpen
     {
@@ -34,7 +36,7 @@ public class DoorController : MonoBehaviour
         currentOpenRot = openRot;
         normalSpeed = 5f;
         sprintSpeed = 10f;
-
+        eeJumpscareManager = FindObjectOfType<EEJumpscareManager>();
         // Check if AudioSource is attached to the GameObject
         if (GetComponent<AudioSource>() == null)
         {
@@ -57,6 +59,12 @@ public class DoorController : MonoBehaviour
         ToggleDoorDirection();
         opening = !opening;
         PlayRandomDoorSound(opening ? "open" : "close"); // Play the appropriate sound
+
+        // Notify the EEJumpscareManager if this door triggers the Dutchman
+        if (triggersDutchman && opening && eeJumpscareManager != null)
+        {
+            eeJumpscareManager.TriggerDutchman();
+        }
     }
 
     public void AIInteract(Vector3 aiPosition, Vector3 aiForward)
