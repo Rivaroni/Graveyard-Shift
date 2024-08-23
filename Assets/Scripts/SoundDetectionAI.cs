@@ -29,6 +29,8 @@ public class SoundDetectionAI : MonoBehaviour
     public float accelerationDuration = 3.0f; // Duration for speed acceleration
 
     public float reachRadius = 3.0f;
+    public float alertChaseOffset = 5.0f; // Offset added to the loseSightRange
+
 
     void Start()
     {
@@ -93,18 +95,30 @@ public class SoundDetectionAI : MonoBehaviour
         // Handle alert level 2 immediately, bypassing cooldown
         if (alertLevel >= 2f)
         {
-            if (!slasherAI.IsChasing)
+            float distanceToRunSound = Vector3.Distance(transform.position, soundPosition);
+
+            // Check if the sound is within the chase range plus the offset
+            if (distanceToRunSound <= chaseBehavior.loseSightRange + alertChaseOffset)
             {
-                slasherAI.IsChasing = true;
-                agent.speed = chaseBehavior.chaseSpeed;
-                agent.SetDestination(soundPosition);
-                animator.SetBool("isRunning", true);
-                animator.SetBool("isWalking", false);
-                StopCurrentInvestigationCoroutine(); // Stop any ongoing investigation coroutine
-                Debug.Log("High alert level, starting chase.");
+                if (!slasherAI.IsChasing)
+                {
+                    slasherAI.IsChasing = true;
+                    agent.speed = chaseBehavior.chaseSpeed;
+                    agent.SetDestination(soundPosition);
+                    animator.SetBool("isRunning", true);
+                    animator.SetBool("isWalking", false);
+                    StopCurrentInvestigationCoroutine(); // Stop any ongoing investigation coroutine
+                    Debug.Log("High alert level, starting chase.");
+                }
             }
+            else
+            {
+                Debug.Log("Sound at alert level 2 is outside of chase range. Not starting chase.");
+            }
+
             return; // Skip further checks for alert level 2
         }
+
 
         // For other alert levels, check cooldown and if other conditions are met
         if (isCooldownActive || isInvestigationOrLookCoroutineRunning)
@@ -382,6 +396,11 @@ public class SoundDetectionAI : MonoBehaviour
         Debug.Log("Starting cooldown...");
         isCooldownActive = true;
         StartCoroutine(CooldownCoroutine());
+    }
+
+    public void ResetCooldown()
+    {
+        isCooldownActive = false;
     }
 
     private IEnumerator CooldownCoroutine()

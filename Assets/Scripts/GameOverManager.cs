@@ -121,8 +121,12 @@ public class GameOverManager : MonoBehaviour
         if (PlayerPrefs.HasKey(ShownHintsKey))
         {
             string shownHintsString = PlayerPrefs.GetString(ShownHintsKey);
-            shownHints.AddRange(shownHintsString.Split(','));
-            hints.RemoveAll(hint => shownHints.Contains(hint));
+
+            if (!string.IsNullOrEmpty(shownHintsString))
+            {
+                shownHints.AddRange(shownHintsString.Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries));
+                hints.RemoveAll(hint => shownHints.Contains(hint));
+            }
         }
     }
 

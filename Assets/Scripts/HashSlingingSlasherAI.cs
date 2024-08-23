@@ -480,6 +480,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         TransitionToState(AIState.Idle);
         hasPlayedChaseAudio = false;
+        soundDetection.ResetCooldown();
         StopAllCoroutines();
 //        Debug.Log("Resetting behavior.");
 
