@@ -130,7 +130,17 @@ namespace EvolveGames
             }
             Vector3 forward = transform.TransformDirection(Vector3.forward);
             Vector3 right = transform.TransformDirection(Vector3.right);
-            isRunning = !isCrough ? CanRunning ? Input.GetKey(KeyCode.LeftShift) : false : false;
+
+            if (isCrough && CanRunning && Input.GetKey(KeyCode.LeftShift))
+            {
+                // Uncrouch the player when they start sprinting
+                isCrough = false;
+                characterController.height = InstallCroughHeight;
+                WalkingValue = walkingSpeed;
+            }
+
+            isRunning = CanRunning ? Input.GetKey(KeyCode.LeftShift) : false;
+
             vertical = canMove && canWalk ? (isRunning ? RunningValue : WalkingValue) * Input.GetAxis("Vertical") : 0;
             horizontal = canMove && canWalk ? (isRunning ? RunningValue : WalkingValue) * Input.GetAxis("Horizontal") : 0;
             if (isRunning) RunningValue = Mathf.Lerp(RunningValue, RuningSpeed, timeToRunning * Time.deltaTime);

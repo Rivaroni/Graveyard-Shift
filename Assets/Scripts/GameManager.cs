@@ -154,6 +154,7 @@ public class GameManager : MonoBehaviour
     {
         currentEventCount++;
         isEventRunning = false;
+        AudioManager.Instance.StopMusic();
 
         if (questManager.allQuestsCompletedButEnd)
         {

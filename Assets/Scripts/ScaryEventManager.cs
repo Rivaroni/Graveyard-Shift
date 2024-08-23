@@ -34,6 +34,9 @@ public class ScaryEventManager : MonoBehaviour
     private bool playerCaughtDuringEvent = false;
     private bool isEndGameChaseActive = false; // Flag to indicate if the slasher is in the end game chase state
     private bool isSlasherDespawnScheduled = false;
+    private bool hasPlayedWindowEvent = false;
+    private bool hasPlayedDoorEvent = false;
+
     public Camera mainCamera;
 
     private Dictionary<string, string> eventStartSFXMap = new Dictionary<string, string>
@@ -70,7 +73,7 @@ public class ScaryEventManager : MonoBehaviour
 
     private IEnumerator TriggerInitialScaryEventCoroutine()
     {
-        yield return new WaitForSeconds(Random.Range(5f, 10f)); // Wait for a random duration within the first 10 seconds
+        yield return new WaitForSeconds(Random.Range(5f, 20f)); // Wait for a random duration within the first 10 seconds
         TriggerScaryEvent();
     }
 
@@ -142,26 +145,41 @@ public class ScaryEventManager : MonoBehaviour
 
         ScaryEvent selectedEvent = null;
 
-        // If a valid index is provided, use it
-        if (eventIndex >= 0 && eventIndex < scaryEvents.Count)
+        // Prioritize window events first
+        if (!hasPlayedWindowEvent)
         {
-            selectedEvent = scaryEvents[eventIndex];
-
-            // Ensure the spawn point is not visible to the camera
-            if (IsVisibleToCamera(selectedEvent.startTransform.position))
-            {
-                Debug.Log("Selected event spawn point is visible to the camera. Cannot trigger this event.");
-                ResetCooldown();
-                return;
-            }
-        }
-        else
-        {
-            // Find a random scary event that is clear from the avoidance radius and not visible to the camera
             selectedEvent = scaryEvents
-                .Where(e => Vector3.Distance(player.position, e.startTransform.position) > playerAvoidanceRadius && !IsVisibleToCamera(e.startTransform.position))
+                .Where(e => (e.startTransform.name.Contains("WindowBeginTransform") || e.startTransform.name.Contains("LeftWindowBeginTransform") || e.startTransform.name.Contains("RightWindowBeginTransform")) &&
+                            Vector3.Distance(player.position, e.startTransform.position) > playerAvoidanceRadius &&
+                            !IsVisibleToCamera(e.startTransform.position))
                 .OrderBy(e => Random.value)
                 .FirstOrDefault();
+
+            if (selectedEvent != null)
+            {
+                hasPlayedWindowEvent = true;
+            }
+        }
+        // If a window event has been played, prioritize the door event
+        else if (!hasPlayedDoorEvent)
+        {
+            selectedEvent = scaryEvents
+                .Where(e => e.startTransform.name.Contains("Door") &&
+                            Vector3.Distance(player.position, e.startTransform.position) > playerAvoidanceRadius &&
+                            !IsVisibleToCamera(e.startTransform.position))
+                .FirstOrDefault();
+
+            if (selectedEvent != null)
+            {
+                hasPlayedDoorEvent = true;
+            }
+        }
+
+        // If both window and door events have been played, stop triggering events
+        if (hasPlayedWindowEvent && hasPlayedDoorEvent)
+        {
+            Debug.Log("All events have been played. No more scary events will be triggered.");
+            return;
         }
 
         if (selectedEvent == null)
@@ -172,8 +190,9 @@ public class ScaryEventManager : MonoBehaviour
             return;
         }
 
+        // Existing logic for triggering the event
         isScaryEventActive = true;
-        triggerScaryEventOnNextSpawn = false; // Reset the trigger for the next spawn
+        triggerScaryEventOnNextSpawn = false;
 
         // Stop all coroutines in the slasher AI
         slasherAI.StopAllCoroutines();

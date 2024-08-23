@@ -1207,9 +1207,9 @@ MonoBehaviour:
   questManager: {fileID: 422135729}
   canvasGroup: {fileID: 1081040950}
   minTimeBetweenEvents: 120
-  maxTimeBetweenEvents: 360
+  maxTimeBetweenEvents: 240
   minEventCount: 1
-  maxEventCount: 2
+  maxEventCount: 1
   fadeDuration: 0.2
   minRandomFlickerCount: 1
   maxRandomFlickerCount: 3
@@ -1234,9 +1234,9 @@ MonoBehaviour:
   - clip: {fileID: 8300000, guid: df204f887d7f248d291e1a12affbe16c, type: 3}
     volume: 0.15
   - clip: {fileID: 8300000, guid: 89d2227e3d1034aedb5bb9fbc11fc178, type: 3}
-    volume: 0.8
+    volume: 0.5
   - clip: {fileID: 8300000, guid: 874efd1d64bc14884a351432cf6f920b, type: 3}
-    volume: 1
+    volume: 0.5
 --- !u!1001 &36877294
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14243,7 +14243,7 @@ MonoBehaviour:
   - Description: Tables
     IsCompleted: 0
     CurrentCount: 0
-    TargetCount: 15
+    TargetCount: 10
   - Description: Mop
     IsCompleted: 0
     CurrentCount: 0
@@ -26620,8 +26620,8 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 45
   maxSlasherPresenceTime: 60
-  minSpawnCooldown: 5
-  maxSpawnCooldown: 10
+  minSpawnCooldown: 15
+  maxSpawnCooldown: 30
   finalSpawnCooldown: 1
   initialPresenceTime: 30
   finalPresenceTime: 100
@@ -53736,8 +53736,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ccf9172a065485c82d1ed01d32931d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minCooldown: 180
-  maxCooldown: 240
+  minCooldown: 45
+  maxCooldown: 60
   scaryEvents:
   - startTransform: {fileID: 1160263764}
     endTransform: {fileID: 0}

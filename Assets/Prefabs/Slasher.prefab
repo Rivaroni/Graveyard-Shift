@@ -1363,14 +1363,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 459547b165c714918a8dc23fc66881b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cooldownDuration: 15
+  cooldownDuration: 20
   minInvestigationDuration: 3
   maxInvestigationDuration: 6
   wanderRadius: 7
   minLookAroundDuration: 2
   maxLookAroundDuration: 3
-  investigationSpeed: 3.5
-  lookTowardsSoundSpeed: 3.5
+  investigationSpeed: 2.5
+  lookTowardsSoundSpeed: 2.5
   accelerationDuration: 2
   reachRadius: 3
 --- !u!114 &925909617576526485
@@ -1406,7 +1406,7 @@ MonoBehaviour:
   chaseSpeed: 9.5
   loseSightRange: 13
   hideCheckRadius: 3
-  accelerationTime: 2
+  accelerationTime: 4
   stuckDuration: 1
   loseSightTime: 3
   audioSource: {fileID: 0}
