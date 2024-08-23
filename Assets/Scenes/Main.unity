@@ -34520,7 +34520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41fd42554b02c4a00ab774a3595f311f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSoundRadius: 11
+  walkSoundRadius: 9
   walkAlertLevel: 1
   runSoundRadius: 13
   runAlertLevel: 2
