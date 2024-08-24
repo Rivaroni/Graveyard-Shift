@@ -28,6 +28,7 @@ public class DutchmanManager : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         anim.enabled = false;
         hasDutchmanEventOccurred = false;
+        targetCameraShaker.enabled = false;
     }
 
     public IEnumerator ActivateDutchman()
@@ -56,6 +57,7 @@ public class DutchmanManager : MonoBehaviour
 //        Debug.Log("Starting Camera Shake");
         if (targetCameraShaker != null)
         {
+            targetCameraShaker.enabled = true;
             shakeInstance = targetCameraShaker.StartShake(shakeMagnitude, shakeRoughness, shakeFadeInTime);
            // Debug.Log("Shake Instance: " + shakeInstance);
         }
@@ -90,5 +92,7 @@ public class DutchmanManager : MonoBehaviour
 
         // Deactivate the Dutchman
         dutchman.SetActive(false);
+
+        targetCameraShaker.enabled = false;
     }
 }
