@@ -408,6 +408,11 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     public bool IsPlayerInChaseRange()
     {
+        if (playerHide.IsHidden)
+        {
+            return false; // Exit early if the player is hidden
+        }
+
         return Vector3.Distance(player.position, transform.position) <= chaseRange;
     }
 
@@ -415,23 +420,20 @@ public class HashSlingingSlasherAI : MonoBehaviour
     {
         if (agent.isOnNavMesh)
         {
-            float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-
-            // Check if player is hidden and within hideCheckRadius
-            if (playerHide.IsHidden && distanceToPlayer <= chaseBehavior.hideCheckRadius)
+            // Early return if the player is hidden
+            if (playerHide.IsHidden)
             {
-                // Unhide the player by calling the Hide method
-                playerHide.Hide(playerHide.transform.position);
-
-                return; // Exit early as the jumpscare has been triggered
+                return; // Exit early if the player is hidden
             }
 
-            if (distanceToPlayer <= chaseRange && !playerHide.IsHidden)
+            float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+
+            if (distanceToPlayer <= chaseRange)
             {
                 IsChasing = true;
                 Debug.Log("Player detected in chase range, starting chase.");
             }
-            else if (IsPlayerInCone() && !playerHide.IsHidden) 
+            else if (IsPlayerInCone())
             {
                 IsChasing = true;
                 Debug.Log("Player detected in cone range, starting chase.");

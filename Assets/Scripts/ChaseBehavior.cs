@@ -98,20 +98,11 @@ public class ChaseBehavior : MonoBehaviour
             // Check if the player is hiding
             if (playerHide.IsHidden)
             {
-                float distanceToPlayer = Vector3.Distance(player.position, transform.position);
-
-                if (distanceToPlayer <= hideCheckRadius)
-                {
-                    // Unhide the player by calling the Hide method with the original position
-                    playerHide.Hide(playerHide.transform.position);
-                }
-                else
-                {
-                    StopChase();
-                    aiController.ResumeSearch();
-                }
-                return;
+                StopChase(); // Stop chasing the player if they are hidden
+                aiController.ResumeSearch(); // Make the AI resume searching behavior
+                return; // Exit early to prevent further chasing
             }
+
 
             if (agent.isOnNavMesh)
             {

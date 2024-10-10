@@ -23,6 +23,11 @@ public class PlayerHide : MonoBehaviour
         IsHidden = false;
     }
 
+    private void Update()
+    {
+        Debug.Log(IsHidden);
+    }
+
     public void Hide(Vector3 targetPosition)
     {
         if (this == null || characterController == null || transform == null)

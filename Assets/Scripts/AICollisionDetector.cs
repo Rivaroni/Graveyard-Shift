@@ -28,22 +28,15 @@ public class AICollisionDetector : MonoBehaviour
 
     void Update()
     {
-        // Skip update if already unhiding or jumpscare has been triggered
-        if (jumpscareTriggered || isUnhiding)
+        // Skip update if jumpscare has been triggered or the player is hidden
+        if (jumpscareTriggered || playerHide == null || playerHide.IsHidden)
             return;
 
         if (Vector3.Distance(transform.position, player.position) <= jumpscareRange)
         {
             if (IsClearLineOfSight())
             {
-                if (playerHide != null && playerHide.IsHidden)
-                {
-                    StartCoroutine(UnhideAndTriggerJumpscare()); // Handle unhide and jumpscare with coroutine
-                }
-                else
-                {
-                    TriggerJumpscare();
-                }
+                TriggerJumpscare(); // Trigger jumpscare if the player is within range and visible
             }
         }
     }
@@ -60,21 +53,6 @@ public class AICollisionDetector : MonoBehaviour
         }
 
         return true; // No obstacle in the way
-    }
-
-    IEnumerator UnhideAndTriggerJumpscare()
-    {
-        isUnhiding = true;
-        playerHide.Hide(playerHide.transform.position); // Unhide the player
-
-        yield return new WaitForSeconds(unhideDelay); // Wait for the specified delay
-
-        if (!jumpscareTriggered) // Check if the jumpscare hasn't already been triggered
-        {
-            TriggerJumpscare();
-        }
-
-        isUnhiding = false; // Reset the unhide flag after jumpscare
     }
 
     void TriggerJumpscare()
