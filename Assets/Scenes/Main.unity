@@ -26617,10 +26617,10 @@ MonoBehaviour:
   - {fileID: 1280206000}
   - {fileID: 1499195342}
   spawnRadius: 13
-  minSlasherPresenceTime: 45
-  maxSlasherPresenceTime: 60
-  minSpawnCooldown: 15
-  maxSpawnCooldown: 30
+  minSlasherPresenceTime: 15
+  maxSlasherPresenceTime: 30
+  minSpawnCooldown: 25
+  maxSpawnCooldown: 40
   finalSpawnCooldown: 1
   initialPresenceTime: 30
   finalPresenceTime: 100
