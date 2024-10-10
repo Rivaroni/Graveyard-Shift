@@ -30,6 +30,7 @@ public class SlasherManager : MonoBehaviour
     private Transform lastSpawnPoint;
     private Camera mainCamera;
     public GameObject poofParticlePrefab;
+    public LightFlickeringManager lightFlickeringManager;
 
     private Dictionary<string, string> spawnPointSFXMap = new Dictionary<string, string>
     {
@@ -97,6 +98,8 @@ public class SlasherManager : MonoBehaviour
             Debug.Log("Jumpscare is active, slasher will not move.");
             return;
         }
+
+        lightFlickeringManager.BeginFlickeringPhase();
 
         var validSpawnPoints = spawnPoints
             .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius && sp != lastSpawnPoint && !IsPointInView(sp.position))

@@ -914,7 +914,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ec7fd4a536748649acc317890152ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeRemaining: 600
   timerIsRunning: 0
   timeText: {fileID: 1782762928}
   clockAnimator: {fileID: 7144888972664963838}
@@ -947,7 +946,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   powerOutageEventManager: {fileID: 774560917}
   lightFlickeringManager: {fileID: 427328474}
-  gameTimer: {fileID: 35234357}
   slasherManager: {fileID: 814034150}
   questManager: {fileID: 0}
   canvasGroup: {fileID: 1081040950}
@@ -959,6 +957,7 @@ MonoBehaviour:
   minRandomFlickerCount: 1
   maxRandomFlickerCount: 3
   minTimeBetweenRandomFlickers: 90
+  maxTimeBetweenRandomFlickers: 180
 --- !u!114 &35234360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3392,6 +3391,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!65 &135918468
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19896,6 +19897,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 1
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &408417026
 AudioSource:
   m_ObjectHideFlags: 0
@@ -20846,6 +20849,8 @@ MonoBehaviour:
   switchAudioSource: {fileID: 919132148163483134}
   switchRotator: {fileID: 913375530}
   dimmingAudioSource: {fileID: 1458412977}
+  jumpscareManager: {fileID: 0}
+  nosferatuSpawnChance: 0.5
 --- !u!4 &427328475
 Transform:
   m_ObjectHideFlags: 0
@@ -31135,10 +31140,11 @@ MonoBehaviour:
   maxSlasherPresenceTime: 75
   minSpawnCooldown: 0
   maxSpawnCooldown: 0
-  initialSpawnCooldown: 0
   finalSpawnCooldown: 10
   initialPresenceTime: 30
   finalPresenceTime: 75
+  poofParticlePrefab: {fileID: 0}
+  lightFlickeringManager: {fileID: 0}
 --- !u!4 &814034151
 Transform:
   m_ObjectHideFlags: 0
@@ -31731,6 +31737,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &826582168
 AudioSource:
   m_ObjectHideFlags: 0
@@ -35948,6 +35956,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!1 &933543612
 GameObject:
   m_ObjectHideFlags: 0
@@ -37711,6 +37721,11 @@ RectTransform:
   m_AnchoredPosition: {x: 6.199705, y: 12.000061}
   m_SizeDelta: {x: 100.96179, y: 8.357118}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!4 &1015213142 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+  m_PrefabInstance: {fileID: 1829099444}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1016648937
 GameObject:
   m_ObjectHideFlags: 0
@@ -38515,6 +38530,8 @@ MonoBehaviour:
   isGlassDoor: 1
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &1050997902
 AudioSource:
   m_ObjectHideFlags: 0
@@ -39488,7 +39505,7 @@ MonoBehaviour:
   sharedProfile: {fileID: 11400000, guid: efa3758af33bb4408915ea0390607d8e, type: 2}
   isGlobal: 1
   blendDistance: 0
-  weight: 0.85
+  weight: 0.5
   priority: 0
 --- !u!4 &1081413626
 Transform:
@@ -52433,6 +52450,8 @@ MonoBehaviour:
   isGlassDoor: 1
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &1343703188
 AudioSource:
   m_ObjectHideFlags: 0
@@ -58542,6 +58561,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!65 &1392792255
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -59870,6 +59891,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!1 &1452796581
 GameObject:
   m_ObjectHideFlags: 0
@@ -70427,6 +70450,7 @@ MonoBehaviour:
     maxEventDuration: 45
     speed: 3.5
   playerAvoidanceRadius: 7
+  mainCamera: {fileID: 0}
 --- !u!4 &1680811883
 Transform:
   m_ObjectHideFlags: 0
@@ -73406,6 +73430,7 @@ Transform:
   - {fileID: 1285791177}
   - {fileID: 870783761}
   - {fileID: 1641100597}
+  - {fileID: 1015213142}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1781112056 stripped
@@ -74756,6 +74781,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 1
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &1822825572
 AudioSource:
   m_ObjectHideFlags: 0
@@ -75010,6 +75037,83 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1826094280}
   m_CullTransparentMesh: 1
+--- !u!1001 &1829099444
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1779312973}
+    m_Modifications:
+    - target: {fileID: 140774, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_Name
+      value: FogHeavyBlack (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6.6621513
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 6.6621513
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 6.6621513
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -20.699999
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -24.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.97531456
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.0025298372
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.12974781
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.17866367
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -182.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 194.627
+      objectReference: {fileID: 0}
+    - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -200.384
+      objectReference: {fileID: 0}
+    - target: {fileID: 19839586, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 19974992, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
 --- !u!1 &1830749461
 GameObject:
   m_ObjectHideFlags: 0
@@ -82452,55 +82556,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalScale.x
-      value: 9.4057
+      value: 6.6621513
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalScale.y
-      value: 9.4057
+      value: 6.6621513
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalScale.z
-      value: 9.4057
+      value: 6.6621513
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -20.699999
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -22.9
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.4036371
+      value: 0.97531456
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.4036371
+      value: 0.0025298372
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.58058345
+      value: 0.12974781
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.58058333
+      value: -0.17866367
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
+      value: -182.94
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 194.627
       objectReference: {fileID: 0}
     - target: {fileID: 424292, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -110.384
+      value: -200.384
       objectReference: {fileID: 0}
     - target: {fileID: 19839586, guid: 5f3df74fe190ff84f8893b1bbb6cb3b6, type: 3}
       propertyPath: InitialModule.startColor.maxColor.a
@@ -85378,6 +85482,7 @@ MonoBehaviour:
     wanderCollider: {fileID: 6618839472845958445}
   - searchPoint: {fileID: 5664492176215477347}
     wanderCollider: {fileID: 4163375565807874431}
+  player: {fileID: 0}
 --- !u!4 &2063396262
 Transform:
   m_ObjectHideFlags: 0
@@ -105745,6 +105850,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &5092708245960850366
 AudioSource:
   m_ObjectHideFlags: 0
@@ -108434,6 +108541,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &5837523471165603061
 AudioSource:
   m_ObjectHideFlags: 0
@@ -118287,6 +118396,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 1
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!64 &8150836992431846031
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -119308,6 +119419,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 1
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!65 &8313153640374752378
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -126841,6 +126954,8 @@ MonoBehaviour:
   isGlassDoor: 0
   isWoodDoor: 0
   isSafeDoor: 0
+  eeJumpscareManager: {fileID: 0}
+  triggersDutchman: 0
 --- !u!82 &8918280150440747752
 AudioSource:
   m_ObjectHideFlags: 0

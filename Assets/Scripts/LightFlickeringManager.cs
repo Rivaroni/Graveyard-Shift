@@ -132,6 +132,10 @@ public class LightFlickeringManager : MonoBehaviour
         AudioManager.Instance.StopSFXLoop(dimmingAudioSource);
     }
 
+    public void BeginFlickeringPhase()
+    {
+        StartCoroutine(StartFlickeringPhase());
+    }
 
     public IEnumerator StartFlickeringPhase()
     {

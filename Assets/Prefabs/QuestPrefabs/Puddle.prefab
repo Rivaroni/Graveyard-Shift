@@ -206,9 +206,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05261c34d34b4418587e2d3da58b5c10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minClicksToClean: 15
-  maxClicksToClean: 35
-  minTimeToDecrease: 0.2
+  minClicksToClean: 5
+  maxClicksToClean: 10
+  minTimeToDecrease: 0.3
   maxTimeToDecrease: 0.5
   radialProgressBar: {fileID: 3031961088160031750}
   eImage: {fileID: 2584723084841523665}

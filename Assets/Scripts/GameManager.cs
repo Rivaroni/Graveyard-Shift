@@ -42,14 +42,8 @@ public class GameManager : MonoBehaviour
         targetEventCount = Random.Range(minEventCount, maxEventCount + 1);
         targetRandomFlickerCount = Random.Range(minRandomFlickerCount, maxRandomFlickerCount + 1);
         manageEventsCoroutine = StartCoroutine(ManageEvents());
-        randomFlickerCoroutine = StartCoroutine(ManageRandomFlickers());
+        //randomFlickerCoroutine = StartCoroutine(ManageRandomFlickers());
         gameover = false;
-    }
-
-    private void Update()
-    {
-        // The code related to gameTimer.GetTimeRemaining() has been removed
-        // Make sure to handle difficulty updates through another mechanism if necessary
     }
 
     private IEnumerator ManageEvents()
@@ -147,7 +141,8 @@ public class GameManager : MonoBehaviour
     private IEnumerator PerformRandomFlicker()
     {
         Debug.Log("Performing random flicker.");
-        yield return lightFlickeringManager.StartFlickeringPhase();
+        yield break;
+        //yield return lightFlickeringManager.StartFlickeringPhase();
     }
 
     public void OnPowerOutageEventComplete()

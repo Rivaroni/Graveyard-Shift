@@ -264,8 +264,8 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 10
   minClicksToComplete: 10
-  maxClicksToComplete: 30
-  minTimeToDecrease: 0.2
+  maxClicksToComplete: 20
+  minTimeToDecrease: 0.3
   maxTimeToDecrease: 0.6
   useRapidClickMode: 0
   interactKey: 323
@@ -6016,7 +6016,7 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 7
   minClicksToComplete: 7
-  maxClicksToComplete: 20
+  maxClicksToComplete: 12
   minTimeToDecrease: 0.2
   maxTimeToDecrease: 0.6
   useRapidClickMode: 1
@@ -8183,8 +8183,8 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 10
   minClicksToComplete: 5
-  maxClicksToComplete: 35
-  minTimeToDecrease: 0.2
+  maxClicksToComplete: 10
+  minTimeToDecrease: 0.3
   maxTimeToDecrease: 0.6
   useRapidClickMode: 0
   interactKey: 323
@@ -21940,7 +21940,7 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 7
   minClicksToComplete: 7
-  maxClicksToComplete: 20
+  maxClicksToComplete: 12
   minTimeToDecrease: 0.2
   maxTimeToDecrease: 0.6
   useRapidClickMode: 1
@@ -26069,8 +26069,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 15
-  maxHoldDuration: 20
+  minHoldDuration: 10
+  maxHoldDuration: 15
   minClicksToComplete: 10
   maxClicksToComplete: 20
   minTimeToDecrease: 0.2
@@ -26554,8 +26554,8 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 10
   minClicksToComplete: 5
-  maxClicksToComplete: 35
-  minTimeToDecrease: 0.2
+  maxClicksToComplete: 10
+  minTimeToDecrease: 0.3
   maxTimeToDecrease: 0.6
   useRapidClickMode: 1
   interactKey: 323
@@ -26625,6 +26625,7 @@ MonoBehaviour:
   initialPresenceTime: 30
   finalPresenceTime: 100
   poofParticlePrefab: {fileID: 700044127386173472, guid: 2a12d3f49b2424dc087244ce5009c852, type: 3}
+  lightFlickeringManager: {fileID: 427328474}
 --- !u!4 &814034151
 Transform:
   m_ObjectHideFlags: 0
@@ -32854,8 +32855,8 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 10
   minClicksToComplete: 10
-  maxClicksToComplete: 30
-  minTimeToDecrease: 0.2
+  maxClicksToComplete: 20
+  minTimeToDecrease: 0.3
   maxTimeToDecrease: 0.6
   useRapidClickMode: 1
   interactKey: 323
@@ -35531,7 +35532,7 @@ MonoBehaviour:
   sharedProfile: {fileID: 11400000, guid: efa3758af33bb4408915ea0390607d8e, type: 2}
   isGlobal: 1
   blendDistance: 0
-  weight: 1
+  weight: 0.9
   priority: 0
 --- !u!4 &1081413626
 Transform:
@@ -35709,7 +35710,7 @@ MonoBehaviour:
   maxHoldDuration: 10
   minClicksToComplete: 10
   maxClicksToComplete: 15
-  minTimeToDecrease: 0.2
+  minTimeToDecrease: 0.3
   maxTimeToDecrease: 0.4
   useRapidClickMode: 1
   interactKey: 101
@@ -37001,7 +37002,7 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 7
   minClicksToComplete: 7
-  maxClicksToComplete: 20
+  maxClicksToComplete: 12
   minTimeToDecrease: 0.2
   maxTimeToDecrease: 0.6
   useRapidClickMode: 1
@@ -71625,7 +71626,7 @@ MonoBehaviour:
   maxHoldDuration: 10
   minClicksToComplete: 10
   maxClicksToComplete: 15
-  minTimeToDecrease: 0.2
+  minTimeToDecrease: 0.3
   maxTimeToDecrease: 0.4
   useRapidClickMode: 1
   interactKey: 101
@@ -71866,7 +71867,7 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 7
   minClicksToComplete: 7
-  maxClicksToComplete: 20
+  maxClicksToComplete: 12
   minTimeToDecrease: 0.2
   maxTimeToDecrease: 0.6
   useRapidClickMode: 1
@@ -91783,8 +91784,8 @@ MonoBehaviour:
   minHoldDuration: 3
   maxHoldDuration: 10
   minClicksToComplete: 5
-  maxClicksToComplete: 35
-  minTimeToDecrease: 0.2
+  maxClicksToComplete: 10
+  minTimeToDecrease: 0.3
   maxTimeToDecrease: 0.6
   useRapidClickMode: 1
   interactKey: 101
