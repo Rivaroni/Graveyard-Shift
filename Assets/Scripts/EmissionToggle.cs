@@ -20,7 +20,7 @@ public class EmissionToggle : MonoBehaviour
     private Color foreverInitialEmissionColor = new Color(191 / 255f, 14 / 255f, 118 / 255f);
     private float openInitialEmissionIntensity = 1.58f; // Default max intensity for OPEN
     private float foreverInitialEmissionIntensity = 2.38f; // Default max intensity for FOREVER
-    private float lightInitialIntensity = 1.85f; // Default max intensity for the light
+    [SerializeField] private float lightInitialIntensity = 1.85f; // Default max intensity for the light
 
     private Coroutine emissionCoroutine;
 
