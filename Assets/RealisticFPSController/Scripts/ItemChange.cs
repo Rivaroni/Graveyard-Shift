@@ -22,12 +22,15 @@ namespace EvolveGames
         [SerializeField] private string showSoundName = "sfx_papershow";
         private string[] screamSoundNames;
         private float audioVolume = 0.4f;
-        private float screamAudioVolume = 0.2f;
+        private float screamAudioVolume = 0.8f;
         [SerializeField] private float screamDelay = 0.3f;
         private string lastScreamSoundName = "";
         [SerializeField] private float screamCooldown = .8f; // Cooldown duration for scream sound
         private bool canPlayScream = true;
         private bool isScreamPlaying = false;
+
+        [SerializeField, Tooltip("Time (in seconds) to wait before pulling out the next item")]
+        private float nextItemDelay = 3f; // <-- Add a delay variable
 
         private void Start()
         {
@@ -36,13 +39,38 @@ namespace EvolveGames
             DefiniteHide = false;
             ChangeItemInt = ItemIdInt;
             MaxItems = Items.Length - 1;
+
+            // Show the current item (whichever ItemIdInt is set to)
             StartCoroutine(ItemChangeObject());
 
+            // Now also start a coroutine that waits a bit, then pulls out the next item
+            StartCoroutine(DelayedNextItemRoutine());
+
+            // Initialize scream sounds
             screamSoundNames = new string[5];
             for (int i = 1; i <= 4; i++)
             {
                 screamSoundNames[i] = $"sfx_pscream{i:00}";
             }
+        }
+
+        private IEnumerator DelayedNextItemRoutine()
+        {
+            // Wait the desired delay
+            yield return new WaitForSeconds(nextItemDelay);
+
+            // Increment item
+            ItemIdInt++;
+            if (ItemIdInt > MaxItems)
+            {
+                ItemIdInt = 0;
+            }
+
+            // Play the "pull out" sound again if desired
+            AudioManager.Instance.PlaySFX(showSoundName, audioVolume);
+
+            // Actually show the new item
+            yield return StartCoroutine(ItemChangeObject());
         }
 
         private void Update()
@@ -133,14 +161,20 @@ namespace EvolveGames
 
         IEnumerator ItemChangeObject()
         {
+            // We briefly set "Hide" to true (plays hide animation), then reveal the new item
             if (!DefiniteHide) ani.SetBool("Hide", true);
             yield return new WaitForSeconds(0.3f);
+
+            // Disable all items
             for (int i = 0; i < (MaxItems + 1); i++)
             {
                 Items[i].SetActive(false);
             }
+
+            // Activate the current item
             Items[ItemIdInt].SetActive(true);
 
+            // Optionally unset "Hide" if we want the "pull out" animation to play
             if (!DefiniteHide) ani.SetBool("Hide", false);
         }
     }

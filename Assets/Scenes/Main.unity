@@ -12036,8 +12036,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 150994944
-  m_fontColor: {r: 0, g: 0, b: 0, a: 0.03529412}
+    rgba: 201326592
+  m_fontColor: {r: 0, g: 0, b: 0, a: 0.047058824}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -27512,8 +27512,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 150994944
-  m_fontColor: {r: 0, g: 0, b: 0, a: 0.03529412}
+    rgba: 201326592
+  m_fontColor: {r: 0, g: 0, b: 0, a: 0.047058824}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -29196,7 +29196,7 @@ MonoBehaviour:
   Smooth: 44.7
   EnabledRoationMovement: 1
   RoationMovementSmooth: 6.7
-  RoationMovementAmount: 5
+  RoationMovementAmount: 6
 --- !u!81 &861029497
 AudioListener:
   m_ObjectHideFlags: 0
@@ -34767,6 +34767,7 @@ MonoBehaviour:
   showSoundName: sfx_papershow
   screamDelay: 0.4
   screamCooldown: 1.5
+  nextItemDelay: 1
 --- !u!114 &1049530116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63334,8 +63335,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 150994944
-  m_fontColor: {r: 0, g: 0, b: 0, a: 0.03529412}
+    rgba: 201326592
+  m_fontColor: {r: 0, g: 0, b: 0, a: 0.047058824}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -73117,7 +73118,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0

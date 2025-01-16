@@ -254,7 +254,7 @@ public class PhoneManager : MonoBehaviour
         lastConversationClipIndex = conversationClipIndex;
         audioSource.clip = phoneConversationClips[conversationClipIndex];
         audioSource.loop = false;
-        audioSource.volume = 0.3f;
+        audioSource.volume = 0.7f;
         EnableAudioEffects();
 
         audioSource.Play();
