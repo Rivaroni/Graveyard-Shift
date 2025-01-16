@@ -7,6 +7,7 @@ public class PlayerHide : MonoBehaviour
     private CharacterController characterController;
     private MovementEffects movementEffects;
     public bool IsHidden { get; private set; } = false;
+    public HeadBob headBob;
     private Vector3 originalPosition;
     private ItemChange itemChange;
 
@@ -45,6 +46,7 @@ public class PlayerHide : MonoBehaviour
             StartCoroutine(MoveToPosition(originalPosition, () =>
             {
                 characterController.enabled = true;
+                headBob.enabled = true;
                 
                 if (movementEffects != null) movementEffects.SetMovementFX(true);
                 itemChange.Hide(false); // Call to change item visibility
@@ -59,6 +61,7 @@ public class PlayerHide : MonoBehaviour
             {
                 
                 characterController.enabled = false;
+                headBob.enabled = false;
             }));
         }
     }
