@@ -69,7 +69,7 @@ public class Puddle : MonoBehaviour
                 radialProgressBar.transform.rotation = Quaternion.LookRotation(-direction);
             }
 
-            if (Input.GetKeyDown(KeyCode.E))
+            if (Input.GetMouseButtonDown(0))
             {
                 if (audioSource != null && !audioSource.isPlaying)
                 {
