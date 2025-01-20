@@ -36,6 +36,8 @@ public class LightFlickeringManager : MonoBehaviour
     private bool nosferatuSpawnedDuringFlicker = false;
     private bool hasNosferatuEventOccurred = false; // Ensures the EE only happens once per game
 
+    public GameManager gameManager;
+
     private void Start()
     {
         foreach (var light in lights)
@@ -157,6 +159,12 @@ public class LightFlickeringManager : MonoBehaviour
     public IEnumerator FlickeringPhase()
     {
         Debug.Log("Starting flickering phase");
+
+        if(gameManager.isEventRunning)
+        {
+            Debug.Log("PowerOutage Event Running");
+            yield break;
+        }
 
         if (!hasNosferatuEventOccurred && !nosferatuSpawnedDuringFlicker && Random.value < nosferatuSpawnChance)
         {

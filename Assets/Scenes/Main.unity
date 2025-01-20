@@ -1575,6 +1575,7 @@ MonoBehaviour:
   maxRandomFlickerCount: 3
   minTimeBetweenRandomFlickers: 60
   maxTimeBetweenRandomFlickers: 180
+  isEventRunning: 0
 --- !u!114 &35234360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10505,7 +10506,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 157918832421570933}
+  - {fileID: 1555297834}
   - {fileID: 2024710076}
   m_Father: {fileID: 1557210808}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -21482,7 +21483,7 @@ MonoBehaviour:
     IsCompleted: 0
     IsActive: 0
     CurrentCount: 0
-    TargetCount: 1
+    TargetCount: 2
   endQuest:
     Description: End
     QuestUIDescription: 
@@ -21490,6 +21491,7 @@ MonoBehaviour:
     IsActive: 0
     CurrentCount: 0
     TargetCount: 1
+  gameManager: {fileID: 35234359}
   questSpawners:
   - questID: Trash
     questObject: {fileID: 199294379}
@@ -21691,7 +21693,8 @@ MonoBehaviour:
   switchRotator: {fileID: 913375530}
   dimmingAudioSource: {fileID: 1458412977}
   jumpscareManager: {fileID: 69323863}
-  nosferatuSpawnChance: 0.4
+  nosferatuSpawnChance: 0.7
+  gameManager: {fileID: 35234359}
 --- !u!4 &427328475
 Transform:
   m_ObjectHideFlags: 0
@@ -34432,7 +34435,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.29411766}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -39908,8 +39911,8 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 15
   maxSlasherPresenceTime: 30
-  minSpawnCooldown: 25
-  maxSpawnCooldown: 40
+  minSpawnCooldown: 180
+  maxSpawnCooldown: 240
   finalSpawnCooldown: 1
   initialPresenceTime: 30
   finalPresenceTime: 100
@@ -43741,7 +43744,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.29411766}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -51641,7 +51644,7 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
-  m_Intensity: 1.4
+  m_Intensity: 2.7
   m_Range: 11.9
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -69570,7 +69573,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 50
+  MaxDistance: 85
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -70987,7 +70990,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.29411766}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -71211,6 +71214,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 157918832421570933}
   - {fileID: 543450652262320082}
   - {fileID: 304846031}
   - {fileID: 1137608946}
@@ -73947,12 +73951,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1555297833}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.512, z: 0}
-  m_LocalScale: {x: 2.9998, y: 1, z: 1.2808}
+  m_LocalRotation: {x: -0, y: 0.8737497, z: -0, w: 0.4863759}
+  m_LocalPosition: {x: -70.311195, y: 0.92010784, z: 14.589379}
+  m_LocalScale: {x: 4.4996996, y: 1.5, z: 1.9211998}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2682547495461334595}
+  m_Father: {fileID: 199294380}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1555297835
 MonoBehaviour:
@@ -86037,7 +86041,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.29411766}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -121643,7 +121647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.29411766}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -130002,7 +130006,7 @@ Transform:
   m_GameObject: {fileID: 683099069356528591}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.8737497, z: -0, w: 0.4863759}
-  m_LocalPosition: {x: -69.28627, y: 0.069, z: 13.95403}
+  m_LocalPosition: {x: -60.490993, y: 2.2921987, z: 6.4576807}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -130032,7 +130036,7 @@ Transform:
   - {fileID: 5813378482051841687}
   - {fileID: 379501861}
   - {fileID: 963867796}
-  m_Father: {fileID: 199294380}
+  m_Father: {fileID: 1498674612}
   m_LocalEulerAnglesHint: {x: 0, y: 121.795, z: 0}
 --- !u!1 &173363748686793547
 GameObject:
@@ -139705,8 +139709,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.055405054, z: -0.80391884}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1555297834}
+  m_Children: []
   m_Father: {fileID: 157918832421570933}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &2688745507697197880

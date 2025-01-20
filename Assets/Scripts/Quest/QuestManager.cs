@@ -9,6 +9,8 @@ public class QuestManager : MonoBehaviour
     public Quest lightQuest;           // Special quest to restore power
     public Quest endQuest;             // Final quest (optional)
 
+    public GameManager gameManager;
+
     [Header("Quest Spawners")]
     public List<QuestSpawnPair> questSpawners; 
 
@@ -36,6 +38,42 @@ public class QuestManager : MonoBehaviour
 
     // If all quests except “End” are done, we might do a final check
     public bool allQuestsCompletedButEnd = false;
+
+    private void DebugCompleteQuests()
+    {
+        Debug.Log("Debug: Completing all active quests...");
+
+        foreach (var quest in activeQuests)
+        {
+            if (!quest.IsCompleted)
+            {
+                quest.CurrentCount = quest.TargetCount; // Set progress to complete
+                quest.CheckCompletionStatus();         // Mark as completed
+                Debug.Log($"Quest '{quest.Description}' completed.");
+            }
+        }
+
+        // Handle quest completion logic for all active quests
+        foreach (var quest in new List<Quest>(activeQuests)) // Create a copy since activeQuests may be modified
+        {
+            if (quest.IsCompleted)
+            {
+                HandleQuestCompletion(quest);
+            }
+        }
+
+        // Update the UI after completing the quests
+        UpdateQuestUI();
+    }
+
+    void Update()
+    {
+        // Debug: Complete all current quests when pressing 'P'
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            DebugCompleteQuests();
+        }
+    }
 
     //--------------------------------------------------------------------
     void Start()
@@ -123,7 +161,7 @@ public class QuestManager : MonoBehaviour
         endQuest.CurrentCount = 0;
         activeQuests.Add(endQuest);
 
-        //questHelperManager.ShowQuestHelperIfNeeded(endQuest);
+        endQuestManager.EndQuestTriggers();
     }
 
     #endregion
@@ -131,9 +169,11 @@ public class QuestManager : MonoBehaviour
     #region Light/Power Logic
 
     // When the power goes out, the player must do "lightQuest" only
-    private void TriggerPowerOutage()
+    public void TriggerPowerOutage()
     {
         if (lightQuest == null) return;
+
+        gameManager.StartOrRestartControlLightsBeforePowerOutage();
 
         Debug.Log("Power is out! Only LightQuest is active now.");
         isPowerOn = false;
@@ -151,8 +191,7 @@ public class QuestManager : MonoBehaviour
         lightQuest.CurrentCount = 0;
         activeQuests.Add(lightQuest);
 
-        questHelperManager.ShowQuestHelperIfNeeded(lightQuest);
-        UpdateQuestUI();
+        //UpdateQuestUI();
     }
 
     private void RestorePower()
@@ -289,6 +328,12 @@ public class QuestManager : MonoBehaviour
         {
             RestorePower();
             return;
+        }
+
+        if (quest == introQuest)
+        {
+            Debug.Log("Intro quest completed! Triggering dimming phase.");
+            gameManager.StartOrRestartDimmingPhase();
         }
 
         // If all active quests are finished

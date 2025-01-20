@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
     private int targetEventCount;
     private int currentRandomFlickerCount = 0;
     private int targetRandomFlickerCount;
-    private bool isEventRunning = false;
+    public bool isEventRunning = false;
     private float timeToNextEvent;
     private float elapsedTime;
 
@@ -39,51 +39,10 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        targetEventCount = Random.Range(minEventCount, maxEventCount + 1);
-        targetRandomFlickerCount = Random.Range(minRandomFlickerCount, maxRandomFlickerCount + 1);
-        manageEventsCoroutine = StartCoroutine(ManageEvents());
-        //randomFlickerCoroutine = StartCoroutine(ManageRandomFlickers());
         gameover = false;
     }
 
-    private IEnumerator ManageEvents()
-    {
-        while (currentEventCount < targetEventCount)
-        {
-            timeToNextEvent = Random.Range(minTimeBetweenEvents, maxTimeBetweenEvents);
-            elapsedTime = 0f;
-
-            while (elapsedTime < timeToNextEvent)
-            {
-                elapsedTime += Time.deltaTime;
-
-                if (!isEventRunning)
-                {
-                    float percentageElapsed = elapsedTime / timeToNextEvent;
-
-                    if (percentageElapsed >= 0.5f && percentageElapsed < 0.5f + Time.deltaTime / timeToNextEvent)
-                    {
-                        StartOrRestartDimmingPhase();
-                    }
-
-                    if (percentageElapsed >= 0.75f && percentageElapsed < 0.75f + Time.deltaTime / timeToNextEvent)
-                    {
-                        StartOrRestartDimmingPhase();
-                    }
-
-                    if (percentageElapsed >= 1f)
-                    {
-                        StartOrRestartControlLightsBeforePowerOutage();
-                        yield return new WaitUntil(() => !isEventRunning);
-                    }
-                }
-
-                yield return null;
-            }
-        }
-    }
-
-    private void StartOrRestartDimmingPhase()
+    public void StartOrRestartDimmingPhase()
     {
         if (dimmingCoroutine != null)
         {
@@ -100,7 +59,7 @@ public class GameManager : MonoBehaviour
         Debug.Log("Dimming phase completed.");
     }
 
-    private void StartOrRestartControlLightsBeforePowerOutage()
+    public void StartOrRestartControlLightsBeforePowerOutage()
     {
         if (flickeringCoroutine != null)
         {
@@ -112,12 +71,12 @@ public class GameManager : MonoBehaviour
     private IEnumerator ControlLightsBeforePowerOutage()
     {
         isEventRunning = true;
-        Debug.Log("Starting flickering phase.");
+        Debug.Log("Starting Dimming Phase Before PowerOutage.");
 
         // Start flickering lights
-        yield return lightFlickeringManager.StartFlickeringPhase();
+        yield return lightFlickeringManager.StartDimmingPhase();
 
-        Debug.Log("Flickering phase completed. Starting power outage event.");
+        Debug.Log("Dimming phase completed. Starting power outage event.");
         // Start the power outage event
         powerOutageEventManager.StartPowerOutageEvent();
     }
