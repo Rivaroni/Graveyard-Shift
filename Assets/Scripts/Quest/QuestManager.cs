@@ -151,6 +151,8 @@ public class QuestManager : MonoBehaviour
             questUIManager.AssignQuestToNextLine(chosen);
 
             SpawnItemsForQuest(chosen);
+
+            ObjectiveManager.UpdateObjectiveText(ObjectiveManager.Instance.defaultObjText, true);
         }
     }
 
