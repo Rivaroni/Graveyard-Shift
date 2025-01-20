@@ -10,7 +10,7 @@ public class QuestHelperManager : MonoBehaviour
     public GameObject garbageQuestHelper;
 
     private Dictionary<string, GameObject> questHelpers;
-    private Dictionary<string, Tween> activeTweens; // Dictionary to store active tweens
+    private Dictionary<string, Tween> activeTweens; 
     private HashSet<string> completedQuests;
     private HashSet<string> shownQuests;
 
@@ -38,6 +38,18 @@ public class QuestHelperManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Show arrow if quest hasn't been completed, hasn't been shown yet, and has a valid dictionary key.
+    /// </summary>
+    public void ShowQuestHelperIfNeeded(Quest quest)
+    {
+        // Example logic: if CurrentCount == 0, we show the arrow to guide the player
+        if (!quest.IsCompleted && quest.CurrentCount < 1)
+        {
+            ShowQuestHelper(quest.Description);
+        }
+    }
+
     public void ShowQuestHelper(string questId)
     {
         if (!completedQuests.Contains(questId) && questHelpers.ContainsKey(questId) && !shownQuests.Contains(questId))
@@ -47,16 +59,16 @@ public class QuestHelperManager : MonoBehaviour
             {
                 if (activeTweens.ContainsKey(questId))
                 {
-                    activeTweens[questId].Kill(); // Kill the active tween if it exists
+                    activeTweens[questId].Kill();
                 }
 
                 questHelper.SetActive(true);
                 CanvasGroup canvasGroup = questHelper.GetComponent<CanvasGroup>();
                 canvasGroup.alpha = 0;
-                Tween tween = canvasGroup.DOFade(1, 0.5f).SetEase(Ease.InOutQuad); // Smooth fade-in animation
+                Tween tween = canvasGroup.DOFade(1, 0.5f).SetEase(Ease.InOutQuad);
 
                 activeTweens[questId] = tween;
-                shownQuests.Add(questId); // Track that the arrow has been shown
+                shownQuests.Add(questId);
             }
         }
     }
@@ -70,11 +82,13 @@ public class QuestHelperManager : MonoBehaviour
             {
                 if (activeTweens.ContainsKey(questId))
                 {
-                    activeTweens[questId].Kill(); // Kill the active tween if it exists
+                    activeTweens[questId].Kill();
                 }
 
                 CanvasGroup canvasGroup = questHelper.GetComponent<CanvasGroup>();
-                Tween tween = canvasGroup.DOFade(0, 0.5f).SetEase(Ease.InOutQuad).OnComplete(() => questHelper.SetActive(false)); // Smooth fade-out animation
+                Tween tween = canvasGroup.DOFade(0, 0.5f)
+                    .SetEase(Ease.InOutQuad)
+                    .OnComplete(() => questHelper.SetActive(false));
 
                 activeTweens[questId] = tween;
                 shownQuests.Remove(questId);
@@ -91,11 +105,13 @@ public class QuestHelperManager : MonoBehaviour
             {
                 if (activeTweens.ContainsKey(questId))
                 {
-                    activeTweens[questId].Kill(); // Kill the active tween if it exists
+                    activeTweens[questId].Kill();
                 }
 
                 CanvasGroup canvasGroup = questHelper.GetComponent<CanvasGroup>();
-                Tween tween = canvasGroup.DOFade(0, 0.5f).SetEase(Ease.InOutQuad).OnComplete(() => questHelper.SetActive(false)); // Smooth fade-out animation
+                Tween tween = canvasGroup.DOFade(0, 0.5f)
+                    .SetEase(Ease.InOutQuad)
+                    .OnComplete(() => questHelper.SetActive(false));
 
                 activeTweens[questId] = tween;
                 completedQuests.Add(questId);

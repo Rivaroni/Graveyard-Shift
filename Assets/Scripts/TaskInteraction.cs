@@ -18,6 +18,7 @@ public class TaskInteraction : MonoBehaviour
     public Slider progressBar;
     public Image interactionImage;
     public ParticleSystem bubblePopParticle; // Reference to the bubble pop particle system
+    public GameObject progressBarObject;
 
     private float holdDuration;
     private float currentHoldTime = 0f;
@@ -56,11 +57,21 @@ public class TaskInteraction : MonoBehaviour
     {
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
+
+        if(progressBarObject != null)
+        {
+            progressBar.gameObject.SetActive(false);
+        }
     }
 
     public void InitializeTask()
     {
         questManager = FindObjectOfType<QuestManager>();
+
+        if(progressBarObject != null)
+        {
+            progressBar.gameObject.SetActive(true);
+        }
 
         if (progressBar != null)
         {

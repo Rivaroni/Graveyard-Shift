@@ -3,7 +3,11 @@ using TMPro;
 
 public class QuestUIElement : MonoBehaviour
 {
-    public TextMeshProUGUI descriptionText; // Reference to the description text
-    public TextMeshProUGUI progressText; // Reference to the progress text
-    public GameObject checkmark; // Reference to the checkmark GameObject
+    [Header("UI Fields")]
+    public TextMeshProUGUI descriptionText;
+    public TextMeshProUGUI progressText;
+    public GameObject checkmark;
+
+    [Header("Assigned Quest")]
+    public Quest assignedQuest;  // The Quest this line is displaying
 }

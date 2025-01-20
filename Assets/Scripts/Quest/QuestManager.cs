@@ -1,146 +1,351 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class QuestManager : MonoBehaviour
 {
-    public List<Quest> quests = new List<Quest>();
-    public QuestUIManager questUIManager; // Reference to the QuestUIManager
-    public EndQuestManager endQuestManager; // Reference to the EndQuestManager
-    public QuestHelperManager questHelperManager; // Reference to the QuestHelperManager
-    private float audioVolume = 0.5f;
+    [Header("Quest Setup")]
+    public Quest introQuest;           // Always appears first
+    public List<Quest> randomQuests;   // Pool to reveal in waves
+    public Quest lightQuest;           // Special quest to restore power
+    public Quest endQuest;             // Final quest (optional)
 
-    public bool allQuestsCompletedButEnd = false; // Flag to indicate if all quests except "End" are completed
+    [Header("Quest Spawners")]
+    public List<QuestSpawnPair> questSpawners; 
 
-    private void Start()
+    private Dictionary<string, GameObject> questSpawnerDict;
+
+    [Header("References")]
+    public QuestUIManager questUIManager;
+    public EndQuestManager endQuestManager;
+    public QuestHelperManager questHelperManager;
+
+    [Header("Settings")]
+    [SerializeField] private int questsPerWave = 2;
+    [SerializeField] private float audioVolume = 0.5f;
+
+    // Track which quests are currently active vs. waiting to be revealed
+    private List<Quest> activeQuests = new List<Quest>();
+    private List<Quest> remainingQuests = new List<Quest>();
+
+    // Power management
+    private bool isPowerOn = true;
+    private bool hasOutageHappened = false; // If you only want one outage in the game
+
+    // For AI difficulty scaling
+    private int totalQuestCount;
+
+    // If all quests except “End” are done, we might do a final check
+    public bool allQuestsCompletedButEnd = false;
+
+    //--------------------------------------------------------------------
+    void Start()
     {
-        UpdateQuestList();
-    }
-
-    private void Update()
-    {
-        //if (Input.GetKeyDown(KeyCode.P))
-        //{
-            //CompleteAllQuestsDebug();
-        //}
-    }
-
-    public void CompleteQuest(string description)
-    {
-        Quest quest = quests.Find(q => q.Description == description);
-        if (quest != null)
+        questSpawnerDict = new Dictionary<string, GameObject>();
+        foreach (var pair in questSpawners)
         {
-            bool wasCompleted = quest.IsCompleted;
-            quest.CheckCompletionStatus();
-
-            if (!wasCompleted && quest.IsCompleted)
+            questSpawnerDict[pair.questID] = pair.questObject;
+            // Make sure they start inactive so players can’t complete the quest early
+            if (pair.questObject != null)
             {
-                AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
-                UpdateQuestList();
+                pair.questObject.SetActive(false);
+            }
+        }
 
-                if (AllQuestsCompletedExcept("End", "Light"))
-                {
-                    allQuestsCompletedButEnd = true;
-                    EndGame();
-                }
+        // Populate the pool of random quests
+        remainingQuests.AddRange(randomQuests);
+
+        // Count how many total quests for difficulty scaling
+        totalQuestCount = 1 + randomQuests.Count; // intro + random
+        if (lightQuest != null) totalQuestCount++;
+        if (endQuest != null)   totalQuestCount++;
+
+        // Start with the intro
+        ActivateIntroQuest();
+
+        UpdateQuestUI();
+    }
+
+    private void SpawnItemsForQuest(Quest quest)
+    {
+        string questID = quest.Description;  // e.g. "Mop", "Trash", "Bath"
+        if (questSpawnerDict.ContainsKey(questID))
+        {
+            GameObject questObj = questSpawnerDict[questID];
+            if (questObj != null)
+            {
+                // Turn on the quest items
+                questObj.SetActive(true);
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------
+    #region Wave Activation Logic
+
+    private void ActivateIntroQuest()
+    {
+        introQuest.IsActive = true;
+        introQuest.CurrentCount = 0;
+        activeQuests.Add(introQuest);
+
+        // Assign the intro quest to the top line of the to-do list
+        questUIManager.AssignQuestToNextLine(introQuest);
+
+        SpawnItemsForQuest(introQuest);
+    }
+
+    private void ActivateNextWave()
+    {
+        // Reveal X new quests from the pool
+        for (int i = 0; i < questsPerWave; i++)
+        {
+            if (remainingQuests.Count == 0) break;
+
+            int randomIndex = Random.Range(0, remainingQuests.Count);
+            Quest chosen = remainingQuests[randomIndex];
+            remainingQuests.RemoveAt(randomIndex);
+
+            chosen.IsActive = true;
+            chosen.CurrentCount = 0;
+            activeQuests.Add(chosen);
+
+            // Put this quest on the next available line
+            questUIManager.AssignQuestToNextLine(chosen);
+
+            SpawnItemsForQuest(chosen);
+        }
+    }
+
+    private void ActivateEndQuest()
+    {
+        if (endQuest == null) return;
+        endQuest.IsActive = true;
+        endQuest.CurrentCount = 0;
+        activeQuests.Add(endQuest);
+
+        //questHelperManager.ShowQuestHelperIfNeeded(endQuest);
+    }
+
+    #endregion
+    //--------------------------------------------------------------------
+    #region Light/Power Logic
+
+    // When the power goes out, the player must do "lightQuest" only
+    private void TriggerPowerOutage()
+    {
+        if (lightQuest == null) return;
+
+        Debug.Log("Power is out! Only LightQuest is active now.");
+        isPowerOn = false;
+
+        // Deactivate everything but the lightQuest
+        foreach (var q in activeQuests)
+        {
+            if (q != lightQuest)
+                q.IsActive = false;
+        }
+        activeQuests.Clear();
+
+        // Ensure Light quest is not completed + is active
+        lightQuest.IsActive = true;
+        lightQuest.CurrentCount = 0;
+        activeQuests.Add(lightQuest);
+
+        questHelperManager.ShowQuestHelperIfNeeded(lightQuest);
+        UpdateQuestUI();
+    }
+
+    private void RestorePower()
+    {
+        Debug.Log("Power is restored!");
+        isPowerOn = true;
+
+        // Remove the lightQuest from active
+        activeQuests.Remove(lightQuest);
+
+        // Continue with the next wave if there are any left
+        if (remainingQuests.Count > 0)
+        {
+            ActivateNextWave();
+        }
+        else
+        {
+            // If no random quests left, maybe do the end quest
+            if (endQuest != null && !endQuest.IsCompleted && !endQuest.IsActive)
+            {
+                ActivateEndQuest();
             }
             else
             {
-                UpdateQuestList();
+                CheckIfGameShouldEnd();
             }
         }
+        UpdateQuestUI();
+    }
+
+    #endregion
+    //--------------------------------------------------------------------
+    #region Completion Logic
+
+    public void CompleteQuest(string description)
+    {
+        Quest quest = activeQuests.Find(q => q.Description == description);
+        if (quest == null) return;
+
+        // If power is off, only the lightQuest can be progressed
+        if (!isPowerOn && quest != lightQuest) return;
+
+        bool wasCompleted = quest.IsCompleted;
+        quest.CheckCompletionStatus();
+
+        if (!wasCompleted && quest.IsCompleted)
+        {
+            AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
+            questHelperManager.CompleteQuest(quest.Description);
+
+            HandleQuestCompletion(quest);
+        }
+        UpdateQuestUI();
     }
 
     public void IncrementQuestCount(string description)
     {
-        Quest quest = quests.Find(q => q.Description == description);
-        if (quest != null)
-        {
-            bool wasCompleted = quest.IsCompleted;
-            quest.IncrementCount();
+        Quest quest = activeQuests.Find(q => q.Description == description);
+        if (quest == null) return;
+        if (!isPowerOn && quest != lightQuest) return; // block progress if power off
 
-            // Hide the quest helper arrow if the quest count is 1 or above
-            if (quest.CurrentCount >= 1 && !string.IsNullOrEmpty(quest.Description))
+        bool wasCompleted = quest.IsCompleted;
+        quest.IncrementCount();
+
+        if (!wasCompleted && quest.IsCompleted)
+        {
+            AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
+            questHelperManager.CompleteQuest(quest.Description);
+            HandleQuestCompletion(quest);
+        }
+        else if (!quest.IsCompleted)
+        {
+            // Provide incremental feedback
+            float pitch = CalculatePitch(quest.CurrentCount, quest.TargetCount);
+            AudioManager.Instance.PlaySFXPitch("sfx_incgoal", 0.4f, pitch);
+
+            // Possibly hide the arrow after the first increment
+            if (quest.CurrentCount >= 1)
             {
                 questHelperManager.HideQuestHelper(quest.Description);
             }
-
-            if (!wasCompleted && quest.IsCompleted)
-            {
-                AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
-
-                if (AllQuestsCompletedExcept("End", "Light"))
-                {
-                    allQuestsCompletedButEnd = true;
-                    EndGame();
-                }
-            }
-            else if (!quest.IsCompleted)
-            {
-                float pitch = CalculatePitch(quest.CurrentCount, quest.TargetCount);
-                AudioManager.Instance.PlaySFXPitch("sfx_incgoal", 0.4f, pitch);
-            }
-
-            UpdateQuestList();
         }
-    }
-
-    public void DecrementQuestCount(string description)
-    {
-        Quest quest = quests.Find(q => q.Description == description);
-        if (quest != null)
-        {
-            quest.DecrementCount();
-            AudioManager.Instance.PlaySFX("sfx_decgoal", 0.2f);
-            UpdateQuestList();
-        }
+        UpdateQuestUI();
     }
 
     public int GetQuestCount(string description)
+{
+    // Check the Intro Quest
+    if (introQuest != null && introQuest.Description == description)
     {
-        Quest quest = quests.Find(q => q.Description == description);
-        if (quest != null)
+        return introQuest.CurrentCount;
+    }
+
+    // Check the Light Quest
+    if (lightQuest != null && lightQuest.Description == description)
+    {
+        return lightQuest.CurrentCount;
+    }
+
+    // Check the End Quest
+    if (endQuest != null && endQuest.Description == description)
+    {
+        return endQuest.CurrentCount;
+    }
+
+    // Check within the Random Quests
+    foreach (var quest in randomQuests)
+    {
+        if (quest.Description == description)
         {
             return quest.CurrentCount;
         }
-        return 0;
     }
 
-    private float CalculatePitch(int currentCount, int targetCount)
+    // If none found, return 0
+    return 0;
+}
+    public void DecrementQuestCount(string description)
     {
-        float progress = (float)currentCount / targetCount;
-        return Mathf.Lerp(1.0f, 2.0f, progress); // Adjust the pitch range as needed
+        Quest quest = activeQuests.Find(q => q.Description == description);
+        if (quest == null) return;
+        if (!isPowerOn && quest != lightQuest) return; // block progress if power off
+
+        quest.DecrementCount();
+        AudioManager.Instance.PlaySFX("sfx_decgoal", 0.2f);
+
+        UpdateQuestUI();
     }
 
-    private void UpdateQuestList()
+    private void HandleQuestCompletion(Quest quest)
     {
-        if (questUIManager != null)
+        // If it was the lightQuest, restore power
+        if (quest == lightQuest)
         {
-            questUIManager.UpdateQuestUI(quests);
+            RestorePower();
+            return;
         }
-    }
 
-    private void EndGame()
-    {
-        //AudioManager.Instance.PlaySFX("sfx_questscomplete", 0.7f);
-
-        if (endQuestManager != null)
+        // If all active quests are finished
+        if (AllActiveQuestsCompleted())
         {
-            endQuestManager.EndQuestTriggers();
-        }
-    }
+            // Remove them from the active list
+            activeQuests.RemoveAll(q => q.IsCompleted);
 
-    private void CompleteAllQuestsDebug()
-    {
-        foreach (Quest quest in quests)
-        {
-            if (quest.Description != "End" && quest.Description != "Light")
+            // Decide WHEN to trigger the outage
+            if (!hasOutageHappened && ShouldTriggerOutageNow())
             {
-                quest.CurrentCount = quest.TargetCount;
-                quest.CheckCompletionStatus();
+                hasOutageHappened = true;
+                TriggerPowerOutage();
+                return;
+            }
+
+            // Otherwise, normal wave flow
+            if (remainingQuests.Count > 0)
+            {
+                ActivateNextWave();
+            }
+            else
+            {
+                // Possibly do endQuest or finalize
+                if (endQuest != null && !endQuest.IsActive && !endQuest.IsCompleted)
+                {
+                    ActivateEndQuest();
+                }
+                else
+                {
+                    CheckIfGameShouldEnd();
+                }
             }
         }
-        UpdateQuestList();
 
+        // Scale AI difficulty
+        UpdateAIDifficulty();
+    }
+
+    private bool AllActiveQuestsCompleted()
+    {
+        foreach (Quest q in activeQuests)
+        {
+            if (!q.IsCompleted) return false;
+        }
+        return true;
+    }
+
+    private bool ShouldTriggerOutageNow()
+    {
+        // Example: trigger outage around 30%-50% quest completion
+        float progress = (float)GetTotalCompletedQuests() / (float)totalQuestCount;
+        return (progress >= 0.3f && progress < 0.5f);
+    }
+
+    private void CheckIfGameShouldEnd()
+    {
         if (AllQuestsCompletedExcept("End", "Light"))
         {
             allQuestsCompletedButEnd = true;
@@ -150,13 +355,81 @@ public class QuestManager : MonoBehaviour
 
     private bool AllQuestsCompletedExcept(params string[] exceptions)
     {
-        foreach (Quest quest in quests)
+        // If introQuest not completed and not in exceptions => fail
+        if (!introQuest.IsCompleted && !IsInExceptions(introQuest, exceptions)) return false;
+
+        // If any random quest not completed and not in exceptions => fail
+        foreach (Quest q in randomQuests)
         {
-            if (!quest.IsCompleted && !System.Array.Exists(exceptions, desc => desc == quest.Description))
-            {
+            if (!q.IsCompleted && !IsInExceptions(q, exceptions))
                 return false;
-            }
         }
+
+        // Skip endQuest or lightQuest if in exceptions, etc.
         return true;
     }
+
+    private bool IsInExceptions(Quest quest, string[] exceptions)
+    {
+        foreach (string e in exceptions)
+        {
+            if (quest.Description == e) return true;
+        }
+        return false;
+    }
+
+    private void EndGame()
+    {
+        if (endQuestManager != null)
+        {
+            endQuestManager.EndQuestTriggers();
+        }
+    }
+
+    #endregion
+    //--------------------------------------------------------------------
+    #region AI Difficulty Scaling
+
+    private void UpdateAIDifficulty()
+    {
+        int completedCount = GetTotalCompletedQuests();
+        float progress = (float)completedCount / (float)totalQuestCount;
+        // e.g.: AIManager.Instance.SetDifficultyProgress(progress);
+        Debug.Log($"AI difficulty updated: {progress * 100f}%");
+    }
+
+    private int GetTotalCompletedQuests()
+    {
+        int count = 0;
+        if (introQuest.IsCompleted) count++;
+        if (lightQuest != null && lightQuest.IsCompleted) count++;
+        foreach (Quest q in randomQuests)
+        {
+            if (q.IsCompleted) count++;
+        }
+        if (endQuest != null && endQuest.IsCompleted) count++;
+        return count;
+    }
+
+    #endregion
+    //--------------------------------------------------------------------
+    #region UI & Utility
+
+    private float CalculatePitch(int currentCount, int targetCount)
+    {
+        float progress = (float)currentCount / targetCount;
+        return Mathf.Lerp(1.0f, 2.0f, progress);
+    }
+
+    private void UpdateQuestUI()
+    {
+        // Show only active quests in the UI
+        if (questUIManager != null)
+        {
+            questUIManager.UpdateQuestUI();
+        }
+    }
+
+    #endregion
+    //--------------------------------------------------------------------
 }

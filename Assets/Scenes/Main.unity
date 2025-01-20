@@ -272,6 +272,7 @@ MonoBehaviour:
   progressBar: {fileID: 748459706}
   interactionImage: {fileID: 1303289274}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 829093536}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_bathclean
@@ -4297,7 +4298,7 @@ GameObject:
   - component: {fileID: 97343051}
   - component: {fileID: 97343050}
   m_Layer: 6
-  m_Name: KitchenBox
+  m_Name: Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4446,6 +4447,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 98897124}
   m_Mesh: {fileID: -5830185248904490745, guid: a860b080783534f8c851aa7d5f4138d9, type: 3}
+--- !u!1 &100867636 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 2003411310}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &101135561
 GameObject:
   m_ObjectHideFlags: 0
@@ -7500,6 +7506,7 @@ MonoBehaviour:
   progressBar: {fileID: 842174903}
   interactionImage: {fileID: 247543021}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 1522475505}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -8003,6 +8010,7 @@ MonoBehaviour:
   progressBar: {fileID: 1608885773}
   interactionImage: {fileID: 354228498}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 976417605}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -8931,6 +8939,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &180677432 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 1360768438}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &181895413
 GameObject:
   m_ObjectHideFlags: 0
@@ -9149,6 +9162,7 @@ MonoBehaviour:
   progressBar: {fileID: 1208729747}
   interactionImage: {fileID: 1208729746}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 398679436}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -9917,7 +9931,7 @@ GameObject:
   - component: {fileID: 190241393}
   - component: {fileID: 190241392}
   m_Layer: 6
-  m_Name: MopText
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10052,7 +10066,7 @@ GameObject:
   - component: {fileID: 192445547}
   - component: {fileID: 192445548}
   m_Layer: 6
-  m_Name: TableText
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10477,7 +10491,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &199294380
 Transform:
   m_ObjectHideFlags: 0
@@ -12547,6 +12561,7 @@ MonoBehaviour:
   progressBar: {fileID: 604723840}
   interactionImage: {fileID: 1331693573}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 1501507017}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -12966,6 +12981,10 @@ PrefabInstance:
     - target: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_Name
       value: RadialCanvas (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -14989,7 +15008,7 @@ GameObject:
   - component: {fileID: 298012378}
   - component: {fileID: 298012377}
   m_Layer: 6
-  m_Name: MopBox
+  m_Name: Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19919,6 +19938,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 393400475}
   m_Mesh: {fileID: 9212690985657685787, guid: a1029023bd4e44a7caf6353f8d38068a, type: 3}
+--- !u!1 &398679436 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 1208729743}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &400186815
 GameObject:
   m_ObjectHideFlags: 0
@@ -21406,46 +21430,84 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7537d081de45b42fab849226df7904b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  quests:
+  introQuest:
+    Description: Tables
+    QuestUIDescription: Remove trash off tables
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 1
+  randomQuests:
   - Description: Trash
+    QuestUIDescription: Take Trash to Dumpster
     IsCompleted: 0
+    IsActive: 0
     CurrentCount: 0
     TargetCount: 1
-  - Description: Tables
-    IsCompleted: 0
-    CurrentCount: 0
-    TargetCount: 10
   - Description: Mop
+    QuestUIDescription: Mop all puddles
     IsCompleted: 0
-    CurrentCount: 0
-    TargetCount: 5
-  - Description: Bath
-    IsCompleted: 0
-    CurrentCount: 0
-    TargetCount: 4
-  - Description: Chop
-    IsCompleted: 0
-    CurrentCount: 0
-    TargetCount: 1
-  - Description: Safe
-    IsCompleted: 0
+    IsActive: 0
     CurrentCount: 0
     TargetCount: 3
-  - Description: Kitchen
+  - Description: Bath
+    QuestUIDescription: Clean bathroom
     IsCompleted: 0
+    IsActive: 0
     CurrentCount: 0
-    TargetCount: 6
-  - Description: Light
+    TargetCount: 5
+  - Description: Safe
+    QuestUIDescription: Put vaulables in safe
     IsCompleted: 0
+    IsActive: 0
     CurrentCount: 0
-    TargetCount: 99
-  - Description: End
+    TargetCount: 3
+  - Description: Chop
+    QuestUIDescription: Chop Lettuce
     IsCompleted: 0
+    IsActive: 0
     CurrentCount: 0
     TargetCount: 1
+  - Description: Kitchen
+    QuestUIDescription: 'Organize condiments
+
+      & pans'
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 6
+  lightQuest:
+    Description: Light
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 1
+  endQuest:
+    Description: End
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 1
+  questSpawners:
+  - questID: Trash
+    questObject: {fileID: 199294379}
+  - questID: Mop
+    questObject: {fileID: 959835874}
+  - questID: Bath
+    questObject: {fileID: 464884877}
+  - questID: Chop
+    questObject: {fileID: 642298478}
+  - questID: Safe
+    questObject: {fileID: 1127992961}
+  - questID: Kitchen
+    questObject: {fileID: 1710781418}
   questUIManager: {fileID: 422135731}
   endQuestManager: {fileID: 737368847}
   questHelperManager: {fileID: 1207905587}
+  questsPerWave: 2
+  audioVolume: 0.5
   allQuestsCompletedButEnd: 0
 --- !u!4 &422135730
 Transform:
@@ -21479,9 +21541,9 @@ MonoBehaviour:
   - {fileID: 2023934360}
   - {fileID: 1704399631}
   - {fileID: 1325564334}
-  - {fileID: 610455324}
-  - {fileID: 1505709187}
   - {fileID: 1192064997}
+  - {fileID: 1505709187}
+  - {fileID: 610455324}
 --- !u!1 &425502104
 GameObject:
   m_ObjectHideFlags: 0
@@ -22229,7 +22291,7 @@ GameObject:
   - component: {fileID: 444694430}
   - component: {fileID: 444694429}
   m_Layer: 6
-  m_Name: TrashBox
+  m_Name: Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23246,7 +23308,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &464884878
 Transform:
   m_ObjectHideFlags: 0
@@ -23290,7 +23352,7 @@ MonoBehaviour:
   - {fileID: 6052391037965220613}
   - {fileID: 236574543}
   - {fileID: 813187196}
-  numberOfTasks: 4
+  numberOfTasks: 5
 --- !u!1 &465065916
 GameObject:
   m_ObjectHideFlags: 0
@@ -23851,6 +23913,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8202731a94c8a48658ab61b0f1ee260d, type: 3}
+--- !u!1 &474635381 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 544131395}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &474754091
 GameObject:
   m_ObjectHideFlags: 0
@@ -25413,6 +25480,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 502387172}
   m_Mesh: {fileID: -4181392154705343130, guid: a860b080783534f8c851aa7d5f4138d9, type: 3}
+--- !u!1 &506577265 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 1681964759}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &506855009
 GameObject:
   m_ObjectHideFlags: 0
@@ -30228,6 +30300,7 @@ MonoBehaviour:
   progressBar: {fileID: 1714863746}
   interactionImage: {fileID: 153474901}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 1951059742}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -31055,8 +31128,9 @@ GameObject:
   m_Component:
   - component: {fileID: 610455323}
   - component: {fileID: 610455324}
+  - component: {fileID: 610455325}
   m_Layer: 6
-  m_Name: ChopTextManager
+  m_Name: RandomTaskUI.6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31097,6 +31171,25 @@ MonoBehaviour:
   descriptionText: {fileID: 2041052434}
   progressText: {fileID: 444858551}
   checkmark: {fileID: 2062871947}
+  assignedQuest:
+    Description: 
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 1
+--- !u!225 &610455325
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610455322}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &610553208
 GameObject:
   m_ObjectHideFlags: 0
@@ -31334,6 +31427,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4ef19b77608324fbabb9753c5d732ee1, type: 3}
+--- !u!1 &613095441 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 586743093}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &618164562
 GameObject:
   m_ObjectHideFlags: 0
@@ -32928,7 +33026,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &642298479
 Transform:
   m_ObjectHideFlags: 0
@@ -33041,6 +33139,7 @@ MonoBehaviour:
   progressBar: {fileID: 125771850}
   interactionImage: {fileID: 125771849}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 1247252165}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -34333,7 +34432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.1764706}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -35197,7 +35296,7 @@ GameObject:
   - component: {fileID: 686690173}
   - component: {fileID: 686690172}
   m_Layer: 6
-  m_Name: ChopBox
+  m_Name: Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38784,6 +38883,7 @@ MonoBehaviour:
   progressBar: {fileID: 243638826}
   interactionImage: {fileID: 707759117}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 1077238910}
   questDescription: Chop
   animator: {fileID: 0}
   holdAudioClipName: sfx_choplettuce
@@ -39750,6 +39850,7 @@ MonoBehaviour:
   progressBar: {fileID: 2003411314}
   interactionImage: {fileID: 413980926}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 100867636}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -40709,6 +40810,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &829093536 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 748459703}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &829771241
 GameObject:
   m_ObjectHideFlags: 0
@@ -43635,7 +43741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.1764706}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -47197,7 +47303,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &959835875
 Transform:
   m_ObjectHideFlags: 0
@@ -47973,6 +48079,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 973099488}
   m_Mesh: {fileID: -4181392154705343130, guid: a860b080783534f8c851aa7d5f4138d9, type: 3}
+--- !u!1 &976417605 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 1608885770}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &979259654
 GameObject:
   m_ObjectHideFlags: 0
@@ -48202,6 +48313,7 @@ MonoBehaviour:
   progressBar: {fileID: 1009139573}
   interactionImage: {fileID: 571538123}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 1320648388}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_bathclean
@@ -51747,6 +51859,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1075970856}
   m_Mesh: {fileID: 5777988381435458014, guid: a860b080783534f8c851aa7d5f4138d9, type: 3}
+--- !u!1 &1077238910 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 243638823}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1079256627
 GameObject:
   m_ObjectHideFlags: 0
@@ -52153,6 +52270,7 @@ MonoBehaviour:
   progressBar: {fileID: 1619979832}
   interactionImage: {fileID: 1619979829}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 1463770430}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_towelclean
@@ -53630,7 +53748,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1127992962
 Transform:
   m_ObjectHideFlags: 0
@@ -54244,6 +54362,7 @@ MonoBehaviour:
   progressBar: {fileID: 1681964763}
   interactionImage: {fileID: 724930827}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 506577265}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -55189,7 +55308,7 @@ GameObject:
   - component: {fileID: 1158103589}
   - component: {fileID: 1158103588}
   m_Layer: 6
-  m_Name: KitchenText
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57374,8 +57493,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1192064996}
   - component: {fileID: 1192064997}
+  - component: {fileID: 1192064998}
   m_Layer: 6
-  m_Name: KitchenTextManager
+  m_Name: RandomTaskUI.4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57416,6 +57536,25 @@ MonoBehaviour:
   descriptionText: {fileID: 1158103588}
   progressText: {fileID: 497928230}
   checkmark: {fileID: 916882884}
+  assignedQuest:
+    Description: 
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 6
+--- !u!225 &1192064998
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192064995}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1192505875
 GameObject:
   m_ObjectHideFlags: 0
@@ -59783,7 +59922,7 @@ GameObject:
   - component: {fileID: 1240886580}
   - component: {fileID: 1240886579}
   m_Layer: 6
-  m_Name: BathBox
+  m_Name: Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -60240,6 +60379,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2190e2fe6a39e470a83c57c40218072c, type: 3}
   m_PrefabInstance: {fileID: 1246700357}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1247252165 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 125771846}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1250282646
 GameObject:
@@ -61300,7 +61444,7 @@ GameObject:
   - component: {fileID: 1270524836}
   - component: {fileID: 1270524837}
   m_Layer: 6
-  m_Name: SafeText
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -64203,6 +64347,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1320433215}
   m_Mesh: {fileID: 5777988381435458014, guid: a860b080783534f8c851aa7d5f4138d9, type: 3}
+--- !u!1 &1320648388 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 1155450727}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1323399385
 GameObject:
   m_ObjectHideFlags: 0
@@ -64380,8 +64529,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1325564333}
   - component: {fileID: 1325564334}
+  - component: {fileID: 1325564335}
   m_Layer: 6
-  m_Name: BathTextManager
+  m_Name: RandomTaskUI.3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -64422,6 +64572,25 @@ MonoBehaviour:
   descriptionText: {fileID: 1805649100}
   progressText: {fileID: 181895415}
   checkmark: {fileID: 871562892}
+  assignedQuest:
+    Description: 
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 5
+--- !u!225 &1325564335
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1325564332}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1331693571
 GameObject:
   m_ObjectHideFlags: 0
@@ -67550,7 +67719,7 @@ GameObject:
   - component: {fileID: 1412079190}
   - component: {fileID: 1412079189}
   m_Layer: 6
-  m_Name: TrashText
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69650,6 +69819,11 @@ Transform:
   - {fileID: 971621922}
   m_Father: {fileID: 353459491}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!1 &1463770430 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 1619979828}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1464950209
 GameObject:
   m_ObjectHideFlags: 0
@@ -70813,7 +70987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.1764706}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -71309,6 +71483,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1501064826}
   m_Mesh: {fileID: -3541629673168548286, guid: a1029023bd4e44a7caf6353f8d38068a, type: 3}
+--- !u!1 &1501507017 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 604723836}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1505709186
 GameObject:
   m_ObjectHideFlags: 0
@@ -71319,8 +71498,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1505709188}
   - component: {fileID: 1505709187}
+  - component: {fileID: 1505709189}
   m_Layer: 6
-  m_Name: SafeTextManager
+  m_Name: RandomTaskUI.5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71341,6 +71521,13 @@ MonoBehaviour:
   descriptionText: {fileID: 1270524837}
   progressText: {fileID: 37317823}
   checkmark: {fileID: 1056400464}
+  assignedQuest:
+    Description: 
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 3
 --- !u!224 &1505709188
 RectTransform:
   m_ObjectHideFlags: 0
@@ -71361,6 +71548,18 @@ RectTransform:
   m_AnchoredPosition: {x: 12.1, y: -10.6}
   m_SizeDelta: {x: 100.96179, y: 8.357117}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &1505709189
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1505709186}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1507921049
 GameObject:
   m_ObjectHideFlags: 0
@@ -71955,6 +72154,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1519705591}
   m_Mesh: {fileID: -4181392154705343130, guid: a860b080783534f8c851aa7d5f4138d9, type: 3}
+--- !u!1 &1522475505 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 842174900}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1522780815 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4453162706187674641, guid: 4ef19b77608324fbabb9753c5d732ee1, type: 3}
@@ -73497,7 +73701,7 @@ GameObject:
   - component: {fileID: 1550804670}
   - component: {fileID: 1550804669}
   m_Layer: 6
-  m_Name: SafeBox
+  m_Name: Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73667,7 +73871,7 @@ GameObject:
   - component: {fileID: 1554836521}
   - component: {fileID: 1554836522}
   m_Layer: 6
-  m_Name: TrashTextManager
+  m_Name: IntroTaskUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73708,6 +73912,13 @@ MonoBehaviour:
   descriptionText: {fileID: 1412079189}
   progressText: {fileID: 467148344}
   checkmark: {fileID: 1790133869}
+  assignedQuest:
+    Description: Take Trash to Dumpster
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 1
 --- !u!1 &1555297833
 GameObject:
   m_ObjectHideFlags: 0
@@ -78915,6 +79126,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1666865644}
   m_Mesh: {fileID: 9212690985657685787, guid: a1029023bd4e44a7caf6353f8d38068a, type: 3}
+--- !u!1 &1668537377 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 392813075}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1668957954
 GameObject:
   m_ObjectHideFlags: 0
@@ -80802,8 +81018,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1704399630}
   - component: {fileID: 1704399631}
+  - component: {fileID: 1704399632}
   m_Layer: 6
-  m_Name: MopTextManager
+  m_Name: RandomTaskUI.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -80844,6 +81061,25 @@ MonoBehaviour:
   descriptionText: {fileID: 190241392}
   progressText: {fileID: 946363833}
   checkmark: {fileID: 1846544382}
+  assignedQuest:
+    Description: 
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 3
+--- !u!225 &1704399632
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1704399629}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1707545592
 GameObject:
   m_ObjectHideFlags: 0
@@ -81134,7 +81370,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1710781419
 Transform:
   m_ObjectHideFlags: 0
@@ -85801,7 +86037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.1764706}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -85945,7 +86181,7 @@ GameObject:
   - component: {fileID: 1805649101}
   - component: {fileID: 1805649100}
   m_Layer: 6
-  m_Name: BathText
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -120648,6 +120884,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1947625943}
   m_Mesh: {fileID: 9212690985657685787, guid: a1029023bd4e44a7caf6353f8d38068a, type: 3}
+--- !u!1 &1951059742 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 1714863743}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1952599172
 GameObject:
   m_ObjectHideFlags: 0
@@ -121202,7 +121443,7 @@ GameObject:
   - component: {fileID: 1966091718}
   - component: {fileID: 1966091717}
   m_Layer: 6
-  m_Name: TableBox
+  m_Name: Box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -121402,7 +121643,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.1764706}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -122061,6 +122302,7 @@ MonoBehaviour:
   progressBar: {fileID: 1938755648}
   interactionImage: {fileID: 1193758485}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 0}
   questDescription: End
   animator: {fileID: 0}
   holdAudioClipName: sfx_chain
@@ -123369,8 +123611,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2023934361}
   - component: {fileID: 2023934360}
+  - component: {fileID: 2023934362}
   m_Layer: 6
-  m_Name: TableTrashTextManager
+  m_Name: RandomTaskUI.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -123391,6 +123634,13 @@ MonoBehaviour:
   descriptionText: {fileID: 192445548}
   progressText: {fileID: 1628456384}
   checkmark: {fileID: 863489287}
+  assignedQuest:
+    Description: 
+    QuestUIDescription: 
+    IsCompleted: 0
+    IsActive: 0
+    CurrentCount: 0
+    TargetCount: 10
 --- !u!224 &2023934361
 RectTransform:
   m_ObjectHideFlags: 0
@@ -123411,6 +123661,18 @@ RectTransform:
   m_AnchoredPosition: {x: 12.7, y: 20.9}
   m_SizeDelta: {x: 100.96179, y: 8.357117}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &2023934362
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023934359}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &2024710075
 GameObject:
   m_ObjectHideFlags: 0
@@ -124581,7 +124843,7 @@ GameObject:
   - component: {fileID: 2041052435}
   - component: {fileID: 2041052434}
   m_Layer: 6
-  m_Name: ChopText
+  m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -132662,6 +132924,7 @@ MonoBehaviour:
   progressBar: {fileID: 844597888}
   interactionImage: {fileID: 133258461}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 0}
   questDescription: Light
   animator: {fileID: 0}
   holdAudioClipName: 
@@ -132828,6 +133091,7 @@ MonoBehaviour:
   progressBar: {fileID: 392813078}
   interactionImage: {fileID: 1547872853}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 1668537377}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -132936,6 +133200,7 @@ MonoBehaviour:
   progressBar: {fileID: 1360768442}
   interactionImage: {fileID: 1360768441}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 180677432}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_towelclean
@@ -133178,6 +133443,7 @@ MonoBehaviour:
   progressBar: {fileID: 586743097}
   interactionImage: {fileID: 586743096}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 613095441}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_soapclean
@@ -153196,6 +153462,7 @@ MonoBehaviour:
   progressBar: {fileID: 544131399}
   interactionImage: {fileID: 544131398}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 474635381}
   questDescription: Bath
   animator: {fileID: 0}
   holdAudioClipName: sfx_clean
@@ -205742,6 +206009,7 @@ MonoBehaviour:
   progressBar: {fileID: 1090784648}
   interactionImage: {fileID: 1090784647}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
+  progressBarObject: {fileID: 0}
   questDescription: Light
   animator: {fileID: 0}
   holdAudioClipName: sfx_genstall
