@@ -44,7 +44,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.7
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1253,6 +1253,7 @@ MonoBehaviour:
   hasPlayedGotAwayAudio: 0
   isGotAwayAudioPlaying: 0
   isCaughtAudioPlaying: 0
+  footstepAudioSource: {fileID: 1041457668547119621}
 --- !u!114 &2641841033590454703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1311,9 +1312,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 1.0254431
-  m_Height: 2.583271
+  m_Height: 2.6608777
   m_Direction: 1
-  m_Center: {x: -0.035854276, y: 1.3077798, z: -1.4749538e-16}
+  m_Center: {x: -0.035854276, y: 1.2689764, z: -1.4749538e-16}
 --- !u!114 &-859342578027805771
 MonoBehaviour:
   m_ObjectHideFlags: 0

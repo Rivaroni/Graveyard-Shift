@@ -36,6 +36,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
     public bool hasPlayedGotAwayAudio = false;
     public bool isGotAwayAudioPlaying = false;
     public bool isCaughtAudioPlaying = false;
+    public AudioSource footstepAudioSource;
 
     private bool wasPaused = false;
     private AudioSource audioSource;
@@ -85,7 +86,12 @@ public class HashSlingingSlasherAI : MonoBehaviour
     void Update()
     {
         if (GameManager.gameover)
+        {
             chaseBehavior.audioSource.Stop();
+            footstepAudioSource.volume = 0.0f;
+            footstepAudioSource.Stop();
+        }
+            
 
         if (PauseManager.GameIsPaused)
         {
