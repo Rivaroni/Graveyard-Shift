@@ -59,6 +59,11 @@ public class Puddle : MonoBehaviour
 
     void Update()
     {
+        if(PauseManager.GameIsPaused)
+        {
+            return;
+        }
+
         if (isCleaning)
         {
             // Make the progress bar face the camera without tilting down
