@@ -12,7 +12,6 @@ public class QuestHelperManager : MonoBehaviour
     private Dictionary<string, GameObject> questHelpers;
     private Dictionary<string, Tween> activeTweens; 
     private HashSet<string> completedQuests;
-    private HashSet<string> shownQuests;
 
     void Start()
     {
@@ -26,7 +25,6 @@ public class QuestHelperManager : MonoBehaviour
 
         activeTweens = new Dictionary<string, Tween>();
         completedQuests = new HashSet<string>();
-        shownQuests = new HashSet<string>();
 
         // Deactivate all quest helper arrows at the start
         foreach (var questHelper in questHelpers.Values)
@@ -39,12 +37,11 @@ public class QuestHelperManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Show arrow if quest hasn't been completed, hasn't been shown yet, and has a valid dictionary key.
+    /// Show the quest helper if the quest is not completed and the helper has a valid dictionary key.
     /// </summary>
     public void ShowQuestHelperIfNeeded(Quest quest)
     {
-        // Example logic: if CurrentCount == 0, we show the arrow to guide the player
-        if (!quest.IsCompleted && quest.CurrentCount < 1)
+        if (!quest.IsCompleted) // Only show the helper if the quest is not completed
         {
             ShowQuestHelper(quest.Description);
         }
@@ -52,7 +49,7 @@ public class QuestHelperManager : MonoBehaviour
 
     public void ShowQuestHelper(string questId)
     {
-        if (!completedQuests.Contains(questId) && questHelpers.ContainsKey(questId) && !shownQuests.Contains(questId))
+        if (!completedQuests.Contains(questId) && questHelpers.ContainsKey(questId))
         {
             GameObject questHelper = questHelpers[questId];
             if (questHelper != null)
@@ -68,7 +65,6 @@ public class QuestHelperManager : MonoBehaviour
                 Tween tween = canvasGroup.DOFade(1, 0.5f).SetEase(Ease.InOutQuad);
 
                 activeTweens[questId] = tween;
-                shownQuests.Add(questId);
             }
         }
     }
@@ -91,7 +87,6 @@ public class QuestHelperManager : MonoBehaviour
                     .OnComplete(() => questHelper.SetActive(false));
 
                 activeTweens[questId] = tween;
-                shownQuests.Remove(questId);
             }
         }
     }
@@ -114,7 +109,7 @@ public class QuestHelperManager : MonoBehaviour
                     .OnComplete(() => questHelper.SetActive(false));
 
                 activeTweens[questId] = tween;
-                completedQuests.Add(questId);
+                completedQuests.Add(questId); // Mark the quest as completed
             }
         }
     }

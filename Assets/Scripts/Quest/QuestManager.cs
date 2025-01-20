@@ -375,6 +375,31 @@ public class QuestManager : MonoBehaviour
         UpdateAIDifficulty();
     }
 
+    public bool IsQuestCompleted(string questId)
+    {
+        Quest quest = FindQuestById(questId);
+        return quest != null && quest.IsCompleted;
+    }
+
+    private Quest FindQuestById(string questId)
+    {
+        // Search for the quest in intro, random, light, or end quests
+        if (introQuest.Description == questId) return introQuest;
+        if (lightQuest != null && lightQuest.Description == questId) return lightQuest;
+        if (endQuest != null && endQuest.Description == questId) return endQuest;
+
+        foreach (Quest quest in randomQuests)
+        {
+            if (quest.Description == questId)
+            {
+                return quest;
+            }
+        }
+
+        return null; // Quest not found
+    }
+
+
     private bool AllActiveQuestsCompleted()
     {
         foreach (Quest q in activeQuests)

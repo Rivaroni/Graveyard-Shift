@@ -7282,6 +7282,11 @@ MonoBehaviour:
   objPrefabs:
   - {fileID: 1678639433147845028, guid: e4971cc1d8b7b4f56a173dc73bc78fbc, type: 3}
   - {fileID: 1719931818262562957, guid: 7caf229d488984ff09a3f8136b8c5c8c, type: 3}
+  - {fileID: 7772356307924269866, guid: 502186f82e46d464189985d8802991f9, type: 3}
+  - {fileID: 403634711812040801, guid: 368d6e482075f4ab0b13d35132d014f4, type: 3}
+  - {fileID: 2285376631816684130, guid: 837441ffc9e2b4ef2844f6d7ea8a7ffe, type: 3}
+  - {fileID: 3807842676819009968, guid: 0826411429a404798ae87145330874ac, type: 3}
+  - {fileID: 3767794399503580802, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
   center: {x: 5.14, y: 5.59, z: -6.6}
   size: {x: 1.42, y: 0.77, z: 1.27}
   groundLayer:
@@ -21437,7 +21442,7 @@ MonoBehaviour:
     IsCompleted: 0
     IsActive: 0
     CurrentCount: 0
-    TargetCount: 1
+    TargetCount: 10
   randomQuests:
   - Description: Trash
     QuestUIDescription: Take Trash to Dumpster
@@ -66394,7 +66399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spawnObject: {fileID: 449014510}
-  numOfObjects: 2
+  numOfObjects: 0
 --- !u!114 &1395650515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66422,7 +66427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spawnObject: {fileID: 1489601593}
-  numOfObjects: 2
+  numOfObjects: 1
 --- !u!114 &1395650517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66436,7 +66441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spawnObject: {fileID: 896664410}
-  numOfObjects: 6
+  numOfObjects: 0
 --- !u!114 &1395650518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66450,7 +66455,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spawnObject: {fileID: 151287014}
-  numOfObjects: 2
+  numOfObjects: 1
 --- !u!114 &1395650519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70461,9 +70466,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefabs:
-  - {fileID: 1678639433147845028, guid: e4971cc1d8b7b4f56a173dc73bc78fbc, type: 3}
   - {fileID: 1719931818262562957, guid: 7caf229d488984ff09a3f8136b8c5c8c, type: 3}
   - {fileID: 365234203976348387, guid: 1ff881157f276450cb614a7b292bbb25, type: 3}
+  - {fileID: 2285376631816684130, guid: 837441ffc9e2b4ef2844f6d7ea8a7ffe, type: 3}
+  - {fileID: 3807842676819009968, guid: 0826411429a404798ae87145330874ac, type: 3}
+  - {fileID: 7772356307924269866, guid: 502186f82e46d464189985d8802991f9, type: 3}
+  - {fileID: 8050738068404643567, guid: ce847567bdae44e98b3ff337b907e42d, type: 3}
+  - {fileID: 3767794399503580802, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
   center: {x: 6.25, y: 5.59, z: 6.82}
   size: {x: 1.42, y: 0.77, z: 1.27}
   groundLayer:
@@ -72923,6 +72932,7 @@ MonoBehaviour:
   - {fileID: 3767794399503580802, guid: a3126453ca1ea4092bd040975a65839c, type: 3}
   - {fileID: 8050738068404643567, guid: ce847567bdae44e98b3ff337b907e42d, type: 3}
   - {fileID: 403634711812040801, guid: 368d6e482075f4ab0b13d35132d014f4, type: 3}
+  - {fileID: 856224964380788862, guid: 7ec0f55d7757c4a5a8ba1f92fcc620c5, type: 3}
   center: {x: 0.85, y: 5.59, z: 10.41}
   size: {x: 1.62, y: 0.77, z: 1.5}
   groundLayer:
@@ -126518,8 +126528,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefabs:
-  - {fileID: 1678639433147845028, guid: e4971cc1d8b7b4f56a173dc73bc78fbc, type: 3}
-  - {fileID: 1719931818262562957, guid: 7caf229d488984ff09a3f8136b8c5c8c, type: 3}
   - {fileID: 4042090261555319573, guid: f0b6688631dfd44d48f99e28569e6b25, type: 3}
   - {fileID: 365234203976348387, guid: 1ff881157f276450cb614a7b292bbb25, type: 3}
   center: {x: -3.95, y: 5.59, z: -9.73}
