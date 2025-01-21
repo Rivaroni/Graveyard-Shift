@@ -22,6 +22,7 @@ public class HideController : MonoBehaviour
     private float originalRotationX;
     private float originalRotationY;
     private AudioSource audioSource;
+    public AudioSource playerAudioSource;
 
     private void Start()
     {
@@ -36,7 +37,7 @@ public class HideController : MonoBehaviour
         }
         else
         {
-            Debug.Log("AudioSource component successfully retrieved.");
+//            Debug.Log("AudioSource component successfully retrieved.");
             // You can now use audioSource
         }
 
@@ -57,6 +58,10 @@ public class HideController : MonoBehaviour
                 if (audioSource != null)
                 {
                     PlayDoorSound("open");
+                }
+                if(playerAudioSource != null)
+                {
+                    playerAudioSource.Stop();
                 }
                 Sequence unhideSequence = DOTween.Sequence();
                 unhideSequence.Append(door.transform.DOLocalRotate(new Vector3(originalRotationX, originalRotationY, openRot), rotationDuration))
@@ -91,12 +96,35 @@ public class HideController : MonoBehaviour
                                 {
                                     PlayDoorSound("close");
                                 }
+                            
+                                if(playerAudioSource != null)
+                                {
+                                    playerAudioSource.Play();
+                                }
                             })
                             .OnComplete(() => opening = true);
             }
         }
     }
 
+
+    void Update()
+    {
+        if(PauseManager.GameIsPaused)
+        {
+            if(playerAudioSource.isPlaying)
+            {
+                playerAudioSource.Pause();
+            }
+        }
+        else
+        {
+            if(!playerAudioSource.isPlaying)
+            {
+                playerAudioSource.UnPause();
+            }
+        }
+    }
 
     public string GetInteractText()
     {

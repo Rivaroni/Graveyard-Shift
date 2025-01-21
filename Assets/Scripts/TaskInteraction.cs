@@ -98,10 +98,32 @@ public class TaskInteraction : MonoBehaviour
         }
     }
 
+    bool AreAllChildrenActive(GameObject parentObject)
+    {
+        if (parentObject == null) return false;
+
+        foreach (Transform child in parentObject.transform)
+        {
+            if (!child.gameObject.activeInHierarchy)
+            {
+//                Debug.Log($"Child {child.name} is inactive.");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     void Update()
     {
         if (isInteracting)
         {
+            if (progressBarObject == null || !progressBarObject.activeInHierarchy || !AreAllChildrenActive(progressBarObject))
+            {
+//                Debug.Log("Progress bar, task canvas, or a child is inactive. Exiting interaction.");
+                return;
+            }
+
             if (playerCamera != null)
             {
                 Vector3 direction = playerCamera.position - progressBar.transform.position;
@@ -302,10 +324,10 @@ public class TaskInteraction : MonoBehaviour
 
                 if (popInstance != null)
                 {
-                    Debug.Log("Bubble pop instance created successfully");
-                    Debug.Log("Bubble pop instance position: " + popInstance.transform.position);
+      //              Debug.Log("Bubble pop instance created successfully");
+//                    Debug.Log("Bubble pop instance position: " + popInstance.transform.position);
                     popInstance.Play();
-                    Debug.Log("Bubble pop instance play called");
+        //            Debug.Log("Bubble pop instance play called");
 
                     // Play the sound from the AudioSource on the particle system
                     AudioSource particleAudioSource = popInstance.GetComponent<AudioSource>();

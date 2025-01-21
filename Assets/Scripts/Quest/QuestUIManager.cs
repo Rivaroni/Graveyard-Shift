@@ -30,7 +30,7 @@ public class QuestUIManager : MonoBehaviour
     /// </summary>
     public void AssignQuestToNextLine(Quest quest)
     {
-        Debug.Log($"AssignQuestToNextLine called for quest '{quest.Description}' on line index {nextLineIndex}");
+//        Debug.Log($"AssignQuestToNextLine called for quest '{quest.Description}' on line index {nextLineIndex}");
 
         // Ensure we have a free line for this quest
         if (nextLineIndex >= questUIElements.Count)
