@@ -25,11 +25,12 @@ public class SoundDetectionAI : MonoBehaviour
     private bool investigationStopped = false;
 
     public float investigationSpeed = 2.5f; // Speed for investigating
-    public float lookTowardsSoundSpeed = 2.0f; // Speed for look towards sound and move
+    public float lookTowardsSoundSpeed = 3.5f; // Speed for look towards sound and move
     public float accelerationDuration = 3.0f; // Duration for speed acceleration
 
     public float reachRadius = 3.0f;
     public float alertChaseOffset = 5.0f; // Offset added to the loseSightRange
+    private Coroutine arrivalCheckCoroutine;
 
 
     void Start()
@@ -93,31 +94,57 @@ public class SoundDetectionAI : MonoBehaviour
         }
 
         // Handle alert level 2 immediately, bypassing cooldown
-        if (alertLevel >= 2f)
-        {
-            float distanceToRunSound = Vector3.Distance(transform.position, soundPosition);
+    // ====== ALERT LEVEL 2 CHANGES BELOW ======
+   if (alertLevel >= 2f)
+    {
+        float distance = Vector3.Distance(transform.position, soundPosition);
 
-            // Check if the sound is within the chase range plus the offset
-            if (distanceToRunSound <= chaseBehavior.loseSightRange + alertChaseOffset)
+        if (distance <= chaseBehavior.loseSightRange + alertChaseOffset)
+        {
+            if (!slasherAI.IsChasing)
             {
-                if (!slasherAI.IsChasing)
-                {
-                    slasherAI.IsChasing = true;
-                    agent.speed = chaseBehavior.chaseSpeed;
-                    agent.SetDestination(soundPosition);
-                    animator.SetBool("isRunning", true);
-                    animator.SetBool("isWalking", false);
-                    StopCurrentInvestigationCoroutine(); // Stop any ongoing investigation coroutine
-                    Debug.Log("High alert level, starting chase.");
-                }
+                lastHeardSoundPosition = soundPosition;
+
+                // 1) Stop any old investigations or arrival checks
+                StopCurrentInvestigationCoroutine();
+                StopCurrentArrivalCheck();
+                wanderBehavior.StopWandering();
+
+                // 2) Ensure the agent is free to move
+                agent.isStopped = false;
+
+                // 3) Switch to Investigating
+                slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Investigating);
+
+                // 4) Set speed to fast walk, set destination
+                float fastWalkSpeed = 4.5f; 
+                agent.speed = fastWalkSpeed;
+                agent.SetDestination(lastHeardSoundPosition);
+
+                // 5) Start new arrival check
+                arrivalCheckCoroutine = StartCoroutine(CheckArrivalAtLastKnownPosition());
+
+                // 6) Animator states
+                animator.SetBool("isRunning", false);
+                animator.SetBool("isWalking", true);
+                animator.SetBool("isLookingAround", false);
+
+                Debug.Log("Heard sprinting. Updating to Investigating at faster walk speed.");
             }
             else
             {
-                Debug.Log("Sound at alert level 2 is outside of chase range. Not starting chase.");
+                // Already chasing or higher priority
+                lastHeardSoundPosition = soundPosition;
+                agent.isStopped = false;
+                agent.SetDestination(lastHeardSoundPosition);
             }
-
-            return; // Skip further checks for alert level 2
         }
+        else
+        {
+            Debug.Log("Sound at alert level 2 is outside chase range. Doing nothing.");
+        }
+        return;
+    }
 
 
         // For other alert levels, check cooldown and if other conditions are met
@@ -154,11 +181,14 @@ public class SoundDetectionAI : MonoBehaviour
         if (alertLevel >= 1.5f)
         {
             lastHeardSoundPosition = soundPosition;
-            animator.SetBool("isRunning", true);
+            animator.SetBool("isRunning", false);
             animator.SetBool("isWalking", false);
             Debug.Log("Alert level >= 1.5, investigating sound.");
 
             StopCurrentInvestigationCoroutine();
+            StopCurrentArrivalCheck();
+
+             agent.isStopped = false;
             wanderBehavior.StopWandering();
             slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Investigating);
 
@@ -376,7 +406,7 @@ public class SoundDetectionAI : MonoBehaviour
         }
     }
 
-    public void StopInvestigation()
+    public void StopInvestigation(bool triggerCooldown = true)
     {
         if (investigationStopped) return; // If already stopped, exit
 
@@ -388,8 +418,14 @@ public class SoundDetectionAI : MonoBehaviour
         animator.SetBool("isWalking", false);
         animator.SetBool("isLookingAround", false);
         animator.SetBool("isRunning", false);
-        StartCooldown();  // Start cooldown after completing the investigation
+
+        // Only call StartCooldown if triggerCooldown is true
+        if (triggerCooldown)
+        {
+            StartCooldown();  
+        }
     }
+
 
     public void StartCooldown()
     {
@@ -410,4 +446,41 @@ public class SoundDetectionAI : MonoBehaviour
         Debug.Log("Cooldown complete. AI can now respond to new sounds.");
         isCooldownActive = false;
     }
+
+    private void StopCurrentArrivalCheck()
+    {
+        if (arrivalCheckCoroutine != null)
+        {
+            StopCoroutine(arrivalCheckCoroutine);
+            arrivalCheckCoroutine = null;
+        }
+    }
+
+
+   private IEnumerator CheckArrivalAtLastKnownPosition()
+    {
+        while (true)
+        {
+            if (slasherAI.IsChasing) yield break;
+
+            if (!agent.pathPending && agent.remainingDistance <= reachRadius)
+            {
+                Debug.Log("Arrived at last known position. Setting agent.isStopped = true so it looks around.");
+                agent.isStopped = true;
+                investigationStopped = false;
+
+                // Wait a bit so we actually "look around"
+                yield return new WaitForSeconds(2f);
+
+                // Then finalize
+                StopInvestigation(false);
+                yield break;
+            }
+            yield return null;
+        }
+    }
+
+
+
+
 }

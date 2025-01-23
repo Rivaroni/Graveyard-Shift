@@ -40542,8 +40542,8 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 15
   maxSlasherPresenceTime: 30
-  minSpawnCooldown: 180
-  maxSpawnCooldown: 240
+  minSpawnCooldown: 0
+  maxSpawnCooldown: 0
   finalSpawnCooldown: 1
   initialPresenceTime: 30
   finalPresenceTime: 100
@@ -50962,7 +50962,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   walkSoundRadius: 9
   walkAlertLevel: 1
-  runSoundRadius: 13
+  runSoundRadius: 20
   runAlertLevel: 2
   crouchSoundRadius: 7
   crouchAlertLevel: 1
@@ -123140,7 +123140,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1977785802}
   m_LocalRotation: {x: 0.0022234914, y: -0.001017697, z: -0.0064359982, w: 0.9999763}
-  m_LocalPosition: {x: 0, y: 0, z: 9.8}
+  m_LocalPosition: {x: 0, y: 0, z: 15.9}
   m_LocalScale: {x: 0.23944567, y: 0.18227084, z: 0.23944554}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -209074,8 +209074,8 @@ MonoBehaviour:
   maxHoldDuration: 7
   minClicksToComplete: 35
   maxClicksToComplete: 40
-  minTimeToDecrease: 0.25
-  maxTimeToDecrease: 0.35
+  minTimeToDecrease: 1.5
+  maxTimeToDecrease: 1.8
   useRapidClickMode: 1
   interactKey: 101
   progressBar: {fileID: 6176992620453103141}
