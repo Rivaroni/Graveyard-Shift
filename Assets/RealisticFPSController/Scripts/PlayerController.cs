@@ -98,6 +98,8 @@ namespace EvolveGames
         [SerializeField] private CanvasGroup staminaCanvasGroup;
 
         public AudioSource breathingAudioSource;
+        private bool hasPlayedEmptyBreathing = false;
+
 
         void Start()
         {
@@ -179,11 +181,37 @@ namespace EvolveGames
                     currentStamina = maxStamina;
             }
 
-            // Optionally block running if stamina <= 0
-            if (currentStamina <= 0.01f)
+        // 1) If stamina is basically zero and we haven't played the empty-breathing clip yet:
+        if (currentStamina <= 0.01f)
+        {
+            isRunning = false;
+
+            if (!hasPlayedEmptyBreathing)
             {
-                isRunning = false;
+                hasPlayedEmptyBreathing = true;
+
+                // Play the sfx_pnormalbreathing if not null
+                if (breathingAudioSource != null)
+                {
+                    // We can call an AudioManager or direct call:
+                    AudioManager.Instance.PlaySFXOneShotFromSource("sfx_pnormalbreathing", breathingAudioSource, 1.0f);
+                }
+                else
+                {
+                    Debug.LogWarning("[PlayerController] BreathingAudioSource is null or sfx not found.");
+                }
             }
+        }
+        else
+        {
+            // 2) If stamina is above 0.01 => we can reset the boolean so it can play again next time
+            if (hasPlayedEmptyBreathing && currentStamina > 5f) 
+            {
+                // e.g. wait until stamina is > 5 so it won't spam
+                hasPlayedEmptyBreathing = false;
+            }
+        }
+
 
             // Update UI bar
             // near the bottom of Update(), after you've updated currentStamina:

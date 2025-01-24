@@ -34806,6 +34806,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d0543dc6bca7048249835465e6bbb9cd, type: 3}
   - {fileID: 8300000, guid: b3e2a8f05d362424da2a4ec320ac3634, type: 3}
   - {fileID: 8300000, guid: 3465ae97042b049408676a0de77915ad, type: 3}
+  - {fileID: 8300000, guid: d0a617eda13a9431aa0b64600598ffa9, type: 3}
   musicClips:
   - {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
   - {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
@@ -38989,6 +38990,9 @@ MonoBehaviour:
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: 
 --- !u!54 &756637241
 Rigidbody:
@@ -51078,6 +51082,7 @@ MonoBehaviour:
   staminaRegen: 5
   staminaBar: {fileID: 1929687670}
   staminaCanvasGroup: {fileID: 1929687672}
+  breathingAudioSource: {fileID: 1151615155}
 --- !u!143 &1049530117
 CharacterController:
   m_ObjectHideFlags: 0
@@ -87149,6 +87154,9 @@ MonoBehaviour:
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: 
 --- !u!54 &1794584618
 Rigidbody:
@@ -131005,6 +131013,9 @@ MonoBehaviour:
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: 
 --- !u!54 &2137275426
 Rigidbody:
@@ -142566,6 +142577,9 @@ MonoBehaviour:
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: 
 --- !u!54 &2777248177669448581
 Rigidbody:
@@ -160382,6 +160396,9 @@ MonoBehaviour:
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: 
 --- !u!54 &7249909262858641293
 Rigidbody:
@@ -205231,6 +205248,9 @@ MonoBehaviour:
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: 
 --- !u!54 &7545034361193431070
 Rigidbody:
@@ -211531,6 +211551,9 @@ MonoBehaviour:
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: 
 --- !u!54 &8701377909996744062
 Rigidbody:
@@ -213127,6 +213150,9 @@ MonoBehaviour:
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: 
 --- !u!54 &9035655752007314972
 Rigidbody:
