@@ -280,6 +280,14 @@ public class QuestManager : MonoBehaviour
                 questHelperManager.HideQuestHelper(quest.Description);
             }
         }
+
+        if (quest == lightQuest && quest.CurrentCount == 1)
+        {
+            Debug.Log("[QuestManager] Light quest count = 1. Moving Slasher to player's last position.");
+            slasherManager.MoveSlasherToPlayerPositionAndLook();
+
+        }
+
         UpdateQuestUI();
     }
 
@@ -509,4 +517,5 @@ public class QuestManager : MonoBehaviour
 
     #endregion
     //--------------------------------------------------------------------
+
 }

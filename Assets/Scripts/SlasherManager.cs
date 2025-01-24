@@ -53,6 +53,8 @@ public class SlasherManager : MonoBehaviour
         { "BathroomSpawnPoint", "sfx_bathroomspawn" }
     };
 
+    public AudioSource spawnAudioSource;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
@@ -394,15 +396,15 @@ public class SlasherManager : MonoBehaviour
     private void PlaySpawnSFX(Transform spawnPoint)
     {
         if (currentSlasher == null) return;
-        var audioSource = currentSlasher.GetComponent<AudioSource>();
-        if (audioSource == null) return;
+        if (spawnAudioSource == null) return;
 
+        spawnAudioSource.gameObject.transform.position = spawnPoint.position;
         // Check the dictionary for a matching spawn name
         foreach (var kvp in spawnPointSFXMap)
         {
             if (spawnPoint.name.Contains(kvp.Key))
             {
-                AudioManager.Instance.PlaySFXFromSource(kvp.Value, audioSource, 1f);
+                AudioManager.Instance.PlaySFXFromSource(kvp.Value, spawnAudioSource, 1f);
                 break;
             }
         }
@@ -549,4 +551,80 @@ public class SlasherManager : MonoBehaviour
         scaryEvent.InitializeSlasher(currentSlasher, this);
         PlaySpawnSFX(spawnPoint);
     }
+
+    public void MoveSlasherToPlayerPositionAndLook(float lookAroundTime = 3f, float travelTimeout = 15f)
+    {
+        // Stop any existing manager coroutines so we don't stack routines
+        StopAllCoroutines();
+
+        // Then run our dedicated routine
+        StartCoroutine(CoMoveToPlayerAndLook(lookAroundTime, travelTimeout));
+    }
+
+    private IEnumerator CoMoveToPlayerAndLook(float lookAroundTime, float travelTimeout)
+    {
+        // 1) Ensure slasher is valid & active
+        if (currentSlasher == null || !currentSlasher.activeSelf)
+        {
+            Debug.LogWarning("[SlasherManager] No active slasher to move!");
+            yield break;
+        }
+
+        // 2) Grab NavMeshAgent & AI
+        var agent = currentSlasher.GetComponent<NavMeshAgent>();
+        var slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
+        if (agent == null || slasherAI == null)
+        {
+            Debug.LogWarning("[SlasherManager] Missing NavMeshAgent or AI script on slasher!");
+            yield break;
+        }
+
+        if (!agent.isOnNavMesh)
+        {
+            Debug.LogWarning("[SlasherManager] Slasher agent is not on the NavMesh. Cannot move!");
+            yield break;
+        }
+
+        // 3) Set destination to player's last known position
+        Vector3 targetPos = player.position;
+        Debug.Log($"[SlasherManager] Moving slasher to player's last known position at {targetPos}");
+        agent.SetDestination(targetPos);
+
+        // Optional: If you want to bump speed or ensure they're "walking"
+        agent.speed = 4.5f; 
+        slasherAI.SetAnimatorState("isWalking", true);
+
+        // 4) Wait until arrival or a travel timeout
+        float startTime = Time.time;
+        while (Time.time - startTime < travelTimeout)
+        {
+            if (!agent.pathPending && agent.remainingDistance <= 1.0f)
+            {
+                Debug.Log("[SlasherManager] Slasher arrived near player's position, stopping to look around...");
+                break;
+            }
+            yield return null;
+        }
+
+        // 5) Stop velocity => look around
+        agent.velocity = Vector3.zero;
+        agent.isStopped = true;
+
+        // Make them look around
+        slasherAI.SetAnimatorState("isWalking", false);
+        slasherAI.SetAnimatorState("isLookingAround", true);
+
+        // Wait the lookAroundTime
+        yield return new WaitForSeconds(lookAroundTime);
+
+        // 6) Done looking => resume searching
+        slasherAI.SetAnimatorState("isLookingAround", false);
+        agent.isStopped = false;
+
+        // If your AI code has a "searching" or "idle" state, you can transition:
+        slasherAI.TransitionToState(HashSlingingSlasherAI.AIState.Searching);
+
+        Debug.Log("[SlasherManager] Done looking around. Resuming normal search.");
+    }
+
 }
