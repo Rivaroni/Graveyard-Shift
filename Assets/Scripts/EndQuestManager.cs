@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using EvolveGames;
 
 public class EndQuestManager : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class EndQuestManager : MonoBehaviour
     private TaskInteraction endTaskInteraction;
     private SlasherManager slasherManager; // Reference to the SlasherManager
     private PhoneManager phoneManager; // Reference to the PhoneManager
+    public PlayerController playerController; // Reference to the PlayerController
 
     void Start()
     {
@@ -50,7 +52,8 @@ public class EndQuestManager : MonoBehaviour
 
         CloseSpecifiedDoors();
         lockNChains.SetActive(true);
-        AudioManager.Instance.PlayMusic("mus_endchase", 0.3f, false);
+        AudioManager.Instance.PlayMusic("mus_endchase", 0.5f, false);
+        playerController.staminaRegen = playerController.staminaRegen * 2.2f;
 
         StartCoroutine(DisableDoorControllersAfterDelay(0.3f));
 

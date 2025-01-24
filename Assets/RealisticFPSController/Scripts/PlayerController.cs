@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 namespace EvolveGames
 {
@@ -89,6 +90,15 @@ namespace EvolveGames
 
         public Vector3 PlayerVelocity { get; private set; }
 
+        [HideInInspector] public float currentStamina;
+        [SerializeField] public float maxStamina = 100f;   // maximum stamina
+        [SerializeField] private float sprintDrain = 10f;   // stamina drain per second while sprinting
+        [SerializeField] public float staminaRegen = 5f;   // stamina regen per second when not sprinting
+        [SerializeField] private UnityEngine.UI.Slider staminaBar; // optional UI slider
+        [SerializeField] private CanvasGroup staminaCanvasGroup;
+
+
+
         void Start()
         {
             characterController = GetComponent<CharacterController>();
@@ -103,6 +113,14 @@ namespace EvolveGames
             installGravity = gravity;
             WalkingValue = walkingSpeed;
             lastPosition = transform.position;
+
+            currentStamina = maxStamina;
+
+            if (staminaBar != null)
+            {
+                staminaBar.maxValue = maxStamina;
+                staminaBar.value = maxStamina;
+            }
 
             if (SettingsManager.Instance != null)
             {
@@ -139,7 +157,63 @@ namespace EvolveGames
                 WalkingValue = walkingSpeed;
             }
 
-            isRunning = CanRunning ? Input.GetKey(KeyCode.LeftShift) : false;
+            // Decide if the player WANTS to run
+            bool wantsToRun = Input.GetKey(KeyCode.LeftShift);
+            // But only if they have > 0 stamina
+            if (wantsToRun && currentStamina > 0.1f)
+                isRunning = CanRunning; // from your existing logic
+            else
+                isRunning = false;
+
+            // Drain or regen
+            if (isRunning && Moving && characterController.isGrounded)
+            {
+                currentStamina -= sprintDrain * Time.deltaTime;
+                if (currentStamina < 0f)
+                    currentStamina = 0f;
+            }
+            else
+            {
+                currentStamina += staminaRegen * Time.deltaTime;
+                if (currentStamina > maxStamina)
+                    currentStamina = maxStamina;
+            }
+
+            // Optionally block running if stamina <= 0
+            if (currentStamina <= 0.01f)
+            {
+                isRunning = false;
+            }
+
+            // Update UI bar
+            // near the bottom of Update(), after you've updated currentStamina:
+
+            // 1) If stamina is at max, fade out the UI:
+            if (Mathf.Approximately(currentStamina, maxStamina))
+            {
+                // We can fade to alpha=0 over 0.5s
+                staminaCanvasGroup.DOFade(0f, 1f);
+            }
+            else
+            {
+                // 2) If the player is sprinting or recently sprinted, show it more strongly:
+                if (isRunning)
+                {
+                    staminaCanvasGroup.DOFade(1f, 0.3f); 
+                }
+                else
+                {
+                    // 3) If recharging but not sprinting, set a lighter alpha
+                    staminaCanvasGroup.DOFade(0.3f, 0.3f); 
+                }
+            }
+
+            // 4) update slider value
+            if (staminaBar != null) 
+                staminaBar.value = currentStamina;
+
+
+
 
             vertical = canMove && canWalk ? (isRunning ? RunningValue : WalkingValue) * Input.GetAxis("Vertical") : 0;
             horizontal = canMove && canWalk ? (isRunning ? RunningValue : WalkingValue) * Input.GetAxis("Horizontal") : 0;
