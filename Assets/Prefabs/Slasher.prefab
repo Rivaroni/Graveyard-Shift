@@ -1409,7 +1409,7 @@ MonoBehaviour:
   chaseSpeed: 9.5
   loseSightRange: 100
   hideCheckRadius: 0
-  accelerationTime: 2
+  accelerationTime: 1.5
   stuckDuration: 1
   loseSightTime: 3
   audioSource: {fileID: 0}

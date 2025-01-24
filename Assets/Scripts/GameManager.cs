@@ -109,6 +109,7 @@ public class GameManager : MonoBehaviour
         currentEventCount++;
         isEventRunning = false;
         AudioManager.Instance.StopMusic();
+        slasherManager.SetPhase(SlasherPhase.NormalRandom);
 
         if (questManager.allQuestsCompletedButEnd)
         {

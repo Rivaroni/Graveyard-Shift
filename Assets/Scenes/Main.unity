@@ -55980,6 +55980,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1155578567}
   m_Mesh: {fileID: -8638314550549117448, guid: 57cf1adf6734041c58ca7008267280f3, type: 3}
+--- !u!1 &1157826844 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2545408195782659007, guid: e1e0b1d035f18449991050a7fa5da2e4, type: 3}
+  m_PrefabInstance: {fileID: 1855452292}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1158103586
 GameObject:
   m_ObjectHideFlags: 0
@@ -123759,7 +123764,7 @@ MonoBehaviour:
   progressBar: {fileID: 1938755648}
   interactionImage: {fileID: 1193758485}
   bubblePopParticle: {fileID: 5998272390809888426, guid: 858c8f41ca90b4911af527825237eb5e, type: 3}
-  progressBarObject: {fileID: 0}
+  progressBarObject: {fileID: 1157826844}
   questDescription: End
   animator: {fileID: 0}
   holdAudioClipName: sfx_chain

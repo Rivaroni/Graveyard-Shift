@@ -60,7 +60,8 @@ public class TaskInteraction : MonoBehaviour
 
         if(progressBarObject != null)
         {
-            progressBar.gameObject.SetActive(false);
+            if(questDescription != "End")
+                progressBar.gameObject.SetActive(false);
         }
     }
 
@@ -71,6 +72,7 @@ public class TaskInteraction : MonoBehaviour
         if(progressBarObject != null)
         {
             progressBar.gameObject.SetActive(true);
+            Debug.Log("Progress bar object is active");
         }
 
         if (progressBar != null)

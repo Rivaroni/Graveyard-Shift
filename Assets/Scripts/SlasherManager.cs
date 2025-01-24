@@ -10,6 +10,7 @@ public enum SlasherPhase
     WindowEvent,
     NormalRandom,
     PowerOutage,
+    EndGame,
     // Add more phases as needed, e.g. EndGame, ...
 }
 
@@ -103,6 +104,9 @@ public class SlasherManager : MonoBehaviour
                 StartCoroutine(SpawnSlasherPowerOutageRoutine());
                 break;
             }
+            case SlasherPhase.EndGame:
+            DespawnCurrentSlasher();
+            break;
         }
     }
 
@@ -484,18 +488,18 @@ public class SlasherManager : MonoBehaviour
     private IEnumerator CoNormalRandomLoop()
     {
 
-            // 1) Wait a random cooldown before spawning
-            float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
-            Debug.Log($"[SlasherManager] NormalRandom => waiting cooldown of {spawnCooldown} sec.");
-            yield return new WaitForSeconds(spawnCooldown);
-
-            // 2) If the slasher is somehow still active, despawn it first
             if (currentSlasher != null && currentSlasher.activeSelf)
             {
                 Debug.Log("[SlasherManager] Slasher is active => despawn before new random spawn...");
                 PlayPoofParticle(currentSlasher.transform.position);
                 currentSlasher.SetActive(false);
             }
+
+            // 1) Wait a random cooldown before spawning
+            float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
+            Debug.Log($"[SlasherManager] NormalRandom => waiting cooldown of {spawnCooldown} sec.");
+            yield return new WaitForSeconds(spawnCooldown);
+
 
             // 3) Now do your normal spawn
             MoveSlasherToClosestSpawnPoint();

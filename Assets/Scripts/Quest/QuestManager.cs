@@ -164,6 +164,7 @@ public class QuestManager : MonoBehaviour
         endQuest.CurrentCount = 0;
         activeQuests.Add(endQuest);
 
+        slasherManager.SetPhase(SlasherPhase.EndGame);
         endQuestManager.EndQuestTriggers();
     }
 
