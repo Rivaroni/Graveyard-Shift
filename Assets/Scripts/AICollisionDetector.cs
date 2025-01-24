@@ -12,7 +12,7 @@ public class AICollisionDetector : MonoBehaviour
     public float unhideDelay = 0.05f; // Delay after un-hiding the player before triggering the jumpscare
 
     private PlayerHide playerHide;
-    private bool isUnhiding = false; // Track if the unhide process is ongoing
+    public float lineOfSightRadius = 0.2f;
 
     void Start()
     {
@@ -43,16 +43,17 @@ public class AICollisionDetector : MonoBehaviour
 
     bool IsClearLineOfSight()
     {
-        Vector3 directionToPlayer = (player.position - transform.position).normalized;
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+        Vector3 direction = (player.position - transform.position).normalized;
+        float distance = Vector3.Distance(transform.position, player.position);
 
-        // Perform a raycast to check for obstacles
-        if (Physics.Raycast(transform.position, directionToPlayer, distanceToPlayer, obstacleLayer))
+        // SphereCast instead of Raycast
+        if (Physics.SphereCast(transform.position, lineOfSightRadius, direction,
+                            out RaycastHit hit, distance, obstacleLayer))
         {
-            return false; // There is an obstacle in the way
+            // If we hit *anything* on obstacleLayer, no line of sight
+            return false;
         }
-
-        return true; // No obstacle in the way
+        return true;
     }
 
     void TriggerJumpscare()

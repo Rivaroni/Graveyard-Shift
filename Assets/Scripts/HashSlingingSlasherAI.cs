@@ -61,7 +61,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
         if (agent.isOnNavMesh)
         {
-            TransitionToState(AIState.Idle);
+            TransitionToState(AIState.Event);
         }
         else
         {

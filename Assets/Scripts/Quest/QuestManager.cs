@@ -38,6 +38,7 @@ public class QuestManager : MonoBehaviour
 
     // If all quests except “End” are done, we might do a final check
     public bool allQuestsCompletedButEnd = false;
+    public SlasherManager slasherManager;
 
     private void DebugCompleteQuests()
     {
@@ -336,6 +337,7 @@ public class QuestManager : MonoBehaviour
         {
             Debug.Log("Intro quest completed! Triggering dimming phase.");
             gameManager.StartOrRestartDimmingPhase();
+            slasherManager.SetPhase(SlasherPhase.WindowEvent);
         }
 
         // If all active quests are finished
