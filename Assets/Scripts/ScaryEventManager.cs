@@ -125,7 +125,7 @@ public class ScaryEventManager : MonoBehaviour
     private IEnumerator HandleIntroEventCoroutine(ScaryEvent ev)
     {
         // 1) Stand still
-        float standStillTime = 3f; 
+        float standStillTime = 7f; 
         Debug.Log($"[ScaryEventManager] Intro stand time: {standStillTime} sec.");
         slasherAI.SetAnimatorState("isWalking", false);
         slasherAI.SetAnimatorState("isRunning", false);
