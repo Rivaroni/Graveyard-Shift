@@ -7,6 +7,7 @@ public class BusController : MonoBehaviour
 {
     public AxisRotator[] wheelAxisRotators;
     public AxisRotator propellorAxisRotator;
+    public AudioSource busAudioSource;
 
     public void StartPropellor()
     {
@@ -27,6 +28,21 @@ public class BusController : MonoBehaviour
         {
             axisRotator.StopRotation();
         }
+    }
+
+    public void PlayBusStopSFX()
+    {
+        AudioManager.Instance.PlaySFXFromSource("sfx_busstop", busAudioSource, .4f);
+    }
+
+    public void PlayBusLeaveSFX()
+    {
+        AudioManager.Instance.PlaySFXFromSource("sfx_busleave", busAudioSource, .7f);
+    }
+
+    public void PlayPlayerVoiceLine()
+    {
+        AudioManager.Instance.PlaySFX("sfx_pintro", .2f);
     }
 
 }

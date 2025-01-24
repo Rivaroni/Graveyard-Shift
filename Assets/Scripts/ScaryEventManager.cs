@@ -95,6 +95,8 @@ public class ScaryEventManager : MonoBehaviour
         isScaryEventActive = true;
         playerCaughtDuringEvent = false;
 
+
+
         // 1) Force-spawn Slasher
         slasherManager.ForceSpawnAt(introEvent.startTransform, doNotDespawn: true);
 
@@ -125,7 +127,7 @@ public class ScaryEventManager : MonoBehaviour
     private IEnumerator HandleIntroEventCoroutine(ScaryEvent ev)
     {
         // 1) Stand still
-        float standStillTime = 7f; 
+        float standStillTime = 4f; 
         Debug.Log($"[ScaryEventManager] Intro stand time: {standStillTime} sec.");
         slasherAI.SetAnimatorState("isWalking", false);
         slasherAI.SetAnimatorState("isRunning", false);
@@ -148,6 +150,7 @@ public class ScaryEventManager : MonoBehaviour
         {
             slasherAI.SetAnimatorState("isWalking", true);
             slasherAI.agent.SetDestination(ev.endTransform.position);
+            AudioManager.Instance.PlaySFX("sfx_slashersword", 0.1f);
 
             // Possibly disable door interaction
             if (doorInteractionAI != null)
