@@ -736,6 +736,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: nasty
   audioVolume: 0.3
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: Tables
 --- !u!54 &8644650339373951455
 Rigidbody:

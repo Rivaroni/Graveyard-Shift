@@ -69,7 +69,7 @@ public class QuestManager : MonoBehaviour
 
     void Update()
     {
-        // Debug: Complete all current quests when pressing 'P'
+        // TODO: REMOVE THIS DEBUG CODE
         if (Input.GetKeyDown(KeyCode.P))
         {
             DebugCompleteQuests();

@@ -97,7 +97,7 @@ namespace EvolveGames
         [SerializeField] private UnityEngine.UI.Slider staminaBar; // optional UI slider
         [SerializeField] private CanvasGroup staminaCanvasGroup;
 
-
+        public AudioSource breathingAudioSource;
 
         void Start()
         {

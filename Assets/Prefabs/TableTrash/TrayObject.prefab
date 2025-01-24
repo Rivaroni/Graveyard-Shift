@@ -242,6 +242,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: tray
   audioVolume: 0.6
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: Tables
 --- !u!114 &7939588428043760698
 MonoBehaviour:

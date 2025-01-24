@@ -21753,7 +21753,7 @@ MonoBehaviour:
     IsCompleted: 0
     IsActive: 0
     CurrentCount: 0
-    TargetCount: 10
+    TargetCount: 6
   randomQuests:
   - Description: Trash
     QuestUIDescription: Take Trash to Dumpster
@@ -37482,6 +37482,7 @@ MonoBehaviour:
   door2: {fileID: 1343703187}
   lockNChains: {fileID: 1213100931}
   slasherEscapeSpawnPoint: {fileID: 2051406645}
+  playerController: {fileID: 1049530116}
 --- !u!1001 &737381351
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38983,6 +38984,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: 
 --- !u!54 &756637241
 Rigidbody:
@@ -87138,6 +87144,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: clarinet
   audioVolume: 0.8
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: 
 --- !u!54 &1794584618
 Rigidbody:
@@ -130989,6 +131000,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: tickle
   audioVolume: 0.5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: 
 --- !u!54 &2137275426
 Rigidbody:
@@ -142545,6 +142561,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: conch
   audioVolume: 0.8
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: 
 --- !u!54 &2777248177669448581
 Rigidbody:
@@ -160356,6 +160377,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: goober
   audioVolume: 0.7
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: 
 --- !u!54 &7249909262858641293
 Rigidbody:
@@ -205200,6 +205226,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: cardboard
   audioVolume: 0.7
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: 
 --- !u!54 &7545034361193431070
 Rigidbody:
@@ -211495,6 +211526,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: bold
   audioVolume: 0.8
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: 
 --- !u!54 &8701377909996744062
 Rigidbody:
@@ -213086,6 +213122,11 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: ring
   audioVolume: 1
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   questId: 
 --- !u!54 &9035655752007314972
 Rigidbody:
