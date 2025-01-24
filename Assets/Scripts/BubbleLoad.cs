@@ -16,7 +16,7 @@ public class BubbleLoad : MonoBehaviour
     public void PlayBubbleVideoStart()
     {
         if(bubbleVideo != null)
-            bubbleVideo.PlayBubbleVideoAfterDelay(0.1f);
+            bubbleVideo.PlayBubbleVideoAfterDelay(0.05f);
     }
 
     public void PlayGameStart()
