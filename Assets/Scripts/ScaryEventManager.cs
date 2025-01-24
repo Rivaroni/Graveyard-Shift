@@ -431,6 +431,12 @@ public class ScaryEventManager : MonoBehaviour
             doorInteractionAI?.SetCanInteractWithDoors(true);
 
             slasherManager.OnScaryEventEnd();
+
+            if (slasherManager.CurrentPhase == SlasherPhase.WindowEvent)
+            {
+                Debug.Log("[ScaryEventManager] Window event ended. Now entering NormalRandom logic.");
+                slasherManager.SetPhase(SlasherPhase.NormalRandom);
+            }
         }
 
         isScaryEventActive = false;

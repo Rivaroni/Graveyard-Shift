@@ -470,7 +470,7 @@ public class SoundDetectionAI : MonoBehaviour
                 investigationStopped = false;
 
                 // Wait a bit so we actually "look around"
-                yield return new WaitForSeconds(2f);
+                yield return new WaitForSeconds(5f);
 
                 // Then finalize
                 StopInvestigation(false);

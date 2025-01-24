@@ -85,14 +85,24 @@ public class SlasherManager : MonoBehaviour
                 break;
 
             case SlasherPhase.NormalRandom:
-                // Now we revert to random logic. Start random spawn cycle if you like:
-                StartCoroutine(DespawnSlasherAfterDelay());
+                Debug.Log("[SlasherManager] Enter NormalRandom => starting random spawn loop.");
+                // Cancel forced despawn if any
+                overrideSpawnDespawn = false;
+                // Kick off the indefinite cycle
+                StartNormalRandomLoop();
                 break;
 
             case SlasherPhase.PowerOutage:
-                // Force the slasher to stay spawned. No despawn until we exit this phase
-                // ForceSpawnAt(powerOutageSpawnPoint, doNotDespawn:true);
+            {
+                Debug.Log("[SlasherManager] Entering PowerOutage phase. Despawning any current slasher, then forced random spawn.");
+
+                // 1) Despawn if currently active
+                DespawnCurrentSlasher();
+
+                // 2) Wait just a moment for Despawn to finalize, then pick a random spawn
+                StartCoroutine(SpawnSlasherPowerOutageRoutine());
                 break;
+            }
         }
     }
 
@@ -304,6 +314,65 @@ public class SlasherManager : MonoBehaviour
         }
     }
 
+    private Transform FindRandomValidSpawnPoint()
+    {
+        var validSpawnPoints = spawnPoints
+            .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius
+                        && sp != lastSpawnPoint
+                        && !IsPointInView(sp.position))
+            .ToArray();
+
+        if (validSpawnPoints.Length == 0)
+        {
+            // fallback to any spawn that’s far from player
+            validSpawnPoints = spawnPoints
+                .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius)
+                .ToArray();
+        }
+
+        if (validSpawnPoints.Length == 0)
+        {
+            // No truly valid spawns => return null
+            return null;
+        }
+
+        // Pick a random one
+        int index = Random.Range(0, validSpawnPoints.Length);
+        return validSpawnPoints[index];
+    }
+
+
+    private IEnumerator SpawnSlasherPowerOutageRoutine()
+    {
+        // Optional short wait, to ensure old Slasher is fully removed
+        yield return new WaitForSeconds(0.2f);
+
+        // 2a) Pick a random valid spawn
+        Transform randomSpawnPoint = FindRandomValidSpawnPoint();
+        if (randomSpawnPoint == null)
+        {
+            Debug.LogWarning("[SlasherManager] No valid spawn found for PowerOutage. Using fallback.");
+            randomSpawnPoint = spawnPoints[0]; // fallback
+        }
+
+        // 2b) Force spawn the slasher so it never despawns
+        overrideSpawnDespawn = true; // So no auto-despawn
+        ForceSpawnAt(randomSpawnPoint, doNotDespawn:true);
+
+        // 2c) Bump agent speed to 2.5
+        if (currentSlasher != null)
+        {
+            var agent = currentSlasher.GetComponent<NavMeshAgent>();
+            if (agent != null)
+            {
+                agent.speed = 2.5f;
+                Debug.Log("[SlasherManager] Setting slasher agent speed to 2.5 for PowerOutage.");
+            }
+        }
+
+        Debug.Log("[SlasherManager] PowerOutage Slasher forcibly spawned, indefinite presence.");
+    }
+
 
     // =============================
     //        HELPER METHODS
@@ -404,6 +473,35 @@ public class SlasherManager : MonoBehaviour
 
         Debug.Log("[SlasherManager] DespawnCurrentSlasher: Stopped coroutines & deactivated Slasher.");
     }
+
+    public void StartNormalRandomLoop()
+    {
+        // Stop any old coroutines so we don’t stack multiple loops
+        StopAllCoroutines();
+        StartCoroutine(CoNormalRandomLoop());
+    }
+
+    private IEnumerator CoNormalRandomLoop()
+    {
+
+            // 1) Wait a random cooldown before spawning
+            float spawnCooldown = Random.Range(minSpawnCooldown, maxSpawnCooldown);
+            Debug.Log($"[SlasherManager] NormalRandom => waiting cooldown of {spawnCooldown} sec.");
+            yield return new WaitForSeconds(spawnCooldown);
+
+            // 2) If the slasher is somehow still active, despawn it first
+            if (currentSlasher != null && currentSlasher.activeSelf)
+            {
+                Debug.Log("[SlasherManager] Slasher is active => despawn before new random spawn...");
+                PlayPoofParticle(currentSlasher.transform.position);
+                currentSlasher.SetActive(false);
+            }
+
+            // 3) Now do your normal spawn
+            MoveSlasherToClosestSpawnPoint();
+  
+    }
+
 
 
     /// <summary>

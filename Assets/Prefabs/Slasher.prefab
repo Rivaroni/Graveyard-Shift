@@ -1352,6 +1352,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   unhideDelay: 0.48
+  lineOfSightRadius: 0.2
 --- !u!114 &8254505182809527153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1364,12 +1365,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 459547b165c714918a8dc23fc66881b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cooldownDuration: 8
+  cooldownDuration: 15
   minInvestigationDuration: 3
   maxInvestigationDuration: 6
   wanderRadius: 7
-  minLookAroundDuration: 1.5
-  maxLookAroundDuration: 2
+  minLookAroundDuration: 2
+  maxLookAroundDuration: 3
   investigationSpeed: 3.5
   lookTowardsSoundSpeed: 3.5
   accelerationDuration: 2

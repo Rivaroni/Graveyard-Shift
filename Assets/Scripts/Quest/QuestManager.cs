@@ -194,6 +194,8 @@ public class QuestManager : MonoBehaviour
         lightQuest.CurrentCount = 0;
         activeQuests.Add(lightQuest);
 
+        slasherManager.SetPhase(SlasherPhase.PowerOutage);
+
         //UpdateQuestUI();
     }
 
@@ -415,7 +417,7 @@ public class QuestManager : MonoBehaviour
     {
         // Example: trigger outage around 30%-50% quest completion
         float progress = (float)GetTotalCompletedQuests() / (float)totalQuestCount;
-        return (progress >= 0.3f && progress < 0.5f);
+        return (progress >= 0.5f && progress < 0.7f);
     }
 
     private void CheckIfGameShouldEnd()
