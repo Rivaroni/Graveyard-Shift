@@ -34805,8 +34805,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 2507f472b632e4598833392a4d5043b7, type: 3}
   - {fileID: 8300000, guid: d0543dc6bca7048249835465e6bbb9cd, type: 3}
   - {fileID: 8300000, guid: b3e2a8f05d362424da2a4ec320ac3634, type: 3}
-  - {fileID: 8300000, guid: 3465ae97042b049408676a0de77915ad, type: 3}
+  - {fileID: 8300000, guid: 7ddc7e28c019d4a2998891d3c1252b8c, type: 3}
   - {fileID: 8300000, guid: d0a617eda13a9431aa0b64600598ffa9, type: 3}
+  - {fileID: 8300000, guid: 8c812bd163997449d966a79eedb2ac65, type: 3}
   musicClips:
   - {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
   - {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
@@ -142738,6 +142739,8 @@ GameObject:
   - component: {fileID: 7536602083075106528}
   - component: {fileID: 1377873935258075698}
   - component: {fileID: 7570885611164075312}
+  - component: {fileID: 7570885611164075314}
+  - component: {fileID: 7570885611164075313}
   m_Layer: 9
   m_Name: Griddle
   m_TagString: Untagged
@@ -205594,6 +205597,40 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5828775757748067381, guid: 7119cb037694d4089a0cd8387b04b896, type: 3}
+--- !u!114 &7570885611164075313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2777802724090976884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43236318bfe25414886234fcaa8cf3a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  burnedClipLength: 2
+--- !u!65 &7570885611164075314
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2777802724090976884}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3895382, y: 1.0147372, z: 1.1288024}
+  m_Center: {x: 0.027075278, y: -0.1986029, z: -0.022477064}
 --- !u!4 &7575034933614355246
 Transform:
   m_ObjectHideFlags: 0
