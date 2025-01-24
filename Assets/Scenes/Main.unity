@@ -39386,6 +39386,7 @@ MonoBehaviour:
   autoExposureMinDuringOutage: 2.2
   gameManager: {fileID: 35234359}
   lerpSpeed: 3
+  isPowerOutageActive: 0
   emissionToggle: {fileID: 3641848991165624361}
   generatorAudioSource: {fileID: 8939542336704439154}
   mainAreaAudioSource: {fileID: 1458412977}
@@ -51195,9 +51196,10 @@ MonoBehaviour:
   walkAlertLevel: 1
   runSoundRadius: 20
   runAlertLevel: 2
-  crouchSoundRadius: 7
+  crouchSoundRadius: 4
   crouchAlertLevel: 1
   soundEmitInterval: 0.5
+  PowerOutageEventManager: {fileID: 774560917}
 --- !u!1 &1050997898
 GameObject:
   m_ObjectHideFlags: 0

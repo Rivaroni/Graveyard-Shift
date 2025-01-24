@@ -384,6 +384,8 @@ public class SoundDetectionAI : MonoBehaviour
     private IEnumerator AccelerateAgentSpeed(float targetSpeed, float duration)
     {
         float initialSpeed = slasherAI.patrolSpeed;
+        if(slasherAI.PowerOutageEventManager.isPowerOutageActive)
+            initialSpeed = slasherAI.patrolSpeed * 2f;
         float elapsedTime = 0f;
 
         while (elapsedTime < duration)
@@ -441,7 +443,11 @@ public class SoundDetectionAI : MonoBehaviour
 
     private IEnumerator CooldownCoroutine()
     {
-        yield return new WaitForSeconds(cooldownDuration);
+        float newCooldownDuration = cooldownDuration;
+        if(slasherAI.PowerOutageEventManager.isPowerOutageActive)
+            newCooldownDuration = cooldownDuration - 12.0f;
+
+        yield return new WaitForSeconds(newCooldownDuration);
 
         Debug.Log("Cooldown complete. AI can now respond to new sounds.");
         isCooldownActive = false;

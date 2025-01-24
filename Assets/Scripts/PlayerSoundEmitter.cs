@@ -18,6 +18,7 @@ namespace EvolveGames
         [SerializeField] private float soundEmitInterval = 0.5f; // Interval between sound emissions
         private float nextSoundEmitTime = 0f;
         private PlayerHide playerHide;
+        public PowerOutageEventManager PowerOutageEventManager;
 
         void Start()
         {
@@ -43,8 +44,10 @@ namespace EvolveGames
             {
                 if (playerController.isRunning)
                 {
-                    // Running
-                    SoundEventSystem.Instance.GenerateSound(transform.position, runSoundRadius, runAlertLevel);
+                    float radius = runSoundRadius;
+                    if (PowerOutageEventManager.isPowerOutageActive) 
+                        radius *= 2f;  // double during outage
+                    SoundEventSystem.Instance.GenerateSound(transform.position, radius, runAlertLevel);
                 }
                 else if (playerController.isCrough)
                 {
@@ -53,8 +56,10 @@ namespace EvolveGames
                 }
                 else if (playerController.Moving)
                 {
-                    // Walking
-                    SoundEventSystem.Instance.GenerateSound(transform.position, walkSoundRadius, walkAlertLevel);
+                    float radius = walkSoundRadius;
+                    if (PowerOutageEventManager.isPowerOutageActive) 
+                        radius *= 3f;  // double during outage
+                    SoundEventSystem.Instance.GenerateSound(transform.position, radius, walkAlertLevel);
                 }
             }
         }

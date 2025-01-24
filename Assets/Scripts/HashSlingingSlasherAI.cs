@@ -43,6 +43,8 @@ public class HashSlingingSlasherAI : MonoBehaviour
 
     private float offset = 10f;
 
+    public PowerOutageEventManager PowerOutageEventManager;
+
     public bool IsChasing
     {
         get { return CurrentState == AIState.Chasing; }
@@ -338,7 +340,10 @@ public class HashSlingingSlasherAI : MonoBehaviour
             if (!IsChasing && CurrentState == AIState.Searching && agent.isOnNavMesh)
             {
                 currentWanderArea = wanderAreaManager.GetClosestWanderArea();
-                agent.speed = patrolSpeed;
+                if(!PowerOutageEventManager.isPowerOutageActive)
+                    agent.speed = patrolSpeed;
+                else
+                    agent.speed = patrolSpeed * 2;
                 agent.isStopped = false;
                 SetAnimatorState("isWalking", true);
                 SetAnimatorState("isLookingAround", false);
@@ -477,6 +482,7 @@ public class HashSlingingSlasherAI : MonoBehaviour
         if (doorInteraction == null) doorInteraction = GetComponent<DoorInteractionAI>();
         if (wanderBehavior == null) wanderBehavior = GetComponent<WanderBehavior>();
         if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        if(PowerOutageEventManager == null) PowerOutageEventManager = FindObjectOfType<PowerOutageEventManager>();
 
         if (SoundEventSystem.Instance != null && soundDetection != null)
         {

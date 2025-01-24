@@ -142,6 +142,8 @@ public class SlasherManager : MonoBehaviour
         currentSlasher.SetActive(true);
         lastSpawnPoint = spawnPoint;
 
+         PlaySpawnSFX(spawnPoint);
+
         // Re-init AI
         HashSlingingSlasherAI slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();
         if (slasherAI != null)

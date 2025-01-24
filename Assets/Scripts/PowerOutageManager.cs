@@ -24,7 +24,7 @@ public class PowerOutageEventManager : MonoBehaviour
     private Collider lightswitchCollider;
     private Canvas generatorCanvas;
     private Canvas lightswitchCanvas;
-    private bool isPowerOutageActive = false;
+    public bool isPowerOutageActive = false;
     private AutoExposure autoExposure;
     private float originalAutoExposureMin;
     private Dictionary<Renderer, Color> originalEmissiveColors = new Dictionary<Renderer, Color>();
