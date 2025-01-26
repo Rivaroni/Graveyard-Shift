@@ -11,7 +11,8 @@ public class GameOverManager : MonoBehaviour
     public TextMeshProUGUI bestTimeText;    // Reference to the TextMeshProUGUI component for best time
     public TextMeshProUGUI hintText;        // Reference to the TextMeshProUGUI component for hint text
 
-    private List<string> hints = new List<string>
+    // Keep the original list of all hints intact
+    private readonly List<string> allHints = new List<string>
     {
         "If you've been caught, try to find the nearest hiding spot to escape.",
         "Slasher loves a good distraction. Use dropped items to lead him away.",
@@ -32,6 +33,7 @@ public class GameOverManager : MonoBehaviour
         "When the power goes out, the Slasher will be on the hunt. Get that generator back on, fast!"
     };
 
+    private List<string> availableHints; // Hints that haven't been shown yet
     private List<string> shownHints = new List<string>();
     private const string ShownHintsKey = "ShownHints";
 
@@ -50,7 +52,7 @@ public class GameOverManager : MonoBehaviour
         {
             int num = Random.Range(0, 3);
             AudioManager.Instance.PlayMusic($"mus_restart0{num}", 0.5f, false);
-            LoadShownHints();
+            InitializeHints();
             ShowRandomHint();
             SaveShownHints();
         }
@@ -89,28 +91,50 @@ public class GameOverManager : MonoBehaviour
         }
     }
 
+    private void InitializeHints()
+    {
+        // Initialize availableHints with all hints
+        availableHints = new List<string>(allHints);
+
+        // Load shown hints from PlayerPrefs
+        LoadShownHints();
+
+        // Remove shown hints from availableHints
+        availableHints.RemoveAll(hint => shownHints.Contains(hint));
+
+        // If all hints have been shown, reset the shownHints and refill availableHints
+        if (availableHints.Count == 0)
+        {
+            shownHints.Clear();
+            availableHints = new List<string>(allHints);
+        }
+    }
+
     private void ShowRandomHint()
     {
-        if (hints.Count == 0)
+        if (availableHints.Count == 0)
         {
-            // Reset shown hints and refill the hints list
-            hints = new List<string>(shownHints);
+            // All hints have been shown; reset
             shownHints.Clear();
+            availableHints = new List<string>(allHints);
         }
 
-        int randomIndex = Random.Range(0, hints.Count);
-        string selectedHint = hints[randomIndex];
+        // Select a random hint from availableHints
+        int randomIndex = Random.Range(0, availableHints.Count);
+        string selectedHint = availableHints[randomIndex];
 
+        // Display the hint
         hintText.text = selectedHint;
 
-        // Move the hint to the shown list and remove it from the available hints
+        // Update the lists
         shownHints.Add(selectedHint);
-        hints.RemoveAt(randomIndex);
+        availableHints.RemoveAt(randomIndex);
     }
 
     private void SaveShownHints()
     {
-        PlayerPrefs.SetString(ShownHintsKey, string.Join(",", shownHints));
+        // Use '|' as the delimiter instead of ','
+        PlayerPrefs.SetString(ShownHintsKey, string.Join("|", shownHints));
         PlayerPrefs.Save();
     }
 
@@ -124,8 +148,8 @@ public class GameOverManager : MonoBehaviour
 
             if (!string.IsNullOrEmpty(shownHintsString))
             {
-                shownHints.AddRange(shownHintsString.Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries));
-                hints.RemoveAll(hint => shownHints.Contains(hint));
+                // Split using '|' instead of ','
+                shownHints.AddRange(shownHintsString.Split(new[] { '|' }, System.StringSplitOptions.RemoveEmptyEntries));
             }
         }
     }

@@ -53,7 +53,8 @@ namespace EvolveGames
         [HideInInspector] public bool isRunning = false;
         Vector3 InstallCameraMovement;
         float InstallFOV;
-        Camera cam;
+        public Camera cam;
+        public Camera wepCam;
         [HideInInspector] public bool Moving;
         [HideInInspector] public float vertical;
         [HideInInspector] public float horizontal;
@@ -105,7 +106,7 @@ namespace EvolveGames
         {
             characterController = GetComponent<CharacterController>();
             if (Items == null && GetComponent<ItemChange>()) Items = GetComponent<ItemChange>();
-            cam = GetComponentInChildren<Camera>();
+            //cam = GetComponentInChildren<Camera>();
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             InstallCroughHeight = characterController.height;
@@ -287,8 +288,16 @@ namespace EvolveGames
                 Camera.transform.localRotation = Quaternion.Euler(rotationX, 0, 0);
                 transform.rotation *= Quaternion.Euler(0, Lookhorizontal * lookSpeed, 0);
 
-                if (isRunning && Moving) cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, RunningFOV, SpeedToFOV * Time.deltaTime);
-                else cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, InstallFOV, SpeedToFOV * Time.deltaTime);
+                if (isRunning && Moving) 
+                {
+                    cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, RunningFOV, SpeedToFOV * Time.deltaTime);
+                    wepCam.fieldOfView = Mathf.Lerp(wepCam.fieldOfView, RunningFOV, SpeedToFOV * Time.deltaTime);
+                }
+                else 
+                {
+                    cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, InstallFOV, SpeedToFOV * Time.deltaTime);
+                    wepCam.fieldOfView = Mathf.Lerp(wepCam.fieldOfView, InstallFOV, SpeedToFOV * Time.deltaTime);
+                }
             }
 
             if (Input.GetKeyDown(CroughKey))
