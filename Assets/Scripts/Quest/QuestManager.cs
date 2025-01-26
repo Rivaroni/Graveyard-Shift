@@ -273,6 +273,7 @@ public class QuestManager : MonoBehaviour
             // Provide incremental feedback
             float pitch = CalculatePitch(quest.CurrentCount, quest.TargetCount);
             AudioManager.Instance.PlaySFXPitch("sfx_incgoal", 0.4f, pitch);
+            Debug.Log($"Incrementing quest count for {description}. Current: {quest.CurrentCount}");
 
             // Possibly hide the arrow after the first increment
             if (quest.CurrentCount >= 1)
@@ -331,6 +332,7 @@ public class QuestManager : MonoBehaviour
 
         quest.DecrementCount();
         AudioManager.Instance.PlaySFX("sfx_decgoal", 0.2f);
+        Debug.Log("Decrementing quest count for " + description);
 
         UpdateQuestUI();
     }

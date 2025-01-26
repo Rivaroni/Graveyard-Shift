@@ -7,23 +7,37 @@ public class QuestTrigger : MonoBehaviour
     public QuestManager questManager;
     public string questDescription = null;
     public string questTag = null;
-    private HashSet<Collider> trashInTrigger = new HashSet<Collider>();
+    private HashSet<GameObject> trashInTrigger = new HashSet<GameObject>();
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag(questTag) && !trashInTrigger.Contains(other))
+        if (other.CompareTag(questTag))
         {
-            trashInTrigger.Add(other);
-            questManager.IncrementQuestCount(questDescription);
+            Rigidbody rb = other.GetComponent<Rigidbody>();
+            // Ensure the object is not being held
+            if (rb != null && !rb.isKinematic)
+            {
+                GameObject obj = other.gameObject;
+                if (!trashInTrigger.Contains(obj))
+                {
+                    trashInTrigger.Add(obj);
+                    questManager.IncrementQuestCount(questDescription);
+                    Debug.Log($"Quest Incremented: {questDescription} by {obj.name}");
+                }
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag(questTag) && trashInTrigger.Contains(other))
+        if (other.CompareTag(questTag))
         {
-            trashInTrigger.Remove(other);
-            questManager.DecrementQuestCount(questDescription);
+            GameObject obj = other.gameObject;
+            if (trashInTrigger.Contains(obj))
+            {
+                trashInTrigger.Remove(obj);
+                questManager.DecrementQuestCount(questDescription);
+            }
         }
     }
 }
