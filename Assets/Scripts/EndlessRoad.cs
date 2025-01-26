@@ -21,10 +21,12 @@ public class EndlessRoad : MonoBehaviour
 
     void ResetPosition()
     {
-        // Calculate the offset to place this road at the end of the other road segment
-        float offset = pivot.position.x - transform.position.x;
+        float offset = pivot.position.x - transform.position.x; 
+        float newX  = otherRoad.pivot.position.x + (offset + 5);
+        float oldY  = transform.position.y;
+        float oldZ  = transform.position.z;
 
-        // Set the road's position to be at the end of the other road segment
-        transform.position = otherRoad.pivot.position + new Vector3(offset + 5, 0, 0);
+        transform.position = new Vector3(newX, oldY, oldZ);
     }
+
 }

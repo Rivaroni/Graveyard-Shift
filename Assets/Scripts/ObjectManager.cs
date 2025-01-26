@@ -57,7 +57,7 @@ public class ObjectManager : MonoBehaviour
             newObject.GetComponent<MoveObject>().Initialize(randomSpeed, targetPoint, true);
 
             // Wait for a random amount of time before spawning the next object
-            float spawnInterval = Random.Range(1f, 3f); // Adjust these values as needed
+            float spawnInterval = Random.Range(1f, 2f); // Adjust these values as needed
             yield return new WaitForSeconds(spawnInterval);
         }
     }

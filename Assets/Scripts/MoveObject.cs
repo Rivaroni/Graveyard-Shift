@@ -19,7 +19,7 @@ public class MoveObject : MonoBehaviour
         if (objectToRotate != null)
         {
             float randomYRotation = Random.Range(0f, 360f);
-            objectToRotate.transform.rotation = Quaternion.Euler(-90, randomYRotation, 0);
+            objectToRotate.transform.rotation = Quaternion.Euler(-90, 0f, randomYRotation);
         }
     }
 
