@@ -39835,6 +39835,8 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 1
+  distanceThreshold: 0.05
 --- !u!54 &756637241
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -88396,6 +88398,8 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 1
+  distanceThreshold: 0.05
 --- !u!54 &1794584618
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -132680,6 +132684,8 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 1
+  distanceThreshold: 0.05
 --- !u!54 &2137275426
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -144525,6 +144531,8 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 1
+  distanceThreshold: 0.05
 --- !u!54 &2777248177669448581
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -167525,6 +167533,8 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 1
+  distanceThreshold: 0.05
 --- !u!54 &7249909262858641293
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -168676,6 +168686,8 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 1
+  distanceThreshold: 0.05
 --- !u!54 &7545034361193431070
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -175285,6 +175297,8 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 1
+  distanceThreshold: 0.05
 --- !u!54 &8701377909996744062
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -177090,6 +177104,8 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 1
+  distanceThreshold: 0.05
 --- !u!54 &9035655752007314972
 Rigidbody:
   m_ObjectHideFlags: 0

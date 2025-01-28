@@ -52,6 +52,12 @@ public class ObjectGrabbable : MonoBehaviour
 
     public string questId; // optional quest ID
 
+    // Variables for Stuck Detection
+    private float stuckTimer = 0f;
+    [SerializeField] private float stuckThreshold = 0.25f; // Time in seconds before teleporting
+    [SerializeField] private float distanceThreshold = 0.05f; // Minimum distance change to consider as moving
+    private float lastDistance = 0f;
+
     private void Awake()
     {
         objectRigidbody = GetComponent<Rigidbody>();
@@ -148,9 +154,6 @@ public class ObjectGrabbable : MonoBehaviour
         grabJoint.targetPosition = Vector3.zero;
         grabJoint.targetRotation = Quaternion.identity;
 
-        // Ensure the joint drives are active by assigning the drives (already done above)
-        // No need to set enableXDrive etc.
-
         // Optionally, set the mass scale to 1 for simplicity
         grabJoint.massScale = 1f;
         grabJoint.connectedMassScale = 1f;
@@ -167,6 +170,9 @@ public class ObjectGrabbable : MonoBehaviour
         // Reset positions for velocity tracking
         previousObjectPosition = transform.position;
         previousMousePosition = Input.mousePosition;
+
+        // Initialize lastDistance for stuck detection
+        lastDistance = Vector3.Distance(transform.position, objectGrabPointTransform.position);
 
         // SFX
         if (audioSource != null && !string.IsNullOrEmpty(soundBaseName))
@@ -249,12 +255,61 @@ public class ObjectGrabbable : MonoBehaviour
             currentVelocity = (currentPos - previousObjectPosition) / Time.fixedDeltaTime;
             previousObjectPosition = currentPos;
 
+            // Calculate current distance to grab point
+            float currentDistance = Vector3.Distance(transform.position, objectGrabPointTransform.position);
+
+            // Check if the object is moving closer to the grab point
+            if (currentDistance < lastDistance - distanceThreshold)
+            {
+                // Object is moving closer
+                stuckTimer = 0f;
+            }
+            else
+            {
+                // Object is not moving closer
+                stuckTimer += Time.fixedDeltaTime;
+            }
+
+            // Update lastDistance
+            lastDistance = currentDistance;
+
+            // Check if the object has been stuck for longer than the threshold
+            if (stuckTimer > stuckThreshold)
+            {
+                Debug.LogWarning($"Object {gameObject.name} is stuck. Teleporting to grab point.");
+
+                // Teleport the object to the grab point's position
+                TeleportToGrabPoint();
+
+                // Reset the stuck timer
+                stuckTimer = 0f;
+            }
+
             // Resolve overlap if necessary
             if (resolvePenetrations && thisCollider != null)
             {
                 ResolvePenetrations();
             }
         }
+    }
+
+    private void TeleportToGrabPoint()
+    {
+        if (objectGrabPointTransform == null)
+        {
+            Debug.LogError("Cannot teleport: Grab point transform is null.");
+            return;
+        }
+
+        // Set the object's position to the grab point's position
+        objectRigidbody.MovePosition(objectGrabPointTransform.position);
+        objectRigidbody.MoveRotation(objectGrabPointTransform.rotation);
+
+        // Optionally, reset velocity to prevent sudden movements
+        objectRigidbody.velocity = Vector3.zero;
+        objectRigidbody.angularVelocity = Vector3.zero;
+
+        Debug.Log($"Teleported {gameObject.name} to grab point {objectGrabPointTransform.name}.");
     }
 
     private void ResolvePenetrations()
@@ -284,7 +339,7 @@ public class ObjectGrabbable : MonoBehaviour
                 Vector3 push = direction * distance;
                 transform.position += push;
 
-                // If needed, apply to Rigidbody
+                // Apply to Rigidbody
                 objectRigidbody.MovePosition(transform.position);
             }
         }
