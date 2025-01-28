@@ -235,6 +235,7 @@ public class ScaryEventManager : MonoBehaviour
         if (validWindowEvents.Count == 0)
         {
             Debug.Log("[ScaryEventManager] No valid window event found. Skipping or fallback.");
+            slasherManager.SetPhase(SlasherPhase.NormalRandom);
             return;
         }
 

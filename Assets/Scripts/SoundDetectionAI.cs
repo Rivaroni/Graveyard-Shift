@@ -286,6 +286,12 @@ public class SoundDetectionAI : MonoBehaviour
 
         // Now play the looking around animation
         float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
+
+        if(slasherAI.PowerOutageEventManager.isPowerOutageActive)
+        {
+            lookAroundDuration -= 1.5f;
+        }
+
         slasherAI.SetAnimatorState("isLookingAround", true);
         slasherAI.SetAnimatorState("isWalking", false);
         Debug.Log($"Looking around for {lookAroundDuration} seconds.");
@@ -367,6 +373,12 @@ public class SoundDetectionAI : MonoBehaviour
 
             // Now play the looking around animation
             float lookAroundDuration = Random.Range(minLookAroundDuration, maxLookAroundDuration);
+
+            if(slasherAI.PowerOutageEventManager.isPowerOutageActive)
+            {
+                lookAroundDuration -= 1.5f;
+            }
+
             slasherAI.SetAnimatorState("isLookingAround", true);
             Debug.Log($"Looking around for {lookAroundDuration} seconds.");
             yield return new WaitForSeconds(lookAroundDuration);
@@ -385,7 +397,10 @@ public class SoundDetectionAI : MonoBehaviour
     {
         float initialSpeed = slasherAI.patrolSpeed;
         if(slasherAI.PowerOutageEventManager.isPowerOutageActive)
+        {
             initialSpeed = slasherAI.patrolSpeed * 2f;
+            targetSpeed = 4f;
+        }
         float elapsedTime = 0f;
 
         while (elapsedTime < duration)
@@ -476,7 +491,7 @@ public class SoundDetectionAI : MonoBehaviour
                 investigationStopped = false;
 
                 // Wait a bit so we actually "look around"
-                yield return new WaitForSeconds(5f);
+                yield return new WaitForSeconds(4f);
 
                 // Then finalize
                 StopInvestigation(false);

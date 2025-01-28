@@ -12742,8 +12742,8 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
-  m_Intensity: 1.56
-  m_Range: 16.46
+  m_Intensity: 1.24
+  m_Range: 21.04
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -21276,6 +21276,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 411879456}
+  - component: {fileID: 411879457}
   m_Layer: 0
   m_Name: ObjectGrabPoint
   m_TagString: Untagged
@@ -21298,6 +21299,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 861029495}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &411879457
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411879455}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &413980924
 GameObject:
   m_ObjectHideFlags: 0
@@ -22489,11 +22517,11 @@ MonoBehaviour:
   flickerInterval: 0.8
   flickerIntervalMinOffset: 0.1
   flickerIntervalMaxOffset: 0.6
-  dimmingLoopDuration: 1.6
-  dimmingLoopDurationMinOffset: 0.2
-  dimmingLoopDurationMaxOffset: 0.4
-  minDimmingTime: 4
-  maxDimmingTime: 6
+  dimmingLoopDuration: 0.8
+  dimmingLoopDurationMinOffset: 0.03
+  dimmingLoopDurationMaxOffset: 0.12
+  minDimmingTime: 2.5
+  maxDimmingTime: 3
   minFlickeringTime: 4
   maxFlickeringTime: 7
   switchAudioSource: {fileID: 919132148163483134}
@@ -31190,7 +31218,7 @@ Light:
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
   m_Intensity: 2.67
-  m_Range: 8.5
+  m_Range: 6.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
@@ -37863,7 +37891,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0.045, y: 0.01, z: 0.116}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -14.22, y: -3.56}
+  m_AnchoredPosition: {x: -14.22, y: -5.5}
   m_SizeDelta: {x: 6.9159985, y: 5.2378054}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &725841602
@@ -39790,6 +39818,9 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 1000
+  jointDamper: 50
+  jointMaxForce: 10000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
@@ -41599,6 +41630,9 @@ MonoBehaviour:
   minSpawnCooldown: 15
   maxSpawnCooldown: 20
   CurrentPhase: 0
+  baseMinSpawnCooldown: 15
+  baseMaxSpawnCooldown: 18
+  spawnCooldownReductionFactor: 0.5
   spawnAudioSource: {fileID: 648376341}
 --- !u!4 &814034151
 Transform:
@@ -53944,7 +53978,7 @@ MonoBehaviour:
   sharedProfile: {fileID: 11400000, guid: efa3758af33bb4408915ea0390607d8e, type: 2}
   isGlobal: 1
   blendDistance: 0
-  weight: 0.9
+  weight: 1
   priority: 0
 --- !u!4 &1081413626
 Transform:
@@ -82298,7 +82332,7 @@ MonoBehaviour:
     minEventDuration: 30
     maxEventDuration: 30
     speed: 1.7
-  playerAvoidanceRadius: 7
+  playerAvoidanceRadius: 6
   mainCamera: {fileID: 861029498}
 --- !u!4 &1680811883
 Transform:
@@ -87358,7 +87392,7 @@ Light:
   m_Type: 2
   m_Shape: 0
   m_Color: {r: 0.9843137, g: 1, b: 0.7411765, a: 1}
-  m_Intensity: 0.9
+  m_Intensity: 0.75
   m_Range: 24
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -88345,6 +88379,9 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 1000
+  jointDamper: 50
+  jointMaxForce: 10000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
@@ -132626,6 +132663,9 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 1000
+  jointDamper: 50
+  jointMaxForce: 10000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
@@ -144062,7 +144102,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 127
+  m_StaticEditorFlags: 126
   m_IsActive: 1
 --- !u!1 &2646317995275395652
 GameObject:
@@ -144468,6 +144508,9 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 1000
+  jointDamper: 50
+  jointMaxForce: 10000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
@@ -167465,6 +167508,9 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 1000
+  jointDamper: 50
+  jointMaxForce: 10000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
@@ -168613,6 +168659,9 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 1000
+  jointDamper: 50
+  jointMaxForce: 10000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
@@ -175219,6 +175268,9 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 1000
+  jointDamper: 50
+  jointMaxForce: 10000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
@@ -177021,6 +177073,9 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 1000
+  jointDamper: 50
+  jointMaxForce: 10000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5

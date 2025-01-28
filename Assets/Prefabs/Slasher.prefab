@@ -1254,6 +1254,7 @@ MonoBehaviour:
   isGotAwayAudioPlaying: 0
   isCaughtAudioPlaying: 0
   footstepAudioSource: {fileID: 1041457668547119621}
+  PowerOutageEventManager: {fileID: 0}
 --- !u!114 &2641841033590454703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1409,7 +1410,7 @@ MonoBehaviour:
   chaseSpeed: 9.5
   loseSightRange: 100
   hideCheckRadius: 0
-  accelerationTime: 1.5
+  accelerationTime: 1
   stuckDuration: 1
   loseSightTime: 3
   audioSource: {fileID: 0}

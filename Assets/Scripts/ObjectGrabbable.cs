@@ -14,6 +14,7 @@ public class ObjectGrabbable : MonoBehaviour
     private GameObject player;
     private AudioSource audioSource;
     private Collider thisCollider; // Our object's collider
+    private ConfigurableJoint grabJoint;
 
     [Header("Movement / Throw Settings")]
     [SerializeField] private float forwardForceMultiplier = 0.5f;   // Multiplier for forward force on drop
@@ -21,6 +22,11 @@ public class ObjectGrabbable : MonoBehaviour
     [SerializeField] private float movementThreshold = 0.1f; // Threshold for mouse movement
     [SerializeField] private float playerSpeedThreshold = 3.0f; // Speed threshold for applying forward force
     [SerializeField] private float maxForwardForce = 10f;   // Max forward force applied
+
+    [Header("Joint Settings")]
+    [SerializeField] private float jointSpring = 500f;
+    [SerializeField] private float jointDamper = 50f;
+    [SerializeField] private float jointMaxForce = 1000f;
 
     [Header("Position Smoothing")]
     [SerializeField] private float lerpSpeed = 10f;  // Speed for lerping to grab point
@@ -36,7 +42,7 @@ public class ObjectGrabbable : MonoBehaviour
     [SerializeField] private bool preventWallClipping = true;
     [Tooltip("Radius used in the sphere cast. Should roughly match your collider radius.")]
     [SerializeField] private float sphereCastRadius = 0.3f;
-    [SerializeField] private LayerMask collisionLayers = ~0; // Which layers to check for collisions
+    [SerializeField] private LayerMask collisionLayers = (1 << 0) | (1 << 8) | (1 << 9); // Which layers to check for collisions
 
     [Tooltip("After moving, we check if we're overlapping walls. If so, we push out via ComputePenetration.")]
     [SerializeField] private bool resolvePenetrations = true;
@@ -49,7 +55,14 @@ public class ObjectGrabbable : MonoBehaviour
     private void Awake()
     {
         objectRigidbody = GetComponent<Rigidbody>();
+        if (objectRigidbody == null)
+        {
+            Debug.LogError($"No Rigidbody found on {gameObject.name}.");
+            return;
+        }
+
         objectRigidbody.interpolation = RigidbodyInterpolation.Interpolate;
+        objectRigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
 
         thisCollider = GetComponent<Collider>(); // We'll need our own collider
         if (!thisCollider)
@@ -78,13 +91,69 @@ public class ObjectGrabbable : MonoBehaviour
 
     public void Grab(Transform objectGrabPointTransform)
     {
-        if (objectRigidbody == null || playerCollider == null) return;
+        Debug.Log($"Attempting to grab {gameObject.name}");
+
+        if (objectRigidbody == null || playerCollider == null)
+        {
+            Debug.LogWarning("Cannot grab: Missing Rigidbody or playerCollider.");
+            return;
+        }
 
         this.objectGrabPointTransform = objectGrabPointTransform;
 
-        // Make kinematic to remove physics-based jitter
-        objectRigidbody.isKinematic = true;
-        objectRigidbody.useGravity = false;
+        // Ensure the grab point has a Rigidbody
+        Rigidbody grabPointRigidbody = objectGrabPointTransform.GetComponent<Rigidbody>();
+        if (grabPointRigidbody == null)
+        {
+            grabPointRigidbody = objectGrabPointTransform.gameObject.AddComponent<Rigidbody>();
+            grabPointRigidbody.isKinematic = true;
+            grabPointRigidbody.useGravity = false;
+            Debug.Log($"Added Rigidbody to grab point {objectGrabPointTransform.name}.");
+        }
+
+        // Create a ConfigurableJoint to handle the grab
+        grabJoint = gameObject.AddComponent<ConfigurableJoint>();
+        grabJoint.connectedBody = grabPointRigidbody;
+
+        // Disable auto-configure to manually set anchors
+        grabJoint.autoConfigureConnectedAnchor = false;
+
+        // Set anchors to zero
+        grabJoint.anchor = Vector3.zero;
+        grabJoint.connectedAnchor = Vector3.zero;
+
+        // Configure joint to allow movement with spring forces
+        grabJoint.xMotion = ConfigurableJointMotion.Free;
+        grabJoint.yMotion = ConfigurableJointMotion.Free;
+        grabJoint.zMotion = ConfigurableJointMotion.Free;
+        grabJoint.angularXMotion = ConfigurableJointMotion.Free;
+        grabJoint.angularYMotion = ConfigurableJointMotion.Free;
+        grabJoint.angularZMotion = ConfigurableJointMotion.Free;
+
+        // Configure Joint Drives for smooth following
+        JointDrive jointDrive = new JointDrive
+        {
+            positionSpring = jointSpring,
+            positionDamper = jointDamper,
+            maximumForce = jointMaxForce
+        };
+
+        grabJoint.xDrive = jointDrive;
+        grabJoint.yDrive = jointDrive;
+        grabJoint.zDrive = jointDrive;
+        grabJoint.angularXDrive = jointDrive;
+        grabJoint.angularYZDrive = jointDrive;
+
+        // Set target position and rotation to zero
+        grabJoint.targetPosition = Vector3.zero;
+        grabJoint.targetRotation = Quaternion.identity;
+
+        // Ensure the joint drives are active by assigning the drives (already done above)
+        // No need to set enableXDrive etc.
+
+        // Optionally, set the mass scale to 1 for simplicity
+        grabJoint.massScale = 1f;
+        grabJoint.connectedMassScale = 1f;
 
         // Ignore collisions with player
         if (thisCollider && playerCollider)
@@ -105,13 +174,26 @@ public class ObjectGrabbable : MonoBehaviour
             audioSource.pitch = Random.Range(0.8f, 1.2f);
             AudioManager.Instance.PlaySFXOneShotFromSource($"sfx_{soundBaseName}grab", audioSource, audioVolume);
         }
+
+        Debug.Log($"Grabbed {gameObject.name} with joint to {objectGrabPointTransform.name}.");
     }
 
     public void Drop()
     {
-        if (objectRigidbody == null || playerCollider == null || playerController == null) return;
+        if (objectRigidbody == null || playerCollider == null || playerController == null)
+        {
+            Debug.LogWarning("Cannot drop: Missing Rigidbody, playerCollider, or playerController.");
+            return;
+        }
 
         objectGrabPointTransform = null;
+
+        // Remove the joint to release the object
+        if (grabJoint != null)
+        {
+            Destroy(grabJoint);
+            grabJoint = null;
+        }
 
         // Re-enable normal physics
         objectRigidbody.isKinematic = false;
@@ -154,50 +236,20 @@ public class ObjectGrabbable : MonoBehaviour
             audioSource.pitch = Random.Range(0.8f, 1.2f);
             AudioManager.Instance.PlaySFXOneShotFromSource($"sfx_{soundBaseName}drop", audioSource, audioVolume);
         }
+
+        Debug.Log($"Dropped {gameObject.name}.");
     }
 
     private void FixedUpdate()
     {
-        if (objectGrabPointTransform != null)
+        if (grabJoint != null)
         {
-            // track velocity from last frame
+            // Track velocity from last frame
             Vector3 currentPos = transform.position;
             currentVelocity = (currentPos - previousObjectPosition) / Time.fixedDeltaTime;
             previousObjectPosition = currentPos;
 
-            // Move object toward grab point
-            Vector3 desiredPos = objectGrabPointTransform.position;
-
-            if (preventWallClipping)
-            {
-                // Spherecast from currentPos => desiredPos
-                Vector3 direction = desiredPos - currentPos;
-                float distance = direction.magnitude;
-                if (distance > 0.0001f)
-                {
-                    direction.Normalize();
-                    RaycastHit hit;
-                    if (Physics.SphereCast(
-                            currentPos, 
-                            sphereCastRadius, 
-                            direction, 
-                            out hit, 
-                            distance, 
-                            collisionLayers, 
-                            QueryTriggerInteraction.Ignore))
-                    {
-                        // clamp
-                        desiredPos = hit.point - direction * sphereCastRadius;
-                    }
-                }
-            }
-
-            // do the actual Move
-            objectRigidbody.MovePosition(
-                Vector3.Lerp(currentPos, desiredPos, Time.fixedDeltaTime * lerpSpeed)
-            );
-
-            // Optionally also resolve overlap if we are embedded
+            // Resolve overlap if necessary
             if (resolvePenetrations && thisCollider != null)
             {
                 ResolvePenetrations();
@@ -207,8 +259,9 @@ public class ObjectGrabbable : MonoBehaviour
 
     private void ResolvePenetrations()
     {
+        Debug.Log("Resolving penetrations");
         // Overlap sphere around the object
-        Collider[] overlaps = new Collider[10];
+        Collider[] overlaps = new Collider[overlapBufferSize];
         int count = Physics.OverlapSphereNonAlloc(transform.position, overlapSphereRadius, overlaps, collisionLayers, QueryTriggerInteraction.Ignore);
 
         for (int i = 0; i < count; i++)
@@ -227,10 +280,11 @@ public class ObjectGrabbable : MonoBehaviour
 
             if (penetrated && distance > 0f)
             {
-                // push us out
-                transform.position += direction * distance;
+                // Push the object out along the penetration direction
+                Vector3 push = direction * distance;
+                transform.position += push;
 
-                // If needed, also do a MovePosition so rigidbody sees it
+                // If needed, apply to Rigidbody
                 objectRigidbody.MovePosition(transform.position);
             }
         }
@@ -238,7 +292,7 @@ public class ObjectGrabbable : MonoBehaviour
 
     private void Update()
     {
-        if (objectGrabPointTransform != null)
+        if (grabJoint != null)
         {
             previousMousePosition = Input.mousePosition;
         }

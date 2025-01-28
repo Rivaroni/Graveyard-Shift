@@ -43,6 +43,17 @@ public class SlasherManager : MonoBehaviour
 
     private ScaryEventManager scaryEvent; // If you still want to interact w/ events
 
+    [Header("Spawn/Despawn Settings")]
+    public float baseMinSpawnCooldown = 20f;   // Base spawn cooldown
+    public float baseMaxSpawnCooldown = 60f;   // Base spawn cooldown
+
+    [Range(0f, 0.5f)]
+    public float spawnCooldownReductionFactor = 0.5f; // Reduce spawn cooldowns by up to 50%
+
+    // At the class level, add:
+    private List<Transform> excludedSpawnPoints = new List<Transform>();
+
+
     // If you have SFX mapped to spawnPoints by name
     private Dictionary<string, string> spawnPointSFXMap = new Dictionary<string, string>
     {
@@ -64,6 +75,12 @@ public class SlasherManager : MonoBehaviour
         currentSlasher = Instantiate(slasherPrefab, spawnPoints[0].position, spawnPoints[0].rotation);
         scaryEvent.InitializeSlasher(currentSlasher, this);
         currentSlasher.SetActive(false);
+
+        minSpawnCooldown = baseMinSpawnCooldown;
+        maxSpawnCooldown = baseMaxSpawnCooldown;
+
+        // Add the initial spawn point to the exclusion list
+        excludedSpawnPoints.Add(spawnPoints[0]);
 
         SetPhase(SlasherPhase.Intro);
     }
@@ -325,16 +342,18 @@ public class SlasherManager : MonoBehaviour
     private Transform FindRandomValidSpawnPoint()
     {
         var validSpawnPoints = spawnPoints
-            .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius
-                        && sp != lastSpawnPoint
+            .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius 
+                        && sp != lastSpawnPoint 
+                        && !excludedSpawnPoints.Contains(sp) // Use exclusion list
                         && !IsPointInView(sp.position))
             .ToArray();
 
         if (validSpawnPoints.Length == 0)
         {
-            // fallback to any spawn that’s far from player
+            // Fallback: Any spawn point far from the player and not excluded
             validSpawnPoints = spawnPoints
-                .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius)
+                .Where(sp => Vector3.Distance(player.position, sp.position) > spawnRadius 
+                            && !excludedSpawnPoints.Contains(sp)) // Use exclusion list
                 .ToArray();
         }
 
@@ -348,6 +367,7 @@ public class SlasherManager : MonoBehaviour
         int index = Random.Range(0, validSpawnPoints.Length);
         return validSpawnPoints[index];
     }
+
 
 
     private IEnumerator SpawnSlasherPowerOutageRoutine()
@@ -628,5 +648,18 @@ public class SlasherManager : MonoBehaviour
 
         Debug.Log("[SlasherManager] Done looking around. Resuming normal search.");
     }
+
+       public void AdjustDifficulty(float progress)
+        {
+            // Ensure progress is between 0 and 1
+            progress = Mathf.Clamp01(progress);
+
+            // Adjust spawn cooldowns: reduce by spawnCooldownReductionFactor up to the set factor
+            minSpawnCooldown = Mathf.Lerp(baseMinSpawnCooldown, baseMinSpawnCooldown * (1f - spawnCooldownReductionFactor), progress);
+            maxSpawnCooldown = Mathf.Lerp(baseMaxSpawnCooldown, baseMaxSpawnCooldown * (1f - spawnCooldownReductionFactor), progress);
+
+            Debug.Log($"[SlasherManager] Adjusted spawn cooldowns: {minSpawnCooldown} - {maxSpawnCooldown}");
+
+        }
 
 }

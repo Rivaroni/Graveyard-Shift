@@ -11501,7 +11501,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -32062,7 +32062,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -40179,6 +40179,7 @@ MonoBehaviour:
   descriptionText: {fileID: 2041052434}
   progressText: {fileID: 444858551}
   checkmark: {fileID: 2062871947}
+  questImages: {fileID: 0}
   assignedQuest:
     Description: 
     QuestUIDescription: 
@@ -43368,7 +43369,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -45706,6 +45707,9 @@ MonoBehaviour:
   minSpawnCooldown: 0
   maxSpawnCooldown: 0
   CurrentPhase: 0
+  baseMinSpawnCooldown: 20
+  baseMaxSpawnCooldown: 60
+  spawnCooldownReductionFactor: 0.5
   spawnAudioSource: {fileID: 0}
 --- !u!4 &814034151
 Transform:
@@ -47665,7 +47669,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -53869,6 +53873,8 @@ MonoBehaviour:
   moveDirection: {x: 0, y: 0, z: 0}
   isCrough: 0
   isRunning: 0
+  cam: {fileID: 0}
+  wepCam: {fileID: 0}
   Moving: 0
   vertical: 0
   horizontal: 0
@@ -63642,6 +63648,7 @@ MonoBehaviour:
   descriptionText: {fileID: 1158103588}
   progressText: {fileID: 497928230}
   checkmark: {fileID: 916882884}
+  questImages: {fileID: 0}
   assignedQuest:
     Description: 
     QuestUIDescription: 
@@ -64556,7 +64563,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -66156,7 +66163,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -68357,7 +68364,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -68807,6 +68814,7 @@ MonoBehaviour:
   descriptionText: {fileID: 1805649100}
   progressText: {fileID: 181895415}
   checkmark: {fileID: 871562892}
+  questImages: {fileID: 0}
   assignedQuest:
     Description: 
     QuestUIDescription: 
@@ -69773,7 +69781,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -83112,6 +83120,7 @@ MonoBehaviour:
   descriptionText: {fileID: 1270524837}
   progressText: {fileID: 37317823}
   checkmark: {fileID: 1056400464}
+  questImages: {fileID: 0}
   assignedQuest:
     Description: 
     QuestUIDescription: 
@@ -84744,6 +84753,7 @@ MonoBehaviour:
   descriptionText: {fileID: 1412079189}
   progressText: {fileID: 467148344}
   checkmark: {fileID: 1790133869}
+  questImages: {fileID: 0}
   assignedQuest:
     Description: 
     QuestUIDescription: 
@@ -89674,7 +89684,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -89794,6 +89804,7 @@ MonoBehaviour:
   descriptionText: {fileID: 190241392}
   progressText: {fileID: 946363833}
   checkmark: {fileID: 1846544382}
+  questImages: {fileID: 0}
   assignedQuest:
     Description: 
     QuestUIDescription: 
@@ -103057,7 +103068,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4288651167
   m_fontColor: {r: 0.62352943, g: 0.62352943, b: 0.62352943, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -103573,6 +103584,7 @@ MonoBehaviour:
   descriptionText: {fileID: 192445548}
   progressText: {fileID: 1628456384}
   checkmark: {fileID: 863489287}
+  questImages: {fileID: 0}
   assignedQuest:
     Description: 
     QuestUIDescription: 
@@ -103879,7 +103891,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190097
+    rgba: 4278190124
   m_fontColor: {r: 0.17254902, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3

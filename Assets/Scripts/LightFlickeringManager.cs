@@ -108,6 +108,9 @@ public class LightFlickeringManager : MonoBehaviour
         }
 
         // Lerp back to original intensity for both lights and emissive objects
+                // Stop the dimming buzz sound
+        AudioManager.Instance.StopSFXLoop(dimmingAudioSource);
+        
         bool allLightsRestored = false;
         while (!allLightsRestored)
         {
@@ -130,8 +133,7 @@ public class LightFlickeringManager : MonoBehaviour
             yield return null;
         }
 
-        // Stop the dimming buzz sound
-        AudioManager.Instance.StopSFXLoop(dimmingAudioSource);
+
     }
 
     public void BeginFlickeringPhase()

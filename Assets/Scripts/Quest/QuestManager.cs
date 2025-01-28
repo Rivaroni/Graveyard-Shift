@@ -70,7 +70,7 @@ public class QuestManager : MonoBehaviour
     void Update()
     {
         // TODO: REMOVE THIS DEBUG CODE
-       /* if (Input.GetKeyDown(KeyCode.P))
+        /*if (Input.GetKeyDown(KeyCode.P))
         {
             DebugCompleteQuests();
         }*/
@@ -481,7 +481,14 @@ public class QuestManager : MonoBehaviour
     {
         int completedCount = GetTotalCompletedQuests();
         float progress = (float)completedCount / (float)totalQuestCount;
-        // e.g.: AIManager.Instance.SetDifficultyProgress(progress);
+        if (slasherManager != null)
+        {
+            slasherManager.AdjustDifficulty(progress);
+        }
+        else
+        {
+            Debug.LogWarning("SlasherManager reference is not set in QuestManager.");
+        }
         Debug.Log($"AI difficulty updated: {progress * 100f}%");
     }
 

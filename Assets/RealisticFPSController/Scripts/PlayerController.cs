@@ -101,6 +101,9 @@ namespace EvolveGames
         public AudioSource breathingAudioSource;
         private bool hasPlayedEmptyBreathing = false;
 
+        private float currentTargetAlpha = 1f; // Initialize to default alpha
+
+
 
         void Start()
         {
@@ -214,30 +217,32 @@ namespace EvolveGames
         }
 
 
-            // Update UI bar
-            // near the bottom of Update(), after you've updated currentStamina:
+        float desiredAlpha;
 
-            // 1) If stamina is at max, fade out the UI:
             if (Mathf.Approximately(currentStamina, maxStamina))
             {
-                // We can fade to alpha=0 over 0.5s
-                staminaCanvasGroup.DOFade(0f, 1f);
+                desiredAlpha = 0f;
             }
             else
             {
-                // 2) If the player is sprinting or recently sprinted, show it more strongly:
                 if (isRunning)
                 {
-                    staminaCanvasGroup.DOFade(1f, 0.3f); 
+                    desiredAlpha = 1f;
                 }
                 else
                 {
-                    // 3) If recharging but not sprinting, set a lighter alpha
-                    staminaCanvasGroup.DOFade(0.3f, 0.3f); 
+                    desiredAlpha = 0.3f;
                 }
             }
 
-            // 4) update slider value
+            // Only trigger tween if desired alpha is different
+            if (!Mathf.Approximately(currentTargetAlpha, desiredAlpha))
+            {
+                staminaCanvasGroup.DOFade(desiredAlpha, 0.3f);
+                currentTargetAlpha = desiredAlpha;
+            }
+
+            // Update slider value
             if (staminaBar != null) 
                 staminaBar.value = currentStamina;
 
