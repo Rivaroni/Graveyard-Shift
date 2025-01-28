@@ -7,6 +7,7 @@ public class QuestUIElement : MonoBehaviour
     public TextMeshProUGUI descriptionText;
     public TextMeshProUGUI progressText;
     public GameObject checkmark;
+    public GameObject questImages;
 
     [Header("Assigned Quest")]
     public Quest assignedQuest;  // The Quest this line is displaying

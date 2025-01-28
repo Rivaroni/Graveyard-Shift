@@ -21,6 +21,11 @@ public class QuestUIManager : MonoBehaviour
                 canvasGroup.interactable = false;
                 canvasGroup.blocksRaycasts = false;
             }
+
+            if(line.questImages != null)
+            {
+                line.questImages.SetActive(false);
+            }
         }
     }
 
@@ -47,6 +52,14 @@ public class QuestUIManager : MonoBehaviour
 
         // Set the quest name/description
         line.descriptionText.text = quest.QuestUIDescription;
+
+        if(line.assignedQuest.Description == "Safe")
+        {
+            if(line.questImages != null)
+            {
+                line.questImages.SetActive(true);
+            }
+        }
 
         // Show initial progress
         if (quest.TargetCount > 1)
