@@ -143,7 +143,12 @@ namespace EvolveGames
         void Update()
         {
             if (GameManager.gameover || PauseManager.GameIsPaused)
+            {
+                audioSource.Stop();
+                breathingAudioSource.Stop();
                 return;
+            }
+                
 
             RaycastHit CroughCheck;
             RaycastHit ObjectCheck;

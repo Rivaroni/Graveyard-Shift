@@ -39,6 +39,7 @@ public class QuestManager : MonoBehaviour
     // If all quests except “End” are done, we might do a final check
     public bool allQuestsCompletedButEnd = false;
     public SlasherManager slasherManager;
+    public ChocolateManager chocolateManager; 
 
     private void DebugCompleteQuests()
     {
@@ -261,6 +262,19 @@ public class QuestManager : MonoBehaviour
 
         bool wasCompleted = quest.IsCompleted;
         quest.IncrementCount();
+
+        // Check if this is the "Trash" quest and count is now 1
+        if (quest.Description == "Trash" && quest.CurrentCount == 1)
+        {
+            if (chocolateManager != null)
+            {
+                chocolateManager.TriggerJumpscare();
+            }
+            else
+            {
+                Debug.LogWarning("ChocolateManager reference is not set in QuestManager.");
+            }
+        }
 
         if (!wasCompleted && quest.IsCompleted)
         {
