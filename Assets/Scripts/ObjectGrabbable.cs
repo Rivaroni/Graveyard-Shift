@@ -54,7 +54,7 @@ public class ObjectGrabbable : MonoBehaviour
 
     // Variables for Stuck Detection
     private float stuckTimer = 0f;
-    [SerializeField] private float stuckThreshold = 0.25f; // Time in seconds before teleporting
+    [SerializeField] private float stuckThreshold = 0.15f; // Time in seconds before teleporting
     [SerializeField] private float distanceThreshold = 0.05f; // Minimum distance change to consider as moving
     private float lastDistance = 0f;
 
