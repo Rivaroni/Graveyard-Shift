@@ -175,6 +175,44 @@ public class ScaryEventManager : MonoBehaviour
                 yield return null;
             }
 
+            // *** NEW SECTION: Raycast Check Before Knocking ***
+            // Define the raycast parameters
+            Vector3 rayOrigin = slasherAI.transform.position + Vector3.up * 1.5f; // Slightly above ground
+            Vector3 rayDirection = slasherAI.transform.forward;
+            float rayDistance = 5f; // Adjust as needed
+
+            Debug.DrawRay(rayOrigin, rayDirection * rayDistance, Color.red, 2f); // For debugging
+
+            RaycastHit hitInfo;
+            bool hit = Physics.Raycast(rayOrigin, rayDirection, out hitInfo, rayDistance, LayerMask.GetMask("Obstacle")); // Adjust layer mask if needed
+
+            if (hit && hitInfo.collider != null)
+            {
+                DoorController doorController = hitInfo.collider.GetComponent<DoorController>();
+                if (doorController != null)
+                {
+                    // Door detected, proceed to knock
+                    Debug.Log("[ScaryEventManager] DoorController detected. Proceeding to knock.");
+                }
+                else
+                {
+                    // No DoorController found, initiate chase
+                    Debug.Log("[ScaryEventManager] No DoorController detected. Initiating chase.");
+                    playerCaughtDuringEvent = true;
+                    EndScaryEvent();
+                    yield break;
+                }
+            }
+            else
+            {
+                // Raycast did not hit anything, initiate chase
+                Debug.Log("[ScaryEventManager] Raycast did not hit any object. Initiating chase.");
+                playerCaughtDuringEvent = true;
+                EndScaryEvent();
+                yield break;
+            }
+            // *** END OF NEW SECTION ***
+
             // 3) Knock
             slasherAI.SetAnimatorState("isWalking", false);
             slasherAI.animator.SetTrigger("playIdleKnock");
@@ -216,6 +254,7 @@ public class ScaryEventManager : MonoBehaviour
         // Done => Poof away
         EndScaryEvent();
     }
+
 
     // ===========================
     //  Window Event

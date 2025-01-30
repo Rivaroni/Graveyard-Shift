@@ -176,7 +176,7 @@ public class PhoneManager : MonoBehaviour
             isRinging = true;
             isPickedUp = false;
             phoneCollider.enabled = true;
-            AudioManager.Instance.PlaySFXFromSource("sfx_phonering", audioSource, 0.8f, 1f, loop: true);
+            AudioManager.Instance.PlaySFXFromSource("sfx_phonering", audioSource, 1.0f, 1f, loop: true);
         }
     }
 
@@ -254,7 +254,7 @@ public class PhoneManager : MonoBehaviour
         lastConversationClipIndex = conversationClipIndex;
         audioSource.clip = phoneConversationClips[conversationClipIndex];
         audioSource.loop = false;
-        audioSource.volume = 0.7f;
+        audioSource.volume = 1.0f;
         EnableAudioEffects();
 
         audioSource.Play();
