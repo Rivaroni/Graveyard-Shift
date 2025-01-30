@@ -65,6 +65,8 @@ public class FishManager : MonoBehaviour
             targetCameraShaker.enabled = false; // Disable initially
         }
 
+        //ResetFirstPlaythrough();
+
     }
 
     private void OnTriggerEnter(Collider other)

@@ -58,6 +58,8 @@ public class ChocolateManager : MonoBehaviour
 
     private CameraShakeInstance shakeInstance;   // Instance of the ongoing camera shake
 
+    public AudioSource audioSource;              // Reference to the AudioSource for playing audio clips
+
     /// <summary>
     /// Start is called before the first frame update.
     /// Initializes references and ensures initial states.
@@ -233,7 +235,13 @@ public class ChocolateManager : MonoBehaviour
             fishAnimator.SetTrigger("YELL"); // Ensure you have a trigger parameter named "YELL" in your Animator
             Debug.Log("YELL animation triggered.");
 
-            yield return new WaitForSeconds(0.5f);
+            audioSource.Stop();
+            audioSource.loop = false;
+            audioSource.volume = 1.0f;
+
+            AudioManager.Instance.PlaySFX("sfx_chocolate", .7f);
+
+            yield return new WaitForSeconds(0.3f);
 
             // Trigger camera shake when YELL animation starts
             TriggerCameraShake();
@@ -254,6 +262,8 @@ public class ChocolateManager : MonoBehaviour
         if (fishNavigator != null)
         {
             fishNavigator.StartNavigation();
+            audioSource.volume = 1.0f;
+            AudioManager.Instance.PlaySFXFromSource("sfx_chocolaterun", audioSource, .5f);
             Debug.Log("ChocolateFishNavigator StartNavigation() called.");
         }
         else
