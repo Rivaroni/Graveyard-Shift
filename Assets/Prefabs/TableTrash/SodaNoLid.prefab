@@ -122,8 +122,8 @@ Rigidbody:
   m_GameObject: {fileID: 3807842676819009968}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 5
-  m_AngularDrag: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -157,17 +157,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: cup
   audioVolume: 0.6
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: Tables
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!114 &-4448252043349929524
 MonoBehaviour:
   m_ObjectHideFlags: 0
