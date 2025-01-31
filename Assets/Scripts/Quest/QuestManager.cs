@@ -45,6 +45,8 @@ public class QuestManager : MonoBehaviour
     public delegate void QuestUpdated(string description, int currentCount);
     public event QuestUpdated OnQuestUpdated;
 
+    public PlanktonJumpscare planktonJumpscare;
+
     private void DebugCompleteQuests()
     {
         Debug.Log("Debug: Completing all active quests...");
@@ -291,6 +293,7 @@ public class QuestManager : MonoBehaviour
         {
             Debug.Log("[QuestManager] Light quest count = 1. Moving Slasher to player's last position.");
             slasherManager.MoveSlasherToPlayerPositionAndLook();
+            planktonJumpscare.TriggerJumpscare();
 
         }
 

@@ -558,8 +558,9 @@ public class SlasherManager : MonoBehaviour
 
 
         }
-        PlayPoofParticle(currentSlasher.transform.position);
+        
         currentSlasher.SetActive(true);
+        PlayPoofParticle(currentSlasher.transform.position);
 
         // Make the slasher chase immediately
         var slasherAI = currentSlasher.GetComponent<HashSlingingSlasherAI>();

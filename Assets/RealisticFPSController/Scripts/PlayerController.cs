@@ -93,7 +93,7 @@ namespace EvolveGames
 
         [HideInInspector] public float currentStamina;
         [SerializeField] public float maxStamina = 100f;   // maximum stamina
-        [SerializeField] private float sprintDrain = 10f;   // stamina drain per second while sprinting
+        [SerializeField] public float sprintDrain = 10f;   // stamina drain per second while sprinting
         [SerializeField] public float staminaRegen = 5f;   // stamina regen per second when not sprinting
         [SerializeField] private UnityEngine.UI.Slider staminaBar; // optional UI slider
         [SerializeField] private CanvasGroup staminaCanvasGroup;

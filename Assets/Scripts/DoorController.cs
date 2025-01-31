@@ -1,6 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
+public enum DoorOpener
+{
+    None,
+    Player,
+    AI
+}
+
 public class DoorController : MonoBehaviour
 {
     [SerializeField] private string openText = "Open Door";
@@ -28,6 +35,8 @@ public class DoorController : MonoBehaviour
     {
         get { return opening; }
     }
+
+     public DoorOpener LastOpener { get; private set; } = DoorOpener.None;
 
     private void Start()
     {
@@ -59,6 +68,7 @@ public class DoorController : MonoBehaviour
         ToggleDoorDirection();
         opening = !opening;
         PlayRandomDoorSound(opening ? "open" : "close"); // Play the appropriate sound
+        LastOpener = DoorOpener.Player;
 
         // Notify the EEJumpscareManager if this door triggers the Dutchman
         if (triggersDutchman && opening && eeJumpscareManager != null)
@@ -73,6 +83,7 @@ public class DoorController : MonoBehaviour
         {
             ToggleAIDoorDirection(aiPosition, aiForward);
             opening = !opening;
+            LastOpener = DoorOpener.AI;
             PlayRandomDoorSound(opening ? "open" : "close"); // Play the appropriate sound
         }
     }
