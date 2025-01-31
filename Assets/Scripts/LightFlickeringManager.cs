@@ -55,17 +55,17 @@ public class LightFlickeringManager : MonoBehaviour
         }
     }
 
-    public IEnumerator StartDimmingPhase()
+    public IEnumerator StartDimmingPhase(bool isPowerEventRunning = false)
     {
         if (dimmingCoroutine != null)
         {
             StopCoroutine(dimmingCoroutine);
         }
-        dimmingCoroutine = StartCoroutine(DimmingPhase());
+        dimmingCoroutine = StartCoroutine(DimmingPhase(isPowerEventRunning));
         yield return dimmingCoroutine;
     }
 
-    public IEnumerator DimmingPhase()
+    public IEnumerator DimmingPhase(bool isPowerEventRunning = false)
     {
         Debug.Log("Starting dimming phase");
 
@@ -73,6 +73,10 @@ public class LightFlickeringManager : MonoBehaviour
         AudioManager.Instance.PlaySFXFromSource("sfx_dimmingbuzz", dimmingAudioSource,1.0f, loop: true);
 
         float dimmingTimer = Random.Range(minDimmingTime, maxDimmingTime);
+        Debug.Log($"isPowerEventRunning: {isPowerEventRunning}");
+        if(isPowerEventRunning)
+            dimmingTimer -= 3.5f;
+
         bool isDimmingUp = false; // start with dimming down
         float dimmingCycleTimer = GetRandomDimmingLoopDuration();
 
@@ -110,7 +114,7 @@ public class LightFlickeringManager : MonoBehaviour
         // Lerp back to original intensity for both lights and emissive objects
                 // Stop the dimming buzz sound
         AudioManager.Instance.StopSFXLoop(dimmingAudioSource);
-        
+
         bool allLightsRestored = false;
         while (!allLightsRestored)
         {

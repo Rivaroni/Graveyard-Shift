@@ -22693,11 +22693,11 @@ MonoBehaviour:
   flickerInterval: 0.8
   flickerIntervalMinOffset: 0.1
   flickerIntervalMaxOffset: 0.6
-  dimmingLoopDuration: 0.8
-  dimmingLoopDurationMinOffset: 0.03
-  dimmingLoopDurationMaxOffset: 0.12
-  minDimmingTime: 2.5
-  maxDimmingTime: 3.5
+  dimmingLoopDuration: 1.6
+  dimmingLoopDurationMinOffset: 0.001
+  dimmingLoopDurationMaxOffset: 0.04
+  minDimmingTime: 5
+  maxDimmingTime: 6
   minFlickeringTime: 4
   maxFlickeringTime: 7
   switchAudioSource: {fileID: 919132148163483134}
@@ -40088,11 +40088,12 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
@@ -88888,11 +88889,12 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: clarinet
   audioVolume: 0.8
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
@@ -133174,11 +133176,12 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: tickle
   audioVolume: 0.5
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
@@ -146942,11 +146945,12 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: conch
   audioVolume: 0.8
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
@@ -172842,11 +172846,12 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: goober
   audioVolume: 0.7
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
@@ -174121,11 +174126,12 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: cardboard
   audioVolume: 0.7
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
@@ -181728,11 +181734,12 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: bold
   audioVolume: 0.8
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
@@ -183755,11 +183762,12 @@ MonoBehaviour:
   dropDrag: 0.5
   soundBaseName: ring
   audioVolume: 1
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10

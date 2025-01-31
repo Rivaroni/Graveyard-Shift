@@ -74,7 +74,7 @@ public class GameManager : MonoBehaviour
         Debug.Log("Starting Dimming Phase Before PowerOutage.");
 
         // Start flickering lights
-        yield return lightFlickeringManager.StartDimmingPhase();
+        yield return lightFlickeringManager.StartDimmingPhase(isEventRunning);
 
         Debug.Log("Dimming phase completed. Starting power outage event.");
         // Start the power outage event

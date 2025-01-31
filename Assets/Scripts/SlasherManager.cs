@@ -496,6 +496,7 @@ public class SlasherManager : MonoBehaviour
         // 3) Deactivate the Slasher so it’s fully “gone” from the scene
         if (currentSlasher != null)
         {
+            PlayPoofParticle(currentSlasher.transform.position);
             currentSlasher.SetActive(false);
         }
 
@@ -543,7 +544,9 @@ public class SlasherManager : MonoBehaviour
 
         if (currentSlasher == null)
         {
+            
             currentSlasher = Instantiate(slasherPrefab, spawnPoint.position, spawnPoint.rotation);
+            
         }
         else
         {
@@ -552,8 +555,10 @@ public class SlasherManager : MonoBehaviour
             var agent = currentSlasher.GetComponent<NavMeshAgent>();
             if (agent != null && agent.isOnNavMesh)
                 agent.Warp(spawnPoint.position);
-        }
 
+
+        }
+        PlayPoofParticle(currentSlasher.transform.position);
         currentSlasher.SetActive(true);
 
         // Make the slasher chase immediately

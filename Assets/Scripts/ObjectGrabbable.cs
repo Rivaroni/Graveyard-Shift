@@ -347,7 +347,7 @@ public class ObjectGrabbable : MonoBehaviour
 
     private void ResolvePenetrations()
     {
-        Debug.Log("Resolving penetrations");
+//        Debug.Log("Resolving penetrations");
         // Overlap sphere around the object
         Collider[] overlaps = new Collider[overlapBufferSize];
         int count = Physics.OverlapSphereNonAlloc(transform.position, overlapSphereRadius, overlaps, collisionLayers, QueryTriggerInteraction.Ignore);

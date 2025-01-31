@@ -79,6 +79,9 @@ public class ChocolateManager : MonoBehaviour
     // PlayerPrefs key
     private const string FirstJumpscareKey = "HasCompletedFirstJumpscare";
 
+    private bool hasCheckedChance = false;
+
+
     void Start()
     {
         // Load the playthrough flag from PlayerPrefs
@@ -288,6 +291,7 @@ public class ChocolateManager : MonoBehaviour
             else
             {
                 Debug.Log($"Random chance for jumpscare: {randomValue} > 0.2. Skipping jumpscare.");
+                hasCheckedChance = true; // Skip checking the chance again
             }
         }
 
@@ -563,11 +567,11 @@ public class ChocolateManager : MonoBehaviour
     /// <param name="other">The Collider that stays within the trigger.</param>
     private void OnTriggerStay(Collider other)
     {
-        if (jumpscareTriggered) return; // Prevent multiple triggers
+        if (jumpscareTriggered) return; 
+        if (hasCheckedChance) return; 
 
         if (other.CompareTag(playerTag))
         {
-            // Check if the "Trash" quest count is exactly 1
             if (questManager != null)
             {
                 int trashQuestCount = questManager.GetQuestCount("Trash");
@@ -575,23 +579,24 @@ public class ChocolateManager : MonoBehaviour
 
                 if (trashQuestCount == 1)
                 {
+                    // Mark that we've already rolled the chance
+                    hasCheckedChance = true;
+
                     Debug.Log("Conditions met. Triggering jumpscare.");
                     TriggerJumpscare();
-                    // jumpscareTriggered is set in TriggerJumpscare
                 }
-            }
-            else
-            {
-                Debug.LogError("QuestManager reference is not set in ChocolateManager.");
             }
         }
     }
+
 
     /// <summary>
     /// Detects if the player enters the trigger area.
     /// </summary>
     private void OnTriggerEnter(Collider other)
     {
+        if (hasCheckedChance) return; 
+        
         if (other.CompareTag(playerTag))
         {
             isPlayerInTrigger = true;
