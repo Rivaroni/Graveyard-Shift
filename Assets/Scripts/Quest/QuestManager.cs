@@ -41,6 +41,10 @@ public class QuestManager : MonoBehaviour
     public SlasherManager slasherManager;
     public ChocolateManager chocolateManager; 
 
+        // Define a delegate and event for quest updates
+    public delegate void QuestUpdated(string description, int currentCount);
+    public event QuestUpdated OnQuestUpdated;
+
     private void DebugCompleteQuests()
     {
         Debug.Log("Debug: Completing all active quests...");
@@ -71,10 +75,10 @@ public class QuestManager : MonoBehaviour
     void Update()
     {
         // TODO: REMOVE THIS DEBUG CODE
-        /*if (Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.P))
         {
             DebugCompleteQuests();
-        }*/
+        }
     }
 
     //--------------------------------------------------------------------
@@ -263,19 +267,6 @@ public class QuestManager : MonoBehaviour
         bool wasCompleted = quest.IsCompleted;
         quest.IncrementCount();
 
-        // Check if this is the "Trash" quest and count is now 1
-        if (quest.Description == "Trash" && quest.CurrentCount == 1)
-        {
-            if (chocolateManager != null)
-            {
-                chocolateManager.TriggerJumpscare();
-            }
-            else
-            {
-                Debug.LogWarning("ChocolateManager reference is not set in QuestManager.");
-            }
-        }
-
         if (!wasCompleted && quest.IsCompleted)
         {
             AudioManager.Instance.PlaySFX("sfx_goalcomplete", audioVolume);
@@ -302,6 +293,9 @@ public class QuestManager : MonoBehaviour
             slasherManager.MoveSlasherToPlayerPositionAndLook();
 
         }
+
+                // Invoke the event after updating the quest
+        OnQuestUpdated?.Invoke(quest.Description, quest.CurrentCount);
 
         UpdateQuestUI();
     }

@@ -50,6 +50,18 @@ public class ChocolateManager : MonoBehaviour
     [Tooltip("Reference to the main camera.")]
     public Camera mainCamera;                   // Reference to the main camera
 
+    [Header("Chocolate Bar Settings")]
+    [Tooltip("Reference to the Chocolate Bar GameObject on the fish's hand.")]
+    public GameObject chocolateBarOnHand;       // Existing Chocolate Bar GameObject in the fish's hand
+
+    [Tooltip("Chocolate Bar prefab to spawn when the fish starts running.")]
+    public GameObject chocolateBarPrefab;       // Prefab to instantiate
+
+    [Tooltip("Transform where the chocolate bar should be spawned.")]
+    public Transform chocolateBarSpawnPoint;    // Spawn location for the prefab
+
+    public AudioSource audioSource;              // Reference to the AudioSource for playing audio clips
+
     private Animator fishAnimator;              // Reference to the Animator component on the fish
     private bool jumpscareTriggered = false;    // Ensures jumpscare is triggered only once per activation
 
@@ -58,14 +70,22 @@ public class ChocolateManager : MonoBehaviour
 
     private CameraShakeInstance shakeInstance;   // Instance of the ongoing camera shake
 
-    public AudioSource audioSource;              // Reference to the AudioSource for playing audio clips
+    // Tracking if the player is within the trigger zone
+    private bool isPlayerInTrigger = false;
 
-    /// <summary>
-    /// Start is called before the first frame update.
-    /// Initializes references and ensures initial states.
-    /// </summary>
+    // Flag to track if the first playthrough has been completed
+    private bool hasCompletedFirstJumpscare = false;
+
+    // PlayerPrefs key
+    private const string FirstJumpscareKey = "HasCompletedFirstJumpscare";
+
     void Start()
     {
+        // Load the playthrough flag from PlayerPrefs
+        hasCompletedFirstJumpscare = PlayerPrefs.GetInt(FirstJumpscareKey, 0) == 1;
+
+        Debug.Log($"Has Completed First Jumpscare: {hasCompletedFirstJumpscare}");
+
         // Ensure the fish GameObject is initially inactive
         if (chocolateFish != null && chocolateFish.activeSelf)
         {
@@ -150,6 +170,84 @@ public class ChocolateManager : MonoBehaviour
             targetCameraShaker.enabled = false; // Disable initially to prevent unwanted shaking
             Debug.Log("CameraShaker disabled initially.");
         }
+
+        // Validate Chocolate Bar references
+        if (chocolateBarOnHand == null)
+        {
+            Debug.LogError("ChocolateBarOnHand is not assigned in ChocolateManager.");
+        }
+        else
+        {
+            Debug.Log("ChocolateBarOnHand is assigned.");
+        }
+
+        if (chocolateBarPrefab == null)
+        {
+            Debug.LogError("ChocolateBarPrefab is not assigned in ChocolateManager.");
+        }
+        else
+        {
+            Debug.Log("ChocolateBarPrefab is assigned.");
+        }
+
+        if (chocolateBarSpawnPoint == null)
+        {
+            // Optionally, set to a child transform named "SpawnPoint" if it exists
+            Transform spawnPointTransform = chocolateBarOnHand.transform.Find("SpawnPoint");
+            if (spawnPointTransform != null)
+            {
+                chocolateBarSpawnPoint = spawnPointTransform;
+                Debug.Log("ChocolateBarSpawnPoint assigned to 'SpawnPoint' child transform.");
+            }
+            else
+            {
+                // Fallback to the hand's transform
+                chocolateBarSpawnPoint = chocolateBarOnHand.transform;
+                Debug.Log("ChocolateBarSpawnPoint set to ChocolateBarOnHand's transform.");
+            }
+        }
+        else
+        {
+            Debug.Log("ChocolateBarSpawnPoint is assigned.");
+        }
+
+        // Subscribe to QuestManager's event if using events
+        if (questManager != null)
+        {
+            questManager.OnQuestUpdated += HandleQuestUpdated;
+        }
+        else
+        {
+            Debug.LogError("QuestManager reference is not set in ChocolateManager.");
+        }
+    }
+
+    void OnDestroy()
+    {
+        // Unsubscribe from QuestManager's event
+        if (questManager != null)
+        {
+            questManager.OnQuestUpdated -= HandleQuestUpdated;
+        }
+    }
+
+    /// <summary>
+    /// Handles quest updates from QuestManager.
+    /// </summary>
+    /// <param name="description">Description of the quest.</param>
+    /// <param name="currentCount">Current count of the quest.</param>
+    private void HandleQuestUpdated(string description, int currentCount)
+    {
+        if (description == "Trash" && currentCount == 1)
+        {
+            Debug.Log("Received quest update: 'Trash' count is now 1.");
+            // If the player is already in the trigger zone, trigger the jumpscare
+            if (isPlayerInTrigger && !jumpscareTriggered)
+            {
+                Debug.Log("Player is in trigger zone and 'Trash' count is 1. Triggering jumpscare.");
+                TriggerJumpscare();
+            }
+        }
     }
 
     /// <summary>
@@ -161,6 +259,41 @@ public class ChocolateManager : MonoBehaviour
         {
             Debug.LogWarning("Jumpscare is already in progress.");
             return;
+        }
+
+        // Check if it's the first playthrough or subsequent
+        bool shouldTrigger = false;
+
+        if (!hasCompletedFirstJumpscare)
+        {
+            // First playthrough: always trigger
+            shouldTrigger = true;
+            hasCompletedFirstJumpscare = true;
+
+            // Save the flag to PlayerPrefs
+            PlayerPrefs.SetInt(FirstJumpscareKey, 1);
+            PlayerPrefs.Save();
+
+            Debug.Log("First jumpscare triggered. Flag saved to PlayerPrefs.");
+        }
+        else
+        {
+            // Subsequent playthroughs: 20% chance
+            float randomValue = Random.value; // Returns a float between 0.0 [inclusive] and 1.0 [inclusive]
+            if (randomValue <= 0.2f)
+            {
+                shouldTrigger = true;
+                Debug.Log($"Random chance for jumpscare: {randomValue} <= 0.2. Triggering jumpscare.");
+            }
+            else
+            {
+                Debug.Log($"Random chance for jumpscare: {randomValue} > 0.2. Skipping jumpscare.");
+            }
+        }
+
+        if (!shouldTrigger)
+        {
+            return; // Do not proceed with jumpscare
         }
 
         if (chocolateFish == null)
@@ -239,7 +372,7 @@ public class ChocolateManager : MonoBehaviour
             audioSource.loop = false;
             audioSource.volume = 1.0f;
 
-            AudioManager.Instance.PlaySFX("sfx_chocolate", .7f);
+            AudioManager.Instance.PlaySFX("sfx_chocolate", 0.8f);
 
             yield return new WaitForSeconds(0.3f);
 
@@ -258,12 +391,15 @@ public class ChocolateManager : MonoBehaviour
             Debug.Log("RUN animation triggered.");
         }
 
+        // Spawn the chocolate bar prefab
+        SpawnChocolateBar();
+
         // Start navigation by calling ChocolateFishNavigator's StartNavigation
         if (fishNavigator != null)
         {
             fishNavigator.StartNavigation();
             audioSource.volume = 1.0f;
-            AudioManager.Instance.PlaySFXFromSource("sfx_chocolaterun", audioSource, .5f);
+            AudioManager.Instance.PlaySFXFromSource("sfx_chocolaterun", audioSource, 0.5f);
             Debug.Log("ChocolateFishNavigator StartNavigation() called.");
         }
         else
@@ -272,6 +408,45 @@ public class ChocolateManager : MonoBehaviour
         }
 
         // The ChocolateFishNavigator script will handle deactivation upon reaching the end point
+    }
+
+    /// <summary>
+    /// Spawns the chocolate bar prefab at the spawn point and handles the deactivation of the existing bar.
+    /// </summary>
+    private void SpawnChocolateBar()
+    {
+        if (chocolateBarOnHand != null)
+        {
+            chocolateBarOnHand.SetActive(false);
+            Debug.Log("Existing Chocolate Bar on hand deactivated.");
+        }
+        else
+        {
+            Debug.LogWarning("ChocolateBarOnHand is not assigned. Skipping deactivation.");
+        }
+
+        if (chocolateBarPrefab != null && chocolateBarSpawnPoint != null)
+        {
+            GameObject spawnedBar = Instantiate(chocolateBarPrefab, chocolateBarSpawnPoint.position, chocolateBarSpawnPoint.rotation);
+            Debug.Log($"Chocolate Bar prefab instantiated at {chocolateBarSpawnPoint.position}.");
+
+            // Optional: Add force or any additional setup if needed
+            Rigidbody rb = spawnedBar.GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                // For example, apply a slight upward force to make it appear it was dropped
+                rb.AddForce(Vector3.up * 2f, ForceMode.Impulse);
+                Debug.Log("Applied upward force to the spawned Chocolate Bar.");
+            }
+            else
+            {
+                Debug.LogWarning("Spawned Chocolate Bar prefab does not have a Rigidbody component.");
+            }
+        }
+        else
+        {
+            Debug.LogError("ChocolateBarPrefab or ChocolateBarSpawnPoint is not assigned in ChocolateManager.");
+        }
     }
 
     /// <summary>
@@ -413,15 +588,40 @@ public class ChocolateManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Detects key presses for debugging purposes.
+    /// Detects if the player enters the trigger area.
     /// </summary>
-    private void Update()
+    private void OnTriggerEnter(Collider other)
     {
-        // Debug: Press 'J' to trigger the jumpscare
-        if (Input.GetKeyDown(KeyCode.J))
+        if (other.CompareTag(playerTag))
         {
-            Debug.Log("J key pressed. Triggering jumpscare.");
-            TriggerJumpscare();
+            isPlayerInTrigger = true;
+            Debug.Log("Player entered the trigger zone.");
+
+            // Check if the "Trash" quest count is already 1
+            if (questManager != null)
+            {
+                int trashQuestCount = questManager.GetQuestCount("Trash");
+                Debug.Log($"Current 'Trash' Quest Count: {trashQuestCount}");
+
+                if (trashQuestCount == 1 && !jumpscareTriggered)
+                {
+                    Debug.Log("Player is in trigger zone and 'Trash' count is 1. Triggering jumpscare.");
+                    TriggerJumpscare();
+                }
+            }
         }
     }
+
+    /// <summary>
+    /// Detects if the player exits the trigger area.
+    /// </summary>
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag(playerTag))
+        {
+            isPlayerInTrigger = false;
+            Debug.Log("Player exited the trigger zone.");
+        }
+    }
+
 }
