@@ -75,7 +75,7 @@ public class LightFlickeringManager : MonoBehaviour
         float dimmingTimer = Random.Range(minDimmingTime, maxDimmingTime);
         Debug.Log($"isPowerEventRunning: {isPowerEventRunning}");
         if(isPowerEventRunning)
-            dimmingTimer -= 3.5f;
+            dimmingTimer -= 3f;
 
         bool isDimmingUp = false; // start with dimming down
         float dimmingCycleTimer = GetRandomDimmingLoopDuration();
