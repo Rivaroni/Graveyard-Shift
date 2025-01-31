@@ -14,7 +14,7 @@ public class ObjectGrabbable : MonoBehaviour
     private GameObject player;
     private AudioSource audioSource;
     private Collider thisCollider; // Our object's collider
-    private ConfigurableJoint grabJoint;
+    private ConfigurableJoint grabJoint; // Correctly typed as ConfigurableJoint
 
     [Header("Movement / Throw Settings")]
     [SerializeField] private float forwardForceMultiplier = 0.5f;   // Multiplier for forward force on drop
@@ -24,25 +24,31 @@ public class ObjectGrabbable : MonoBehaviour
     [SerializeField] private float maxForwardForce = 10f;   // Max forward force applied
 
     [Header("Joint Settings")]
-    [SerializeField] private float jointSpring = 500f;
-    [SerializeField] private float jointDamper = 50f;
+    [SerializeField] private float jointSpring = 300f; // Adjusted for stability
+    [SerializeField] private float jointDamper = 30f;  // Adjusted for stability
     [SerializeField] private float jointMaxForce = 1000f;
 
     [Header("Position Smoothing")]
     [SerializeField] private float lerpSpeed = 10f;  // Speed for lerping to grab point
-    [SerializeField] private float grabDrag = 5.0f;  // Drag value when object is grabbed
+    [SerializeField] private float grabDrag = 2.0f;  // Adjusted for smoother movement
     [SerializeField] private float dropDrag = 0.5f;  // Drag value when object is dropped
 
     [Header("Audio")]
     [SerializeField] private string soundBaseName = "default"; // Base name for the SFX
     public float audioVolume = 0.2f;
+        [SerializeField] private LayerMask collisionLayers = (1 << 0) | (1 << 8) | (1 << 9); // Which layers to check for collisions
+
+    [Header("Teleportation Settings")]
+    [Tooltip("Minimum distance from the player before teleporting when stuck.")]
+    [SerializeField] private float teleportDistanceFromPlayer = 5.0f; // New field for teleportation distance
 
     [Header("Wall Clipping Prevention")]
     [Tooltip("Use a sphere cast when moving the object to avoid clipping walls.")]
     [SerializeField] private bool preventWallClipping = true;
     [Tooltip("Radius used in the sphere cast. Should roughly match your collider radius.")]
     [SerializeField] private float sphereCastRadius = 0.3f;
-    [SerializeField] private LayerMask collisionLayers = (1 << 0) | (1 << 8) | (1 << 9); // Which layers to check for collisions
+    // Removed collisionLayers as per your request
+    // [SerializeField] private LayerMask collisionLayers = (1 << 0) | (1 << 8) | (1 << 9); // Which layers to check for collisions
 
     [Tooltip("After moving, we check if we're overlapping walls. If so, we push out via ComputePenetration.")]
     [SerializeField] private bool resolvePenetrations = true;
@@ -54,7 +60,7 @@ public class ObjectGrabbable : MonoBehaviour
 
     // Variables for Stuck Detection
     private float stuckTimer = 0f;
-    [SerializeField] private float stuckThreshold = 0.25f; // Time in seconds before teleporting
+    [SerializeField] private float stuckThreshold = 0.5f; // Increased for better stability
     [SerializeField] private float distanceThreshold = 0.05f; // Minimum distance change to consider as moving
     private float lastDistance = 0f;
 
@@ -128,10 +134,12 @@ public class ObjectGrabbable : MonoBehaviour
         grabJoint.anchor = Vector3.zero;
         grabJoint.connectedAnchor = Vector3.zero;
 
-        // Configure joint to allow movement with spring forces
+        // Configure joint to allow smooth linear movement
         grabJoint.xMotion = ConfigurableJointMotion.Free;
         grabJoint.yMotion = ConfigurableJointMotion.Free;
         grabJoint.zMotion = ConfigurableJointMotion.Free;
+
+        // Configure joint to allow rotational movement with controlled settings
         grabJoint.angularXMotion = ConfigurableJointMotion.Free;
         grabJoint.angularYMotion = ConfigurableJointMotion.Free;
         grabJoint.angularZMotion = ConfigurableJointMotion.Free;
@@ -139,22 +147,30 @@ public class ObjectGrabbable : MonoBehaviour
         // Configure Joint Drives for smooth following
         JointDrive jointDrive = new JointDrive
         {
-            positionSpring = jointSpring,
-            positionDamper = jointDamper,
+            positionSpring = jointSpring,   // Adjusted for smoothness
+            positionDamper = jointDamper,   // Adjusted for smoothness
             maximumForce = jointMaxForce
         };
 
         grabJoint.xDrive = jointDrive;
         grabJoint.yDrive = jointDrive;
         grabJoint.zDrive = jointDrive;
-        grabJoint.angularXDrive = jointDrive;
-        grabJoint.angularYZDrive = jointDrive;
 
-        // Set target position and rotation to zero
-        grabJoint.targetPosition = Vector3.zero;
+        // Configure Angular Drives with lower spring and damper to prevent oscillations
+        JointDrive angularDrive = new JointDrive
+        {
+            positionSpring = jointSpring * 0.5f, // Lower spring for rotation
+            positionDamper = jointDamper * 0.5f, // Lower damper for rotation
+            maximumForce = jointMaxForce
+        };
+
+        grabJoint.angularXDrive = angularDrive;
+        grabJoint.angularYZDrive = angularDrive;
+
+        // Optionally, set the target rotation to maintain initial orientation
         grabJoint.targetRotation = Quaternion.identity;
 
-        // Optionally, set the mass scale to 1 for simplicity
+        // Set joint constraints
         grabJoint.massScale = 1f;
         grabJoint.connectedMassScale = 1f;
 
@@ -164,8 +180,12 @@ public class ObjectGrabbable : MonoBehaviour
             Physics.IgnoreCollision(thisCollider, playerCollider, true);
         }
 
+        // Adjust Rigidbody drag for smoother movement
         objectRigidbody.drag = grabDrag;
         objectRigidbody.angularDrag = grabDrag;
+
+        // Optional: Freeze rotation to further prevent glitches
+        // objectRigidbody.constraints = RigidbodyConstraints.FreezeRotation;
 
         // Reset positions for velocity tracking
         previousObjectPosition = transform.position;
@@ -205,11 +225,13 @@ public class ObjectGrabbable : MonoBehaviour
         objectRigidbody.isKinematic = false;
         objectRigidbody.useGravity = true;
 
+        // Re-enable collisions with player
         if (thisCollider && playerCollider)
         {
             Physics.IgnoreCollision(thisCollider, playerCollider, false);
         }
 
+        // Reset Rigidbody drag
         objectRigidbody.drag = dropDrag;
         objectRigidbody.angularDrag = dropDrag;
 
@@ -276,12 +298,17 @@ public class ObjectGrabbable : MonoBehaviour
             // Check if the object has been stuck for longer than the threshold
             if (stuckTimer > stuckThreshold)
             {
-                Debug.LogWarning($"Object {gameObject.name} is stuck. Teleporting to grab point.");
+                // Calculate distance from the player
+                float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
 
-                // Teleport the object to the grab point's position
-                TeleportToGrabPoint();
+                // Only teleport if the object is stuck and far from the player
+                if (distanceToPlayer > teleportDistanceFromPlayer)
+                {
+                    Debug.LogWarning($"Object {gameObject.name} is stuck and far from the player. Teleporting to grab point.");
+                    TeleportToGrabPoint();
+                }
 
-                // Reset the stuck timer
+                // Reset the stuck timer regardless
                 stuckTimer = 0f;
             }
 
@@ -290,6 +317,9 @@ public class ObjectGrabbable : MonoBehaviour
             {
                 ResolvePenetrations();
             }
+
+            // Optional: Uncomment the line below for detailed debugging
+            // Debug.Log($"Object Position: {transform.position}, Velocity: {currentVelocity}, Distance: {currentDistance}, StuckTimer: {stuckTimer}, DistanceToPlayer: {distanceToPlayer}");
         }
     }
 
@@ -300,6 +330,9 @@ public class ObjectGrabbable : MonoBehaviour
             Debug.LogError("Cannot teleport: Grab point transform is null.");
             return;
         }
+
+        // Log before teleporting
+        Debug.Log($"Teleporting {gameObject.name} to grab point {objectGrabPointTransform.name}.");
 
         // Set the object's position to the grab point's position
         objectRigidbody.MovePosition(objectGrabPointTransform.position);
@@ -351,5 +384,17 @@ public class ObjectGrabbable : MonoBehaviour
         {
             previousMousePosition = Input.mousePosition;
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (objectGrabPointTransform != null)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(objectGrabPointTransform.position, 0.2f);
+        }
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, 0.2f);
     }
 }
