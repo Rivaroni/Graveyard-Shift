@@ -84,10 +84,11 @@ public class ChocolateManager : MonoBehaviour
 
     void Start()
     {
-        // Load the playthrough flag from PlayerPrefs
         hasCompletedFirstJumpscare = PlayerPrefs.GetInt(FirstJumpscareKey, 0) == 1;
 
         Debug.Log($"Has Completed First Jumpscare: {hasCompletedFirstJumpscare}");
+
+
 
         // Ensure the fish GameObject is initially inactive
         if (chocolateFish != null && chocolateFish.activeSelf)
@@ -376,7 +377,7 @@ public class ChocolateManager : MonoBehaviour
             audioSource.loop = false;
             audioSource.volume = 1.0f;
 
-            AudioManager.Instance.PlaySFX("sfx_chocolate", 0.8f);
+            AudioManager.Instance.PlaySFX("sfx_chocolate", 0.5f);
 
             yield return new WaitForSeconds(0.3f);
 
@@ -596,7 +597,7 @@ public class ChocolateManager : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (hasCheckedChance) return; 
-        
+
         if (other.CompareTag(playerTag))
         {
             isPlayerInTrigger = true;
