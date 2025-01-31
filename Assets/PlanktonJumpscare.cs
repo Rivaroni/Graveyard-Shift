@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using EZCameraShake;
 
@@ -18,26 +17,31 @@ public class PlanktonJumpscare : MonoBehaviour
 
     private CameraShakeInstance shakeInstance;
 
-    /// <summary>
-    /// Start is called on the frame when a script is enabled just before
-    /// any of the Update methods is called the first time.
-    /// </summary>
-    void Start()
+    // Key used in PlayerPrefs to track whether the first playthrough has triggered this jumpscare
+    private const string FirstPlaythroughKey = "PlanktonJumpscare_FirstPlaythroughCompleted";
+
+    private void Start()
     {
+        // Ensure plankton is initially inactive
         if (planktonPrefab != null)
         {
             planktonPrefab.SetActive(false);
         }
-                // If you want the shaker disabled at first, do so here:
+
+        // Disable the CameraShaker if you want it off initially
         if (targetCameraShaker != null)
         {
             targetCameraShaker.enabled = false;
         }
 
+        // Initially disable the trigger; we'll enable it when we're ready to use it
         jumpscareTrigger.enabled = false;
     }
 
-
+    /// <summary>
+    /// Call this method from anywhere to "arm" the jumpscare trigger. 
+    /// When the player next enters, the script checks if we should spawn plankton.
+    /// </summary>
     public void TriggerJumpscare()
     {
         jumpscareTrigger.enabled = true;
@@ -45,12 +49,43 @@ public class PlanktonJumpscare : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!other.CompareTag("Player"))
+            return;
+
+        Debug.Log("Player entered the jumpscare trigger.");
+
+        // Check if it's the very first playthrough or not
+        bool isFirstPlaythrough = !PlayerPrefs.HasKey(FirstPlaythroughKey);
+
+        if (isFirstPlaythrough)
         {
-            Debug.Log("Player entered the jumpscare trigger.");
+            // 100% spawn
+            Debug.Log("First playthrough => Guaranteed plankton jump scare.");
             SpawnPlankton();
-            jumpscareTrigger.enabled = false;
+
+            // Mark the first playthrough as completed
+            PlayerPrefs.SetInt(FirstPlaythroughKey, 1);
+            PlayerPrefs.Save();
         }
+        else
+        {
+            // 45% chance
+            float chance = Random.Range(0f, 1f);
+            Debug.Log($"Subsequent playthrough => 45% chance. Rolled: {chance:F2}");
+
+            if (chance <= 0.45f)
+            {
+                Debug.Log("45% roll succeeded => spawning plankton jump scare.");
+                SpawnPlankton();
+            }
+            else
+            {
+                Debug.Log("45% roll failed => no plankton spawn this time.");
+            }
+        }
+
+        // Disable the trigger so we don't repeatedly spawn
+        jumpscareTrigger.enabled = false;
     }
 
     void SpawnPlankton()
@@ -68,47 +103,51 @@ public class PlanktonJumpscare : MonoBehaviour
         AudioManager.Instance.PlaySFX("sfx_planktonpower", 1.0f);
     }
 
-     /// <summary>
-    /// Plays the camera shake using EZCameraShake, then fades out.
-    /// </summary>
     private void PlayCameraShake()
     {
-        // Ensure we have a valid camera shaker reference
         if (targetCameraShaker == null)
         {
-            Debug.LogWarning("[DoorPlanktonSpawner] No CameraShaker assigned. Skipping shake.");
+            Debug.LogWarning("[PlanktonJumpscare] No CameraShaker assigned. Skipping shake.");
             return;
         }
 
-        // Enable the CameraShaker if it's disabled
         targetCameraShaker.enabled = true;
 
-        // Start the camera shake
         shakeInstance = targetCameraShaker.StartShake(shakeMagnitude, shakeRoughness, shakeFadeInTime);
-        Debug.Log("[DoorPlanktonSpawner] Camera shake started.");
+        Debug.Log("[PlanktonJumpscare] Camera shake started.");
 
-        // Fade out the shake after the specified duration
         StartCoroutine(FadeOutShakeAfterDelay(shakeFadeOutTime));
     }
 
-    private System.Collections.IEnumerator FadeOutShakeAfterDelay(float delay)
+    private IEnumerator FadeOutShakeAfterDelay(float delay)
     {
-        // Wait for the delay before starting to fade out
         yield return new WaitForSeconds(delay);
 
         if (shakeInstance != null)
         {
             shakeInstance.StartFadeOut(shakeFadeOutTime);
-            Debug.Log("[DoorPlanktonSpawner] Camera shake fade-out started.");
+            Debug.Log("[PlanktonJumpscare] Camera shake fade-out started.");
         }
 
-        // Optionally, disable the CameraShaker after fade out
         yield return new WaitForSeconds(shakeFadeOutTime);
 
         if (targetCameraShaker != null)
         {
             targetCameraShaker.enabled = false;
-            Debug.Log("[DoorPlanktonSpawner] CameraShaker disabled after fade out.");
+            Debug.Log("[PlanktonJumpscare] CameraShaker disabled after fade out.");
+        }
+    }
+
+    /// <summary>
+    /// Optional method if you ever want to reset the first-playthrough status (e.g. for testing).
+    /// </summary>
+    public void ResetFirstPlaythrough()
+    {
+        if (PlayerPrefs.HasKey(FirstPlaythroughKey))
+        {
+            PlayerPrefs.DeleteKey(FirstPlaythroughKey);
+            PlayerPrefs.Save();
+            Debug.Log("[PlanktonJumpscare] First playthrough flag reset.");
         }
     }
 }

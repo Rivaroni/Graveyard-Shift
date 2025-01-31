@@ -111,9 +111,25 @@ public class LightFlickeringManager : MonoBehaviour
             yield return null;
         }
 
-        // Lerp back to original intensity for both lights and emissive objects
-                // Stop the dimming buzz sound
+        float startVolume = dimmingAudioSource.volume;
+        float timeElapsed = 0f;
+        float fadeDuration = 1f;
+
+        while (timeElapsed < fadeDuration)
+        {
+            // Lerp volume from the starting value down to 0
+            dimmingAudioSource.volume = Mathf.Lerp(startVolume, 0f, timeElapsed / fadeDuration);
+
+            timeElapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        // Set to 0 explicitly at the end
+        dimmingAudioSource.volume = 0f;
         AudioManager.Instance.StopSFXLoop(dimmingAudioSource);
+
+        if(isPowerEventRunning)
+            yield break;
 
         bool allLightsRestored = false;
         while (!allLightsRestored)
@@ -138,6 +154,36 @@ public class LightFlickeringManager : MonoBehaviour
         }
 
 
+    }
+
+    public void RestoreLights()
+    {
+        StartCoroutine(RestoreLightsCoro());
+    }
+
+    public IEnumerator RestoreLightsCoro()
+    {
+                bool allLightsRestored = false;
+        while (!allLightsRestored)
+        {
+            allLightsRestored = true;
+            foreach (var light in lights)
+            {
+                light.intensity = Mathf.Lerp(light.intensity, baseIntensities[light], Time.deltaTime / dimmingLoopDuration);
+                if (Mathf.Abs(light.intensity - baseIntensities[light]) > 0.01f)
+                {
+                    allLightsRestored = false;
+                }
+            }
+
+            foreach (var renderer in originalEmissiveColors.Keys)
+            {
+                renderer.material.SetColor("_EmissionColor", Color.Lerp(renderer.material.GetColor("_EmissionColor"), originalEmissiveColors[renderer], Time.deltaTime / dimmingLoopDuration));
+                renderer.material.EnableKeyword("_EMISSION");
+            }
+
+            yield return null;
+        }
     }
 
     public void BeginFlickeringPhase()

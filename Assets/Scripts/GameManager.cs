@@ -73,11 +73,13 @@ public class GameManager : MonoBehaviour
         isEventRunning = true;
         Debug.Log("Starting Dimming Phase Before PowerOutage.");
 
-        // Start flickering lights
-        yield return lightFlickeringManager.StartDimmingPhase(isEventRunning);
+        // Start the entire dimming sequence in the background.
+        StartCoroutine(lightFlickeringManager.StartDimmingPhase(isEventRunning));
 
-        Debug.Log("Dimming phase completed. Starting power outage event.");
-        // Start the power outage event
+        // Wait for half of the dimming time (e.g., 2 seconds out of 4).
+        yield return new WaitForSeconds(4f);
+
+        Debug.Log("Halfway through dimming. Starting power outage event.");
         powerOutageEventManager.StartPowerOutageEvent();
     }
 
@@ -110,6 +112,7 @@ public class GameManager : MonoBehaviour
         isEventRunning = false;
         AudioManager.Instance.StopMusic();
         slasherManager.SetPhase(SlasherPhase.NormalRandom);
+        lightFlickeringManager.RestoreLights();
 
         if (questManager.allQuestsCompletedButEnd)
         {
