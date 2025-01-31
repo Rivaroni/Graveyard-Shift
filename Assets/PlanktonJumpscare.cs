@@ -73,7 +73,7 @@ public class PlanktonJumpscare : MonoBehaviour
             float chance = Random.Range(0f, 1f);
             Debug.Log($"Subsequent playthrough => 45% chance. Rolled: {chance:F2}");
 
-            if (chance <= 0.45f)
+            if (chance <= .45f)
             {
                 Debug.Log("45% roll succeeded => spawning plankton jump scare.");
                 SpawnPlankton();
@@ -93,6 +93,7 @@ public class PlanktonJumpscare : MonoBehaviour
         if (planktonPrefab != null)
         {
             planktonPrefab.SetActive(true);
+            planktonPrefab.GetComponent<FishNavigator>().enabled = true;
             Debug.Log("[PlanktonJumpscare] Plankton has been spawned/enabled!");
         }
 

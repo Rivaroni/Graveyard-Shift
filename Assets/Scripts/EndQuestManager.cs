@@ -52,7 +52,7 @@ public class EndQuestManager : MonoBehaviour
 
         CloseSpecifiedDoors();
         lockNChains.SetActive(true);
-        AudioManager.Instance.PlayMusic("mus_endchase", 0.5f, false);
+        AudioManager.Instance.PlayMusic("mus_endchase", 0.8f, false);
         playerController.staminaRegen = playerController.staminaRegen * 2.5f;
         playerController.sprintDrain = playerController.sprintDrain -= 4.5f;
 

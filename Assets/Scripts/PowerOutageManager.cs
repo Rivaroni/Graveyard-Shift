@@ -122,7 +122,7 @@ public class PowerOutageEventManager : MonoBehaviour
         TurnOffLightsAndDimEmissiveObjects();
         AudioManager.Instance.StopSFXLoop(generatorAudioSource);
         AudioManager.Instance.PlaySFXFromSourcePitch("sfx_powerdown", mainAreaAudioSource, 1.0f);
-        AudioManager.Instance.PlayMusic("mus_amb01", 0.3f, false);
+        AudioManager.Instance.PlayMusic("mus_amb01", 0.7f, false);
         ObjectiveManager.UpdateObjectiveText("Find and restart the generator.", true);
 
         // Notify listeners that the power outage has started

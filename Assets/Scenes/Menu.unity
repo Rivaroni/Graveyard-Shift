@@ -23472,6 +23472,8 @@ MonoBehaviour:
   audioVolume: 0.5
   allQuestsCompletedButEnd: 0
   slasherManager: {fileID: 0}
+  chocolateManager: {fileID: 0}
+  planktonJumpscare: {fileID: 0}
 --- !u!4 &422135730
 Transform:
   m_ObjectHideFlags: 0
@@ -41586,7 +41588,7 @@ MonoBehaviour:
   sfxClips:
   - {fileID: 8300000, guid: 35227dfc156e8434590d0ba4a23e1acf, type: 3}
   - {fileID: 8300000, guid: 5c9a1c0d8748f45dfaecfb65d84ff1d1, type: 3}
-  - {fileID: 8300000, guid: 5dd473171591645238323fbb62fcc86e, type: 3}
+  - {fileID: 8300000, guid: 9eb63eba4c90a4e4ab39ea4d10115d48, type: 3}
   - {fileID: 8300000, guid: e68af69fc8a0044c0bd641c27017e056, type: 3}
   - {fileID: 8300000, guid: 5613e065ac28340c59adb64680156eca, type: 3}
   - {fileID: 8300000, guid: 651b1fe00d74c4f5d87c2164ee4abca2, type: 3}
@@ -41713,6 +41715,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 315a85d369da144449e0afa78ae4693a, type: 3}
   - {fileID: 8300000, guid: 39d0bbbfbe1454c118cfbb87b1557ab3, type: 3}
   - {fileID: 8300000, guid: c751c2cb81e4748f78667c9a600bb4c7, type: 3}
+  - {fileID: 8300000, guid: e38b1d102990c4fd2b2150ddb5f2b4b4, type: 3}
+  - {fileID: 8300000, guid: a40382a18e0074586b21ec80af081ce6, type: 3}
+  - {fileID: 8300000, guid: b124e3bfbd42f4526aecf34e002ae019, type: 3}
+  - {fileID: 8300000, guid: 5604dc911bd0a4bbebaffcc921e64cd5, type: 3}
+  - {fileID: 8300000, guid: 3e8bd3c2f007f4fc6897fb769eb7f35a, type: 3}
+  - {fileID: 8300000, guid: 82e4c06f0907c47b897d4e38f2f3ab5d, type: 3}
   musicClips:
   - {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
   - {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
@@ -44336,20 +44344,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!54 &756637241
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -92827,20 +92841,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!54 &1794584618
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -108240,20 +108260,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!54 &2137275426
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -119166,20 +119192,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!54 &2777248177669448581
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -197408,20 +197440,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!54 &7249909262858641293
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -198391,20 +198429,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!54 &7545034361193431070
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -198607,20 +198651,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!4 &7560241696320343566
 Transform:
   m_ObjectHideFlags: 0
@@ -209013,20 +209063,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!54 &8701377909996744062
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -210679,20 +210735,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: default
   audioVolume: 0.2
-  preventWallClipping: 1
-  sphereCastRadius: 0.3
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
   resolvePenetrations: 1
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: 
+  stuckThreshold: 0.5
+  distanceThreshold: 0.05
 --- !u!54 &9035655752007314972
 Rigidbody:
   m_ObjectHideFlags: 0

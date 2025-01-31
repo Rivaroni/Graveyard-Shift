@@ -45,13 +45,13 @@ public class GameOverManager : MonoBehaviour
 
         if (gameOverScene)
         {
-            AudioManager.Instance.PlayMusic("mus_gameover", 0.5f, false);
+            AudioManager.Instance.PlayMusic("mus_gameover", 0.6f, false);
             DisplayTimes();
         }
         else
         {
             int num = Random.Range(0, 3);
-            AudioManager.Instance.PlayMusic($"mus_restart0{num}", 0.5f, false);
+            AudioManager.Instance.PlayMusic($"mus_restart0{num}", 0.6f, false);
             InitializeHints();
             ShowRandomHint();
             SaveShownHints();

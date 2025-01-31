@@ -284,14 +284,14 @@ public class ChocolateManager : MonoBehaviour
         {
             // Subsequent playthroughs: 20% chance
             float randomValue = Random.value; // Returns a float between 0.0 [inclusive] and 1.0 [inclusive]
-            if (randomValue <= 0.2f)
+            if (randomValue <= 0.4f)
             {
                 shouldTrigger = true;
-                Debug.Log($"Random chance for jumpscare: {randomValue} <= 0.2. Triggering jumpscare.");
+                Debug.Log($"Random chance for jumpscare: {randomValue} <= 0.4. Triggering jumpscare.");
             }
             else
             {
-                Debug.Log($"Random chance for jumpscare: {randomValue} > 0.2. Skipping jumpscare.");
+                Debug.Log($"Random chance for jumpscare: {randomValue} > 0.4. Skipping jumpscare.");
                 hasCheckedChance = true; // Skip checking the chance again
             }
         }

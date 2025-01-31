@@ -65,7 +65,7 @@ public class DoorPlanktonSpawner : MonoBehaviour
                 Debug.Log($"[DoorPlanktonSpawner] Checking 35% chance. randomValue={randomValue:F2}");
 
                 // 35% chance
-                if (randomValue <= 0.35f)
+                if (randomValue <= 0.25f)
                 {
                     Debug.Log("[DoorPlanktonSpawner] 35% chance succeeded, spawning Plankton.");
                     SpawnPlankton();
@@ -90,6 +90,7 @@ public class DoorPlanktonSpawner : MonoBehaviour
         if (planktonPrefab != null && !planktonPrefab.activeSelf)
         {
             planktonPrefab.SetActive(true);
+            planktonPrefab.GetComponent<FishNavigator>().enabled = true;
             Debug.Log("[DoorPlanktonSpawner] Plankton has been spawned/enabled!");
         }
 

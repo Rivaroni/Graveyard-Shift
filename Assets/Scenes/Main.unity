@@ -2481,7 +2481,7 @@ Transform:
   m_GameObject: {fileID: 56540715}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.5743826, z: -0, w: 0.818587}
-  m_LocalPosition: {x: -16.46, y: -0.09186731, z: -12.31}
+  m_LocalPosition: {x: -16.91, y: -0.0938, z: -10.93}
   m_LocalScale: {x: 473.76636, y: 84.99881, z: 473.76636}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2610,7 +2610,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 56540715}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 626ba3c71a4394fbfb99c69977c3d4de, type: 3}
   m_Name: 
@@ -13313,8 +13313,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.24760437, y: 1, z: 2.4124613}
-  m_Center: {x: 7.7735634, y: 0, z: 2.4977336}
+  m_Size: {x: 4.1477776, y: 1, z: 4.4926653}
+  m_Center: {x: 9.992844, y: 0, z: 3.5378356}
 --- !u!114 &225753298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57096,7 +57096,7 @@ Transform:
   m_GameObject: {fileID: 1114313451}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.598, y: -0.112, z: -0.928}
+  m_LocalPosition: {x: -8.56, y: -0.112, z: -0.21}
   m_LocalScale: {x: 1, y: -0.12151, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -157786,7 +157786,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3902142211943219050}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 626ba3c71a4394fbfb99c69977c3d4de, type: 3}
   m_Name: 
@@ -179792,7 +179792,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 2165530697197322383, guid: a8d955c8988444a8cac8b7f7581f6a8c, type: 2}
   m_audioClip: {fileID: 8300000, guid: e38b1d102990c4fd2b2150ddb5f2b4b4, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.01
+  m_Volume: 0.04
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -180839,7 +180839,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7890666427378503997}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 626ba3c71a4394fbfb99c69977c3d4de, type: 3}
   m_Name: 
