@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerInteract : MonoBehaviour
 {
     public float interactRange = 4f;
+    public float hidingRange = 2f;
     public float interactionCooldown = 1f; // Cooldown duration in seconds for H key
     private bool canInteract = true; // Flag to control H key interaction
 
@@ -15,7 +16,7 @@ public class PlayerInteract : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.H) && canInteract)
         {
-            Collider[] colliderArray = Physics.OverlapSphere(transform.position, interactRange);
+            Collider[] colliderArray = Physics.OverlapSphere(transform.position, hidingRange);
             foreach (Collider collider in colliderArray)
             {
                 if (collider.TryGetComponent(out HideController hideController))
@@ -64,54 +65,59 @@ public class PlayerInteract : MonoBehaviour
         canInteract = true;
     }
 
-    public MonoBehaviour GetInteractableObject()
+   public MonoBehaviour GetInteractableObject()
+{
+    List<MonoBehaviour> interactableList = new List<MonoBehaviour>();
+
+    // First, get general interactable objects (doors, phones, escape, etc.) using interactRange.
+    Collider[] generalColliders = Physics.OverlapSphere(transform.position, interactRange);
+    foreach (Collider collider in generalColliders)
     {
-        List<MonoBehaviour> interactableList = new List<MonoBehaviour>();
-        Collider[] colliderArray = Physics.OverlapSphere(transform.position, interactRange);
-        foreach (Collider collider in colliderArray)
+        if (collider.TryGetComponent(out DoorController doorController))
         {
-            if (collider.TryGetComponent(out DoorController doorController))
+            if (doorController.enabled) // Ensure the DoorController is enabled.
             {
-                if (doorController.enabled) // Ensure the DoorController is enabled
-                {
-                    interactableList.Add(doorController);
-                }
-            }
-            if (collider.TryGetComponent(out HideController hideController))
-            {
-                interactableList.Add(hideController);
-            }
-            if (collider.TryGetComponent(out HidingSpot hidingSpot))
-            {
-                interactableList.Add(hidingSpot);
-            }
-            if (collider.TryGetComponent(out PhoneManager phoneManager))
-            {
-                interactableList.Add(phoneManager);
-            }
-            if (collider.TryGetComponent(out EscapeManager escapeManager))
-            {
-                interactableList.Add(escapeManager);
+                interactableList.Add(doorController);
             }
         }
-
-        MonoBehaviour closestInteractable = null;
-        foreach (MonoBehaviour interactable in interactableList)
+        else if (collider.TryGetComponent(out PhoneManager phoneManager))
         {
-            if (closestInteractable == null)
-            {
-                closestInteractable = interactable;
-            }
-            else
-            {
-                if (Vector3.Distance(transform.position, interactable.transform.position)
-                    < Vector3.Distance(transform.position, closestInteractable.transform.position))
-                {
-                    closestInteractable = interactable;
-                }
-            }
+            interactableList.Add(phoneManager);
         }
-
-        return closestInteractable;
+        else if (collider.TryGetComponent(out EscapeManager escapeManager))
+        {
+            interactableList.Add(escapeManager);
+        }
     }
+
+    // Next, get hiding-related objects using hidingRange.
+    Collider[] hidingColliders = Physics.OverlapSphere(transform.position, hidingRange);
+    foreach (Collider collider in hidingColliders)
+    {
+        if (collider.TryGetComponent(out HideController hideController))
+        {
+            interactableList.Add(hideController);
+        }
+        else if (collider.TryGetComponent(out HidingSpot hidingSpot))
+        {
+            interactableList.Add(hidingSpot);
+        }
+    }
+
+    // Now, choose the closest interactable object from the combined list.
+    MonoBehaviour closestInteractable = null;
+    float closestDistance = float.MaxValue;
+    foreach (MonoBehaviour interactable in interactableList)
+    {
+        float distance = Vector3.Distance(transform.position, interactable.transform.position);
+        if (distance < closestDistance)
+        {
+            closestDistance = distance;
+            closestInteractable = interactable;
+        }
+    }
+
+    return closestInteractable;
+}
+
 }
