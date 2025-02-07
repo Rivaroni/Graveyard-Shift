@@ -87,7 +87,8 @@ public class PauseManager : MonoBehaviour
 
     public void PlayClickSFX()
     {
-        AudioManager.Instance.PlaySFXPitch("sfx_click", 0.8f);
+        if(AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFXPitch("sfx_click", 0.8f);
     }
 
     public void PlayExitSFX()

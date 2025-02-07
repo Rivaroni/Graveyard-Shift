@@ -32,6 +32,11 @@ public class SettingsManager : MonoBehaviour
     public Sprite fullscreenOffSprite;
 
     public PlayerController player;
+    public GameObject playerHud;
+    public Toggle playerHudToggle;
+    public Image playerHudToggleImage;
+    public Sprite playerHudOnSprite;
+    public Sprite playerHudOffSprite;
 
     private void Awake()
     {
@@ -82,9 +87,18 @@ public class SettingsManager : MonoBehaviour
         fullscreenToggleImage.sprite = isFullscreen ? fullscreenOnSprite : fullscreenOffSprite;
     }
 
+    public void SetPlayerHUD(bool isHUD)
+    {
+        playerHud.SetActive(isHUD);
+        PlayerPrefs.SetInt("HUD", isHUD ? 1 : 0);
+        playerHudToggleImage.sprite = isHUD ? playerHudOnSprite : playerHudOffSprite;
+    }
+
+
     public void PlayClickSFX()
     {
-        AudioManager.Instance.PlaySFXPitch("sfx_click", 0.4f);
+        if(AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFXPitch("sfx_click", 0.4f);
     }
 
     public float GetMouseSensitivityX()
@@ -211,6 +225,18 @@ public class SettingsManager : MonoBehaviour
                 fullscreenToggle.isOn = isFullscreen;
             }
             fullscreenToggleImage.sprite = isFullscreen ? fullscreenOnSprite : fullscreenOffSprite;
+        }
+
+        if (PlayerPrefs.HasKey("HUD"))
+        {
+            bool isHUD = PlayerPrefs.GetInt("HUD") == 1;
+            SetPlayerHUD(isHUD);
+
+            if (playerHudToggle != null)
+            {
+                playerHudToggle.isOn = isHUD;
+            }
+            playerHudToggleImage.sprite = isHUD ? playerHudOnSprite : playerHudOffSprite;
         }
 
         if (sensitivitySliderX != null)

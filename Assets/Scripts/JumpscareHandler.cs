@@ -88,7 +88,7 @@ public class JumpscareHandler : MonoBehaviour
         playerHUD = GameObject.FindGameObjectWithTag("PlayerHUD");
         if (playerHUD == null)
         {
-            Debug.LogError("Player HUD not found. Make sure the HUD has the 'PlayerHUD' tag.");
+            Debug.Log("Player HUD not found. Make sure the HUD has the 'PlayerHUD' tag.");
         }
 
         // Find the JumpscareSlasher by tag
@@ -256,7 +256,7 @@ public class JumpscareHandler : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Player HUD not assigned or not found.");
+            Debug.Log("Player HUD not assigned or not found.");
         }
 
         // Deactivate the player model (SpongebobModel)

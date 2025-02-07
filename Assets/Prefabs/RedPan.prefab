@@ -150,8 +150,6 @@ MonoBehaviour:
   overlapSphereRadius: 0.3
   overlapBufferSize: 10
   questId: Kitchen
-  stuckThreshold: 0.25
-  distanceThreshold: 0.05
 --- !u!65 &1809917463298480670
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -171,8 +169,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.3482592, y: 0.36580992, z: 0.08440626}
-  m_Center: {x: -0.00000023841858, y: -0.2424652, z: -0.0051924624}
+  m_Size: {x: 0.3482592, y: 0.36580992, z: 0.14610457}
+  m_Center: {x: -0.00000023841858, y: -0.2424652, z: 0.04302015}
 --- !u!114 &6110455160367621994
 MonoBehaviour:
   m_ObjectHideFlags: 0
