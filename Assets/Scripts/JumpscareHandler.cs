@@ -213,6 +213,14 @@ public class JumpscareHandler : MonoBehaviour
             {
                 doorInteractionAI.enabled = false;
             }
+
+            if(playerController != null)
+            {
+                if(playerController.GetComponent<PlayerHide>().IsHidden)
+                {
+                    playerController.GetComponent<PlayerHide>().Hide(player.transform.position);
+                }
+            }
         }
 
         // Start the rotation coroutine

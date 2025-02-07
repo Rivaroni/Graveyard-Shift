@@ -104,7 +104,7 @@ public class FishManager : MonoBehaviour
             float chance = Random.Range(0f, 1f);
             Debug.Log($"Subsequent playthrough. 30% chance. Rolled {chance * 100:F1}%");
 
-            if (chance <= 0.2f)
+            if (chance <= 0.25f)
             {
                 Debug.Log("Roll succeeded => Triggering fish jumpscare.");
                 TriggerFish();

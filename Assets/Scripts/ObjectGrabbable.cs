@@ -60,8 +60,8 @@ public class ObjectGrabbable : MonoBehaviour
 
     // Variables for Stuck Detection
     private float stuckTimer = 0f;
-    [SerializeField] private float stuckThreshold = 0.5f; // Increased for better stability
-    [SerializeField] private float distanceThreshold = 0.05f; // Minimum distance change to consider as moving
+    private float stuckThreshold = 0.005f; // Increased for better stability
+    private float distanceThreshold = 0.005f; // Minimum distance change to consider as moving
     private float lastDistance = 0f;
 
     private void Awake()

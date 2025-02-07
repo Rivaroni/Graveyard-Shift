@@ -22,6 +22,7 @@ public class DoorPlanktonSpawner : MonoBehaviour
     private bool wasOpen = false;
     private bool hasTriedThisOpen = false;
     private CameraShakeInstance shakeInstance;
+    public SlasherManager slasherManager;
 
     private void Start()
     {
@@ -65,9 +66,9 @@ public class DoorPlanktonSpawner : MonoBehaviour
                 Debug.Log($"[DoorPlanktonSpawner] Checking 35% chance. randomValue={randomValue:F2}");
 
                 // 35% chance
-                if (randomValue <= 0.25f)
+                if (randomValue <= 0.15f && (slasherManager.CurrentPhase == SlasherPhase.NormalRandom))
                 {
-                    Debug.Log("[DoorPlanktonSpawner] 35% chance succeeded, spawning Plankton.");
+                    Debug.Log("[DoorPlanktonSpawner] 15% chance succeeded, spawning Plankton.");
                     SpawnPlankton();
                     hasSpawned = true;
                 }

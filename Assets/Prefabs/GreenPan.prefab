@@ -105,12 +105,26 @@ MonoBehaviour:
   movementThreshold: 0.1
   playerSpeedThreshold: 3
   maxForwardForce: 10
+  jointSpring: 300
+  jointDamper: 30
+  jointMaxForce: 1000
   lerpSpeed: 10
   grabDrag: 5
   dropDrag: 0.5
   soundBaseName: pan
   audioVolume: 0.6
+  collisionLayers:
+    serializedVersion: 2
+    m_Bits: 769
+  teleportDistanceFromPlayer: 5
+  preventWallClipping: 1
+  sphereCastRadius: 0.3
+  resolvePenetrations: 1
+  overlapSphereRadius: 0.3
+  overlapBufferSize: 10
   questId: Kitchen
+  stuckThreshold: 0.25
+  distanceThreshold: 0.05
 --- !u!54 &3794624936136997161
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -157,8 +171,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.28803742, y: 0.5205505, z: 0.031611603}
-  m_Center: {x: 0.000000029802322, y: -0.09153932, z: -0.0028003845}
+  m_Size: {x: 0.28803742, y: 0.31153423, z: 0.085653305}
+  m_Center: {x: 0.000000029802322, y: -0.19604746, z: -0.0037078857}
 --- !u!114 &-6642245016454149866
 MonoBehaviour:
   m_ObjectHideFlags: 0
