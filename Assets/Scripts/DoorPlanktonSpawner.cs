@@ -9,7 +9,10 @@ public class DoorPlanktonSpawner : MonoBehaviour
     public GameObject planktonPrefab;
 
     [Header("Spawn Conditions")]
-    public float negativeAngleThreshold = -45f; 
+    public float negativeAngleThreshold = -45f;
+    public float positiveAngleThreshold = 90f;
+    [Tooltip("If checked, we’ll spawn when the door is above the positive angle threshold; otherwise we spawn below the negative threshold.")]
+    public bool usePositiveThreshold = false;  // <-- NEW BOOLEAN
 
     [Header("Camera Shake Settings")]
     public CameraShaker targetCameraShaker;
@@ -22,7 +25,7 @@ public class DoorPlanktonSpawner : MonoBehaviour
     private bool wasOpen = false;
     private bool hasTriedThisOpen = false;
     private CameraShakeInstance shakeInstance;
-    public SlasherManager slasherManager;
+    public float spawnRatePercentage = 0.15f;
 
     private void Start()
     {
@@ -58,15 +61,38 @@ public class DoorPlanktonSpawner : MonoBehaviour
             float localY = door.transform.localEulerAngles.y;
             float normalizedY = (localY > 180f) ? localY - 360f : localY;
 
-            Debug.Log($"[DoorPlanktonSpawner] localY={localY:F2}, normalizedY={normalizedY:F2}, threshold={negativeAngleThreshold}");
+            Debug.Log($"[DoorPlanktonSpawner] localY={localY:F2}, normalizedY={normalizedY:F2}, " +
+                      $"negThreshold={negativeAngleThreshold}, posThreshold={positiveAngleThreshold}, " +
+                      $"usePositiveThreshold={usePositiveThreshold}");
 
-            if (normalizedY <= negativeAngleThreshold)
+            // ---------------------------------------------------------
+            // EITHER negative threshold or positive threshold check
+            // depending on the 'usePositiveThreshold' boolean.
+            // ---------------------------------------------------------
+            bool meetsAngleRequirement = false;
+            if (usePositiveThreshold)
             {
-                float randomValue = Random.Range(0f, 1f);
-                Debug.Log($"[DoorPlanktonSpawner] Checking 35% chance. randomValue={randomValue:F2}");
+                // We want to check if the door’s angle is >= some positive threshold
+                if (normalizedY >= positiveAngleThreshold)
+                {
+                    meetsAngleRequirement = true;
+                }
+            }
+            else
+            {
+                // We want to check if the door’s angle is <= some negative threshold
+                if (normalizedY <= negativeAngleThreshold)
+                {
+                    meetsAngleRequirement = true;
+                }
+            }
 
-                // 35% chance
-                if (randomValue <= 0.15f && (slasherManager.CurrentPhase == SlasherPhase.NormalRandom))
+            if (meetsAngleRequirement)
+            {
+                // If you want a 15% random chance:
+                float randomValue = Random.Range(0f, 1f);
+                Debug.Log($"[DoorPlanktonSpawner] Checking 15% chance. randomValue={randomValue:F2}");
+                if (randomValue <= spawnRatePercentage)
                 {
                     Debug.Log("[DoorPlanktonSpawner] 15% chance succeeded, spawning Plankton.");
                     SpawnPlankton();
@@ -74,30 +100,53 @@ public class DoorPlanktonSpawner : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("[DoorPlanktonSpawner] 35% chance failed, no plankton this time.");
+                    Debug.Log("[DoorPlanktonSpawner] 15% chance failed, no plankton this time.");
                 }
 
                 hasTriedThisOpen = true;
             }
             else
             {
-                Debug.Log("[DoorPlanktonSpawner] Door not past angle threshold yet; no random check yet.");
+                Debug.Log("[DoorPlanktonSpawner] Door angle not in threshold; no random check yet.");
             }
         }
     }
 
-    private void SpawnPlankton()
+private void SpawnPlankton()
+{
+    if (planktonPrefab != null && !planktonPrefab.activeSelf)
     {
-        if (planktonPrefab != null && !planktonPrefab.activeSelf)
-        {
-            planktonPrefab.SetActive(true);
-            planktonPrefab.GetComponent<FishNavigator>().enabled = true;
-            Debug.Log("[DoorPlanktonSpawner] Plankton has been spawned/enabled!");
-        }
-
-        PlayCameraShake();
-        AudioManager.Instance.PlaySFX("sfx_planktonkrab", 1.0f);
+        planktonPrefab.SetActive(true);
+        planktonPrefab.GetComponent<FishNavigator>().enabled = true;
+        Debug.Log("[DoorPlanktonSpawner] Plankton has been spawned/enabled!");
     }
+
+    // Play camera shake as before
+    PlayCameraShake();
+
+    // 1) Put your SFX names into an array:
+    string[] possibleSFX = 
+    {
+        "sfx_planktonkrab",
+        "sfx_fishjump",
+        "sfx_fishjump1",
+        "sfx_fishjump2",
+        "sfx_planktonpower"
+    };
+
+    // 2) Pick a random index from 0 up to (but not including) array length
+    int randomIndex = Random.Range(0, possibleSFX.Length);
+
+    // 3) Grab that clip name
+    string chosenSFX = possibleSFX[randomIndex];
+
+    // 4) Play it as usual
+    AudioManager.Instance.PlaySFX(chosenSFX, 1.0f);
+    
+    // (Optional) Log which SFX we played
+    Debug.Log("[DoorPlanktonSpawner] Playing random SFX: " + chosenSFX);
+}
+
 
     private void PlayCameraShake()
     {

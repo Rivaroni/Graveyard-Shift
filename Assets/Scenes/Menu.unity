@@ -140,7 +140,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &343155
 RectTransform:
   m_ObjectHideFlags: 0
@@ -291,6 +291,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4609406}
   - component: {fileID: 4609407}
+  - component: {fileID: 4609408}
   m_Layer: 5
   m_Name: Toggle
   m_TagString: Untagged
@@ -390,6 +391,20 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 1
+--- !u!114 &4609408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4609405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6ece32e91a145c7b516454242e63c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleFactor: 1.1
+  duration: 0.2
 --- !u!1 &6778635
 GameObject:
   m_ObjectHideFlags: 0
@@ -10538,7 +10553,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &183098498
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16558,13 +16573,13 @@ MonoBehaviour:
   mouseYText: {fileID: 1318801173}
   fullscreenToggleImage: {fileID: 730504209}
   fullscreenOnSprite: {fileID: 21300000, guid: ad864676261394c03bf81a92dde9f791, type: 3}
-  fullscreenOffSprite: {fileID: 540863252, guid: 0fb9f6a47d4294f92a409c18bba61d8d, type: 3}
+  fullscreenOffSprite: {fileID: 21300000, guid: 8ffc097036bf443e49556aa450183aec, type: 3}
   player: {fileID: 1049530116}
   playerHud: {fileID: 2053075455}
   playerHudToggle: {fileID: 68256597}
   playerHudToggleImage: {fileID: 278532204}
   playerHudOnSprite: {fileID: 21300000, guid: ad864676261394c03bf81a92dde9f791, type: 3}
-  playerHudOffSprite: {fileID: 540863252, guid: 0fb9f6a47d4294f92a409c18bba61d8d, type: 3}
+  playerHudOffSprite: {fileID: 21300000, guid: 8ffc097036bf443e49556aa450183aec, type: 3}
 --- !u!4 &369337320
 Transform:
   m_ObjectHideFlags: 0
@@ -41926,6 +41941,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 5604dc911bd0a4bbebaffcc921e64cd5, type: 3}
   - {fileID: 8300000, guid: 3e8bd3c2f007f4fc6897fb769eb7f35a, type: 3}
   - {fileID: 8300000, guid: 82e4c06f0907c47b897d4e38f2f3ab5d, type: 3}
+  - {fileID: 8300000, guid: 28e7c2d057bd6406d8ef8efe9f331b38, type: 3}
+  - {fileID: 8300000, guid: 0dd072eb19aee40e59ca7b1a14713624, type: 3}
+  - {fileID: 8300000, guid: 1b3cbd6737eed40688c77faf8c59c4c0, type: 3}
   musicClips:
   - {fileID: 8300000, guid: f234ef2c7c5aa43909c05c49f7d67b00, type: 3}
   - {fileID: 8300000, guid: 399a7b9317f904634a5732080449a52d, type: 3}
@@ -77002,6 +77020,7 @@ GameObject:
   - component: {fileID: 1437610023}
   - component: {fileID: 1437610025}
   - component: {fileID: 1437610024}
+  - component: {fileID: 1437610026}
   m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
@@ -77066,6 +77085,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1437610022}
   m_CullTransparentMesh: 1
+--- !u!114 &1437610026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437610022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6ece32e91a145c7b516454242e63c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleFactor: 1.1
+  duration: 0.2
 --- !u!4 &1444127438 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4453162706187674641, guid: 4ef19b77608324fbabb9753c5d732ee1, type: 3}
@@ -92787,7 +92820,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1782762927
 RectTransform:
   m_ObjectHideFlags: 0
@@ -96658,6 +96691,7 @@ GameObject:
   - component: {fileID: 1916271377}
   - component: {fileID: 1916271379}
   - component: {fileID: 1916271378}
+  - component: {fileID: 1916271380}
   m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
@@ -96722,6 +96756,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1916271376}
   m_CullTransparentMesh: 1
+--- !u!114 &1916271380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916271376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6ece32e91a145c7b516454242e63c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleFactor: 1.1
+  duration: 0.2
 --- !u!1 &1917144236
 GameObject:
   m_ObjectHideFlags: 0
@@ -104505,6 +104553,7 @@ GameObject:
   - component: {fileID: 2033830738}
   - component: {fileID: 2033830740}
   - component: {fileID: 2033830739}
+  - component: {fileID: 2033830741}
   m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
@@ -104569,6 +104618,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2033830737}
   m_CullTransparentMesh: 1
+--- !u!114 &2033830741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033830737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6ece32e91a145c7b516454242e63c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleFactor: 1.1
+  duration: 0.2
 --- !u!1 &2034141540
 GameObject:
   m_ObjectHideFlags: 0
@@ -107034,6 +107097,7 @@ GameObject:
   - component: {fileID: 2089877215}
   - component: {fileID: 2089877217}
   - component: {fileID: 2089877216}
+  - component: {fileID: 2089877218}
   m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
@@ -107098,6 +107162,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2089877214}
   m_CullTransparentMesh: 1
+--- !u!114 &2089877218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2089877214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6ece32e91a145c7b516454242e63c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleFactor: 1.1
+  duration: 0.2
 --- !u!1 &2089975174
 GameObject:
   m_ObjectHideFlags: 0

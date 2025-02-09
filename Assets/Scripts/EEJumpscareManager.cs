@@ -76,7 +76,7 @@ public class EEJumpscareManager : MonoBehaviour
             hasDutchmanBeenTriggered = true;
 
             // Determine the chance of triggering the Dutchman
-            float triggerChance = hasTriggeredBefore ? 0.3f : 1f; // 20% chance if previously triggered, otherwise 100%
+            float triggerChance = hasTriggeredBefore ? 0.35f : 1f; // 20% chance if previously triggered, otherwise 100%
 
             // Debug: Log the chance calculation
             Debug.Log($"Dutchman trigger chance: {triggerChance * 100}%");

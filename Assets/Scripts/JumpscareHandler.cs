@@ -257,6 +257,12 @@ public class JumpscareHandler : MonoBehaviour
         else
         {
             Debug.Log("Player HUD not assigned or not found.");
+            playerHUD = GameObject.FindGameObjectWithTag("PlayerHUD");
+            if(playerHUD != null)
+            {
+                playerHUD.SetActive(false);
+            }
+
         }
 
         // Deactivate the player model (SpongebobModel)

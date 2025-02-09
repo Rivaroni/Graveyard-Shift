@@ -26,7 +26,12 @@ public class PlayerHide : MonoBehaviour
 
     private void Update()
     {
-//        Debug.Log(IsHidden);
+        if (GameManager.gameover)
+        {
+            StopAllCoroutines();
+            IsHidden = false;
+            Hide(transform.position);
+        }
     }
 
     public void Hide(Vector3 targetPosition)
