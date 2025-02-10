@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.AI;
+using Unity.VisualScripting;
 
 [System.Serializable]
 public class ScaryEvent
@@ -47,9 +48,22 @@ public class ScaryEventManager : MonoBehaviour
         { "RightWindowBeginTransform", "sfx_windowspawn" }
     };
 
+    /// <summary>
+    /// Awake is called when the script instance is being loaded.
+    /// </summary>
+    void Awake()
+    {
+        isScaryEventActive = false;
+    }
+
     private void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        
+    }
+
+    void Update(){
+        Debug.Log("ScaryEventManager is active: " + isScaryEventActive);
     }
 
     /// <summary>
