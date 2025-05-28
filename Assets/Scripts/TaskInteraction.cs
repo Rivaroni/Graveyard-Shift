@@ -72,7 +72,7 @@ public class TaskInteraction : MonoBehaviour
         if(progressBarObject != null)
         {
             progressBar.gameObject.SetActive(true);
-            Debug.Log("Progress bar object is active");
+//            Debug.Log("Progress bar object is active");
         }
 
         if (progressBar != null)

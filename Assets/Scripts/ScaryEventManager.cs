@@ -63,7 +63,7 @@ public class ScaryEventManager : MonoBehaviour
     }
 
     void Update(){
-        Debug.Log("ScaryEventManager is active: " + isScaryEventActive);
+//        Debug.Log("ScaryEventManager is active: " + isScaryEventActive);
     }
 
     /// <summary>
@@ -142,7 +142,7 @@ public class ScaryEventManager : MonoBehaviour
     {
         // 1) Stand still
         float standStillTime = 4f; 
-        Debug.Log($"[ScaryEventManager] Intro stand time: {standStillTime} sec.");
+//        Debug.Log($"[ScaryEventManager] Intro stand time: {standStillTime} sec.");
         slasherAI.SetAnimatorState("isWalking", false);
         slasherAI.SetAnimatorState("isRunning", false);
 

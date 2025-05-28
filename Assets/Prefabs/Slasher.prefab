@@ -1377,6 +1377,7 @@ MonoBehaviour:
   accelerationDuration: 2
   reachRadius: 3
   alertChaseOffset: 5
+  sprintInvestigationRadius: 9
 --- !u!114 &925909617576526485
 MonoBehaviour:
   m_ObjectHideFlags: 0

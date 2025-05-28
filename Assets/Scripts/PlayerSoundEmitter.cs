@@ -46,7 +46,7 @@ namespace EvolveGames
                 {
                     float radius = runSoundRadius;
                     if (PowerOutageEventManager.isPowerOutageActive) 
-                        radius *= 2f;  // double during outage
+                        radius *= 1.5f;  // double during outage
                     SoundEventSystem.Instance.GenerateSound(transform.position, radius, runAlertLevel);
                 }
                 else if (playerController.isCrough)
@@ -58,7 +58,7 @@ namespace EvolveGames
                 {
                     float radius = walkSoundRadius;
                     if (PowerOutageEventManager.isPowerOutageActive) 
-                        radius *= 3f;  // double during outage
+                        radius *= 1.1f;  // double during outage
                     SoundEventSystem.Instance.GenerateSound(transform.position, radius, walkAlertLevel);
                 }
             }

@@ -86,7 +86,7 @@ public class ChocolateManager : MonoBehaviour
     {
         hasCompletedFirstJumpscare = PlayerPrefs.GetInt(FirstJumpscareKey, 0) == 1;
 
-        Debug.Log($"Has Completed First Jumpscare: {hasCompletedFirstJumpscare}");
+//        Debug.Log($"Has Completed First Jumpscare: {hasCompletedFirstJumpscare}");
 
 
 
@@ -94,7 +94,7 @@ public class ChocolateManager : MonoBehaviour
         if (chocolateFish != null && chocolateFish.activeSelf)
         {
             chocolateFish.SetActive(false);
-            Debug.Log("Chocolate Fish GameObject set to inactive.");
+//            Debug.Log("Chocolate Fish GameObject set to inactive.");
         }
 
         // Validate Chocolate Fish reference
@@ -112,7 +112,7 @@ public class ChocolateManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Animator component found on Chocolate Fish.");
+//            Debug.Log("Animator component found on Chocolate Fish.");
         }
 
         fishNavigator = chocolateFish.GetComponent<ChocolateFishNavigator>();
@@ -122,12 +122,12 @@ public class ChocolateManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("ChocolateFishNavigator component found on Chocolate Fish.");
+//            Debug.Log("ChocolateFishNavigator component found on Chocolate Fish.");
             // Assign the endTransform to ChocolateFishNavigator
             if (endPoint != null)
             {
                 fishNavigator.endTransform = endPoint;
-                Debug.Log("End Point assigned to ChocolateFishNavigator.");
+//                Debug.Log("End Point assigned to ChocolateFishNavigator.");
             }
             else
             {
@@ -143,7 +143,7 @@ public class ChocolateManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Collider component found on Chocolate Fish.");
+//            Debug.Log("Collider component found on Chocolate Fish.");
         }
 
         // Assign mainCamera if not set
@@ -161,7 +161,7 @@ public class ChocolateManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Main Camera assigned via Inspector.");
+//            Debug.Log("Main Camera assigned via Inspector.");
         }
 
         // Validate CameraShaker reference
@@ -172,7 +172,7 @@ public class ChocolateManager : MonoBehaviour
         else
         {
             targetCameraShaker.enabled = false; // Disable initially to prevent unwanted shaking
-            Debug.Log("CameraShaker disabled initially.");
+//            Debug.Log("CameraShaker disabled initially.");
         }
 
         // Validate Chocolate Bar references
@@ -182,7 +182,7 @@ public class ChocolateManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("ChocolateBarOnHand is assigned.");
+//            Debug.Log("ChocolateBarOnHand is assigned.");
         }
 
         if (chocolateBarPrefab == null)
@@ -191,7 +191,7 @@ public class ChocolateManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("ChocolateBarPrefab is assigned.");
+//            Debug.Log("ChocolateBarPrefab is assigned.");
         }
 
         if (chocolateBarSpawnPoint == null)
@@ -201,13 +201,13 @@ public class ChocolateManager : MonoBehaviour
             if (spawnPointTransform != null)
             {
                 chocolateBarSpawnPoint = spawnPointTransform;
-                Debug.Log("ChocolateBarSpawnPoint assigned to 'SpawnPoint' child transform.");
+            //    Debug.Log("ChocolateBarSpawnPoint assigned to 'SpawnPoint' child transform.");
             }
             else
             {
                 // Fallback to the hand's transform
                 chocolateBarSpawnPoint = chocolateBarOnHand.transform;
-                Debug.Log("ChocolateBarSpawnPoint set to ChocolateBarOnHand's transform.");
+//                Debug.Log("ChocolateBarSpawnPoint set to ChocolateBarOnHand's transform.");
             }
         }
         else

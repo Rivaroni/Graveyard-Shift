@@ -46,7 +46,7 @@ public class DoorPlanktonSpawner : MonoBehaviour
         // Detect door just opened
         if (!wasOpen && isOpenNow)
         {
-            Debug.Log("[DoorPlanktonSpawner] Door transitioned from closed to open.");
+//            Debug.Log("[DoorPlanktonSpawner] Door transitioned from closed to open.");
             hasTriedThisOpen = false;
         }
         wasOpen = isOpenNow;
@@ -61,9 +61,9 @@ public class DoorPlanktonSpawner : MonoBehaviour
             float localY = door.transform.localEulerAngles.y;
             float normalizedY = (localY > 180f) ? localY - 360f : localY;
 
-            Debug.Log($"[DoorPlanktonSpawner] localY={localY:F2}, normalizedY={normalizedY:F2}, " +
-                      $"negThreshold={negativeAngleThreshold}, posThreshold={positiveAngleThreshold}, " +
-                      $"usePositiveThreshold={usePositiveThreshold}");
+//            Debug.Log($"[DoorPlanktonSpawner] localY={localY:F2}, normalizedY={normalizedY:F2}, " +
+//                      $"negThreshold={negativeAngleThreshold}, posThreshold={positiveAngleThreshold}, " +
+//                      $"usePositiveThreshold={usePositiveThreshold}");
 
             // ---------------------------------------------------------
             // EITHER negative threshold or positive threshold check
@@ -107,7 +107,7 @@ public class DoorPlanktonSpawner : MonoBehaviour
             }
             else
             {
-                Debug.Log("[DoorPlanktonSpawner] Door angle not in threshold; no random check yet.");
+//                Debug.Log("[DoorPlanktonSpawner] Door angle not in threshold; no random check yet.");
             }
         }
     }

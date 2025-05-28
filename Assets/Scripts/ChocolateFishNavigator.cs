@@ -43,7 +43,7 @@ public class ChocolateFishNavigator : MonoBehaviour
         if (animator != null)
         {
             animator.applyRootMotion = false;
-            Debug.Log("Animator's Apply Root Motion has been disabled.");
+//            Debug.Log("Animator's Apply Root Motion has been disabled.");
         }
         else
         {

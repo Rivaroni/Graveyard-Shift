@@ -46340,8 +46340,8 @@ MonoBehaviour:
   lightFlickeringManager: {fileID: 427328474}
   mainCamera: {fileID: 861029498}
   spawnRadius: 13
-  minSlasherPresenceTime: 20
-  maxSlasherPresenceTime: 25
+  minSlasherPresenceTime: 25
+  maxSlasherPresenceTime: 40
   minSpawnCooldown: 40
   maxSpawnCooldown: 50
   CurrentPhase: 0
@@ -57665,9 +57665,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41fd42554b02c4a00ab774a3595f311f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSoundRadius: 9
+  walkSoundRadius: 8
   walkAlertLevel: 1
-  runSoundRadius: 15
+  runSoundRadius: 18
   runAlertLevel: 2
   crouchSoundRadius: 4
   crouchAlertLevel: 1
