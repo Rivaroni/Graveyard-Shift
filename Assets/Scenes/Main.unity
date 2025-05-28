@@ -261,8 +261,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 3
-  maxHoldDuration: 10
+  minHoldDuration: 10
+  maxHoldDuration: 15
   minClicksToComplete: 10
   maxClicksToComplete: 20
   minTimeToDecrease: 0.9
@@ -7476,6 +7476,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &126372888
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8367,6 +8368,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &151287015
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8565,10 +8567,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 2
-  maxHoldDuration: 6
-  minClicksToComplete: 4
-  maxClicksToComplete: 10
+  minHoldDuration: 6
+  maxHoldDuration: 10
+  minClicksToComplete: 10
+  maxClicksToComplete: 15
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -9069,10 +9071,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 2
-  maxHoldDuration: 6
-  minClicksToComplete: 4
-  maxClicksToComplete: 10
+  minHoldDuration: 6
+  maxHoldDuration: 10
+  minClicksToComplete: 10
+  maxClicksToComplete: 15
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 0
@@ -10988,10 +10990,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 3
-  maxHoldDuration: 7
-  minClicksToComplete: 7
-  maxClicksToComplete: 12
+  minHoldDuration: 8
+  maxHoldDuration: 12
+  minClicksToComplete: 15
+  maxClicksToComplete: 20
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -14876,10 +14878,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 3
-  maxHoldDuration: 10
-  minClicksToComplete: 5
-  maxClicksToComplete: 10
+  minHoldDuration: 10
+  maxHoldDuration: 15
+  minClicksToComplete: 20
+  maxClicksToComplete: 25
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 0
@@ -16734,6 +16736,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &277421354
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17866,6 +17869,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &301664883
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22028,6 +22032,7 @@ MonoBehaviour:
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &370911675
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -26670,6 +26675,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &449014511
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34735,10 +34741,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 2
-  maxHoldDuration: 6
-  minClicksToComplete: 4
-  maxClicksToComplete: 10
+  minHoldDuration: 6
+  maxHoldDuration: 10
+  minClicksToComplete: 10
+  maxClicksToComplete: 15
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 0
@@ -37829,10 +37835,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 3
-  maxHoldDuration: 7
-  minClicksToComplete: 7
-  maxClicksToComplete: 12
+  minHoldDuration: 8
+  maxHoldDuration: 12
+  minClicksToComplete: 15
+  maxClicksToComplete: 20
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -40055,6 +40061,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &680451519
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -43259,6 +43266,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 250, z: 0}
   randomizeYRotation: 0
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &744194875
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -45295,8 +45303,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 10
-  maxHoldDuration: 15
+  minHoldDuration: 25
+  maxHoldDuration: 30
   minClicksToComplete: 10
   maxClicksToComplete: 20
   minTimeToDecrease: 0.2
@@ -46262,10 +46270,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 3
-  maxHoldDuration: 10
-  minClicksToComplete: 5
-  maxClicksToComplete: 10
+  minHoldDuration: 10
+  maxHoldDuration: 15
+  minClicksToComplete: 20
+  maxClicksToComplete: 25
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -46334,11 +46342,11 @@ MonoBehaviour:
   spawnRadius: 13
   minSlasherPresenceTime: 20
   maxSlasherPresenceTime: 25
-  minSpawnCooldown: 22
-  maxSpawnCooldown: 25
+  minSpawnCooldown: 40
+  maxSpawnCooldown: 50
   CurrentPhase: 0
-  baseMinSpawnCooldown: 22
-  baseMaxSpawnCooldown: 25
+  baseMinSpawnCooldown: 55
+  baseMaxSpawnCooldown: 60
   spawnCooldownReductionFactor: 0.5
   spawnAudioSource: {fileID: 648376341}
 --- !u!4 &814034151
@@ -50982,6 +50990,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &896664411
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -51681,6 +51690,7 @@ MonoBehaviour:
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &916769835
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -53793,6 +53803,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &950846814
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -55211,8 +55222,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minHoldDuration: 3
   maxHoldDuration: 10
-  minClicksToComplete: 10
-  maxClicksToComplete: 20
+  minClicksToComplete: 20
+  maxClicksToComplete: 30
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -56151,6 +56162,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1010020371
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -57655,7 +57667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   walkSoundRadius: 9
   walkAlertLevel: 1
-  runSoundRadius: 20
+  runSoundRadius: 15
   runAlertLevel: 2
   crouchSoundRadius: 4
   crouchAlertLevel: 1
@@ -58428,6 +58440,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 180, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1062979664
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -59760,10 +59773,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 5
-  maxHoldDuration: 10
-  minClicksToComplete: 10
-  maxClicksToComplete: 15
+  minHoldDuration: 10
+  maxHoldDuration: 15
+  minClicksToComplete: 20
+  maxClicksToComplete: 25
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -61122,6 +61135,7 @@ MonoBehaviour:
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1126506477
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -61933,10 +61947,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 3
-  maxHoldDuration: 7
-  minClicksToComplete: 7
-  maxClicksToComplete: 12
+  minHoldDuration: 8
+  maxHoldDuration: 12
+  minClicksToComplete: 15
+  maxClicksToComplete: 20
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -67651,6 +67665,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1228323131
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -80325,6 +80340,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1489601594
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -83288,6 +83304,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1545002597
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -86382,6 +86399,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1599548135
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -98982,6 +99000,7 @@ MonoBehaviour:
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1835374767
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -101895,6 +101914,7 @@ MonoBehaviour:
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1915892632
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -132836,6 +132856,7 @@ MonoBehaviour:
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1941607670
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -136981,6 +137002,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 1
 --- !u!23 &2024710078
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -140785,6 +140807,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &2088692274
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -141825,6 +141848,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 180, z: 0}
   randomizeYRotation: 0
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &2108941257
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -142028,6 +142052,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &2118769018
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -142445,6 +142470,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &2126746999
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -149231,10 +149257,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 2
-  maxHoldDuration: 6
-  minClicksToComplete: 4
-  maxClicksToComplete: 10
+  minHoldDuration: 6
+  maxHoldDuration: 10
+  minClicksToComplete: 10
+  maxClicksToComplete: 15
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -149340,10 +149366,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 5
-  maxHoldDuration: 10
-  minClicksToComplete: 10
-  maxClicksToComplete: 15
+  minHoldDuration: 10
+  maxHoldDuration: 15
+  minClicksToComplete: 20
+  maxClicksToComplete: 25
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
@@ -149583,10 +149609,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 3
-  maxHoldDuration: 7
-  minClicksToComplete: 7
-  maxClicksToComplete: 12
+  minHoldDuration: 8
+  maxHoldDuration: 12
+  minClicksToComplete: 15
+  maxClicksToComplete: 20
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 0
@@ -179140,10 +179166,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c7292e2646e47cda41375767fe57d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minHoldDuration: 3
-  maxHoldDuration: 10
-  minClicksToComplete: 5
-  maxClicksToComplete: 10
+  minHoldDuration: 10
+  maxHoldDuration: 15
+  minClicksToComplete: 20
+  maxClicksToComplete: 25
   minTimeToDecrease: 0.9
   maxTimeToDecrease: 1.2
   useRapidClickMode: 1
