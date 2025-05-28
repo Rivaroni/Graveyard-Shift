@@ -3617,6 +3617,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &126372888
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4471,6 +4472,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &151287015
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13286,6 +13288,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &277421354
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29168,6 +29171,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &449014511
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -50045,6 +50049,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &896664411
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -50662,6 +50667,7 @@ MonoBehaviour:
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &916769835
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -51905,6 +51911,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &950846814
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -53413,6 +53420,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1010020371
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -56534,6 +56542,7 @@ MonoBehaviour:
   spawnRotation: {x: 90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1126506477
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -65380,6 +65389,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1228323131
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -78340,6 +78350,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1489601594
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -84688,6 +84699,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &1545002597
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -104240,6 +104252,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 1
 --- !u!23 &2024710078
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -106930,6 +106943,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &2088692274
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -107926,6 +107940,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 180, z: 0}
   randomizeYRotation: 0
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &2108941257
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -108040,6 +108055,7 @@ MonoBehaviour:
   spawnRotation: {x: -90, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 1
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &2118769018
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -108456,6 +108472,7 @@ MonoBehaviour:
   spawnRotation: {x: 0, y: 0, z: 0}
   randomizeYRotation: 1
   uniqueSpawns: 0
+  forceSpawnAfterMaxAttempts: 0
 --- !u!23 &2126746999
 MeshRenderer:
   m_ObjectHideFlags: 0

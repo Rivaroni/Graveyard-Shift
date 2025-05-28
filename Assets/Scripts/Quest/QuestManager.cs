@@ -36,7 +36,7 @@ public class QuestManager : MonoBehaviour
     // For AI difficulty scaling
     private int totalQuestCount;
 
-    // If all quests except “End” are done, we might do a final check
+    // If all quests except "End" are done, we might do a final check
     public bool allQuestsCompletedButEnd = false;
     public SlasherManager slasherManager;
     public ChocolateManager chocolateManager; 
@@ -77,10 +77,10 @@ public class QuestManager : MonoBehaviour
     void Update()
     {
         // TODO: REMOVE THIS DEBUG CODE
-        //if (Input.GetKeyDown(KeyCode.P))
-        //{
-        //    DebugCompleteQuests();
-        //}
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            DebugCompleteQuests();
+        }
     }
 
     //--------------------------------------------------------------------
@@ -90,18 +90,18 @@ public class QuestManager : MonoBehaviour
         foreach (var pair in questSpawners)
         {
             questSpawnerDict[pair.questID] = pair.questObject;
-            // Make sure they start inactive so players can’t complete the quest early
+            // Make sure they start inactive so players can't complete the quest early
             if (pair.questObject != null)
             {
                 pair.questObject.SetActive(false);
             }
         }
 
-        // Populate the pool of random quests
-        remainingQuests.AddRange(randomQuests);
+        // Separate the final two quests (Trash and Kitchen) from the random pool
+        SeparateFinalQuests();
 
         // Count how many total quests for difficulty scaling
-        totalQuestCount = 1 + randomQuests.Count; // intro + random
+        totalQuestCount = 1 + randomQuests.Count; // intro + random (including final two)
         if (lightQuest != null) totalQuestCount++;
         if (endQuest != null)   totalQuestCount++;
 
@@ -109,6 +109,29 @@ public class QuestManager : MonoBehaviour
         ActivateIntroQuest();
 
         UpdateQuestUI();
+    }
+
+    private void SeparateFinalQuests()
+    {
+        // Populate the pool of random quests (keep all quests in the list)
+        remainingQuests.AddRange(randomQuests);
+
+        // Shuffle the remaining quests for randomization
+        ShuffleQuests(remainingQuests);
+
+        Debug.Log($"Total random quests: {remainingQuests.Count} quests");
+        Debug.Log("Trash and Kitchen will be reserved for the final wave");
+    }
+
+    private void ShuffleQuests(List<Quest> questList)
+    {
+        for (int i = 0; i < questList.Count; i++)
+        {
+            Quest temp = questList[i];
+            int randomIndex = Random.Range(i, questList.Count);
+            questList[i] = questList[randomIndex];
+            questList[randomIndex] = temp;
+        }
     }
 
     private void SpawnItemsForQuest(Quest quest)
@@ -142,14 +165,45 @@ public class QuestManager : MonoBehaviour
 
     private void ActivateNextWave()
     {
-        // Reveal X new quests from the pool
-        for (int i = 0; i < questsPerWave; i++)
+        // Don't activate Trash and Kitchen during normal waves - they're reserved for post-power outage
+        List<Quest> availableQuests = GetAvailableNonFinalQuests();
+        
+        if (availableQuests.Count == 0)
         {
-            if (remainingQuests.Count == 0) break;
+            // No more regular quests available, check if we should do end quest
+            if (endQuest != null && !endQuest.IsCompleted && !endQuest.IsActive)
+            {
+                ActivateEndQuest();
+            }
+            else
+            {
+                CheckIfGameShouldEnd();
+            }
+            return;
+        }
 
-            int randomIndex = Random.Range(0, remainingQuests.Count);
-            Quest chosen = remainingQuests[randomIndex];
-            remainingQuests.RemoveAt(randomIndex);
+        // Reveal X new quests from the available pool (excluding Trash and Kitchen)
+        int questsToActivate = Mathf.Min(questsPerWave, availableQuests.Count);
+        
+        for (int i = 0; i < questsToActivate; i++)
+        {
+            // Find the first available non-final quest
+            Quest chosen = null;
+            for (int j = 0; j < remainingQuests.Count; j++)
+            {
+                Quest candidate = remainingQuests[j];
+                if (IsTrashOrKitchen(candidate))
+                {
+                    // Always skip Trash and Kitchen during normal waves
+                    continue;
+                }
+                
+                chosen = candidate;
+                remainingQuests.RemoveAt(j);
+                break;
+            }
+
+            if (chosen == null) break;
 
             chosen.IsActive = true;
             chosen.CurrentCount = 0;
@@ -162,6 +216,54 @@ public class QuestManager : MonoBehaviour
 
             ObjectiveManager.UpdateObjectiveText(ObjectiveManager.Instance.defaultObjText, true);
         }
+    }
+
+    private List<Quest> GetAvailableNonFinalQuests()
+    {
+        List<Quest> available = new List<Quest>();
+        foreach (Quest quest in remainingQuests)
+        {
+            if (!IsTrashOrKitchen(quest))
+            {
+                available.Add(quest);
+            }
+        }
+        return available;
+    }
+
+    private bool IsTrashOrKitchen(Quest quest)
+    {
+        return quest.Description == "Trash" || quest.Description == "Kitchen";
+    }
+
+    private void ActivateFinalTwoQuests()
+    {
+        Debug.Log("Activating final two quests: Trash and Kitchen");
+        
+        // Find and activate Trash and Kitchen quests from remaining quests
+        List<Quest> finalQuests = new List<Quest>();
+        for (int i = remainingQuests.Count - 1; i >= 0; i--)
+        {
+            if (IsTrashOrKitchen(remainingQuests[i]))
+            {
+                finalQuests.Add(remainingQuests[i]);
+                remainingQuests.RemoveAt(i);
+            }
+        }
+
+        foreach (Quest quest in finalQuests)
+        {
+            quest.IsActive = true;
+            quest.CurrentCount = 0;
+            activeQuests.Add(quest);
+
+            // Put this quest on the next available line
+            questUIManager.AssignQuestToNextLine(quest);
+
+            SpawnItemsForQuest(quest);
+        }
+
+        ObjectiveManager.UpdateObjectiveText(ObjectiveManager.Instance.defaultObjText, true);
     }
 
     private void ActivateEndQuest()
@@ -215,23 +317,9 @@ public class QuestManager : MonoBehaviour
         // Remove the lightQuest from active
         activeQuests.Remove(lightQuest);
 
-        // Continue with the next wave if there are any left
-        if (remainingQuests.Count > 0)
-        {
-            ActivateNextWave();
-        }
-        else
-        {
-            // If no random quests left, maybe do the end quest
-            if (endQuest != null && !endQuest.IsCompleted && !endQuest.IsActive)
-            {
-                ActivateEndQuest();
-            }
-            else
-            {
-                CheckIfGameShouldEnd();
-            }
-        }
+        // After power outage, always activate Kitchen and Trash quests
+        ActivateFinalTwoQuests();
+        
         UpdateQuestUI();
     }
 
@@ -381,7 +469,24 @@ public class QuestManager : MonoBehaviour
             // Otherwise, normal wave flow
             if (remainingQuests.Count > 0)
             {
-                ActivateNextWave();
+                // Check if we have non-final quests available
+                List<Quest> availableQuests = GetAvailableNonFinalQuests();
+                if (availableQuests.Count > 0)
+                {
+                    ActivateNextWave();
+                }
+                else
+                {
+                    // Only Trash and Kitchen left, but they should wait for power outage
+                    if (endQuest != null && !endQuest.IsActive && !endQuest.IsCompleted)
+                    {
+                        ActivateEndQuest();
+                    }
+                    else
+                    {
+                        CheckIfGameShouldEnd();
+                    }
+                }
             }
             else
             {
