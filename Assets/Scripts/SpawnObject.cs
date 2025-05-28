@@ -17,6 +17,7 @@ public class SpawnObject : MonoBehaviour
     public Vector3 spawnRotation = Vector3.zero; // Default rotation for spawned objects
     public bool randomizeYRotation = false; // Boolean to toggle random Y rotation
     public bool uniqueSpawns = false; // Boolean to toggle unique spawns
+    public bool forceSpawnAfterMaxAttempts = false; // Boolean to force spawn at random position after max attempts
 
     private List<Vector3> spawnedPositions = new List<Vector3>(); // Store positions of spawned objects
     private List<Vector3> attemptedPositions = new List<Vector3>(); // Store positions to visualize overlap checks
@@ -68,7 +69,55 @@ public class SpawnObject : MonoBehaviour
             }
         }
 
+        // If we reach here, all attempts failed. Check if we should force spawn.
+        if (forceSpawnAfterMaxAttempts)
+        {
+            return ForceSpawnAtRandomPosition();
+        }
+
 //        Debug.LogWarning($"Failed to find a valid spawn position after {maxAttempts} attempts for {gameObject.name}.");
+        return null;
+    }
+
+    private GameObject ForceSpawnAtRandomPosition()
+    {
+        // Generate a random position within the spawn area
+        Vector3 randomPos = center + new Vector3(Random.Range(-size.x / 2, size.x / 2), 0, Random.Range(-size.z / 2, size.z / 2));
+        Vector3 raycastStartPos = randomPos + Vector3.up * raycastHeightOffset;
+
+        Vector3 spawnPos;
+        
+        // Try to find ground with raycast, if it fails just use a position at center height
+        if (Physics.Raycast(raycastStartPos, Vector3.down, out RaycastHit hit, raycastHeightOffset + size.y, groundLayer))
+        {
+            spawnPos = hit.point + Vector3.up * spawnYOffset;
+        }
+        else
+        {
+            // If no ground found, spawn at the center Y position with the random X and Z
+            spawnPos = new Vector3(randomPos.x, center.y + spawnYOffset, randomPos.z);
+        }
+
+        spawnedPositions.Add(spawnPos);
+
+        // Use the configured rotation, randomize Y rotation if required
+        Quaternion rotation;
+        if (randomizeYRotation)
+        {
+            rotation = Quaternion.Euler(spawnRotation.x, Random.Range(0, 360), spawnRotation.z);
+        }
+        else
+        {
+            rotation = Quaternion.Euler(spawnRotation);
+        }
+
+        GameObject prefab = GetRandomPrefab();
+        if (prefab != null)
+        {
+            Debug.LogWarning($"Force spawned object at position {spawnPos} after {maxAttempts} failed attempts for {gameObject.name}.");
+            return Instantiate(prefab, spawnPos, rotation);
+        }
+
         return null;
     }
 
