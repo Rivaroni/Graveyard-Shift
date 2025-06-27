@@ -115,7 +115,7 @@ public class SoundDetectionAI : MonoBehaviour
                 // If already investigating a sprint sound, update the destination
                 if (isInvestigatingSprintSound)
                 {
-                    Debug.Log($"Updating sprint investigation destination to new location ({distanceToSound}/{radius}).");
+//                    Debug.Log($"Updating sprint investigation destination to new location ({distanceToSound}/{radius}).");
                     lastHeardSoundPosition = soundPosition;
                     
                     // Update destination without stopping current investigation

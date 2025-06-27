@@ -46345,8 +46345,8 @@ MonoBehaviour:
   minSpawnCooldown: 40
   maxSpawnCooldown: 50
   CurrentPhase: 0
-  baseMinSpawnCooldown: 55
-  baseMaxSpawnCooldown: 60
+  baseMinSpawnCooldown: 40
+  baseMaxSpawnCooldown: 45
   spawnCooldownReductionFactor: 0.5
   spawnAudioSource: {fileID: 648376341}
 --- !u!4 &814034151
