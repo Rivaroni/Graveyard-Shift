@@ -77,10 +77,10 @@ public class QuestManager : MonoBehaviour
     void Update()
     {
         // TODO: REMOVE THIS DEBUG CODE
-        if (Input.GetKeyDown(KeyCode.P))
+        /*if (Input.GetKeyDown(KeyCode.P))
         {
             DebugCompleteQuests();
-        }
+        }*/
     }
 
     //--------------------------------------------------------------------

@@ -8,6 +8,7 @@ public class MainMenuManager : MonoBehaviour
     private GameObject delayedGameObject;
     public GameObject optionsGameObject;
     public GameObject controlsGameObject;
+    public GameObject creditsGameObject;
     private float delayTime = 0.2f;
 
     private void Start()
@@ -17,6 +18,7 @@ public class MainMenuManager : MonoBehaviour
 
         optionsGameObject.SetActive(false);
         controlsGameObject.SetActive(false);
+        creditsGameObject.SetActive(false);
     }
 
     public void PlayGame()
@@ -73,6 +75,19 @@ public class MainMenuManager : MonoBehaviour
     public void DisableControlsGameObjectAfterDelay()
     {
         delayedGameObject = controlsGameObject;
+        AudioManager.Instance.PlaySFXPitch("sfx_exit", 0.6f);
+        StartCoroutine(DisableAfterDelayCoroutine());
+    }
+
+    public void EnableCreditsGameObjectAfterDelay()
+    {
+        delayedGameObject = creditsGameObject;
+        StartCoroutine(EnableAfterDelayCoroutine());
+    }
+
+    public void DisableCreditsGameObjectAfterDelay()
+    {
+        delayedGameObject = creditsGameObject;
         AudioManager.Instance.PlaySFXPitch("sfx_exit", 0.6f);
         StartCoroutine(DisableAfterDelayCoroutine());
     }

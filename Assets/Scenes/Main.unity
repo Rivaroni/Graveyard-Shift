@@ -46340,13 +46340,13 @@ MonoBehaviour:
   lightFlickeringManager: {fileID: 427328474}
   mainCamera: {fileID: 861029498}
   spawnRadius: 13
-  minSlasherPresenceTime: 25
-  maxSlasherPresenceTime: 40
-  minSpawnCooldown: 40
-  maxSpawnCooldown: 50
+  minSlasherPresenceTime: 35
+  maxSlasherPresenceTime: 50
+  minSpawnCooldown: 55
+  maxSpawnCooldown: 65
   CurrentPhase: 0
-  baseMinSpawnCooldown: 40
-  baseMaxSpawnCooldown: 45
+  baseMinSpawnCooldown: 55
+  baseMaxSpawnCooldown: 65
   spawnCooldownReductionFactor: 0.5
   spawnAudioSource: {fileID: 648376341}
 --- !u!4 &814034151
